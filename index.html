@@ -149,17 +149,17 @@ h2 {
 .bp-summary {
     background: #282f43;
     border-radius: 12px;
-    padding: 16px;
-    margin: 16px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
 }
-.bp-level { font-size: 22px; margin-bottom: 10px; }
-.bp-level strong { color: #facc15; font-size: 30px; }
+.bp-level { font-size: 18px; margin-bottom: 6px; }
+.bp-level strong { color: #facc15; font-size: 24px; }
 .bp-level span { color: #aab; }
 .bp-bar {
-    height: 20px;
+    height: 14px;
     background: #10131d;
     border: 2px solid #3a2614;
-    border-radius: 10px;
+    border-radius: 8px;
     overflow: hidden;
 }
 .bp-fill {
@@ -168,51 +168,73 @@ h2 {
     background: linear-gradient(to right, #a78bfa, #facc15);
     transition: width 0.6s ease;
 }
-.bp-xp { margin-top: 8px; color: #ddd; font-size: 15px; }
+.bp-xp { margin-top: 4px; color: #ddd; font-size: 13px; }
 .bp-tiers {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 8px;
 }
 .bp-tier {
     background: #282f43;
     border: 2px solid #343c54;
     border-radius: 10px;
-    padding: 10px;
+    padding: 6px 6px 8px;
     text-align: center;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 4px;
     opacity: 0.75;
 }
 .bp-tier.is-next { border-color: #facc15; opacity: 1; box-shadow: 0 0 12px rgba(250, 204, 21, 0.35); }
 .bp-tier.is-claimed { border-color: #4ade80; opacity: 1; }
-.bp-tier-level { font-weight: 800; color: #a78bfa; }
-.bp-tier-reward { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 70px; justify-content: center; }
-.bp-tier-reward svg, .bp-tier-reward .skin-art { max-width: 100%; }
-.bp-coin { font-size: 30px; }
-.bp-reward-name { font-size: 14px; font-weight: 700; }
-.bp-tier-status { font-size: 13px; color: #aab; }
-.bp-tier.is-claimed .bp-tier-status { color: #4ade80; }
+.bp-tier-level { font-weight: 800; color: #a78bfa; font-size: 13px; }
+.bp-rewards { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.bp-reward {
+    border-radius: 8px;
+    padding: 4px 3px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 76px;
+    border: 1px solid transparent;
+    background: rgba(16, 19, 29, 0.55);
+}
+.bp-reward.is-premium { background: rgba(250, 204, 21, 0.08); border-color: rgba(250, 204, 21, 0.4); }
+.bp-reward.is-locked { opacity: 0.5; }
+.bp-reward.is-next { border-color: #facc15; box-shadow: 0 0 8px rgba(250, 204, 21, 0.3); }
+.bp-reward.is-claimed .bp-reward-status { color: #4ade80; }
+.bp-reward-tag { font-size: 10px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #aab; }
+.bp-reward.is-premium .bp-reward-tag { color: #facc15; }
+.bp-reward-skin { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.bp-reward-skin .skin-art { width: 64px; padding: 2px 3px 5px; border-radius: 6px; }
+.bp-reward-skin .skin-art::after { height: 2px; }
+.bp-reward-coins { display: flex; align-items: center; justify-content: center; gap: 3px; }
+.bp-coin { font-size: 18px; }
+.bp-reward-name { font-size: 12px; font-weight: 700; line-height: 1.15; }
+.bp-reward-status { font-size: 10px; color: #aab; }
 .bp-gain { margin-top: 8px; font-size: 17px; color: #a78bfa; }
 .bp-miss { margin-top: 8px; font-size: 15px; color: #aab; }
 .bp-premium {
     background: linear-gradient(160deg, #2b2340, #1c1a2e);
     border: 2px solid #facc15;
     border-radius: 12px;
-    padding: 14px 16px;
-    margin: 0 0 16px;
+    padding: 9px 12px;
+    margin: 0 0 10px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 8px 12px;
 }
 .bp-premium.is-owned { border-color: #4ade80; }
-.bp-premium strong { color: #facc15; font-size: 18px; }
-.bp-premium p { margin: 4px 0 0; color: #cbd2e6; font-size: 14px; }
+.bp-premium strong { color: #facc15; font-size: 15px; }
+.bp-premium p { margin: 2px 0 0; color: #cbd2e6; font-size: 12px; }
 .bp-premium button {
     margin: 0;
+    padding: 8px 14px;
+    font-size: 14px;
     background: linear-gradient(160deg, #facc15, #f59a23);
     color: #1b1503;
     font-weight: 800;
@@ -224,17 +246,6 @@ h2 {
     opacity: 1;
     cursor: default;
 }
-.bp-tier-premium {
-    border-top: 1px dashed #4a5473;
-    padding-top: 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-.bp-tier-premium.is-locked { opacity: 0.55; }
-.bp-premium-tag { font-size: 12px; font-weight: 800; color: #facc15; text-transform: uppercase; letter-spacing: 0.05em; }
-.bp-tier-premium.is-claimed .bp-premium-tag,
-.bp-tier-premium.is-claimed .bp-tier-status { color: #4ade80; }
 
 /* Leaderboard */
 .lb-head {
@@ -1841,7 +1852,7 @@ button.dev-danger {
         <div class="bp-premium" id="bpPremium">
             <div>
                 <strong>⭐ Premium Battle Pass</strong>
-                <p>One-time unlock for <span class="gold">100,000 coins</span>. Adds a second, premium reward on every level — including exclusive skins like Karambit, Golden AWP, VedeneevSkin and DimaSkin — and pays out premium rewards for every level you've already reached.</p>
+                <p>One-time unlock for <span class="gold">100,000 coins</span>. Adds a premium reward on every level — including Karambit, Golden AWP, VedeneevSkin and DimaSkin — and pays out for levels you've already reached.</p>
             </div>
             <button type="button" id="bpPremiumBtn" onclick="buyPremiumPass()">Buy Premium · 100,000 coins</button>
         </div>
@@ -2584,9 +2595,9 @@ function buyPremiumPass() {
 
 function bpRewardHtml(reward) {
     if (reward.skin) {
-        return `${skinArtHtml(reward.skin)}<span class="bp-reward-name">${reward.skin}</span>`;
+        return `<div class="bp-reward-skin">${skinArtHtml(reward.skin)}<span class="bp-reward-name">${reward.skin}</span></div>`;
     }
-    return `<span class="bp-coin" aria-hidden="true">💰</span><span class="bp-reward-name gold">${reward.coins.toLocaleString()} coins</span>`;
+    return `<div class="bp-reward-coins"><span class="bp-coin" aria-hidden="true">💰</span><span class="bp-reward-name gold">${reward.coins.toLocaleString()}</span></div>`;
 }
 
 function updateBattlePass() {
@@ -2613,19 +2624,25 @@ function updateBattlePass() {
     document.getElementById("bpTiers").innerHTML = BP_REWARDS.map((reward, i) => {
         const tierLevel = reward.level;
         const state = tierLevel <= level ? "is-claimed" : tierLevel === level + 1 ? "is-next" : "";
+        const freeStatus = tierLevel <= level ? "✔ Claimed" : `${bpXpForLevel(tierLevel).toLocaleString()} XP`;
         const prem = BP_PREMIUM_REWARDS[i];
         const premClaimed = bpPremium && tierLevel <= level;
         const premState = !bpPremium ? "is-locked" : premClaimed ? "is-claimed" : tierLevel === level + 1 ? "is-next" : "";
-        const premStatus = !bpPremium ? "Locked" : premClaimed ? "✔ Claimed" : `${bpXpForLevel(tierLevel).toLocaleString()} XP`;
+        const premStatus = !bpPremium ? "🔒 Locked" : premClaimed ? "✔ Claimed" : `${bpXpForLevel(tierLevel).toLocaleString()} XP`;
         return `
             <div class="bp-tier ${state}">
                 <div class="bp-tier-level">Lv ${tierLevel}</div>
-                <div class="bp-tier-reward">${bpRewardHtml(reward)}</div>
-                <div class="bp-tier-status">${tierLevel <= level ? "✔ Claimed" : `${bpXpForLevel(tierLevel).toLocaleString()} XP`}</div>
-                <div class="bp-tier-premium ${premState}">
-                    <div class="bp-premium-tag">⭐ Premium</div>
-                    <div class="bp-tier-reward">${bpRewardHtml(prem)}</div>
-                    <div class="bp-tier-status">${premStatus}</div>
+                <div class="bp-rewards">
+                    <div class="bp-reward is-free ${state}">
+                        <span class="bp-reward-tag">Free</span>
+                        ${bpRewardHtml(reward)}
+                        <span class="bp-reward-status">${freeStatus}</span>
+                    </div>
+                    <div class="bp-reward is-premium ${premState}">
+                        <span class="bp-reward-tag">★ Premium</span>
+                        ${bpRewardHtml(prem)}
+                        <span class="bp-reward-status">${premStatus}</span>
+                    </div>
                 </div>
             </div>`;
     }).join("");
