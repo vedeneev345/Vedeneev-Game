@@ -553,6 +553,16 @@ button.signal-pad {
 
 .dev-grid button { margin: 0; }
 
+.dev-grid .dev-hint {
+    display: block;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 600;
+    font-size: 11px;
+    color: #7fd6a2;
+    min-height: 1em;
+}
+
 button.dev-danger {
     background: linear-gradient(to bottom, #ff8f8f, #e5484d);
     color: #2a0f10;
@@ -1049,6 +1059,89 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
     opacity: 1;
     transform: translate(-50%, 0);
 }
+
+/* Global rare-drop announcement banner (visible to everyone online) */
+.rare-announce {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    z-index: 1002;
+    width: min(92vw, 560px);
+    transform: translate(-50%, -160%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.35s cubic-bezier(0.2, 1.4, 0.4, 1), opacity 0.3s ease;
+}
+
+.rare-announce.show {
+    transform: translate(-50%, 0);
+    opacity: 1;
+}
+
+.ra-banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #2b2346, #1c2338 55%, #3a2614);
+    border: 3px solid #facc15;
+    box-shadow: 0 6px 0 #3a2614, 0 0 26px rgba(250, 204, 21, 0.45);
+}
+
+.ra-banner.tier-unique {
+    border-color: #22d3ee;
+    box-shadow: 0 6px 0 #164e63, 0 0 26px rgba(34, 211, 238, 0.5);
+}
+
+.ra-banner.tier-mythic {
+    border-color: #facc15;
+}
+
+.ra-banner.tier-gomun {
+    border-color: #ffd76a;
+    background: linear-gradient(135deg, #3a1d0a, #1c2338 55%, #450a0a);
+    box-shadow: 0 6px 0 #450a0a, 0 0 30px rgba(255, 200, 80, 0.6);
+}
+
+.ra-banner .skin-art.is-ra {
+    width: 86px;
+    padding: 3px 5px 6px;
+    border-radius: 8px;
+}
+
+.ra-banner .skin-art.is-ra::after { height: 3px; }
+
+.ra-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.ra-kicker {
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    color: #facc15;
+    text-transform: uppercase;
+}
+
+.ra-line {
+    font-weight: 800;
+    font-size: 15px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.ra-skin {
+    font-weight: 900;
+    color: #facc15;
+}
+
+.ra-skin.tier-unique { color: #22d3ee; }
+.ra-skin.tier-mythic { color: #facc15; }
+.ra-skin.tier-gomun { color: #ffd76a; text-shadow: 0 0 10px rgba(255, 200, 80, 0.55); }
 
 /* Confetti */
 .confetti {
@@ -1856,31 +1949,6 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
     </div>
 
     <div id="case" class="cases hidden">
-        <section class="panel case-panel" aria-labelledby="coinCaseTitle">
-            <h2 id="coinCaseTitle">🎁 Coin Case</h2>
-
-            <p>Open a case for <span class="gold">1000 coins</span> and win anywhere from <span class="gold">100</span> to <span class="gold">10000 coins</span>!</p>
-
-            <div class="case-odds">
-                <span class="tier-common">100-499 · 55%</span>
-                <span class="tier-uncommon">500-999 · 25%</span>
-                <span class="tier-rare">1000-2499 · 12%</span>
-                <span class="tier-epic">2500-4999 · 6%</span>
-                <span class="tier-legendary">5000-10000 · 2%</span>
-            </div>
-
-            <div class="case-box has-reel" id="caseBox">
-                <div class="case-reel" aria-hidden="true"><div class="case-reel-track"></div></div>
-                <div class="case-icon" data-case="coin" aria-hidden="true"></div>
-                <div class="case-value" id="caseValue">?</div>
-                <div class="case-label" id="caseLabel">coins</div>
-            </div>
-
-            <button id="openCaseBtn" onclick="openCase()">Open Case (1000 coins)</button>
-
-            <div class="result" id="caseResult"></div>
-        </section>
-
         <section class="panel case-panel skin-case" aria-labelledby="skinCaseTitle">
             <h2 id="skinCaseTitle">All-Skins Case</h2>
             <p>Win <strong>one random skin</strong> from the entire shop for <span class="gold" id="skinCasePrice"></span>.</p>
@@ -1900,10 +1968,10 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
 
         <section class="panel case-panel dima-case" aria-labelledby="dimaCaseTitle">
             <h2 id="dimaCaseTitle">💎 DimaCase</h2>
-            <p>Open DimaCase for <span class="gold" id="dimaCasePrice"></span> and win <span class="gold">100 coins</span> — or hit the <strong>1%</strong> jackpot and get the one-of-a-kind <strong>DimaSkin</strong>!</p>
+            <p>Open DimaCase for <span class="gold" id="dimaCasePrice"></span> and win an <strong>M4a1-s</strong> skin — or hit the <strong>1%</strong> jackpot and get the one-of-a-kind <strong>DimaSkin</strong>!</p>
 
             <div class="case-odds">
-                <span class="tier-common">100 coins · 99%</span>
+                <span class="tier-common">M4a1-s · 99%</span>
                 <span class="tier-unique">DimaSkin · 1%</span>
             </div>
 
@@ -1953,7 +2021,6 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
             </label>
             <label>Case
                 <select id="battleCase">
-                    <option value="coin">Coin Case</option>
                     <option value="skin">All-Skins Case</option>
                     <option value="dima">DimaCase</option>
                     <option value="gomun">Gomunkul Case</option>
@@ -2167,12 +2234,14 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
 
         <section class="dev-card">
             <h3>🎒 Skins & Battle Pass</h3>
+            <p>“Give skin to me” adds the skin to the account this browser is playing as: <strong id="devSelfName">—</strong>. To give a skin to another account (like your main account open in another browser), use “Gift another player” below.</p>
             <div class="dev-grid">
                 <label>Skin
-                    <select id="devSkinSelect"></select>
+                    <select id="devSkinSelect" onchange="devLoadGomunSerials()"></select>
                 </label>
                 <label>Pattern 1–1000 (blank = random, VedeneevSkin only) or serial 1–10 (GomunkulSkin only, required)
                     <input id="devSkinPattern" type="number" min="1" max="1000" placeholder="pattern or serial">
+                    <span class="dev-hint" id="devSkinSerialHint"></span>
                 </label>
                 <button type="button" onclick="devGiveSelfSkin()">Give skin to me</button>
                 <label>Battle Pass XP to add
@@ -2181,6 +2250,7 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
                 <button type="button" onclick="devAddBpXp()">Add XP</button>
                 <button type="button" onclick="devMaxBattlePass()">Max Battle Pass</button>
             </div>
+            <div class="result" id="devSkinStatus" role="status"></div>
         </section>
 
         <section class="dev-card">
@@ -2196,10 +2266,11 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
                 </label>
                 <button type="button" onclick="devGiftCoins()">Send coins</button>
                 <label>Skin
-                    <select id="devGiftSkinSelect"></select>
+                    <select id="devGiftSkinSelect" onchange="devLoadGomunSerials()"></select>
                 </label>
                 <label>Pattern 1–1000 (VedeneevSkin only) or serial 1–10 (GomunkulSkin only, required)
                     <input id="devGiftPattern" type="number" min="1" max="1000" placeholder="pattern or serial">
+                    <span class="dev-hint" id="devGiftSerialHint"></span>
                 </label>
                 <button type="button" onclick="devGiftSkin()">Send skin</button>
             </div>
@@ -2224,6 +2295,15 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
                 <button type="button" onclick="devRemoveSkin()">Remove skin</button>
             </div>
             <div class="result" id="devRemoveStatus" role="status"></div>
+        </section>
+
+        <section class="dev-card">
+            <h3>🧹 Reset EVERYONE's progress</h3>
+            <p>Wipes the whole progress of every player on the leaderboard: coins, skins (back to only Glock), Battle Pass XP and Premium, best drop, redeemed codes, pending trades, and any gifts/removals still waiting to be delivered. Leaderboard and profiles are zeroed immediately, and every player's game resets itself the next time it checks (within ~20 seconds while online, or on their next visit). GomunkulSkin serials stay retired forever. This cannot be undone.</p>
+            <div class="dev-grid">
+                <button type="button" class="dev-danger" id="devResetAllBtn" onclick="devResetEveryone(this)">Reset everyone's progress</button>
+            </div>
+            <div class="result" id="devResetAllStatus" role="status"></div>
         </section>
 
         <section class="dev-card">
@@ -2876,8 +2956,11 @@ function convertOldBpXp(oldXp) {
 function grantBpRewards(rewards) {
     let coins = 0;
     rewards.forEach(reward => {
-        if (reward.skin) inventory.push(makeSkinItem(reward.skin));
-        else coins += reward.coins;
+        if (reward.skin) {
+            const item = makeSkinItem(reward.skin);
+            inventory.push(item);
+            announceRareSkin(item);
+        } else coins += reward.coins;
     });
     return coins;
 }
@@ -3016,6 +3099,7 @@ function buySkin(name) {
     balance -= skin.price;
     const item = makeSkinItem(name);
     inventory.push(item);
+    announceRareSkin(item);
 
     updateBalance();
     updateInventory();
@@ -3373,25 +3457,21 @@ function upgrade() {
     });
 }
 
-// Coin case
-
-const CASE_PRICE = 1000;
+// Case tiers (also reused by the All-Skins Case buckets)
 
 const caseTiers = [
-    {name: "Common", cls: "tier-common", min: 100, max: 499, weight: 55},
-    {name: "Uncommon", cls: "tier-uncommon", min: 500, max: 999, weight: 25},
-    {name: "Rare", cls: "tier-rare", min: 1000, max: 2499, weight: 12},
-    {name: "Epic", cls: "tier-epic", min: 2500, max: 4999, weight: 6},
-    {name: "Legendary", cls: "tier-legendary", min: 5000, max: 10000, weight: 2}
+    {name: "Common", cls: "tier-common", weight: 55},
+    {name: "Uncommon", cls: "tier-uncommon", weight: 25},
+    {name: "Rare", cls: "tier-rare", weight: 12},
+    {name: "Epic", cls: "tier-epic", weight: 6},
+    {name: "Legendary", cls: "tier-legendary", weight: 2}
 ];
-
-let caseOpening = false;
 
 function randInt(min, max, rng = Math.random) {
     return Math.floor(rng() * (max - min + 1)) + min;
 }
 
-function rollCaseTier(tiers = caseTiers, rng = Math.random) {
+function rollCaseTier(tiers, rng = Math.random) {
     const total = tiers.reduce((sum, tier) => sum + tier.weight, 0);
     let roll = rng() * total;
 
@@ -3408,93 +3488,16 @@ function setCaseTier(box, tier) {
     if (tier) box.classList.add(tier.cls);
 }
 
-function openCase() {
-    if (caseOpening) return;
-
-    const result = document.getElementById("caseResult");
-
-    if (balance < CASE_PRICE) {
-        result.innerHTML = `<span class="red">Not enough coins! You need ${CASE_PRICE} coins.</span>`;
-        return;
-    }
-
-    balance -= CASE_PRICE;
-    updateBalance();
-
-    const tier = rollCaseTier();
-    const win = randInt(tier.min, tier.max);
-
-    const box = document.getElementById("caseBox");
-    const value = document.getElementById("caseValue");
-    const label = document.getElementById("caseLabel");
-    const btn = document.getElementById("openCaseBtn");
-
-    caseOpening = true;
-    btn.disabled = true;
-    box.classList.remove("is-done");
-    box.classList.add("is-opening");
-    label.textContent = "opening…";
-    result.innerHTML = `<span class="gold">Opening case…</span>`;
-
-    const finish = () => {
-        value.textContent = win;
-        label.textContent = tier.name + " · coins";
-        setCaseTier(box, tier);
-        box.classList.remove("is-opening");
-        restartAnimation(box, "is-done");
-
-        balance += win;
-        updateBalance(win);
-
-        const profit = win - CASE_PRICE;
-        result.innerHTML = `
-            <div class="win-pop">
-                <span class="${tier.cls}"><strong>${tier.name}!</strong></span>
-                You got <span class="gold">${win} coins</span>
-                <br>
-                <span class="${profit >= 0 ? "green" : "red"}">
-                    ${profit >= 0 ? "Profit: +" + profit : "Loss: " + profit} coins
-                </span>
-            </div>
-        `;
-
-        if (tier.weight <= 12) {
-            confettiBurst(box, tier.weight <= 2 ? 120 : 50,
-                tier.weight <= 2 ? ["#facc15", "#ffc34d", "#fff3b0", "#f59a23"] : null);
-        }
-
-        caseOpening = false;
-        btn.disabled = false;
-    };
-
-    spinCaseReel({
-        box,
-        roll: randomCoinDrop,
-        renderItem: coinReelItem,
-        winner: {tier, value: win},
-        finish
-    });
-}
-
 // Case opening reel: a strip of drops that spins and slows down onto the winner
 
 const REEL_LENGTH = 60;
 const REEL_WINNER_POS = 0.86;
-
-function randomCoinDrop() {
-    const tier = rollCaseTier();
-    return {tier, value: randInt(tier.min, tier.max)};
-}
 
 function randomSkinDrop() {
     const tier = rollCaseTier(skinCaseTiers);
     const skin = tier.skins[randInt(0, tier.skins.length - 1)];
     const pattern = isPatternSkin(skin.name) ? rollPattern() : null;
     return {tier, skin: skin.name, pattern, value: patternValue(skin.name, pattern)};
-}
-
-function coinReelItem(drop) {
-    return `<div class="reel-item ${drop.tier.cls}"><span class="reel-value">${drop.value.toLocaleString()}</span></div>`;
 }
 
 function skinReelItem(drop) {
@@ -3614,6 +3617,7 @@ function openSkinCase() {
             recordBestDrop(item);
             updateInventory();
             updateUpgradeSelect();
+            announceRareSkin(item);
 
             result.className = "result green";
             result.textContent = item.pattern == null
@@ -3628,22 +3632,22 @@ function openSkinCase() {
 // DimaCase
 
 const DIMA_CASE_PRICE = 1000;
-const DIMA_CASE_REWARD = 100;
 const DIMA_CASE_JACKPOT_CHANCE = 0.01;
+const DIMA_CASE_COMMON_SKIN = "M4a1-s";
 
-const dimaCoinTier = {name: "Common", cls: "tier-common"};
+const dimaCommonTier = {name: "Common", cls: "tier-common"};
 const dimaSkinTier = {name: "Unique", cls: "tier-unique"};
 
 function rollDimaCaseDrop(rng = Math.random) {
-    if (rng() < DIMA_CASE_JACKPOT_CHANCE) {
-        const price = shop.find(({name}) => name === "DimaSkin").price;
-        return {tier: dimaSkinTier, skin: "DimaSkin", pattern: null, value: price, label: "DimaSkin"};
-    }
-    return {tier: dimaCoinTier, value: DIMA_CASE_REWARD};
-}
-
-function dimaReelItem(drop) {
-    return drop.skin ? skinReelItem(drop) : coinReelItem(drop);
+    const skin = rng() < DIMA_CASE_JACKPOT_CHANCE ? "DimaSkin" : DIMA_CASE_COMMON_SKIN;
+    const price = shop.find(({name}) => name === skin).price;
+    return {
+        tier: skin === "DimaSkin" ? dimaSkinTier : dimaCommonTier,
+        skin,
+        pattern: null,
+        value: price,
+        label: skin
+    };
 }
 
 function setupDimaCase() {
@@ -3682,35 +3686,31 @@ function openDimaCase() {
     spinCaseReel({
         box,
         roll: rollDimaCaseDrop,
-        renderItem: dimaReelItem,
+        renderItem: skinReelItem,
         winner: drop,
         finish: () => {
-            const wonSkin = Boolean(drop.skin);
-
-            if (wonSkin) {
-                value.innerHTML = `${skinArtHtml(drop.skin, "is-case")}<span>${drop.skin}</span>`;
-                label.textContent = "Unique · DimaSkin";
-                const item = makeSkinItem(drop.skin);
-                inventory.push(item);
-                recordBestDrop(item);
-                updateInventory();
-                updateUpgradeSelect();
-                confettiBurst(box, 120, ["#22d3ee", "#a78bfa", "#f472b6", "#ffffff", "#facc15"]);
-            } else {
-                value.textContent = drop.value;
-                label.textContent = "Common · coins";
-                balance += drop.value;
-                updateBalance(drop.value);
-            }
+            const jackpot = drop.skin === "DimaSkin";
+            value.innerHTML = `${skinArtHtml(drop.skin, "is-case")}<span>${drop.skin}</span>`;
+            label.textContent = jackpot ? "Unique · DimaSkin" : "Common · M4a1-s";
+            const item = makeSkinItem(drop.skin);
+            inventory.push(item);
+            recordBestDrop(item);
+            updateInventory();
+            updateUpgradeSelect();
+            announceRareSkin(item);
 
             setCaseTier(box, drop.tier);
             box.classList.remove("is-opening");
             restartAnimation(box, "is-done");
 
-            result.className = wonSkin ? "result green" : "result red";
-            result.innerHTML = wonSkin
-                ? `<strong class="tier-unique">JACKPOT!</strong> You got <span class="gold">${drop.skin}</span> — worth <span class="gold">${drop.value.toLocaleString()} coins</span>!`
-                : `<strong>Common!</strong> You got <span class="gold">${drop.value} coins</span>. Loss: ${DIMA_CASE_PRICE - drop.value} coins`;
+            if (jackpot) {
+                confettiBurst(box, 120, ["#22d3ee", "#a78bfa", "#f472b6", "#ffffff", "#facc15"]);
+                result.className = "result green";
+                result.innerHTML = `<strong class="tier-unique">JACKPOT!</strong> You got <span class="gold">${drop.skin}</span> — worth <span class="gold">${drop.value.toLocaleString()} coins</span>!`;
+            } else {
+                result.className = "result red";
+                result.innerHTML = `<strong>Common!</strong> You got <span class="gold">${drop.skin}</span> — worth <span class="gold">${drop.value.toLocaleString()} coins</span>. Loss: ${(DIMA_CASE_PRICE - drop.value).toLocaleString()} coins`;
+            }
 
             button.disabled = false;
         }
@@ -3779,13 +3779,24 @@ async function reserveGomunkulSerialFor(serial, owner) {
         return {ok: false, message: `Serial must be between 1 and ${GOMUNKUL_TOTAL}.`};
     }
     if (!db) return {ok: false, message: "Offline — no database connection."};
+    const existsMessage = (taken) => {
+        const free = [];
+        for (let i = 1; i <= GOMUNKUL_TOTAL; i++) if (!taken.has(i)) free.push(i);
+        return free.length
+            ? `Serial #${n}/${GOMUNKUL_TOTAL} already exists — pick a free number: ${free.join(", ")}.`
+            : `Serial #${n}/${GOMUNKUL_TOTAL} already exists — all ${GOMUNKUL_TOTAL} serials exist.`;
+    };
     try {
-        const {data, error} = await db.from(GOMUNKUL_TABLE).select("serial").eq("serial", n);
+        const {data, error} = await db.from(GOMUNKUL_TABLE).select("serial");
         if (error) throw error;
-        if (data && data.length) return {ok: false, message: `Serial #${n}/${GOMUNKUL_TOTAL} already exists — pick a free number.`};
+        const taken = new Set((data || []).map(row => Number(row.serial)));
+        if (taken.has(n)) return {ok: false, message: existsMessage(taken)};
         const {error: insertError} = await db.from(GOMUNKUL_TABLE).insert({serial: n, owner});
         if (insertError) {
-            if (insertError.code === "23505") return {ok: false, message: `Serial #${n}/${GOMUNKUL_TOTAL} already exists — pick a free number.`};
+            if (insertError.code === "23505") {
+                taken.add(n);
+                return {ok: false, message: existsMessage(taken)};
+            }
             throw insertError;
         }
         return {ok: true, message: ""};
@@ -3934,6 +3945,7 @@ async function openGomunCase() {
             recordBestDrop(item);
             updateInventory();
             updateUpgradeSelect();
+            announceRareSkin(item);
 
             result.className = "result green";
             result.innerHTML = isGomunkulSkin(item.name)
@@ -3950,17 +3962,6 @@ async function openGomunCase() {
 // Case battle
 
 const battleCases = {
-    coin: {
-        price: CASE_PRICE,
-        art: "coin",
-        reelRoll: randomCoinDrop,
-        renderItem: coinReelItem,
-        roll(rng = Math.random) {
-            const tier = rollCaseTier(caseTiers, rng);
-            const value = randInt(tier.min, tier.max, rng);
-            return {tier, value, label: value.toLocaleString()};
-        }
-    },
     skin: {
         price: SKIN_CASE_PRICE,
         art: "skin",
@@ -3979,13 +3980,10 @@ const battleCases = {
         price: DIMA_CASE_PRICE,
         art: "dima",
         reelRoll: () => rollDimaCaseDrop(),
-        renderItem: dimaReelItem,
+        renderItem: skinReelItem,
         roll(rng = Math.random) {
             const drop = rollDimaCaseDrop(rng);
-            if (drop.skin) {
-                return {tier: drop.tier, value: drop.value, skin: drop.skin, pattern: null, label: drop.label};
-            }
-            return {tier: drop.tier, value: drop.value};
+            return {tier: drop.tier, value: drop.value, skin: drop.skin, pattern: null, label: drop.label};
         }
     },
     gomun: {
@@ -4191,15 +4189,12 @@ async function runBattle({type, rounds, cost, players: roster, rng, onFinish, ba
         const revealRound = () => {
             players.forEach((player, i) => {
                 const drop = drops[i];
-                const isSkin = Boolean(drop.skin);
                 player.drops.push(drop);
                 player.total += drop.value;
-                if (player.you && isSkin) recordBestDrop({name: drop.skin, pattern: drop.pattern ?? null});
+                if (player.you) recordBestDrop({name: drop.skin, pattern: drop.pattern ?? null});
 
-                player.valueEl.textContent = isSkin ? drop.label : drop.value.toLocaleString();
-                player.labelEl.textContent = isSkin
-                    ? `${drop.tier.name} · ${drop.value.toLocaleString()}`
-                    : `${drop.tier.name} · coins`;
+                player.valueEl.textContent = drop.label;
+                player.labelEl.textContent = `${drop.tier.name} · ${drop.value.toLocaleString()}`;
                 setCaseTier(player.box, drop.tier);
                 player.box.classList.remove("is-opening");
                 restartAnimation(player.box, "is-done");
@@ -4208,7 +4203,7 @@ async function runBattle({type, rounds, cost, players: roster, rng, onFinish, ba
                 const item = document.createElement("li");
                 item.className = drop.tier.cls;
                 const name = document.createElement("span");
-                name.textContent = isSkin ? drop.label : `R${round}`;
+                name.textContent = drop.label;
                 const val = document.createElement("span");
                 val.textContent = drop.value.toLocaleString();
                 item.append(name, val);
@@ -4254,13 +4249,8 @@ function finishBattle(players, type, cost, rng = Math.random, onFinish) {
 
     if (winner.you) {
         const allDrops = players.flatMap(p => p.drops);
-        const coinTotal = allDrops.filter(d => !d.skin).reduce((sum, d) => sum + d.value, 0);
-        const skins = allDrops.filter(d => d.skin).map(d => ({name: d.skin, pattern: d.pattern ?? null}));
+        const skins = allDrops.map(d => ({name: d.skin, pattern: d.pattern ?? null}));
 
-        if (coinTotal > 0) {
-            balance += coinTotal;
-            updateBalance(coinTotal);
-        }
         if (skins.length) {
             inventory.push(...skins);
             updateInventory();
@@ -4270,16 +4260,10 @@ function finishBattle(players, type, cost, rng = Math.random, onFinish) {
                     updateGomunkulOwner(drop.pattern, lb.playerId || online.clientId || "player");
                 }
             }
+            for (const skin of skins) announceRareSkin(skin);
         }
 
-        let prize;
-        if (skins.length && coinTotal > 0) {
-            prize = `<span class="gold">${coinTotal.toLocaleString()} coins</span> and <span class="gold">${skins.length} ${skins.length === 1 ? "skin" : "skins"}</span> worth ${potValue.toLocaleString()} coins`;
-        } else if (skins.length) {
-            prize = `<span class="gold">${skins.length} ${skins.length === 1 ? "skin" : "skins"}</span> worth ${potValue.toLocaleString()} coins`;
-        } else {
-            prize = `<span class="gold">${coinTotal.toLocaleString()} coins</span>`;
-        }
+        const prize = `<span class="gold">${skins.length} ${skins.length === 1 ? "skin" : "skins"}</span> worth ${potValue.toLocaleString()} coins`;
 
         const profit = potValue - cost;
         result.innerHTML = `
@@ -4308,12 +4292,14 @@ function finishBattle(players, type, cost, rng = Math.random, onFinish) {
 
 const BATTLE_TABLE = "battle";
 const BATTLE_ROOM_MAX_AGE = 30 * 60 * 1000;
-const BATTLE_CASE_NAMES = {coin: "Coin Case", skin: "All-Skins Case", dima: "DimaCase", gomun: "Gomunkul Case"};
+const BATTLE_CASE_NAMES = {skin: "All-Skins Case", dima: "DimaCase", gomun: "Gomunkul Case"};
 
 const online = {
     db: null,
     lobby: null,
     lobbyReady: false,
+    rareChannel: null,
+    rareReady: false,
     dbReady: false,
     hostsOnline: new Set(),
     rooms: [],
@@ -4446,6 +4432,14 @@ function initOnlineBattle(client) {
             renderBattleRooms();
         });
 
+    // Global rare-drop announcements: every player online gets the banner
+    online.rareChannel = client.channel("rare-drops", {
+        config: {broadcast: {self: true}}
+    });
+    online.rareChannel
+        .on("broadcast", {event: "rare"}, ({payload}) => showRareAnnouncement(payload))
+        .subscribe(status => { online.rareReady = status === "SUBSCRIBED"; });
+
     // Database changes on the battle table (Supabase Realtime)
     client.channel("battle-table")
         .on("postgres_changes", {event: "*", schema: "public", table: BATTLE_TABLE}, payload => {
@@ -4488,6 +4482,88 @@ async function refreshBattleRooms() {
 function notifyBattleRooms(id) {
     if (online.lobbyReady) online.lobby.send({type: "broadcast", event: "rooms", payload: {id: id ?? null}});
     scheduleRoomsRefresh();
+}
+
+// Global rare-drop announcements (Supabase Realtime broadcast)
+
+const RARE_ANNOUNCE_TIERS = {DimaSkin: "tier-unique", VedeneevSkin: "tier-mythic", GomunkulSkin: "tier-gomun"};
+const seenRareAnnouncements = new Set();
+let rareBannerEl = null;
+let rareBannerQueue = [];
+let rareBannerShowing = false;
+
+function isRareAnnounceSkin(name) {
+    return Object.prototype.hasOwnProperty.call(RARE_ANNOUNCE_TIERS, name);
+}
+
+// Called on the client that obtained the skin: shows the banner here and broadcasts it to everyone online.
+function announceRareSkin(item) {
+    if (!item || !isRareAnnounceSkin(item.name)) return;
+    const payload = {
+        id: randomBattleId() + Date.now().toString(36),
+        name: getPlayerName(),
+        skin: item.name,
+        pattern: item.pattern ?? null
+    };
+    showRareAnnouncement(payload);
+    if (online.rareChannel && online.rareReady) {
+        try {
+            online.rareChannel.send({type: "broadcast", event: "rare", payload});
+        } catch (err) {
+            console.warn("Rare announcement failed:", err);
+        }
+    }
+}
+
+function showRareAnnouncement(payload) {
+    if (!payload || typeof payload !== "object") return;
+    const skin = String(payload.skin || "");
+    if (!isRareAnnounceSkin(skin)) return;
+    const id = typeof payload.id === "string" ? payload.id : "";
+    if (id) {
+        if (seenRareAnnouncements.has(id)) return;
+        seenRareAnnouncements.add(id);
+        if (seenRareAnnouncements.size > 300) seenRareAnnouncements.delete(seenRareAnnouncements.values().next().value);
+    }
+    let pattern = null;
+    if (payload.pattern != null && (isPatternSkin(skin) || isGomunkulSkin(skin))) {
+        const p = Math.round(Number(payload.pattern));
+        if (isGomunkulSkin(skin) ? (p >= 1 && p <= GOMUNKUL_TOTAL) : (p >= 1 && p <= PATTERN_COUNT)) pattern = p;
+    }
+    const name = String(payload.name || "").trim().slice(0, 24) || "Someone";
+    rareBannerQueue.push({skin, pattern, name});
+    pumpRareBanner();
+}
+
+function pumpRareBanner() {
+    if (rareBannerShowing || !rareBannerQueue.length) return;
+    rareBannerShowing = true;
+    if (!rareBannerEl) {
+        rareBannerEl = document.createElement("div");
+        rareBannerEl.id = "rareAnnounce";
+        rareBannerEl.className = "rare-announce";
+        rareBannerEl.setAttribute("role", "status");
+        document.body.appendChild(rareBannerEl);
+    }
+    const a = rareBannerQueue.shift();
+    const tier = RARE_ANNOUNCE_TIERS[a.skin];
+    const label = skinItemLabel({name: a.skin, pattern: a.pattern});
+    rareBannerEl.innerHTML = `<div class="ra-banner ${tier}">
+        ${skinArtHtml(a.skin, "is-ra", a.pattern)}
+        <div class="ra-text">
+            <span class="ra-kicker">🎉 Rare drop!</span>
+            <span class="ra-line"><strong>${escapeHtml(a.name)}</strong> just got <span class="ra-skin ${tier}">${escapeHtml(label)}</span>!</span>
+        </div>
+    </div>`;
+    void rareBannerEl.offsetWidth;
+    rareBannerEl.classList.add("show");
+    setTimeout(() => {
+        rareBannerEl.classList.remove("show");
+        setTimeout(() => {
+            rareBannerShowing = false;
+            pumpRareBanner();
+        }, 400);
+    }, 6000);
 }
 
 function visibleBattleRooms() {
@@ -5318,10 +5394,45 @@ function devRefresh() {
     const selfSelect = document.getElementById("devSkinSelect");
     const giftSelect = document.getElementById("devGiftSkinSelect");
     const bestSelect = document.getElementById("devBestDropSelect");
+    const selfName = document.getElementById("devSelfName");
+    if (selfName) selfName.textContent = `${lb.name || getPlayerName()}${lb.playerId ? ` (ID …${lb.playerId.slice(-4)})` : ""}`;
     if (!selfSelect.options.length) selfSelect.innerHTML = giveOptions;
     if (!giftSelect.options.length) giftSelect.innerHTML = giveOptions;
     if (!bestSelect.options.length) bestSelect.innerHTML = skinOptions;
+    devLoadGomunSerials();
     devLoadPlayers();
+}
+
+async function devLoadGomunSerials() {
+    if (!isDeveloper()) return;
+    const selfSelect = document.getElementById("devSkinSelect");
+    const giftSelect = document.getElementById("devGiftSkinSelect");
+    const selfHint = document.getElementById("devSkinSerialHint");
+    const giftHint = document.getElementById("devGiftSerialHint");
+    if (!selfSelect || !giftSelect || !selfHint || !giftHint) return;
+    const wantSelf = selfSelect.value === GOMUNKUL_SKIN;
+    const wantGift = giftSelect.value === GOMUNKUL_SKIN;
+    if (!wantSelf) selfHint.textContent = "";
+    if (!wantGift) giftHint.textContent = "";
+    if (!wantSelf && !wantGift) return;
+    let text;
+    if (!db) {
+        text = "Offline — no database connection.";
+    } else {
+        try {
+            const {data, error} = await db.from(GOMUNKUL_TABLE).select("serial");
+            if (error) throw error;
+            const taken = new Set((data || []).map(row => Number(row.serial)));
+            const free = [];
+            for (let n = 1; n <= GOMUNKUL_TOTAL; n++) if (!taken.has(n)) free.push(n);
+            text = free.length ? `Available serials that don't exist yet: ${free.join(", ")}` : "All serials already exist.";
+        } catch (err) {
+            console.warn("Couldn't load GomunkulSkin serials:", err);
+            text = "Couldn't load serials.";
+        }
+    }
+    if (selfSelect.value === GOMUNKUL_SKIN) selfHint.textContent = text;
+    if (giftSelect.value === GOMUNKUL_SKIN) giftHint.textContent = text;
 }
 
 async function devLoadPlayers() {
@@ -5507,16 +5618,32 @@ async function devGiveSelfSkin() {
     const name = document.getElementById("devSkinSelect").value;
     if (!isKnownSkin(name)) return;
     const patternInput = document.getElementById("devSkinPattern");
+    const status = document.getElementById("devSkinStatus");
+    const setStatus = (ok, text) => {
+        if (!status) return;
+        status.className = ok ? "result green" : "result red";
+        status.textContent = text;
+    };
     if (isGomunkulSkin(name)) {
         const serial = devParseGomunSerial(patternInput);
-        if (serial == null) return;
+        if (serial == null) {
+            setStatus(false, `Enter a serial number 1–${GOMUNKUL_TOTAL} for GomunkulSkin.`);
+            return;
+        }
         const reserved = await reserveGomunkulSerialFor(serial, lb.playerId || "dev");
-        if (!reserved.ok) return toast(reserved.message, "red");
+        if (!reserved.ok) {
+            setStatus(false, reserved.message);
+            devLoadGomunSerials();
+            return toast(reserved.message, "red");
+        }
         const item = makeSkinItem(name, serial);
         inventory.push(item);
         patternInput.value = "";
         updateInventory();
         updateUpgradeSelect();
+        announceRareSkin(item);
+        setStatus(true, `Gave you ${skinItemLabel(item)}.`);
+        devLoadGomunSerials();
         toast(`Gave you ${skinItemLabel(item)}.`, "green");
         return;
     }
@@ -5527,6 +5654,8 @@ async function devGiveSelfSkin() {
     patternInput.value = "";
     updateInventory();
     updateUpgradeSelect();
+    announceRareSkin(item);
+    setStatus(true, `Gave you ${skinItemLabel(item)}.`);
     toast(`Gave you ${skinItemLabel(item)}.`, "green");
 }
 
@@ -5587,17 +5716,23 @@ async function devGiftSkin() {
     if (!isKnownSkin(skinName)) return toast("Pick a skin first.", "red");
     if (isGomunkulSkin(skinName)) {
         const serial = devParseGomunSerial(patternInput);
-        if (serial == null) return;
+        if (serial == null) {
+            status.className = "result red";
+            status.textContent = `Enter a serial number 1–${GOMUNKUL_TOTAL} for GomunkulSkin.`;
+            return;
+        }
         const reserved = await reserveGomunkulSerialFor(serial, target.id);
         if (!reserved.ok) {
             status.className = "result red";
             status.textContent = reserved.message;
+            devLoadGomunSerials();
             return toast(reserved.message, "red");
         }
         if (await devSendGift({to_player: target.id, type: "skin", skin: skinName, pattern: serial})) {
             patternInput.value = "";
             status.className = "result green";
             status.textContent = `Sent ${GOMUNKUL_SKIN} #${serial}/${GOMUNKUL_TOTAL} to ${target.name}.`;
+            devLoadGomunSerials();
             toast(`Gift sent to ${target.name}!`, "green");
         } else {
             await rollbackGomunkulSerial(serial);
@@ -5634,26 +5769,124 @@ function armDevConfirm(btn, label, run) {
     run();
 }
 
+function resetLocalProgress() {
+    balance = 0;
+    inventory = [{name: "Glock", pattern: null}];
+    bpXp = 0;
+    bpPremium = false;
+    bestDrop = 0;
+    bestSkin = null;
+    signalRush.best = Infinity;
+    document.getElementById("signalBest").textContent = "—";
+    redeemedCodes = [];
+    tradeEscrow = [];
+    handledTrades = [];
+    updateBalance();
+    updateInventory();
+    updateUpgradeSelect();
+    updateBattlePass();
+    updateRedeemUI();
+    saveProgress();
+}
+
 function devResetProgress(btn) {
     if (!isDeveloper()) return;
     armDevConfirm(btn, "Click again to reset EVERYTHING", () => {
-        balance = 0;
-        inventory = [{name: "Glock", pattern: null}];
-        bpXp = 0;
-        bpPremium = false;
-        bestDrop = 0;
-        bestSkin = null;
-        signalRush.best = Infinity;
-        document.getElementById("signalBest").textContent = "—";
-        redeemedCodes = [];
-        tradeEscrow = [];
-        handledTrades = [];
-        updateBalance();
-        updateInventory();
-        updateUpgradeSelect();
-        updateBattlePass();
-        updateRedeemUI();
+        resetLocalProgress();
         toast("Progress reset.", "red");
+    });
+}
+
+async function devResetEveryone(btn) {
+    if (!isDeveloper()) return;
+    armDevConfirm(btn, "Click again to wipe EVERYONE", async () => {
+        const status = document.getElementById("devResetAllStatus");
+        if (!db) {
+            status.className = "result red";
+            status.textContent = "Offline — no database connection.";
+            return;
+        }
+        status.className = "result";
+        status.textContent = "Resetting everyone…";
+        const ignore = promise => promise.then(() => {}, () => {});
+        const now = new Date().toISOString();
+        const errors = [];
+        let players = [];
+        try {
+            const {data, error} = await db.from(LEADERBOARD_TABLE).select("player_id");
+            if (error) throw error;
+            players = data || [];
+        } catch (err) {
+            console.error("Reset everyone: couldn't load players:", err);
+            status.className = "result red";
+            status.textContent = `Couldn't load players: ${err.message || "database error"}`;
+            return;
+        }
+
+        // Cancel pending trades and consume queued gifts/removals first so nothing arrives after the wipe.
+        await Promise.all([
+            ignore(db.from(TRADES_TABLE).update({status: "cancelled", resolved_at: now}).eq("status", "pending")),
+            ignore(db.from(GIFTS_TABLE).update({claimed: true}).eq("claimed", false)),
+            ignore(db.from(REMOVALS_TABLE).update({claimed: true}).eq("claimed", false))
+        ]);
+
+        const others = players.filter(row => row.player_id !== lb.playerId);
+        let resetQueued = 0;
+        if (others.length) {
+            const {error} = await db.from(REMOVALS_TABLE).insert(others.map(row => ({
+                to_player: row.player_id, type: "reset", amount: 0, skin: null, pattern: null
+            })));
+            if (error) errors.push(`reset queue (${error.message || "error"})`);
+            else resetQueued = others.length;
+        }
+
+        const boardRow = {coins: 0, best_drop: 0, updated_at: now};
+        if (lb.hasBestSkin) boardRow.best_skin = null;
+        let boardZeroed = 0;
+        for (const row of players) {
+            let {error} = await db.from(LEADERBOARD_TABLE).update(boardRow).eq("player_id", row.player_id);
+            if (error && Object.prototype.hasOwnProperty.call(boardRow, "best_skin") && /best_skin/i.test(error.message || "")) {
+                lb.hasBestSkin = false;
+                delete boardRow.best_skin;
+                ({error} = await db.from(LEADERBOARD_TABLE).update(boardRow).eq("player_id", row.player_id));
+            }
+            if (error) errors.push(`leaderboard ${row.player_id}: ${error.message || "error"}`);
+            else boardZeroed++;
+        }
+
+        const profileRow = {
+            coins: 0, bp_level: 0, bp_premium: false, best_skin: null,
+            inventory: JSON.stringify([{name: "Glock", pattern: null}]),
+            updated_at: now
+        };
+        let profilesReset = 0;
+        let profileError = null;
+        for (const row of players) {
+            const {error} = await db.from(PROFILES_TABLE).update(profileRow).eq("player_id", row.player_id);
+            if (error) {
+                profileError = error;
+                break;
+            }
+            profilesReset++;
+        }
+
+        resetLocalProgress();
+
+        const summary = [
+            `${players.length} leaderboard player${players.length === 1 ? "" : "s"}`,
+            `leaderboard zeroed ${boardZeroed}/${players.length}`,
+            resetQueued ? `reset queued for ${resetQueued} other player${resetQueued === 1 ? "" : "s"}` : "no other players to queue"
+        ];
+        summary.push(profileError
+            ? `profiles not reset (${profileError.message || "error"})`
+            : `profiles reset ${profilesReset}/${players.length}`);
+        if (errors.length) summary.push(`warnings: ${errors.join("; ")}`);
+        status.className = errors.length && !boardZeroed ? "result red" : "result green";
+        status.textContent = `Everyone reset (your progress included): ${summary.join(" · ")}. Other players' games reset within ~20s or on their next visit.`;
+        toast("Everyone's progress was reset.", "red");
+        const board = document.getElementById("leaderboard");
+        if (board && !board.classList.contains("hidden")) refreshLeaderboard();
+        devLoadPlayers();
     });
 }
 
@@ -5709,6 +5942,7 @@ async function claimGifts() {
         if (gotSkins.length) {
             updateInventory();
             updateUpgradeSelect();
+            gotSkins.forEach(announceRareSkin);
         }
         if (coinsGained > 0) updateBalance(coinsGained);
         else saveProgress();
@@ -5744,6 +5978,7 @@ async function claimRemovals() {
 
         let coinsLost = 0;
         const lostSkins = [];
+        let wipedByAdmin = false;
         for (const removal of data) {
             const {data: claimed, error: claimError} = await db.from(REMOVALS_TABLE)
                 .update({claimed: true})
@@ -5751,7 +5986,10 @@ async function claimRemovals() {
                 .eq("claimed", false)
                 .select("id");
             if (claimError || !claimed || !claimed.length) continue;
-            if (removal.type === "coins") {
+            if (removal.type === "reset") {
+                resetLocalProgress();
+                wipedByAdmin = true;
+            } else if (removal.type === "coins") {
                 const amount = Math.max(0, Math.round(Number(removal.amount) || 0));
                 const take = Math.min(balance, amount);
                 if (take > 0) {
@@ -5769,6 +6007,10 @@ async function claimRemovals() {
             }
         }
 
+        if (wipedByAdmin) {
+            toast("⚠️ Your progress was reset by admin.", "red");
+            return;
+        }
         if (!coinsLost && !lostSkins.length) {
             saveProgress();
             return;
@@ -6174,6 +6416,7 @@ async function acceptTrade(id) {
             inventory.push(entry);
             parts.push(skinItemLabel(entry));
             if (isGomunkulSkin(entry.name)) updateGomunkulOwner(entry.pattern, lb.playerId);
+            announceRareSkin(entry);
         }
     }
     const offerCoins = Math.round(Number(t.offer_coins) || 0);
@@ -6305,6 +6548,7 @@ async function processTrades() {
                         inventory.push(entry);
                         got.push(skinItemLabel(entry));
                         if (isGomunkulSkin(entry.name)) updateGomunkulOwner(entry.pattern, lb.playerId);
+                        announceRareSkin(entry);
                     }
                 }
                 if (t.offer_skin && isGomunkulSkin(t.offer_skin) && t.offer_pattern != null) {
