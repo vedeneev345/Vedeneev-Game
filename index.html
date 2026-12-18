@@ -196,6 +196,45 @@ h2 {
 .bp-tier.is-claimed .bp-tier-status { color: #4ade80; }
 .bp-gain { margin-top: 8px; font-size: 17px; color: #a78bfa; }
 .bp-miss { margin-top: 8px; font-size: 15px; color: #aab; }
+.bp-premium {
+    background: linear-gradient(160deg, #2b2340, #1c1a2e);
+    border: 2px solid #facc15;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 0 0 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.bp-premium.is-owned { border-color: #4ade80; }
+.bp-premium strong { color: #facc15; font-size: 18px; }
+.bp-premium p { margin: 4px 0 0; color: #cbd2e6; font-size: 14px; }
+.bp-premium button {
+    margin: 0;
+    background: linear-gradient(160deg, #facc15, #f59a23);
+    color: #1b1503;
+    font-weight: 800;
+    border: none;
+}
+.bp-premium button:disabled {
+    background: #2f7a4d;
+    color: #eafff2;
+    opacity: 1;
+    cursor: default;
+}
+.bp-tier-premium {
+    border-top: 1px dashed #4a5473;
+    padding-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.bp-tier-premium.is-locked { opacity: 0.55; }
+.bp-premium-tag { font-size: 12px; font-weight: 800; color: #facc15; text-transform: uppercase; letter-spacing: 0.05em; }
+.bp-tier-premium.is-claimed .bp-premium-tag,
+.bp-tier-premium.is-claimed .bp-tier-status { color: #4ade80; }
 
 /* Leaderboard */
 .lb-head {
@@ -1793,11 +1832,18 @@ button.dev-danger {
 
     <div id="pass" class="panel hidden">
         <h2>🎖 Battle Pass</h2>
-        <p>Every <strong>winning</strong> upgrade earns Battle Pass XP; a lost upgrade gives no XP. The riskier the upgrade, the more XP: a <span class="gold">1%</span> upgrade gives <span class="gold">99 XP</span>, <span class="gold">2%</span> gives <span class="gold">98 XP</span>, and so on. Each level takes <span class="gold">1000 XP</span>, and level rewards are added automatically.</p>
+        <p>Every <strong>winning</strong> upgrade earns Battle Pass XP; a lost upgrade gives no XP. The riskier the upgrade, the more XP: a <span class="gold">1%</span> upgrade gives <span class="gold">99 XP</span>, <span class="gold">2%</span> gives <span class="gold">98 XP</span>, and so on. The first <span class="gold">10 levels</span> need only <span class="gold">250 XP</span> each; after that every level takes <span class="gold">500 XP</span>. Rewards are added automatically.</p>
         <div class="bp-summary">
             <div class="bp-level">Level <strong id="bpLevel">0</strong><span> / <span id="bpMax">30</span></span></div>
-            <div class="bp-bar" role="progressbar" aria-label="XP toward next level" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0" id="bpBar"><div class="bp-fill" id="bpFill"></div></div>
-            <div class="bp-xp" id="bpXpText">0 / 1000 XP</div>
+            <div class="bp-bar" role="progressbar" aria-label="XP toward next level" aria-valuemin="0" aria-valuemax="250" aria-valuenow="0" id="bpBar"><div class="bp-fill" id="bpFill"></div></div>
+            <div class="bp-xp" id="bpXpText">0 / 250 XP</div>
+        </div>
+        <div class="bp-premium" id="bpPremium">
+            <div>
+                <strong>⭐ Premium Battle Pass</strong>
+                <p>One-time unlock for <span class="gold">100,000 coins</span>. Adds a second, premium reward on every level — including exclusive skins like Karambit, Golden AWP, VedeneevSkin and DimaSkin — and pays out premium rewards for every level you've already reached.</p>
+            </div>
+            <button type="button" id="bpPremiumBtn" onclick="buyPremiumPass()">Buy Premium · 100,000 coins</button>
         </div>
         <div class="bp-tiers" id="bpTiers"></div>
     </div>
@@ -2432,49 +2478,108 @@ function showPage(page) {
 
 // Battle Pass
 
-const BP_XP_PER_LEVEL = 1000;
-const BP_SKIN_REWARDS = {5: "AK-47", 10: "AWP", 15: "Desert Eagle", 20: "Karambit", 25: "Butterfly Knife", 30: "Golden AWP"};
 const BP_MAX_LEVEL = 30;
+const BP_XP_PER_LEVEL = 500;
+const BP_EARLY_XP_PER_LEVEL = 250;
+const BP_EARLY_LEVELS = 10;
+const BP_PREMIUM_PRICE = 100000;
+// XP needed to go from level i to level i+1
+const BP_LEVEL_XP = Array.from({length: BP_MAX_LEVEL}, (_, i) => i < BP_EARLY_LEVELS ? BP_EARLY_XP_PER_LEVEL : BP_XP_PER_LEVEL);
+// BP_LEVEL_STARTS[level] = total XP needed to reach that level
+const BP_LEVEL_STARTS = BP_LEVEL_XP.reduce((acc, xp) => { acc.push(acc[acc.length - 1] + xp); return acc; }, [0]);
+const BP_MAX_XP = BP_LEVEL_STARTS[BP_MAX_LEVEL];
+const BP_SKIN_REWARDS = {5: "AK-47", 10: "AWP", 15: "Desert Eagle", 20: "Karambit", 25: "Butterfly Knife", 30: "Golden AWP"};
 const BP_REWARDS = Array.from({length: BP_MAX_LEVEL}, (_, i) => {
     const level = i + 1;
     return BP_SKIN_REWARDS[level] ? {level, skin: BP_SKIN_REWARDS[level]} : {level, coins: level * 250};
 });
+const BP_PREMIUM_SKIN_REWARDS = {2: "AK-47", 6: "AWP", 10: "Desert Eagle", 14: "Karambit", 18: "Butterfly Knife", 22: "Golden AWP", 26: "VedeneevSkin", 30: "DimaSkin"};
+const BP_PREMIUM_REWARDS = Array.from({length: BP_MAX_LEVEL}, (_, i) => {
+    const level = i + 1;
+    return BP_PREMIUM_SKIN_REWARDS[level] ? {level, skin: BP_PREMIUM_SKIN_REWARDS[level]} : {level, coins: level * 750};
+});
 
 let bpXp = 0;
+let bpPremium = false;
 
 function getUpgradeXp(chance) {
     return Math.max(0, 100 - chance);
 }
 
-function bpLevelFor(xp) {
-    return Math.min(BP_MAX_LEVEL, Math.floor(xp / BP_XP_PER_LEVEL));
+function bpXpForLevel(level) {
+    return BP_LEVEL_STARTS[Math.max(0, Math.min(BP_MAX_LEVEL, level))];
 }
 
-// Adds XP and grants every newly reached level's reward. Returns the rewards granted.
-function addBattlePassXp(amount) {
-    const before = bpLevelFor(bpXp);
-    bpXp = Math.min(bpXp + amount, BP_MAX_LEVEL * BP_XP_PER_LEVEL);
-    const after = bpLevelFor(bpXp);
-    const granted = BP_REWARDS.slice(before, after);
-    let coins = 0;
+function bpLevelFor(xp) {
+    let level = 0;
+    while (level < BP_MAX_LEVEL && xp >= BP_LEVEL_STARTS[level + 1]) level++;
+    return level;
+}
 
-    granted.forEach(reward => {
+// Old saves stored XP at 1000 XP per level: keep the same level and partial progress.
+function convertOldBpXp(oldXp) {
+    const oldPer = 1000;
+    const oldLevel = Math.min(BP_MAX_LEVEL, Math.floor(oldXp / oldPer));
+    if (oldLevel >= BP_MAX_LEVEL) return BP_MAX_XP;
+    const oldInto = Math.min(oldXp - oldLevel * oldPer, oldPer - 1);
+    return bpXpForLevel(oldLevel) + Math.floor(oldInto / oldPer * BP_LEVEL_XP[oldLevel]);
+}
+
+function grantBpRewards(rewards) {
+    let coins = 0;
+    rewards.forEach(reward => {
         if (reward.skin) inventory.push(makeSkinItem(reward.skin));
         else coins += reward.coins;
     });
+    return coins;
+}
+
+function bpRewardNames(rewards) {
+    return rewards.map(r => r.skin || `${r.coins.toLocaleString()} coins`).join(", ");
+}
+
+// Adds XP and grants every newly reached level's reward. Returns the free rewards granted.
+function addBattlePassXp(amount) {
+    const before = bpLevelFor(bpXp);
+    bpXp = Math.min(bpXp + amount, BP_MAX_XP);
+    const after = bpLevelFor(bpXp);
+    const granted = BP_REWARDS.slice(before, after);
+    const premiumGranted = bpPremium ? BP_PREMIUM_REWARDS.slice(before, after) : [];
+    const coins = grantBpRewards(granted) + grantBpRewards(premiumGranted);
 
     if (granted.length) {
         balance += coins;
         updateBalance(coins);
         updateInventory();
         updateUpgradeSelect();
-        const names = granted.map(r => r.skin || `${r.coins.toLocaleString()} coins`).join(", ");
-        toast(`🎖 Battle Pass level ${after}! Reward: ${names}`, "gold");
+        const premText = premiumGranted.length ? ` · ⭐ Premium: ${bpRewardNames(premiumGranted)}` : "";
+        toast(`🎖 Battle Pass level ${after}! Reward: ${bpRewardNames(granted)}${premText}`, "gold");
     }
 
     updateBattlePass();
     saveProgress();
     return granted;
+}
+
+function buyPremiumPass() {
+    if (bpPremium) return;
+    if (balance < BP_PREMIUM_PRICE) {
+        toast(`Not enough coins! You need ${BP_PREMIUM_PRICE.toLocaleString()} coins.`, "red");
+        return;
+    }
+    balance -= BP_PREMIUM_PRICE;
+    bpPremium = true;
+    const level = bpLevelFor(bpXp);
+    const retro = BP_PREMIUM_REWARDS.slice(0, level);
+    balance += grantBpRewards(retro);
+    updateBalance();
+    updateInventory();
+    updateUpgradeSelect();
+    updateBattlePass();
+    saveProgress();
+    toast(retro.length
+        ? `⭐ Premium Battle Pass unlocked! Retro rewards for levels 1–${level} added.`
+        : "⭐ Premium Battle Pass unlocked!", "gold");
 }
 
 function bpRewardHtml(reward) {
@@ -2487,23 +2592,41 @@ function bpRewardHtml(reward) {
 function updateBattlePass() {
     const level = bpLevelFor(bpXp);
     const maxed = level >= BP_MAX_LEVEL;
-    const into = maxed ? BP_XP_PER_LEVEL : bpXp - level * BP_XP_PER_LEVEL;
+    const need = maxed ? BP_XP_PER_LEVEL : BP_LEVEL_XP[level];
+    const into = maxed ? need : bpXp - BP_LEVEL_STARTS[level];
 
     document.getElementById("bpLevel").textContent = level;
     document.getElementById("bpMax").textContent = BP_MAX_LEVEL;
-    document.getElementById("bpFill").style.width = (into / BP_XP_PER_LEVEL * 100) + "%";
+    document.getElementById("bpFill").style.width = (into / need * 100) + "%";
     document.getElementById("bpBar").setAttribute("aria-valuenow", into);
+    document.getElementById("bpBar").setAttribute("aria-valuemax", need);
     document.getElementById("bpXpText").textContent = maxed
         ? "Max level reached!"
-        : `${into} / ${BP_XP_PER_LEVEL} XP to level ${level + 1}`;
+        : `${into} / ${need} XP to level ${level + 1}`;
 
-    document.getElementById("bpTiers").innerHTML = BP_REWARDS.map(reward => {
-        const state = reward.level <= level ? "is-claimed" : reward.level === level + 1 ? "is-next" : "";
+    const premiumBox = document.getElementById("bpPremium");
+    const premiumBtn = document.getElementById("bpPremiumBtn");
+    premiumBox.classList.toggle("is-owned", bpPremium);
+    premiumBtn.disabled = bpPremium;
+    premiumBtn.textContent = bpPremium ? "✔ Premium active" : `Buy Premium · ${BP_PREMIUM_PRICE.toLocaleString()} coins`;
+
+    document.getElementById("bpTiers").innerHTML = BP_REWARDS.map((reward, i) => {
+        const tierLevel = reward.level;
+        const state = tierLevel <= level ? "is-claimed" : tierLevel === level + 1 ? "is-next" : "";
+        const prem = BP_PREMIUM_REWARDS[i];
+        const premClaimed = bpPremium && tierLevel <= level;
+        const premState = !bpPremium ? "is-locked" : premClaimed ? "is-claimed" : tierLevel === level + 1 ? "is-next" : "";
+        const premStatus = !bpPremium ? "Locked" : premClaimed ? "✔ Claimed" : `${bpXpForLevel(tierLevel).toLocaleString()} XP`;
         return `
             <div class="bp-tier ${state}">
-                <div class="bp-tier-level">Lv ${reward.level}</div>
+                <div class="bp-tier-level">Lv ${tierLevel}</div>
                 <div class="bp-tier-reward">${bpRewardHtml(reward)}</div>
-                <div class="bp-tier-status">${reward.level <= level ? "✔ Claimed" : `${(reward.level * BP_XP_PER_LEVEL).toLocaleString()} XP`}</div>
+                <div class="bp-tier-status">${tierLevel <= level ? "✔ Claimed" : `${bpXpForLevel(tierLevel).toLocaleString()} XP`}</div>
+                <div class="bp-tier-premium ${premState}">
+                    <div class="bp-premium-tag">⭐ Premium</div>
+                    <div class="bp-tier-reward">${bpRewardHtml(prem)}</div>
+                    <div class="bp-tier-status">${premStatus}</div>
+                </div>
             </div>`;
     }).join("");
 }
@@ -4609,7 +4732,7 @@ function devAddBpXp() {
 
 function devMaxBattlePass() {
     if (!isDeveloper()) return;
-    if (!addBattlePassXp(BP_MAX_LEVEL * BP_XP_PER_LEVEL).length) toast("Battle Pass already maxed.", "gold");
+    if (!addBattlePassXp(BP_MAX_XP).length) toast("Battle Pass already maxed.", "gold");
 }
 
 async function devSendGift(gift) {
@@ -4689,6 +4812,7 @@ function devResetProgress(btn) {
         balance = 0;
         inventory = [{name: "Glock", pattern: null}];
         bpXp = 0;
+        bpPremium = false;
         bestDrop = 0;
         bestSkin = null;
         signalRush.best = Infinity;
@@ -4771,7 +4895,7 @@ async function claimGifts() {
 
 const SAVE_KEY = "skinUpgradeSave";
 const SAVE_VERSION = 1;
-const BP_MAX_XP = BP_MAX_LEVEL * BP_XP_PER_LEVEL;
+const BP_CURVE_VERSION = 2;
 
 function saveProgress() {
     try {
@@ -4780,6 +4904,8 @@ function saveProgress() {
             balance,
             inventory,
             bpXp,
+            bpCurve: BP_CURVE_VERSION,
+            bpPremium,
             bestDrop,
             bestSkin,
             signalBest: Number.isFinite(signalRush.best) ? signalRush.best : null,
@@ -4814,7 +4940,13 @@ function loadProgress() {
     }
 
     if (typeof data.bpXp === "number" && Number.isFinite(data.bpXp)) {
-        bpXp = Math.min(BP_MAX_XP, Math.max(0, Math.round(data.bpXp)));
+        const savedXp = Math.max(0, Math.round(data.bpXp));
+        const xp = data.bpCurve === BP_CURVE_VERSION ? savedXp : convertOldBpXp(savedXp);
+        bpXp = Math.min(BP_MAX_XP, xp);
+    }
+
+    if (data.bpPremium === true) {
+        bpPremium = true;
     }
 
     bestSkin = parseBestSkin(data.bestSkin);
