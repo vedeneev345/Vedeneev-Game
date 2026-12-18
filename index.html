@@ -1,0 +1,3758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=653df658-500c-43ef-a36b-5f1e00f600e5
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=9499027e-323c-4c44-9bfc-e38b0dc2acd7
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=57f7da46-d798-4bd9-a815-33b6c9760f03
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=84c7c0cf-4972-4c10-93d5-1213dc7395eb
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=c101828c-fecc-4d7f-ad39-54190e8cabb1
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=bd1832c4-51ca-43b5-8e40-60709a09273a
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=c6bdbc48-619a-4ca5-bd80-eb4d47fc668a
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=45174ccd-1691-4234-a6e8-41f16ed906ce
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skin Upgrade</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #10131d;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: rgba(25, 30, 45, 0.88);
+    padding: 22px;
+    text-align: center;
+    border-bottom: 2px solid #343c54;
+}
+
+header h1 {
+    color: #a78bfa;
+    margin: 0;
+    font-size: 32px;
+}
+
+.balance {
+    text-align: center;
+    text-shadow: 0 2px 0 #000, 0 0 8px rgba(0, 0, 0, 0.8);
+    font-size: 24px;
+    color: #facc15;
+    margin: 20px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px;
+}
+
+button {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #ffc34d, #f59a23);
+    color: #3a2614;
+    border: 3px solid #3a2614;
+    padding: 11px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 800;
+    margin: 5px;
+    box-shadow: 0 5px 0 #3a2614;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 #3a2614;
+}
+
+button:active {
+    transform: translateY(5px);
+    box-shadow: 0 0 0 #3a2614;
+}
+
+button:focus-visible {
+    outline: 3px solid #fff3b0;
+    outline-offset: 3px;
+}
+
+button:disabled {
+    background: #8a7a68;
+    color: #3a2614;
+    cursor: not-allowed;
+    filter: none;
+    transform: translateY(5px);
+    box-shadow: 0 0 0 #3a2614;
+}
+
+/* Click ripple */
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.7);
+    transform: scale(0);
+    animation: ripple 0.55s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes ripple {
+    to { transform: scale(2.6); opacity: 0; }
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    padding: 20px;
+}
+
+.panel {
+    background: rgba(27, 32, 48, 0.94);
+    padding: 22px;
+    border-radius: 15px;
+    margin-top: 20px;
+    border: 1px solid #343c54;
+}
+
+h2 {
+    color: #a78bfa;
+}
+
+/* Battle Pass */
+.bp-summary {
+    background: #282f43;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 16px 0;
+}
+.bp-level { font-size: 22px; margin-bottom: 10px; }
+.bp-level strong { color: #facc15; font-size: 30px; }
+.bp-level span { color: #aab; }
+.bp-bar {
+    height: 20px;
+    background: #10131d;
+    border: 2px solid #3a2614;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.bp-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(to right, #a78bfa, #facc15);
+    transition: width 0.6s ease;
+}
+.bp-xp { margin-top: 8px; color: #ddd; font-size: 15px; }
+.bp-tiers {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+}
+.bp-tier {
+    background: #282f43;
+    border: 2px solid #343c54;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    opacity: 0.75;
+}
+.bp-tier.is-next { border-color: #facc15; opacity: 1; box-shadow: 0 0 12px rgba(250, 204, 21, 0.35); }
+.bp-tier.is-claimed { border-color: #4ade80; opacity: 1; }
+.bp-tier-level { font-weight: 800; color: #a78bfa; }
+.bp-tier-reward { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 70px; justify-content: center; }
+.bp-tier-reward svg, .bp-tier-reward .skin-art { max-width: 100%; }
+.bp-coin { font-size: 30px; }
+.bp-reward-name { font-size: 14px; font-weight: 700; }
+.bp-tier-status { font-size: 13px; color: #aab; }
+.bp-tier.is-claimed .bp-tier-status { color: #4ade80; }
+.bp-gain { margin-top: 8px; font-size: 17px; color: #a78bfa; }
+.bp-miss { margin-top: 8px; font-size: 15px; color: #aab; }
+
+/* Leaderboard */
+.lb-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 12px 0 16px;
+}
+.lb-head label { display: flex; flex-direction: column; gap: 4px; color: #aab; font-size: 14px; }
+.lb-head input {
+    background: #10131d;
+    color: #fff;
+    border: 2px solid #343c54;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 16px;
+    width: 200px;
+}
+.lb-me {
+    background: #282f43;
+    border: 2px solid #a78bfa;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 16px;
+}
+.lb-me strong { color: #facc15; }
+.lb-table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.lb-table th, .lb-table td { padding: 9px 10px; text-align: left; border-bottom: 1px solid #343c54; }
+.lb-table th { color: #aab; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; }
+.lb-table td.num, .lb-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.lb-table td.rank { width: 48px; font-weight: 800; color: #a78bfa; }
+.lb-table tr.is-top1 td.rank { color: #facc15; }
+.lb-table tr.is-top2 td.rank { color: #e5e7eb; }
+.lb-table tr.is-top3 td.rank { color: #f59a23; }
+.lb-table tr.is-me td { background: rgba(167, 139, 250, 0.15); }
+.lb-table td.name { overflow-wrap: anywhere; }
+.lb-status { color: #aab; text-align: center; padding: 16px; }
+
+.skin {
+    background: #282f43;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 10px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+input, select {
+    background: #10131d;
+    color: white;
+    border: 2px solid #f59a23;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    margin: 8px 0;
+    max-width: 100%;
+}
+
+.result {
+    text-align: center;
+    font-size: 21px;
+    margin: 20px;
+    min-height: 30px;
+}
+
+.hidden {
+    display: none;
+}
+
+.green {
+    color: #4ade80;
+}
+
+.red {
+    color: #f87171;
+}
+
+.gold {
+    color: #facc15;
+}
+
+footer {
+    text-align: center;
+    color: #ddd;
+    text-shadow: 0 1px 3px #000;
+    padding: 30px;
+}
+
+/* Cartoon map background */
+.bg-map {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    transform: translateZ(0);
+    contain: strict;
+}
+
+.bg-map svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.bg-map::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(16, 19, 29, 0.35),
+        rgba(16, 19, 29, 0.55)
+    );
+}
+
+.bg-map .clouds-layer {
+    will-change: transform;
+    animation: drift 40s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+    from { transform: translateX(-40px); }
+    to { transform: translateX(60px); }
+}
+
+.signal-rush {
+    --signal: #9ce1d0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+    gap: clamp(16px, 4vw, 36px);
+    align-items: center;
+    padding: clamp(16px, 4vw, 28px);
+    margin-bottom: 28px;
+    border: 1px solid #42615e;
+    border-radius: 12px;
+    background: repeating-linear-gradient(0deg, #93d4c309 0 1px, transparent 1px 9px),
+        linear-gradient(125deg, #223c3c, #171e2c 72%);
+}
+
+.signal-rush[data-state="wait"] { --signal: #ffcf77; }
+.signal-rush[data-state="go"] { --signal: #78f0bd; }
+.signal-rush[data-state="miss"] { --signal: #ffaaa5; }
+
+.signal-tag, .signal-best, .signal-pad, .signal-status {
+    font-family: ui-monospace, Consolas, monospace;
+}
+
+.signal-tag {
+    color: #9ce1d0;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.signal-rush h3 {
+    margin: 8px 0;
+    color: #e5f6f3;
+    font: 800 clamp(1.75rem, 5vw, 2.8rem)/1 "Trebuchet MS", sans-serif;
+    letter-spacing: -0.04em;
+}
+
+.signal-rush p { line-height: 1.5; }
+
+.signal-best {
+    margin-bottom: 0;
+    color: #b7cfcd;
+    font-size: 0.85rem;
+}
+
+.signal-best strong { color: #e5f6f3; }
+
+button.signal-pad {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 132px;
+    margin: 0;
+    padding: 16px 8px;
+    color: var(--signal);
+    background: #141d27;
+    border: 2px solid currentColor;
+    box-shadow: 0 5px 0 #0c181b;
+    font-size: clamp(1rem, 4.5vw, 1.3rem);
+}
+
+.signal-pad::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+}
+
+.signal-rush[data-state="go"] .signal-pad {
+    color: #132e26;
+    background: var(--signal);
+}
+
+.signal-rush[data-state="go"] .signal-pad::before { background: currentColor; }
+
+.signal-rush .signal-status {
+    min-height: 3em;
+    margin: 16px 0 0;
+    color: var(--signal);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .signal-pad { transition: none; }
+    .signal-pad:hover, .signal-pad:active { transform: none; }
+    .bg-map .clouds-layer { animation: none; }
+}
+
+/* Upgrade wheel */
+.wheel-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 10px 0 4px;
+}
+
+.wheel {
+    position: relative;
+    width: min(300px, 78vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+}
+
+.wheel svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+}
+
+.wheel-track {
+    fill: none;
+    stroke: #3b4258;
+    stroke-width: 18;
+}
+
+.wheel-win {
+    fill: none;
+    stroke: #4ade80;
+    stroke-width: 18;
+    transition: stroke-dashoffset 0.45s cubic-bezier(.3, 1.4, .5, 1), stroke 0.3s;
+    filter: drop-shadow(0 0 4px rgba(74, 222, 128, 0.7));
+}
+
+.wheel.is-lose .wheel-win {
+    stroke: #6b7280;
+    filter: none;
+}
+
+.wheel-tick {
+    stroke: #1b2030;
+    stroke-width: 2;
+}
+
+.wheel-tick.big {
+    stroke-width: 3.5;
+}
+
+.wheel .wheel-pointer-layer {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+}
+
+#wheelPointer {
+    filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.45));
+}
+
+.wheel-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.wheel-num {
+    font-size: clamp(34px, 11vw, 52px);
+    font-weight: 900;
+    color: #fff3b0;
+    text-shadow: 0 3px 0 #3a2614;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+.wheel-label {
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #cbd5e1;
+}
+
+.wheel.is-spinning .wheel-num {
+    color: #ffffff;
+}
+
+.wheel.is-win .wheel-num { color: #4ade80; }
+.wheel.is-lose .wheel-num { color: #f87171; }
+
+.wheel.is-win {
+    animation: wheelWin 1s ease-out;
+}
+
+@keyframes wheelWin {
+    0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.9); transform: scale(1); }
+    25% { transform: scale(1.06); }
+    100% { box-shadow: 0 0 0 40px rgba(74, 222, 128, 0); transform: scale(1); }
+}
+
+.wheel.is-lose {
+    animation: wheelLose 0.6s ease-in-out;
+}
+
+@keyframes wheelLose {
+    0%, 100% { transform: rotate(0); box-shadow: 0 0 0 0 rgba(248, 113, 113, 0); }
+    20% { transform: rotate(-4deg); box-shadow: 0 0 30px 8px rgba(248, 113, 113, 0.8); }
+    40% { transform: rotate(3deg); }
+    60% { transform: rotate(-2deg); }
+    80% { transform: rotate(1deg); }
+}
+
+.wheel-reward {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #facc15;
+    min-height: 20px;
+    text-align: center;
+}
+
+.upgrade-controls {
+    width: min(100%, 440px);
+    margin: 16px auto 0;
+    text-align: center;
+}
+
+.chance-picker {
+    padding: 12px 16px;
+    background: #232838;
+    border: 1px solid #3b4258;
+    border-radius: 12px;
+}
+
+.chance-heading, .chance-limits {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.chance-heading {
+    font-weight: bold;
+}
+
+#upgradeChance {
+    width: 4.5rem;
+    margin: 0 3px 0 0;
+    padding: 6px 5px;
+    text-align: center;
+}
+
+#upgradeChanceRange {
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin: 8px 0 0;
+    height: 28px;
+    accent-color: #4ade80;
+}
+
+.chance-limits {
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+.chance-presets {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 10px 0 14px;
+}
+
+.chance-btn {
+    margin: 0;
+    padding: 7px 12px;
+}
+
+.chance-btn.selected:not(:disabled) {
+    background: linear-gradient(to bottom, #86efac, #22c55e);
+}
+
+/* Result animations */
+.rolling {
+    color: #fff3b0;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.rolling .roll-num {
+    display: inline-block;
+    min-width: 60px;
+    animation: rollPulse 0.12s ease-in-out infinite alternate;
+}
+
+@keyframes rollPulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.15); }
+}
+
+.win-pop {
+    animation: winPop 0.6s cubic-bezier(.2, 1.6, .4, 1);
+}
+
+@keyframes winPop {
+    0% { transform: scale(0.3); opacity: 0; }
+    60% { transform: scale(1.18); opacity: 1; }
+    100% { transform: scale(1); }
+}
+
+.win-glow {
+    animation: winGlow 1.2s ease-out;
+}
+
+@keyframes winGlow {
+    0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.9); }
+    100% { box-shadow: 0 0 0 30px rgba(74, 222, 128, 0); }
+}
+
+.lose-shake {
+    animation: loseShake 0.5s ease-in-out;
+}
+
+@keyframes loseShake {
+    0%, 100% { transform: translateX(0); }
+    15% { transform: translateX(-12px) rotate(-1deg); }
+    30% { transform: translateX(10px) rotate(1deg); }
+    45% { transform: translateX(-8px); }
+    60% { transform: translateX(6px); }
+    75% { transform: translateX(-3px); }
+}
+
+.lose-hit {
+    animation: loseShake 0.5s ease-in-out, loseFlash 0.8s ease-out;
+}
+
+@keyframes loseFlash {
+    0% { background-color: rgba(127, 29, 29, 0.9); }
+    100% { background-color: rgba(27, 32, 48, 0.9); }
+}
+
+.lose-drop {
+    display: inline-block;
+    animation: loseDrop 0.6s ease-in;
+}
+
+@keyframes loseDrop {
+    0% { transform: translateY(-30px) rotate(-8deg); opacity: 0; }
+    70% { transform: translateY(4px) rotate(2deg); opacity: 1; }
+    100% { transform: translateY(0) rotate(0); }
+}
+
+.jackpot {
+    display: inline-block;
+    font-size: 28px;
+    font-weight: 800;
+    animation: jackpot 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes jackpot {
+    from { transform: scale(1) rotate(-3deg); text-shadow: 0 0 6px #facc15; }
+    to { transform: scale(1.12) rotate(3deg); text-shadow: 0 0 22px #facc15; }
+}
+
+/* Balance bump + floating coins text */
+.balance-bump {
+    display: inline-block;
+    animation: balanceBump 0.5s ease-out;
+}
+
+@keyframes balanceBump {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.35); color: #4ade80; }
+    100% { transform: scale(1); }
+}
+
+.float-coins {
+    position: fixed;
+    z-index: 1000;
+    font-weight: 800;
+    font-size: 22px;
+    color: #4ade80;
+    text-shadow: 0 2px 0 #000;
+    pointer-events: none;
+    animation: floatUp 1.3s ease-out forwards;
+}
+
+@keyframes floatUp {
+    from { transform: translate(-50%, 0); opacity: 1; }
+    to { transform: translate(-50%, -70px); opacity: 0; }
+}
+
+/* Toast */
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 1001;
+    padding: 12px 20px;
+    border-radius: 12px;
+    background: #282f43;
+    border: 3px solid #3a2614;
+    box-shadow: 0 5px 0 #3a2614;
+    font-weight: 800;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, 20px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    z-index: 999;
+    width: 10px;
+    height: 14px;
+    border: 2px solid #3a2614;
+    border-radius: 2px;
+    pointer-events: none;
+}
+
+.cases:not(.hidden) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 16px;
+}
+
+.case-panel {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.case-panel > button { align-self: center; }
+
+.case-odds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 16px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.case-odds span {
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: #282f43;
+    border: 2px solid currentColor;
+}
+
+.tier-common { color: #b0b8cc; }
+.tier-uncommon { color: #4fb8f5; }
+.tier-rare { color: #a78bfa; }
+.tier-epic { color: #f472b6; }
+.tier-legendary { color: #facc15; }
+
+.case-box {
+    width: 220px;
+    max-width: 100%;
+    margin: auto auto 16px;
+    padding: 18px;
+    text-align: center;
+    background: #282f43;
+    border: 4px solid #3a2614;
+    border-radius: 16px;
+    box-shadow: 0 6px 0 #3a2614;
+    color: #b0b8cc;
+    transition: color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.case-box.is-opening .case-icon {
+    animation: caseShake 0.18s ease-in-out infinite alternate;
+}
+
+.case-box.is-done {
+    box-shadow: 0 6px 0 #3a2614, 0 0 28px currentColor;
+}
+
+.case-icon { font-size: 46px; }
+
+.skin-case .case-icon { color: #a78bfa; }
+
+.skin-case .case-value {
+    min-height: 42px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    overflow-wrap: anywhere;
+}
+
+.case-value {
+    font-size: 36px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.case-label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.8;
+}
+
+/* Case opening reel */
+
+.case-box.has-reel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 172px;
+}
+
+.case-box.has-reel.is-opening > .case-icon,
+.case-box.has-reel.is-opening > .case-value,
+.case-box.has-reel.is-opening > .case-label {
+    display: none;
+}
+
+.case-reel {
+    display: none;
+    position: relative;
+    width: 100%;
+    height: 112px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #161b29;
+    border: 2px solid #343c54;
+}
+
+.case-box.has-reel.is-opening .case-reel { display: block; }
+
+.case-reel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(90deg, #161b29 0%, transparent 24%, transparent 76%, #161b29 100%);
+}
+
+.case-reel::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    bottom: -2px;
+    left: 50%;
+    width: 3px;
+    margin-left: -1.5px;
+    z-index: 3;
+    background: #facc15;
+    box-shadow: 0 0 8px #facc15;
+}
+
+.case-reel-track {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 100%;
+    will-change: transform;
+}
+
+.reel-item {
+    flex: none;
+    width: 88px;
+    height: 88px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 4px;
+    border-radius: 10px;
+    border: 2px solid currentColor;
+    background: #232838;
+    color: #b0b8cc;
+    overflow: hidden;
+}
+
+.reel-value {
+    font-size: 15px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+}
+
+.reel-item svg {
+    width: 66px;
+    height: auto;
+    flex: none;
+}
+
+.reel-name {
+    max-width: 100%;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #dbe2f0;
+}
+
+.battle-player .case-box.has-reel { min-height: 118px; }
+.battle-player .case-reel { height: 76px; }
+.battle-player .reel-item { width: 62px; height: 62px; gap: 2px; padding: 4px 3px; }
+.battle-player .reel-value { font-size: 11px; }
+.battle-player .reel-item svg { width: 42px; }
+.battle-player .reel-name { font-size: 8px; }
+
+/* Skin artwork */
+.skin {
+    border-left: 4px solid var(--rarity, #343c54);
+}
+
+.skin-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1;
+    min-width: 140px;
+}
+
+.skin-art {
+    position: relative;
+    width: 150px;
+    aspect-ratio: 120 / 60;
+    display: grid;
+    place-items: center;
+    padding: 6px 8px 10px;
+    border-radius: 10px;
+    background:
+        radial-gradient(ellipse at 50% 60%, color-mix(in srgb, var(--rarity) 35%, transparent), transparent 70%),
+        linear-gradient(160deg, #1f2536, #121520);
+    border: 1px solid color-mix(in srgb, var(--rarity) 45%, #343c54);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.skin-art::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: var(--rarity);
+    box-shadow: 0 0 10px var(--rarity);
+}
+
+.skin-art.is-large { width: 220px; }
+
+.skin-art.is-case {
+    width: 170px;
+    margin: 0 auto 6px;
+}
+
+.skin-svg {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--rarity) 40%, transparent));
+}
+
+.skin:hover .skin-svg {
+    transform: rotate(-4deg) scale(1.05);
+}
+
+.skin-svg { transition: transform 0.2s ease; }
+
+.skin-svg.is-prism { animation: prismHue 4s linear infinite; }
+
+@keyframes prismHue {
+    to { filter: hue-rotate(360deg) drop-shadow(0 0 6px var(--rarity)); }
+}
+
+.skin-finish {
+    font-size: 13px;
+    color: #b0b8cc;
+}
+
+.skin-rarity {
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--rarity);
+    border: 1px solid var(--rarity);
+    border-radius: 999px;
+    padding: 1px 8px;
+}
+
+.upgrade-skin-preview {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 8px 0;
+}
+
+.upgrade-skin-preview:empty { display: none; }
+
+.skin-case .case-value .skin-art + span { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+    .skin-svg.is-prism { animation: none; }
+    .skin:hover .skin-svg { transform: none; }
+}
+
+/* Case battle */
+.battle-setup {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    align-items: flex-end;
+}
+
+.battle-setup label,
+.battle-setup-title {
+    display: flex;
+    flex-direction: column;
+    font-size: 13px;
+    font-weight: 700;
+    color: #b0b8cc;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.battle-setup select { margin-bottom: 0; }
+
+.battle-opponents { display: flex; gap: 6px; margin-top: 8px; }
+.battle-opponents button { margin: 0 0 5px; padding: 9px 16px; }
+.battle-opponents button[aria-pressed="true"] {
+    background: linear-gradient(to bottom, #c4b5fd, #8b5cf6);
+}
+
+.battle-cost { margin: 16px 0 4px; }
+
+#startBattleBtn { display: block; margin: 12px auto 0; }
+
+.battle-arena {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.battle-arena:empty { display: none; }
+
+.battle-player {
+    background: #232838;
+    border: 2px solid #343c54;
+    border-radius: 14px;
+    padding: 12px;
+    text-align: center;
+    min-width: 0;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.3s ease;
+}
+
+.battle-player.is-you { border-color: #f59a23; }
+.battle-player.is-winner { border-color: #facc15; box-shadow: 0 0 24px rgba(250, 204, 21, 0.45); }
+.battle-player.is-loser { opacity: 0.55; }
+
+.battle-name { font-weight: 800; overflow-wrap: anywhere; }
+.battle-total {
+    color: #facc15;
+    font-size: 20px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    margin: 4px 0 10px;
+}
+
+.battle-player .case-box {
+    width: 100%;
+    margin: 0 0 10px;
+    padding: 12px 8px;
+}
+
+.battle-player .case-icon { font-size: 32px; }
+.battle-player .case-value {
+    font-size: 20px;
+    min-height: 28px;
+    display: grid;
+    place-items: center;
+    overflow-wrap: anywhere;
+}
+
+.battle-drops {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.battle-drops li {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    background: #1b2030;
+    border-radius: 6px;
+    padding: 4px 8px;
+}
+
+.battle-drops li span:last-child { font-variant-numeric: tabular-nums; }
+
+.battle-round { color: #b0b8cc; font-size: 14px; text-align: center; margin-top: 14px; min-height: 18px; }
+
+/* Case battle online */
+.battle-setup input { margin-bottom: 0; width: 170px; }
+
+.battle-online {
+    margin-top: 22px;
+    background: #1b2030;
+    border: 2px solid #343c54;
+    border-radius: 14px;
+    padding: 14px;
+}
+
+.battle-online-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.battle-online-head h3 { margin: 0; }
+
+.battle-online-status {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #343c54;
+    color: #b0b8cc;
+}
+
+.battle-online-status::before { content: "● "; }
+.battle-online-status[data-state="online"] { color: #86efac; background: rgba(34, 197, 94, 0.15); }
+.battle-online-status[data-state="offline"] { color: #fca5a5; background: rgba(239, 68, 68, 0.15); }
+
+.battle-waiting {
+    margin-top: 12px;
+    padding: 12px;
+    border: 2px dashed #f59a23;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.battle-waiting p { margin: 0 0 6px; font-weight: 700; }
+.battle-waiting .battle-waiting-players { color: #b0b8cc; font-size: 14px; font-weight: 400; }
+
+.battle-rooms {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+}
+
+.battle-rooms li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: #232838;
+    border: 2px solid #343c54;
+    border-radius: 10px;
+    padding: 8px 12px;
+}
+
+.battle-rooms li.is-own { border-color: #f59a23; }
+.battle-rooms li.battle-rooms-empty { color: #b0b8cc; justify-content: center; font-size: 14px; }
+.battle-room-info { display: grid; gap: 2px; min-width: 0; }
+.battle-room-host { font-weight: 800; overflow-wrap: anywhere; }
+.battle-room-meta { color: #b0b8cc; font-size: 13px; }
+.battle-rooms li button { margin: 0 0 5px; padding: 8px 16px; }
+
+@keyframes caseShake {
+    from { transform: rotate(-8deg) scale(1); }
+    to { transform: rotate(8deg) scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .case-box.is-opening .case-icon { animation: none; }
+    .ripple, .confetti, .float-coins { display: none; }
+    .win-pop, .win-glow, .lose-shake, .lose-hit, .lose-drop,
+    .jackpot, .balance-bump, .rolling .roll-num,
+    .wheel.is-win, .wheel.is-lose { animation: none; }
+    .wheel-win { transition: none; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Cartoon desert map background -->
+<div class="bg-map" aria-hidden="true">
+<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#4fb8f5"/>
+            <stop offset="1" stop-color="#bfeaff"/>
+        </linearGradient>
+        <linearGradient id="tunnel" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2a1c14"/>
+            <stop offset="1" stop-color="#4a3222"/>
+        </linearGradient>
+        <g id="crate">
+            <rect x="0" y="0" width="120" height="120" rx="6" fill="#d08f45" stroke="#2b1a0e" stroke-width="5"/>
+            <rect x="14" y="14" width="92" height="92" rx="3" fill="#e0a55c" stroke="#2b1a0e" stroke-width="4"/>
+            <path d="M18 96 L96 18 L106 28 L28 106 Z" fill="#b8752f" stroke="#2b1a0e" stroke-width="4" stroke-linejoin="round"/>
+            <circle cx="8" cy="8" r="3" fill="#2b1a0e"/>
+            <circle cx="112" cy="8" r="3" fill="#2b1a0e"/>
+            <circle cx="8" cy="112" r="3" fill="#2b1a0e"/>
+            <circle cx="112" cy="112" r="3" fill="#2b1a0e"/>
+        </g>
+    </defs>
+
+    <!-- Sky -->
+    <rect width="1600" height="900" fill="url(#sky)"/>
+
+    <!-- Sun -->
+    <circle cx="1330" cy="130" r="95" fill="#fff3b0" opacity="0.6"/>
+    <circle cx="1330" cy="130" r="68" fill="#ffd93d" stroke="#3b2a10" stroke-width="5"/>
+    <path d="M1300 115 a14 14 0 0 1 20 -12" fill="none" stroke="#fff6c9" stroke-width="7" stroke-linecap="round"/>
+
+    <!-- Far skyline -->
+    <g stroke="#3a2614" stroke-width="4" stroke-linejoin="round">
+        <rect x="430" y="300" width="150" height="420" fill="#e2b77c"/>
+        <path d="M430 300 a75 70 0 0 1 150 0 Z" fill="#7ec4b8"/>
+        <rect x="498" y="210" width="14" height="30" fill="#e2b77c"/>
+        <rect x="1030" y="330" width="170" height="390" fill="#d9ab6f"/>
+        <rect x="1060" y="380" width="34" height="46" rx="17" fill="#5a3a22"/>
+        <rect x="1130" y="380" width="34" height="46" rx="17" fill="#5a3a22"/>
+        <rect x="462" y="360" width="30" height="40" rx="15" fill="#5a3a22"/>
+        <rect x="520" y="360" width="30" height="40" rx="15" fill="#5a3a22"/>
+    </g>
+
+    <!-- Central wall with archway -->
+    <g stroke="#3a2614" stroke-width="5" stroke-linejoin="round">
+        <rect x="560" y="400" width="500" height="320" fill="#f0c98e"/>
+        <rect x="545" y="385" width="530" height="30" fill="#e0b273"/>
+        <path d="M700 720 L700 560 A110 110 0 0 1 920 560 L920 720 Z" fill="url(#tunnel)"/>
+        <path d="M770 720 L770 610 A40 40 0 0 1 850 610 L850 720 Z" fill="#f7deb0" stroke-width="4"/>
+        <path d="M700 560 A110 110 0 0 1 920 560" fill="none" stroke="#c9965a" stroke-width="12"/>
+        <path d="M700 560 A110 110 0 0 1 920 560" fill="none"/>
+    </g>
+    <!-- cracks / bricks -->
+    <g fill="none" stroke="#b98a55" stroke-width="4" stroke-linecap="round">
+        <path d="M600 470 l40 0 M620 500 l50 0 M960 460 l50 0 M980 500 l40 0 M610 650 l40 0 M970 640 l50 0"/>
+        <path d="M1010 540 l-15 20 l10 15 l-12 22" stroke="#7a5432" stroke-width="3"/>
+    </g>
+
+    <!-- Left building -->
+    <g stroke="#3a2614" stroke-width="5" stroke-linejoin="round">
+        <rect x="-10" y="230" width="460" height="500" fill="#f3d19c"/>
+        <rect x="-10" y="215" width="480" height="32" fill="#e3b678"/>
+        <rect x="60" y="300" width="90" height="110" rx="6" fill="#4a3424"/>
+        <path d="M60 330 h90 M105 300 v110" stroke="#8a6440" stroke-width="5"/>
+        <rect x="50" y="405" width="110" height="18" fill="#c9965a"/>
+        <rect x="270" y="300" width="90" height="110" rx="6" fill="#4a3424"/>
+        <path d="M270 330 h90 M315 300 v110" stroke="#8a6440" stroke-width="5"/>
+        <rect x="260" y="405" width="110" height="18" fill="#c9965a"/>
+        <!-- awning -->
+        <path d="M250 470 L440 470 L460 520 L230 520 Z" fill="#e8574a"/>
+        <path d="M288 470 L280 520 M326 470 L326 520 M364 470 L372 520 M402 470 L418 520" stroke="#ffffff" stroke-width="10"/>
+        <path d="M250 470 L440 470 L460 520 L230 520 Z" fill="none"/>
+    </g>
+    <!-- Spray-painted site letter -->
+    <g transform="rotate(-6 150 560)">
+        <circle cx="150" cy="560" r="68" fill="none" stroke="#e8361f" stroke-width="10" stroke-dasharray="6 4"/>
+        <text x="150" y="597" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif"
+              font-size="110" fill="#e8361f" stroke="#7a1407" stroke-width="3">A</text>
+    </g>
+
+    <!-- Right building with big double doors -->
+    <g stroke="#3a2614" stroke-width="5" stroke-linejoin="round">
+        <rect x="1180" y="260" width="440" height="470" fill="#ecc489"/>
+        <rect x="1165" y="245" width="460" height="32" fill="#dcae6f"/>
+        <path d="M1260 720 L1260 470 A130 70 0 0 1 1520 470 L1520 720 Z" fill="#3c2a1c"/>
+        <path d="M1272 720 L1272 478 A118 60 0 0 1 1388 448 L1388 720 Z" fill="#3e8f8a"/>
+        <path d="M1392 720 L1392 448 A118 60 0 0 1 1508 478 L1508 720 Z" fill="#3e8f8a"/>
+        <path d="M1300 520 h60 M1300 600 h60 M1300 680 h60 M1420 520 h60 M1420 600 h60 M1420 680 h60" stroke="#2c6965" stroke-width="5"/>
+        <circle cx="1376" cy="610" r="7" fill="#ffd93d"/>
+        <circle cx="1404" cy="610" r="7" fill="#ffd93d"/>
+        <rect x="1230" y="310" width="70" height="80" rx="35" fill="#4a3424"/>
+        <rect x="1490" y="310" width="70" height="80" rx="35" fill="#4a3424"/>
+    </g>
+
+    <!-- Palm tree -->
+    <g stroke="#1f2a10" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M1105 720 C1100 560 1120 430 1160 330 L1180 336 C1144 440 1128 560 1132 720 Z" fill="#a8743e"/>
+        <path d="M1118 640 l22 -4 M1120 570 l22 -4 M1126 500 l22 -4 M1138 430 l22 -4" fill="none" stroke-width="4"/>
+        <path d="M1170 330 C1120 290 1060 300 1020 340 C1070 320 1120 325 1170 335 Z" fill="#4caf50"/>
+        <path d="M1170 330 C1210 280 1270 280 1310 320 C1260 305 1215 315 1172 338 Z" fill="#43a047"/>
+        <path d="M1170 330 C1150 270 1170 230 1210 210 C1195 250 1185 290 1176 335 Z" fill="#66bb6a"/>
+        <path d="M1170 332 C1130 340 1090 380 1080 430 C1110 390 1140 360 1174 340 Z" fill="#388e3c"/>
+        <path d="M1172 332 C1215 345 1250 385 1255 430 C1230 395 1205 365 1170 342 Z" fill="#388e3c"/>
+        <circle cx="1166" cy="342" r="10" fill="#6d4c2a"/>
+        <circle cx="1182" cy="346" r="9" fill="#6d4c2a"/>
+    </g>
+
+    <!-- Ground -->
+    <g stroke="#3a2614" stroke-width="5" stroke-linejoin="round">
+        <path d="M-10 715 L1610 715 L1610 910 L-10 910 Z" fill="#f2cf8f"/>
+        <path d="M700 715 L920 715 L1120 910 L500 910 Z" fill="#e6b974" stroke="none"/>
+    </g>
+    <g fill="none" stroke="#d6a560" stroke-width="5" stroke-linecap="round">
+        <path d="M120 780 q30 -8 60 0 M380 840 q30 -8 60 0 M1180 790 q30 -8 60 0 M1420 850 q30 -8 60 0 M780 820 q20 -6 40 0"/>
+    </g>
+
+    <!-- Shadows -->
+    <g fill="#3a2614" opacity="0.22">
+        <ellipse cx="300" cy="868" rx="200" ry="22"/>
+        <ellipse cx="1390" cy="868" rx="170" ry="20"/>
+        <ellipse cx="1010" cy="808" rx="46" ry="10"/>
+    </g>
+
+    <!-- Crates -->
+    <use href="#crate" transform="translate(130 610) scale(1.05)"/>
+    <use href="#crate" transform="translate(256 610) scale(1.05)"/>
+    <use href="#crate" transform="translate(192 484) scale(1.05)"/>
+    <use href="#crate" transform="translate(1290 680) scale(1.5)"/>
+    <use href="#crate" transform="translate(1340 586) scale(0.8)"/>
+
+    <!-- Barrel -->
+    <g stroke="#2b1a0e" stroke-width="5" stroke-linejoin="round">
+        <path d="M972 700 Q966 750 972 800 L1048 800 Q1054 750 1048 700 Z" fill="#d84a3a"/>
+        <ellipse cx="1010" cy="700" rx="38" ry="12" fill="#f06a58"/>
+        <path d="M968 735 L1052 735 M968 770 L1052 770" stroke-width="4"/>
+        <path d="M985 715 v70" stroke="#ff9a8c" stroke-width="6" stroke-linecap="round"/>
+    </g>
+</svg>
+<!-- Clouds live in their own layer so drifting them doesn't repaint the whole map -->
+<svg class="clouds-layer" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <path id="cloud" d="M0 60 C-30 60 -30 20 0 20 C5 -10 50 -15 62 8 C75 -12 120 -5 118 25 C145 22 150 60 120 60 Z"
+              fill="#ffffff" stroke="#1f3247" stroke-width="5" stroke-linejoin="round"/>
+    </defs>
+    <use href="#cloud" x="140" y="90"/>
+    <use href="#cloud" x="620" y="60" transform="translate(620 60) scale(0.75) translate(-620 -60)"/>
+    <use href="#cloud" x="980" y="150" transform="translate(980 150) scale(0.6) translate(-980 -150)"/>
+</svg>
+</div>
+
+
+<header>
+    <h1>SKIN UPGRADE</h1>
+    <p>Upgrade your skins and earn coins!</p>
+</header>
+
+<div class="balance">
+    💰 Balance: <span id="balance">100000</span> coins
+</div>
+
+<nav>
+    <button onclick="showPage('shop')">🛒 Shop</button>
+    <button onclick="showPage('upgrade')">⬆ Upgrade</button>
+    <button onclick="showPage('case')">🎁 Cases</button>
+    <button onclick="showPage('battle')">⚔ Case Battle</button>
+    <button onclick="showPage('earn')">🎮 Earn</button>
+    <button onclick="showPage('inventory')">🎒 Inventory</button>
+    <button onclick="showPage('pass')">🎖 Battle Pass</button>
+    <button onclick="showPage('leaderboard')">🏆 Leaderboard</button>
+</nav>
+
+<div class="container">
+
+    <div id="shop" class="panel">
+        <h2>🛒 Skin Shop</h2>
+        <div id="shopItems"></div>
+    </div>
+
+    <div id="upgrade" class="panel hidden">
+        <h2>⬆ Skin Upgrade</h2>
+
+        <p>Your inventory:</p>
+        <select id="upgradeSkin" onchange="updateWheelInfo()"></select>
+        <div class="upgrade-skin-preview" id="upgradeSkinPreview"></div>
+
+        <div class="wheel-wrap">
+            <div class="wheel" id="wheel">
+                <svg viewBox="0 0 200 200" aria-hidden="true">
+                    <circle cx="100" cy="100" r="91" fill="#3a2614"/>
+                    <circle cx="100" cy="100" r="86" fill="#232838"/>
+                    <circle class="wheel-track" cx="100" cy="100" r="76"/>
+                    <circle class="wheel-win" id="wheelWin" cx="100" cy="100" r="76"
+                            transform="rotate(-90 100 100)"/>
+                    <g id="wheelTicks"></g>
+                    <circle cx="100" cy="100" r="64" fill="#3a2614"/>
+                    <circle cx="100" cy="100" r="60" fill="#1b2030"/>
+                </svg>
+                <svg class="wheel-pointer-layer" id="wheelPointerLayer" viewBox="0 0 200 200" aria-hidden="true">
+                    <g id="wheelPointer">
+                        <path d="M100 2 L111 20 L100 34 L89 20 Z"
+                              fill="#ffc34d" stroke="#3a2614" stroke-width="4" stroke-linejoin="round"/>
+                        <circle cx="100" cy="17" r="3" fill="#3a2614"/>
+                    </g>
+                </svg>
+                <div class="wheel-center">
+                    <div class="wheel-num" id="wheelNum">50%</div>
+                    <div class="wheel-label" id="wheelLabel">chance</div>
+                </div>
+            </div>
+            <div class="wheel-reward" id="wheelReward"></div>
+        </div>
+
+        <div class="upgrade-controls">
+            <div class="chance-picker">
+                <div class="chance-heading">
+                    <label for="upgradeChanceRange">Win chance</label>
+                    <span><input id="upgradeChance" type="number" min="1" max="100" step="1" value="50" inputmode="numeric" required aria-label="Exact win chance in percent"><span aria-hidden="true">%</span></span>
+                </div>
+                <input id="upgradeChanceRange" type="range" min="1" max="100" step="1" value="50">
+                <div class="chance-limits" aria-hidden="true"><span>1%</span><span>100%</span></div>
+            </div>
+            <div class="chance-presets" role="group" aria-label="Win chance presets">
+                <button class="chance-btn" data-chance="25" type="button">25%</button>
+                <button class="chance-btn" data-chance="50" type="button">50%</button>
+                <button class="chance-btn" data-chance="75" type="button">75%</button>
+            </div>
+            <button id="upgradeBtn" type="button" onclick="upgrade()">Upgrade Skin</button>
+        </div>
+
+        <div class="result" id="upgradeResult" role="status">
+            Choose a skin and chance, then select Upgrade Skin.
+        </div>
+    </div>
+
+    <div id="case" class="cases hidden">
+        <section class="panel case-panel" aria-labelledby="coinCaseTitle">
+            <h2 id="coinCaseTitle">🎁 Coin Case</h2>
+
+            <p>Open a case for <span class="gold">1000 coins</span> and win anywhere from <span class="gold">100</span> to <span class="gold">10000 coins</span>!</p>
+
+            <div class="case-odds">
+                <span class="tier-common">100-499 · 55%</span>
+                <span class="tier-uncommon">500-999 · 25%</span>
+                <span class="tier-rare">1000-2499 · 12%</span>
+                <span class="tier-epic">2500-4999 · 6%</span>
+                <span class="tier-legendary">5000-10000 · 2%</span>
+            </div>
+
+            <div class="case-box has-reel" id="caseBox">
+                <div class="case-reel" aria-hidden="true"><div class="case-reel-track"></div></div>
+                <div class="case-icon" aria-hidden="true">🎁</div>
+                <div class="case-value" id="caseValue">?</div>
+                <div class="case-label" id="caseLabel">coins</div>
+            </div>
+
+            <button id="openCaseBtn" onclick="openCase()">Open Case (1000 coins)</button>
+
+            <div class="result" id="caseResult"></div>
+        </section>
+
+        <section class="panel case-panel skin-case" aria-labelledby="skinCaseTitle">
+            <h2 id="skinCaseTitle">All-Skins Case</h2>
+            <p>Win <strong>one random skin</strong> from the entire shop for <span class="gold" id="skinCasePrice"></span>.</p>
+
+            <div class="case-odds" id="skinCaseOdds" role="list" aria-label="Skin drop odds"></div>
+
+            <div class="case-box has-reel" id="skinCaseBox">
+                <div class="case-reel" aria-hidden="true"><div class="case-reel-track"></div></div>
+                <svg class="case-icon" width="52" height="48" viewBox="0 0 52 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="8" y="8" width="24" height="32" rx="4" transform="rotate(-12 20 24)"/>
+                    <rect x="20" y="8" width="24" height="32" rx="4" transform="rotate(12 32 24)"/>
+                    <rect x="14" y="6" width="24" height="36" rx="4" fill="#1b2030"/>
+                    <path d="M26 15l2.5 6.5L34 24l-5.5 2.5L26 33l-2.5-6.5L18 24l5.5-2.5z"/>
+                </svg>
+                <div class="case-value" id="skinCaseValue">?</div>
+                <div class="case-label" id="skinCaseLabel">Skin</div>
+            </div>
+
+            <button id="openSkinCaseBtn" onclick="openSkinCase()"></button>
+            <div class="result" id="skinCaseResult" role="status"></div>
+        </section>
+    </div>
+
+    <div id="battle" class="panel hidden">
+        <h2>⚔ Case Battle</h2>
+        <p>Open cases against <strong>real players online</strong>, one round at a time. Create a room and wait for opponents, or join an open room below. The player with the <strong>highest total value</strong> wins <strong>every drop</strong> in the battle.</p>
+
+        <div class="battle-setup" id="battleSetup">
+            <label>Your name
+                <input id="battleName" type="text" maxlength="16" autocomplete="nickname">
+            </label>
+            <label>Case
+                <select id="battleCase">
+                    <option value="coin">Coin Case</option>
+                    <option value="skin">All-Skins Case</option>
+                </select>
+            </label>
+            <label>Rounds
+                <select id="battleRounds">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3" selected>3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                </select>
+            </label>
+            <div class="battle-setup-group">
+                <span class="battle-setup-title" id="battleOpponentsLabel">Opponents</span>
+                <div class="battle-opponents" role="group" aria-labelledby="battleOpponentsLabel">
+                    <button type="button" data-opponents="1" aria-pressed="true">1v1</button>
+                    <button type="button" data-opponents="2" aria-pressed="false">1v1v1</button>
+                    <button type="button" data-opponents="3" aria-pressed="false">1v1v1v1</button>
+                </div>
+            </div>
+        </div>
+
+        <p class="battle-cost">Entry: <span class="gold" id="battleCost"></span></p>
+        <button id="startBattleBtn" type="button" onclick="startBattle()">Create Battle</button>
+
+        <section class="battle-online" id="battleOnline" aria-labelledby="battleRoomsTitle">
+            <div class="battle-online-head">
+                <h3 id="battleRoomsTitle">🌐 Open rooms</h3>
+                <span class="battle-online-status" id="battleOnlineStatus" data-state="connecting">Connecting…</span>
+            </div>
+            <div class="battle-waiting hidden" id="battleWaiting">
+                <p id="battleWaitingText" aria-live="polite">Waiting for opponents…</p>
+                <p class="battle-waiting-players" id="battleWaitingPlayers"></p>
+                <button id="leaveBattleBtn" type="button" onclick="leaveBattleRoom()">Cancel</button>
+            </div>
+            <ul class="battle-rooms" id="battleRooms"></ul>
+        </section>
+
+        <div class="battle-arena" id="battleArena"></div>
+        <div class="battle-round" id="battleRound" aria-live="polite"></div>
+        <div class="result" id="battleResult" role="status"></div>
+    </div>
+
+    <div id="earn" class="panel hidden">
+        <h2>🎮 Earn Coins</h2>
+
+        <section class="signal-rush" id="signalRush" data-state="idle" aria-labelledby="signalTitle">
+            <div>
+                <span class="signal-tag">Arcade / Reaction test</span>
+                <h3 id="signalTitle">Signal Rush</h3>
+                <p id="signalRules">Start a round, wait for <strong>GO</strong>, then hit the pad. Faster reactions earn more, up to <strong class="gold">50 coins</strong>.</p>
+                <p class="signal-best">Session best: <strong id="signalBest">—</strong></p>
+            </div>
+            <div>
+                <button class="signal-pad" id="signalPad" type="button" onclick="playSignalRush()" aria-describedby="signalRules">
+                    <span id="signalPadLabel">Start round</span>
+                </button>
+                <p class="signal-status" id="signalStatus" role="status">Free to play. Don’t tap early.</p>
+            </div>
+        </section>
+
+        <h3>Guess the Number</h3>
+        <p>Guess the secret number and win coins!</p>
+
+        <p>Easy: 1-100 (100-200 coins)</p>
+        <p>Medium: 1-1000 (300-500 coins)</p>
+        <p>Hard: 1-10000 (800-1000 coins)</p>
+
+        <select id="difficulty">
+            <option value="1">Easy</option>
+            <option value="2">Medium</option>
+            <option value="3">Hard</option>
+        </select>
+
+        <br>
+
+        <button onclick="startGame()">Start Game</button>
+
+        <div id="gameArea" class="hidden">
+            <p id="gameMessage">Guess the number!</p>
+
+            <input id="guess" type="number" placeholder="Your number">
+
+            <button onclick="checkGuess()">Guess</button>
+        </div>
+
+        <div class="result" id="earnResult"></div>
+    </div>
+
+    <div id="pass" class="panel hidden">
+        <h2>🎖 Battle Pass</h2>
+        <p>Every <strong>winning</strong> upgrade earns Battle Pass XP; a lost upgrade gives no XP. The riskier the upgrade, the more XP: a <span class="gold">1%</span> upgrade gives <span class="gold">99 XP</span>, <span class="gold">2%</span> gives <span class="gold">98 XP</span>, and so on. Each level takes <span class="gold">1000 XP</span>, and level rewards are added automatically.</p>
+        <div class="bp-summary">
+            <div class="bp-level">Level <strong id="bpLevel">0</strong><span> / <span id="bpMax">30</span></span></div>
+            <div class="bp-bar" role="progressbar" aria-label="XP toward next level" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0" id="bpBar"><div class="bp-fill" id="bpFill"></div></div>
+            <div class="bp-xp" id="bpXpText">0 / 1000 XP</div>
+        </div>
+        <div class="bp-tiers" id="bpTiers"></div>
+    </div>
+
+    <div id="leaderboard" class="panel hidden">
+        <h2>🏆 Leaderboard</h2>
+        <p>Every player is ranked by their <strong>coin balance</strong>. <strong>Best drop</strong> is the highest value ever won from a single case or battle drop.</p>
+        <div class="lb-head">
+            <label>Your name
+                <input id="lbName" type="text" maxlength="16" autocomplete="nickname">
+            </label>
+            <div class="lb-me" id="lbMe" role="status">Loading…</div>
+        </div>
+        <table class="lb-table">
+            <thead>
+                <tr><th>#</th><th>Player</th><th class="num">Coins</th><th class="num">Best drop</th></tr>
+            </thead>
+            <tbody id="lbRows">
+                <tr><td colspan="4" class="lb-status">Loading…</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div id="inventory" class="panel hidden">
+        <h2>🎒 Your Inventory</h2>
+        <div id="inventoryItems"></div>
+    </div>
+
+</div>
+
+<footer>
+    Skin Upgrade Game © 2026
+</footer>
+
+<script>
+
+let balance = 0;
+
+let inventory = ["Glock"];
+
+let bestDrop = 0;
+
+const shop = [
+    {name: "Glock", price: 100},
+    {name: "M4a1-s", price: 300},
+    {name: "AK-47", price: 500},
+    {name: "AWP", price: 1000},
+    {name: "Desert Eagle", price: 5000},
+    {name: "Karambit", price: 10000},
+    {name: "Butterfly Knife", price: 25000},
+    {name: "Golden AWP", price: 50000},
+    {name: "DimaSkin", price: 100000}
+];
+
+// Skin artwork: each skin gets a weapon silhouette, a finish and a rarity
+
+const WEAPON_SHAPES = {
+    pistol: {
+        body: "M30 13 H96 V23 H66 Q61 23 61 27 V31 H53 L48 43 H33 L40 23 H30 Z",
+        detail: "M53 31 Q52 37 58 37 L61 31 M36 17 H90"
+    },
+    deagle: {
+        body: "M18 11 H104 V24 H68 Q63 24 63 29 V33 H53 L48 45 H31 L38 24 H18 Z",
+        detail: "M53 33 Q52 40 59 40 L63 33 M24 16 H98 M40 30 H46"
+    },
+    rifle: {
+        body: "M4 21 H22 L30 16 H84 V15 H114 V19 H84 V25 H72 L77 39 H66 L60 26 H50 L46 37 H38 L42 26 H30 L22 31 H4 Z",
+        detail: "M34 20 H80 M50 16 V13 H58 V16"
+    },
+    sniper: {
+        body: "M2 23 H22 L28 19 H78 V21 H118 V24 H78 V28 H58 L54 38 H46 L48 28 H28 L20 33 H2 Z M38 10 H72 V15 H38 Z M46 15 H50 V19 H46 Z M60 15 H64 V19 H60 Z",
+        detail: "M32 23 H74 M40 12.5 H70"
+    },
+    karambit: {
+        body: "M56 29 C66 11 90 5 112 9 C94 14 82 23 73 35 Z M22 29 H56 L72 34 L58 39 H26 Q18 34 22 29 Z",
+        detail: "M28 32 H54 M14 34 m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0",
+        ring: true
+    },
+    butterfly: {
+        body: "M60 20 H102 L118 24 L102 28 H60 Z M8 17 H60 V23 H8 Z M8 25 H60 V31 H8 Z",
+        detail: "M64 24 H100 M14 20 H54 M14 28 H54"
+    },
+    blade: {
+        body: "M4 21 H38 V27 H4 Z M38 15 H44 V33 H38 Z M44 21 H104 Q116 22 119 24 Q114 27 104 27 H44 Z",
+        detail: "M48 24 H108 M10 24 H34"
+    }
+};
+
+const SKIN_RARITIES = {
+    common:    {label: "Common",    color: "#b0c3d9"},
+    uncommon:  {label: "Uncommon",  color: "#5e98d9"},
+    rare:      {label: "Rare",      color: "#4b69ff"},
+    epic:      {label: "Epic",      color: "#8847ff"},
+    legendary: {label: "Legendary", color: "#d32ce6"},
+    covert:    {label: "Covert",    color: "#eb4b4b"},
+    mythic:    {label: "Mythic",    color: "#facc15"},
+    unique:    {label: "Unique",    color: "#22d3ee"}
+};
+
+const SKIN_ART = {
+    "Glock":           {weapon: "pistol",    finish: "Slate Steel",   rarity: "common",    colors: ["#cbd5e1", "#64748b", "#334155"], pattern: "none"},
+    "M4a1-s":          {weapon: "rifle",     finish: "Tidewave",      rarity: "uncommon",  colors: ["#67e8f9", "#0ea5e9", "#1e3a8a"], pattern: "waves"},
+    "AK-47":           {weapon: "rifle",     finish: "Ember Stripe",  rarity: "rare",      colors: ["#fdba74", "#ef4444", "#450a0a"], pattern: "stripes"},
+    "AWP":             {weapon: "sniper",    finish: "Jungle Camo",   rarity: "epic",      colors: ["#a3e635", "#4d7c0f", "#1a2e05"], pattern: "camo"},
+    "Desert Eagle":    {weapon: "deagle",    finish: "Solar Blaze",   rarity: "legendary", colors: ["#fde047", "#f97316", "#7c2d12"], pattern: "flames"},
+    "Karambit":        {weapon: "karambit",  finish: "Twilight Fade", rarity: "covert",    colors: ["#f9a8d4", "#a855f7", "#1e1b4b"], pattern: "none"},
+    "Butterfly Knife": {weapon: "butterfly", finish: "Sapphire",      rarity: "covert",    colors: ["#93c5fd", "#2563eb", "#0c1445"], pattern: "dots"},
+    "Golden AWP":      {weapon: "sniper",    finish: "24K Gold",      rarity: "mythic",    colors: ["#fff7c2", "#facc15", "#854d0e"], pattern: "shine"},
+    "DimaSkin":        {weapon: "blade",     finish: "Prismatic",     rarity: "unique",    colors: ["#f472b6", "#a78bfa", "#22d3ee"], pattern: "prism"}
+};
+
+const SKIN_PATTERNS = {
+    none: "",
+    stripes: `<path d="M-10 48 L20 0 M10 48 L40 0 M30 48 L60 0 M50 48 L80 0 M70 48 L100 0 M90 48 L120 0 M110 48 L140 0" stroke="rgba(0,0,0,0.35)" stroke-width="5"/>`,
+    waves: `<path d="M0 18 Q15 12 30 18 T60 18 T90 18 T120 18 M0 28 Q15 22 30 28 T60 28 T90 28 T120 28" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>`,
+    camo: `<g fill="rgba(0,0,0,0.38)"><ellipse cx="18" cy="24" rx="9" ry="5"/><ellipse cx="44" cy="18" rx="8" ry="4"/><ellipse cx="66" cy="30" rx="10" ry="5"/><ellipse cx="92" cy="22" rx="9" ry="4"/><ellipse cx="56" cy="12" rx="5" ry="3"/></g><g fill="rgba(255,255,200,0.25)"><ellipse cx="32" cy="28" rx="6" ry="3"/><ellipse cx="80" cy="18" rx="6" ry="3"/><ellipse cx="108" cy="22" rx="5" ry="2"/></g>`,
+    flames: `<path d="M20 40 Q26 26 22 14 Q32 24 34 40 Z M44 40 Q52 22 48 10 Q60 24 58 40 Z M70 40 Q76 28 74 16 Q84 26 84 40 Z" fill="rgba(255,240,120,0.45)"/>`,
+    dots: `<g fill="rgba(255,255,255,0.35)"><circle cx="16" cy="20" r="1.5"/><circle cx="28" cy="28" r="1.5"/><circle cx="40" cy="20" r="1.5"/><circle cx="52" cy="28" r="1.5"/><circle cx="70" cy="22" r="1.5"/><circle cx="84" cy="25" r="1.5"/><circle cx="96" cy="23" r="1.5"/><circle cx="108" cy="24" r="1.5"/></g>`,
+    shine: `<path d="M30 0 L44 0 L24 48 L10 48 Z M54 0 L60 0 L40 48 L34 48 Z" fill="rgba(255,255,255,0.45)"/>`,
+    prism: `<path d="M0 0 L40 48 M30 0 L70 48 M60 0 L100 48 M90 0 L130 48" stroke="rgba(255,255,255,0.4)" stroke-width="3"/>`
+};
+
+let skinArtId = 0;
+
+function getSkinArt(name) {
+    return SKIN_ART[name] || {weapon: "pistol", finish: "Factory", rarity: "common", colors: ["#cbd5e1", "#64748b", "#334155"], pattern: "none"};
+}
+
+function skinSvg(name) {
+    const art = getSkinArt(name);
+    const shape = WEAPON_SHAPES[art.weapon];
+    const id = `skn${++skinArtId}`;
+    const [light, mid, dark] = art.colors;
+    return `<svg class="skin-svg${art.pattern === "prism" ? " is-prism" : ""}" viewBox="0 0 120 48" aria-hidden="true">
+        <defs>
+            <linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="${light}"/>
+                <stop offset="0.55" stop-color="${mid}"/>
+                <stop offset="1" stop-color="${dark}"/>
+            </linearGradient>
+            <clipPath id="${id}c"><path d="${shape.body}"/></clipPath>
+        </defs>
+        <path d="${shape.body}" transform="translate(2 3)" fill="rgba(0,0,0,0.45)"/>
+        <path d="${shape.body}" fill="url(#${id}g)"/>
+        <g clip-path="url(#${id}c)">${SKIN_PATTERNS[art.pattern] || ""}
+            <rect x="0" y="0" width="120" height="17" fill="rgba(255,255,255,0.14)"/>
+        </g>
+        <path d="${shape.body}" fill="none" stroke="#0b0d14" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="${shape.detail}" fill="none" stroke="rgba(11,13,20,0.55)" stroke-width="1.1" stroke-linecap="round"/>
+    </svg>`;
+}
+
+function skinArtHtml(name, size = "") {
+    const art = getSkinArt(name);
+    const rarity = SKIN_RARITIES[art.rarity];
+    return `<div class="skin-art ${size}" style="--rarity:${rarity.color}">${skinSvg(name)}</div>`;
+}
+
+function skinInfoHtml(name) {
+    const art = getSkinArt(name);
+    const rarity = SKIN_RARITIES[art.rarity];
+    return `<span class="skin-finish">${art.finish}</span>
+        <span class="skin-rarity" style="--rarity:${rarity.color}">${rarity.label}</span>`;
+}
+
+let secretNumber = 0;
+let maxNumber = 0;
+let minReward = 0;
+let maxReward = 0;
+
+
+// Animations
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function restartAnimation(el, className) {
+    el.classList.remove(className);
+    void el.offsetWidth;
+    el.classList.add(className);
+}
+
+// Ripple on every button click
+document.addEventListener("pointerdown", e => {
+    const btn = e.target.closest("button");
+    if (!btn || btn.disabled) return;
+
+    const rect = btn.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    const ripple = document.createElement("span");
+
+    ripple.className = "ripple";
+    ripple.style.width = ripple.style.height = size + "px";
+    ripple.style.left = (e.clientX - rect.left - size / 2) + "px";
+    ripple.style.top = (e.clientY - rect.top - size / 2) + "px";
+
+    btn.appendChild(ripple);
+    ripple.addEventListener("animationend", () => ripple.remove());
+});
+
+function confettiBurst(originEl, amount = 40, colors) {
+    if (reduceMotion) return;
+
+    const palette = colors || ["#ffc34d", "#4ade80", "#e8574a", "#4fb8f5", "#ffffff", "#a78bfa"];
+    const rect = originEl.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+
+    amount = Math.min(amount, 70);
+    const batch = document.createDocumentFragment();
+    const pieces = [];
+
+    for (let i = 0; i < amount; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti";
+        piece.style.left = x + "px";
+        piece.style.top = y + "px";
+        piece.style.background = palette[i % palette.length];
+        if (Math.random() < 0.35) piece.style.borderRadius = "50%";
+        batch.appendChild(piece);
+        pieces.push(piece);
+    }
+
+    document.body.appendChild(batch);
+
+    pieces.forEach(piece => {
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 120 + Math.random() * 220;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist - 120;
+
+        piece.animate([
+            { transform: "translate(-50%, -50%) rotate(0deg)", opacity: 1 },
+            { transform: `translate(${dx}px, ${dy}px) rotate(${Math.random() * 720 - 360}deg)`, opacity: 1, offset: 0.6 },
+            { transform: `translate(${dx * 1.1}px, ${dy + 260}px) rotate(${Math.random() * 1080}deg)`, opacity: 0 }
+        ], {
+            duration: 1400 + Math.random() * 700,
+            easing: "cubic-bezier(.2, .7, .4, 1)"
+        }).onfinish = () => piece.remove();
+    });
+}
+
+function floatCoins(amount) {
+    if (reduceMotion) return;
+
+    const balanceEl = document.getElementById("balance");
+    const rect = balanceEl.getBoundingClientRect();
+    const tag = document.createElement("div");
+
+    tag.className = "float-coins";
+    tag.textContent = "+" + amount;
+    tag.style.left = (rect.left + rect.width / 2) + "px";
+    tag.style.top = (rect.top - 6) + "px";
+
+    document.body.appendChild(tag);
+    tag.addEventListener("animationend", () => tag.remove());
+}
+
+// Non-blocking messages (alert() freezes the page until dismissed)
+
+let toastEl = null;
+let toastTimer = 0;
+
+function toast(text, cls = "") {
+    if (!toastEl) {
+        toastEl = document.createElement("div");
+        toastEl.setAttribute("role", "status");
+        document.body.appendChild(toastEl);
+    }
+
+    toastEl.className = "toast " + cls;
+    toastEl.textContent = text;
+    void toastEl.offsetWidth;
+    toastEl.classList.add("show");
+
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1800);
+}
+
+// Update balance
+
+function updateBalance(gained) {
+    const el = document.getElementById("balance");
+    el.textContent = balance;
+
+    if (gained > 0) {
+        restartAnimation(el, "balance-bump");
+        floatCoins(gained);
+    }
+
+    saveProgress();
+}
+
+// Pages
+
+function showPage(page) {
+    if (page !== "earn") cancelSignalRush();
+
+    ["shop", "upgrade", "case", "battle", "earn", "inventory", "pass", "leaderboard"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+    });
+
+    document.getElementById(page).classList.remove("hidden");
+
+    updateInventory();
+    updateUpgradeSelect();
+    if (page === "pass") updateBattlePass();
+    if (page === "leaderboard") refreshLeaderboard();
+}
+
+// Battle Pass
+
+const BP_XP_PER_LEVEL = 1000;
+const BP_SKIN_REWARDS = {5: "AK-47", 10: "AWP", 15: "Desert Eagle", 20: "Karambit", 25: "Butterfly Knife", 30: "Golden AWP"};
+const BP_MAX_LEVEL = 30;
+const BP_REWARDS = Array.from({length: BP_MAX_LEVEL}, (_, i) => {
+    const level = i + 1;
+    return BP_SKIN_REWARDS[level] ? {level, skin: BP_SKIN_REWARDS[level]} : {level, coins: level * 250};
+});
+
+let bpXp = 0;
+
+function getUpgradeXp(chance) {
+    return Math.max(0, 100 - chance);
+}
+
+function bpLevelFor(xp) {
+    return Math.min(BP_MAX_LEVEL, Math.floor(xp / BP_XP_PER_LEVEL));
+}
+
+// Adds XP and grants every newly reached level's reward. Returns the rewards granted.
+function addBattlePassXp(amount) {
+    const before = bpLevelFor(bpXp);
+    bpXp = Math.min(bpXp + amount, BP_MAX_LEVEL * BP_XP_PER_LEVEL);
+    const after = bpLevelFor(bpXp);
+    const granted = BP_REWARDS.slice(before, after);
+    let coins = 0;
+
+    granted.forEach(reward => {
+        if (reward.skin) inventory.push(reward.skin);
+        else coins += reward.coins;
+    });
+
+    if (granted.length) {
+        balance += coins;
+        updateBalance(coins);
+        updateInventory();
+        updateUpgradeSelect();
+        const names = granted.map(r => r.skin || `${r.coins.toLocaleString()} coins`).join(", ");
+        toast(`🎖 Battle Pass level ${after}! Reward: ${names}`, "gold");
+    }
+
+    updateBattlePass();
+    saveProgress();
+    return granted;
+}
+
+function bpRewardHtml(reward) {
+    if (reward.skin) {
+        return `${skinArtHtml(reward.skin)}<span class="bp-reward-name">${reward.skin}</span>`;
+    }
+    return `<span class="bp-coin" aria-hidden="true">💰</span><span class="bp-reward-name gold">${reward.coins.toLocaleString()} coins</span>`;
+}
+
+function updateBattlePass() {
+    const level = bpLevelFor(bpXp);
+    const maxed = level >= BP_MAX_LEVEL;
+    const into = maxed ? BP_XP_PER_LEVEL : bpXp - level * BP_XP_PER_LEVEL;
+
+    document.getElementById("bpLevel").textContent = level;
+    document.getElementById("bpMax").textContent = BP_MAX_LEVEL;
+    document.getElementById("bpFill").style.width = (into / BP_XP_PER_LEVEL * 100) + "%";
+    document.getElementById("bpBar").setAttribute("aria-valuenow", into);
+    document.getElementById("bpXpText").textContent = maxed
+        ? "Max level reached!"
+        : `${into} / ${BP_XP_PER_LEVEL} XP to level ${level + 1}`;
+
+    document.getElementById("bpTiers").innerHTML = BP_REWARDS.map(reward => {
+        const state = reward.level <= level ? "is-claimed" : reward.level === level + 1 ? "is-next" : "";
+        return `
+            <div class="bp-tier ${state}">
+                <div class="bp-tier-level">Lv ${reward.level}</div>
+                <div class="bp-tier-reward">${bpRewardHtml(reward)}</div>
+                <div class="bp-tier-status">${reward.level <= level ? "✔ Claimed" : `${(reward.level * BP_XP_PER_LEVEL).toLocaleString()} XP`}</div>
+            </div>`;
+    }).join("");
+}
+
+// Shop
+
+function updateShop() {
+    const container = document.getElementById("shopItems");
+    container.innerHTML = shop.map(skin => `
+            <div class="skin" style="--rarity:${SKIN_RARITIES[getSkinArt(skin.name).rarity].color}">
+                ${skinArtHtml(skin.name)}
+                <div class="skin-meta">
+                    <strong>${skin.name}</strong>
+                    ${skinInfoHtml(skin.name)}
+                    <span class="gold">${skin.price.toLocaleString()} coins</span>
+                </div>
+                <button onclick="buySkin('${skin.name}')">
+                    Buy
+                </button>
+            </div>
+        `).join("");
+}
+
+function buySkin(name) {
+    const skin = shop.find(s => s.name === name);
+
+    if (balance < skin.price) {
+        toast("Not enough coins!", "red");
+        return;
+    }
+
+    balance -= skin.price;
+    inventory.push(name);
+
+    updateBalance();
+    updateInventory();
+    updateUpgradeSelect();
+
+    toast(name + " was added to your inventory!", "green");
+}
+
+// Inventory
+
+function updateInventory() {
+    const container = document.getElementById("inventoryItems");
+
+    if (inventory.length === 0) {
+        container.innerHTML = "<p>Your inventory is empty!</p>";
+        saveProgress();
+        return;
+    }
+
+    container.innerHTML = inventory.map(skin => `
+            <div class="skin" style="--rarity:${SKIN_RARITIES[getSkinArt(skin).rarity].color}">
+                ${skinArtHtml(skin)}
+                <div class="skin-meta">
+                    <strong>${skin}</strong>
+                    ${skinInfoHtml(skin)}
+                </div>
+                <span class="green">Owned</span>
+            </div>
+        `).join("");
+
+    saveProgress();
+}
+
+// Upgrade
+
+function updateUpgradeSelect() {
+    const select = document.getElementById("upgradeSkin");
+
+    const oldValue = select.value;
+
+    select.innerHTML = "";
+
+    inventory.forEach((skin, index) => {
+        const option = document.createElement("option");
+        option.value = index;
+        option.textContent = skin;
+        select.appendChild(option);
+    });
+
+    if (inventory.length > 0) {
+        select.value = oldValue !== "" &&
+            Number(oldValue) < inventory.length
+            ? oldValue : "0";
+    }
+
+    updateWheelInfo();
+}
+
+// Upgrade wheel
+
+const WHEEL_C = 2 * Math.PI * 76;
+const UPGRADE_JACKPOT_MULTIPLIER = 5;
+const chanceRange = document.getElementById("upgradeChanceRange");
+const chanceInput = document.getElementById("upgradeChance");
+const chancePresets = document.querySelectorAll(".chance-btn");
+const upgradeButton = document.getElementById("upgradeBtn");
+let rolling = false;
+let wheelChance = 50;
+let pointerAngle = 0;
+
+function setupWheel() {
+    const ticks = document.getElementById("wheelTicks");
+    let html = "";
+
+    for (let i = 0; i < 20; i++) {
+        const a = (i * 18 - 90) * Math.PI / 180;
+        const big = i % 5 === 0;
+        const r1 = big ? 66 : 68;
+        const r2 = big ? 86 : 84;
+        html += `<line class="wheel-tick${big ? " big" : ""}"
+            x1="${100 + Math.cos(a) * r1}" y1="${100 + Math.sin(a) * r1}"
+            x2="${100 + Math.cos(a) * r2}" y2="${100 + Math.sin(a) * r2}"/>`;
+    }
+
+    ticks.innerHTML = html;
+
+    const win = document.getElementById("wheelWin");
+    win.style.strokeDasharray = WHEEL_C;
+
+    chanceRange.addEventListener("input", () => setWheelChance(chanceRange.valueAsNumber));
+    chanceInput.addEventListener("input", () => {
+        if (chanceInput.validity.valid) {
+            setWheelChance(chanceInput.valueAsNumber);
+        } else {
+            upgradeButton.disabled = true;
+        }
+    });
+    chanceInput.addEventListener("change", () => {
+        const chance = chanceInput.valueAsNumber;
+        setWheelChance(Number.isFinite(chance) ? Math.min(100, Math.max(1, Math.round(chance))) : wheelChance);
+    });
+    chancePresets.forEach(button => {
+        button.addEventListener("click", () => setWheelChance(Number(button.dataset.chance)));
+    });
+
+    setWheelChance(wheelChance);
+}
+
+function drawArc(chance) {
+    document.getElementById("wheelWin").style.strokeDashoffset =
+        WHEEL_C * (1 - chance / 100);
+}
+
+const pointerLayer = document.getElementById("wheelPointerLayer");
+
+function setPointer(angle) {
+    pointerAngle = angle;
+    pointerLayer.style.transform = `rotate(${angle}deg)`;
+}
+
+function setWheelChance(chance) {
+    if (rolling) return;
+
+    wheelChance = chance;
+    chanceRange.value = chance;
+    chanceRange.setAttribute("aria-valuetext", `${chance}%`);
+    chanceInput.value = chance;
+
+    chancePresets.forEach(button => {
+        const selected = Number(button.dataset.chance) === chance;
+        button.classList.toggle("selected", selected);
+        button.setAttribute("aria-pressed", selected);
+    });
+
+    document.getElementById("wheel").classList.remove("is-win", "is-lose");
+    drawArc(chance);
+    document.getElementById("wheelNum").textContent = chance + "%";
+    document.getElementById("wheelLabel").textContent = "chance";
+    updateWheelInfo();
+}
+
+function getUpgradeReward(skin, chance) {
+    const {price} = shop.find(item => item.name === skin);
+
+    if (chance < 25) {
+        const jackpotBonus = UPGRADE_JACKPOT_MULTIPLIER - 1;
+        return Math.round(price * 4 * (25 + jackpotBonus) / (chance + jackpotBonus));
+    }
+
+    return Math.round(price * (chance <= 50 ? 100 / chance : (150 - chance) / 50));
+}
+
+function updateWheelInfo() {
+    if (rolling) return;
+
+    const info = document.getElementById("wheelReward");
+    const select = document.getElementById("upgradeSkin");
+    const skin = inventory[Number(select.value)];
+    upgradeButton.disabled = !skin || !chanceInput.validity.valid;
+
+    const preview = document.getElementById("upgradeSkinPreview");
+    preview.innerHTML = skin
+        ? `${skinArtHtml(skin, "is-large")}<div class="skin-meta"><strong>${skin}</strong>${skinInfoHtml(skin)}</div>`
+        : "";
+    if (!skin) {
+        info.textContent = "Buy a skin in the shop to upgrade!";
+        return;
+    }
+
+    info.textContent = `${skin} → win ${getUpgradeReward(skin, wheelChance)} coins · +${getUpgradeXp(wheelChance)} Battle Pass XP if you win`;
+}
+
+function angleToNumber(angle) {
+    const a = ((angle % 360) + 360) % 360;
+    return Math.min(100, Math.floor(a / 3.6) + 1);
+}
+
+function spinWheel(roll, done) {
+    const wheel = document.getElementById("wheel");
+    const num = document.getElementById("wheelNum");
+
+    // Land somewhere inside the slice that belongs to the rolled number
+    const target = (roll - 1 + 0.15 + Math.random() * 0.7) * 3.6;
+    const start = pointerAngle % 360;
+    const delta = 360 * 5 + ((target - start) % 360 + 360) % 360;
+    const duration = reduceMotion ? 0 : 3600;
+
+    wheel.classList.add("is-spinning");
+    document.getElementById("wheelLabel").textContent = "rolling…";
+
+    if (duration === 0) {
+        setPointer(start + delta);
+        num.textContent = roll;
+        wheel.classList.remove("is-spinning");
+        done();
+        return;
+    }
+
+    const t0 = performance.now();
+    const ease = t => 1 - Math.pow(1 - t, 4);
+    let shown = null;
+
+    function frame(now) {
+        const t = Math.min(1, (now - t0) / duration);
+        const angle = start + delta * ease(t);
+
+        setPointer(angle);
+        const n = angleToNumber(angle);
+        if (n !== shown) {
+            shown = n;
+            num.textContent = n;
+        }
+
+        if (t < 1) {
+            requestAnimationFrame(frame);
+        } else {
+            num.textContent = roll;
+            wheel.classList.remove("is-spinning");
+            done();
+        }
+    }
+
+    requestAnimationFrame(frame);
+}
+
+function upgrade() {
+    if (rolling || !chanceInput.validity.valid) return;
+
+    if (inventory.length === 0) {
+        toast("You don't have any skins!", "red");
+        return;
+    }
+
+    const index = Number(
+        document.getElementById("upgradeSkin").value
+    );
+
+    const skin = inventory[index];
+    const chance = wheelChance;
+    const roll = Math.floor(Math.random() * 100) + 1;
+    const win = getUpgradeReward(skin, chance);
+
+    const result = document.getElementById("upgradeResult");
+    const panel = document.getElementById("upgrade");
+    const wheel = document.getElementById("wheel");
+    const controls = panel.querySelectorAll("button, input, select");
+
+    rolling = true;
+    controls.forEach(control => control.disabled = true);
+
+    // The skin is staked as soon as the roll starts
+    inventory.splice(index, 1);
+    updateInventory();
+    updateUpgradeSelect();
+
+    panel.classList.remove("win-glow", "lose-hit");
+    wheel.classList.remove("is-win", "is-lose");
+
+    document.getElementById("wheelReward").textContent =
+        `${skin} → win ${win} coins`;
+    result.innerHTML = `<span class="gold">Upgrading ${skin}…</span>`;
+
+    spinWheel(roll, () => {
+        let message = `Chance went to: <strong>${roll}</strong><br>`;
+        let gained = 0;
+        const xp = getUpgradeXp(chance);
+
+        // Win
+
+        if (roll <= chance) {
+            balance += win;
+            gained += win;
+
+            message += `
+                <span class="green">
+                GG! You won ${win} coins!
+                </span>
+            `;
+
+            // Jackpot
+
+            if (roll === 1) {
+                const bonus = win * (UPGRADE_JACKPOT_MULTIPLIER - 1);
+
+                balance += bonus;
+                gained += bonus;
+
+                message += `
+                    <br><span class="gold jackpot">
+                    JACKPOT! x${UPGRADE_JACKPOT_MULTIPLIER} COINS!
+                    </span>
+                    <br><span class="gold">Bonus: ${bonus} coins!</span>
+                `;
+            }
+
+            document.getElementById("wheelLabel").textContent = "win!";
+            restartAnimation(wheel, "is-win");
+            result.innerHTML = `<div class="win-pop">${message}</div>`;
+            restartAnimation(panel, "win-glow");
+            confettiBurst(wheel, roll === 1 ? 120 : 45,
+                roll === 1 ? ["#facc15", "#ffc34d", "#fff3b0", "#f59a23"] : null);
+        }
+
+        // Lose
+
+        else {
+            message += `
+                <span class="red lose-drop">
+                💥 You lost your ${skin}!
+                </span>
+            `;
+
+            document.getElementById("wheelLabel").textContent = "lost";
+            restartAnimation(wheel, "is-lose");
+            result.innerHTML = message;
+            restartAnimation(panel, "lose-hit");
+        }
+
+        updateBalance(gained);
+
+        // XP is only earned when the upgrade is won
+        if (roll <= chance && xp > 0) {
+            result.insertAdjacentHTML("beforeend",
+                `<div class="bp-gain">🎖 +${xp} Battle Pass XP</div>`);
+            addBattlePassXp(xp);
+        } else if (roll > chance) {
+            result.insertAdjacentHTML("beforeend",
+                `<div class="bp-miss">No XP for a lost upgrade</div>`);
+        }
+
+        rolling = false;
+        controls.forEach(control => control.disabled = false);
+        updateWheelInfo();
+    });
+}
+
+// Coin case
+
+const CASE_PRICE = 1000;
+
+const caseTiers = [
+    {name: "Common", cls: "tier-common", min: 100, max: 499, weight: 55},
+    {name: "Uncommon", cls: "tier-uncommon", min: 500, max: 999, weight: 25},
+    {name: "Rare", cls: "tier-rare", min: 1000, max: 2499, weight: 12},
+    {name: "Epic", cls: "tier-epic", min: 2500, max: 4999, weight: 6},
+    {name: "Legendary", cls: "tier-legendary", min: 5000, max: 10000, weight: 2}
+];
+
+let caseOpening = false;
+
+function randInt(min, max, rng = Math.random) {
+    return Math.floor(rng() * (max - min + 1)) + min;
+}
+
+function rollCaseTier(tiers = caseTiers, rng = Math.random) {
+    const total = tiers.reduce((sum, tier) => sum + tier.weight, 0);
+    let roll = rng() * total;
+
+    for (const tier of tiers) {
+        if (roll < tier.weight) return tier;
+        roll -= tier.weight;
+    }
+
+    return tiers[0];
+}
+
+function setCaseTier(box, tier) {
+    caseTiers.forEach(t => box.classList.remove(t.cls));
+    if (tier) box.classList.add(tier.cls);
+}
+
+function openCase() {
+    if (caseOpening) return;
+
+    const result = document.getElementById("caseResult");
+
+    if (balance < CASE_PRICE) {
+        result.innerHTML = `<span class="red">Not enough coins! You need ${CASE_PRICE} coins.</span>`;
+        return;
+    }
+
+    balance -= CASE_PRICE;
+    updateBalance();
+
+    const tier = rollCaseTier();
+    const win = randInt(tier.min, tier.max);
+
+    const box = document.getElementById("caseBox");
+    const value = document.getElementById("caseValue");
+    const label = document.getElementById("caseLabel");
+    const btn = document.getElementById("openCaseBtn");
+
+    caseOpening = true;
+    btn.disabled = true;
+    box.classList.remove("is-done");
+    box.classList.add("is-opening");
+    label.textContent = "opening…";
+    result.innerHTML = `<span class="gold">Opening case…</span>`;
+
+    const finish = () => {
+        value.textContent = win;
+        label.textContent = tier.name + " · coins";
+        setCaseTier(box, tier);
+        box.classList.remove("is-opening");
+        restartAnimation(box, "is-done");
+
+        if (win > bestDrop) bestDrop = win;
+        balance += win;
+        updateBalance(win);
+
+        const profit = win - CASE_PRICE;
+        result.innerHTML = `
+            <div class="win-pop">
+                <span class="${tier.cls}"><strong>${tier.name}!</strong></span>
+                You got <span class="gold">${win} coins</span>
+                <br>
+                <span class="${profit >= 0 ? "green" : "red"}">
+                    ${profit >= 0 ? "Profit: +" + profit : "Loss: " + profit} coins
+                </span>
+            </div>
+        `;
+
+        if (tier.weight <= 12) {
+            confettiBurst(box, tier.weight <= 2 ? 120 : 50,
+                tier.weight <= 2 ? ["#facc15", "#ffc34d", "#fff3b0", "#f59a23"] : null);
+        }
+
+        caseOpening = false;
+        btn.disabled = false;
+    };
+
+    spinCaseReel({
+        box,
+        roll: randomCoinDrop,
+        renderItem: coinReelItem,
+        winner: {tier, value: win},
+        finish
+    });
+}
+
+// Case opening reel: a strip of drops that spins and slows down onto the winner
+
+const REEL_LENGTH = 60;
+const REEL_WINNER_POS = 0.86;
+
+function randomCoinDrop() {
+    const tier = rollCaseTier();
+    return {tier, value: randInt(tier.min, tier.max)};
+}
+
+function randomSkinDrop() {
+    const tier = rollCaseTier(skinCaseTiers);
+    return {tier, skin: tier.skins[randInt(0, tier.skins.length - 1)].name};
+}
+
+function coinReelItem(drop) {
+    return `<div class="reel-item ${drop.tier.cls}"><span class="reel-value">${drop.value.toLocaleString()}</span></div>`;
+}
+
+function skinReelItem(drop) {
+    return `<div class="reel-item ${drop.tier.cls}">${skinSvg(drop.skin)}<span class="reel-name">${drop.skin}</span></div>`;
+}
+
+function spinCaseReel({box, roll, renderItem, winner, finish}) {
+    if (reduceMotion) {
+        finish();
+        return;
+    }
+
+    const reel = box.querySelector(".case-reel");
+    const track = reel.querySelector(".case-reel-track");
+    const winnerIndex = Math.round((REEL_LENGTH - 1) * REEL_WINNER_POS);
+    const items = Array.from({length: REEL_LENGTH}, (_, i) => i === winnerIndex ? winner : roll());
+
+    box.classList.add("is-opening");
+    track.style.transform = "translate3d(0,0,0)";
+    track.innerHTML = items.map(renderItem).join("");
+
+    const itemWidth = track.children[0].getBoundingClientRect().width;
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    const step = itemWidth + gap;
+    const jitter = (Math.random() * 0.5 - 0.25) * itemWidth;
+    const endX = -(winnerIndex * step + itemWidth / 2 - reel.clientWidth / 2 + jitter);
+    const duration = 3000;
+    const startedAt = performance.now();
+    const ease = t => 1 - Math.pow(1 - t, 3);
+
+    function frame(now) {
+        const t = Math.min(1, (now - startedAt) / duration);
+        track.style.transform = `translate3d(${endX * ease(t)}px,0,0)`;
+
+        if (t < 1) {
+            requestAnimationFrame(frame);
+        } else {
+            finish();
+        }
+    }
+
+    requestAnimationFrame(frame);
+}
+
+const SKIN_CASE_PRICE = 7500;
+const skinCaseTiers = [300, 1000, 10000, 50000, Infinity].map((maxPrice, index, limits) => ({
+    ...caseTiers[index],
+    skins: shop.filter(({price}) => price > (limits[index - 1] ?? 0) && price <= maxPrice)
+})).filter(tier => tier.skins.length > 0);
+
+function setupSkinCase() {
+    const price = `${SKIN_CASE_PRICE.toLocaleString()} coins`;
+    document.getElementById("skinCasePrice").textContent = price;
+    document.getElementById("openSkinCaseBtn").textContent = `Open Skin Case (${price})`;
+
+    const odds = document.getElementById("skinCaseOdds");
+    const total = skinCaseTiers.reduce((sum, tier) => sum + tier.weight, 0);
+
+    for (const tier of skinCaseTiers) {
+        const chance = 100 * tier.weight / (total * tier.skins.length);
+
+        for (const skin of tier.skins) {
+            const badge = document.createElement("span");
+            badge.className = tier.cls;
+            badge.setAttribute("role", "listitem");
+            badge.textContent = `${skin.name} · ${chance.toLocaleString(undefined, {maximumFractionDigits: 2})}%`;
+            odds.appendChild(badge);
+        }
+    }
+}
+
+function openSkinCase() {
+    const button = document.getElementById("openSkinCaseBtn");
+    if (button.disabled) return;
+
+    const result = document.getElementById("skinCaseResult");
+    if (balance < SKIN_CASE_PRICE) {
+        result.className = "result red";
+        result.textContent = `Not enough coins! You need ${SKIN_CASE_PRICE.toLocaleString()} coins.`;
+        return;
+    }
+
+    button.disabled = true;
+    balance -= SKIN_CASE_PRICE;
+    updateBalance();
+
+    const tier = rollCaseTier(skinCaseTiers);
+    const skin = tier.skins[randInt(0, tier.skins.length - 1)];
+    const box = document.getElementById("skinCaseBox");
+    const value = document.getElementById("skinCaseValue");
+    const label = document.getElementById("skinCaseLabel");
+
+    box.classList.remove("is-done");
+    box.classList.add("is-opening");
+    label.textContent = "Opening…";
+    result.className = "result gold";
+    result.textContent = "Opening skin case…";
+
+    spinCaseReel({
+        box,
+        roll: randomSkinDrop,
+        renderItem: skinReelItem,
+        winner: {tier, skin: skin.name},
+        finish: () => {
+            value.innerHTML = `${skinArtHtml(skin.name, "is-case")}<span>${skin.name}</span>`;
+            label.textContent = getSkinArt(skin.name).finish;
+            setCaseTier(box, tier);
+            box.classList.remove("is-opening");
+            restartAnimation(box, "is-done");
+
+            inventory.push(skin.name);
+            if (skin.price > bestDrop) bestDrop = skin.price;
+            updateInventory();
+            updateUpgradeSelect();
+
+            result.className = "result green";
+            result.textContent = `${skin.name} added to your inventory!`;
+            if (tier.weight <= 6) confettiBurst(box);
+            button.disabled = false;
+        }
+    });
+}
+
+// Case battle
+
+const battleCases = {
+    coin: {
+        price: CASE_PRICE,
+        roll(rng = Math.random) {
+            const tier = rollCaseTier(caseTiers, rng);
+            const value = randInt(tier.min, tier.max, rng);
+            return {tier, value, label: value.toLocaleString()};
+        }
+    },
+    skin: {
+        price: SKIN_CASE_PRICE,
+        roll(rng = Math.random) {
+            const tier = rollCaseTier(skinCaseTiers, rng);
+            const skin = tier.skins[randInt(0, tier.skins.length - 1, rng)];
+            return {tier, value: skin.price, skin: skin.name, label: skin.name};
+        }
+    }
+};
+
+let battleOpponents = 1;
+let battleRunning = false;
+
+function getBattleSettings() {
+    const type = document.getElementById("battleCase").value;
+    const rounds = Number(document.getElementById("battleRounds").value);
+    return {type, rounds, cost: battleCases[type].price * rounds};
+}
+
+function updateBattleCost() {
+    const {cost} = getBattleSettings();
+    document.getElementById("battleCost").textContent = `${cost.toLocaleString()} coins`;
+}
+
+function setupBattle() {
+    document.querySelectorAll("[data-opponents]").forEach(button => {
+        button.addEventListener("click", () => {
+            if (battleRunning || online.room) return;
+            battleOpponents = Number(button.dataset.opponents);
+            document.querySelectorAll("[data-opponents]").forEach(b =>
+                b.setAttribute("aria-pressed", String(b === button)));
+        });
+    });
+    document.getElementById("battleCase").addEventListener("change", updateBattleCost);
+    document.getElementById("battleRounds").addEventListener("change", updateBattleCost);
+    updateBattleCost();
+}
+
+function setBattleControls(disabled) {
+    document.querySelectorAll("#battleSetup select, #battleSetup input, #battleSetup button, #startBattleBtn")
+        .forEach(el => { el.disabled = disabled; });
+    renderBattleRooms();
+}
+
+// Creates an online room; the battle starts once real opponents join.
+async function startBattle() {
+    if (battleRunning || online.room || online.busy) return;
+
+    const {type, rounds, cost} = getBattleSettings();
+    const result = document.getElementById("battleResult");
+
+    if (!online.db) {
+        result.innerHTML = `<span class="red">Online is unavailable right now. Check your connection and reload the page.</span>`;
+        return;
+    }
+
+    if (balance < cost) {
+        result.innerHTML = `<span class="red">Not enough coins! You need ${cost.toLocaleString()} coins.</span>`;
+        return;
+    }
+
+    balance -= cost;
+    updateBalance();
+    online.busy = true;
+    setBattleControls(true);
+    result.innerHTML = `<span class="gold">Creating room…</span>`;
+
+    const {data, error} = await online.db.from(BATTLE_TABLE).insert({
+        case_type: type,
+        rounds,
+        bet: cost,
+        max_players: battleOpponents + 1,
+        players: [encodeBattlePlayer(online.me())],
+        status: "waiting",
+        seed: newBattleSeed()
+    }).select().single();
+
+    online.busy = false;
+
+    if (error || !data) {
+        balance += cost;
+        updateBalance();
+        setBattleControls(false);
+        result.innerHTML = `<span class="red">Couldn’t create the room. Your entry was refunded.</span>`;
+        console.error("Create battle failed:", error);
+        return;
+    }
+
+    result.innerHTML = `<span class="gold">Room created! Waiting for a real opponent…</span>`;
+    enterBattleRoom(data);
+    notifyBattleRooms();
+}
+
+function runBattle({type, rounds, cost, players: roster, rng, onFinish}) {
+    const battleCase = battleCases[type];
+    const result = document.getElementById("battleResult");
+
+    const players = roster.map(player => ({...player, total: 0, drops: []}));
+
+    const arena = document.getElementById("battleArena");
+    const roundLabel = document.getElementById("battleRound");
+    arena.innerHTML = "";
+
+    for (const player of players) {
+        const col = document.createElement("div");
+        col.className = "battle-player" + (player.you ? " is-you" : "");
+        col.innerHTML = `
+            <div class="battle-name"></div>
+            <div class="battle-total">0</div>
+            <div class="case-box has-reel">
+                <div class="case-reel" aria-hidden="true"><div class="case-reel-track"></div></div>
+                <div class="case-icon" aria-hidden="true">${type === "coin" ? "🎁" : "🃏"}</div>
+                <div class="case-value">?</div>
+                <div class="case-label">ready</div>
+            </div>
+            <ol class="battle-drops"></ol>`;
+        col.querySelector(".battle-name").textContent = player.name;
+        player.el = col;
+        player.box = col.querySelector(".case-box");
+        player.valueEl = col.querySelector(".case-value");
+        player.labelEl = col.querySelector(".case-label");
+        player.totalEl = col.querySelector(".battle-total");
+        player.listEl = col.querySelector(".battle-drops");
+        arena.appendChild(col);
+    }
+
+    battleRunning = true;
+    setBattleControls(true);
+    result.innerHTML = `<span class="gold">Battle started!</span>`;
+
+    let round = 0;
+
+    const playRound = () => {
+        round++;
+        roundLabel.textContent = `Round ${round} of ${rounds}`;
+
+        const drops = players.map(() => battleCase.roll(rng));
+        const roll = type === "coin" ? randomCoinDrop : randomSkinDrop;
+        const renderItem = type === "coin" ? coinReelItem : skinReelItem;
+        let spinning = players.length;
+
+        const revealRound = () => {
+            players.forEach((player, i) => {
+                const drop = drops[i];
+                player.drops.push(drop);
+                player.total += drop.value;
+                if (player.you && drop.value > bestDrop) bestDrop = drop.value;
+
+                player.valueEl.textContent = drop.label;
+                player.labelEl.textContent = type === "coin" ? `${drop.tier.name} · coins` : `${drop.tier.name} · ${drop.value.toLocaleString()}`;
+                setCaseTier(player.box, drop.tier);
+                player.box.classList.remove("is-opening");
+                restartAnimation(player.box, "is-done");
+                player.totalEl.textContent = player.total.toLocaleString();
+
+                const item = document.createElement("li");
+                item.className = drop.tier.cls;
+                const name = document.createElement("span");
+                name.textContent = type === "coin" ? `R${round}` : drop.skin;
+                const val = document.createElement("span");
+                val.textContent = drop.value.toLocaleString();
+                item.append(name, val);
+                player.listEl.appendChild(item);
+            });
+
+            if (round < rounds) {
+                setTimeout(playRound, reduceMotion ? 0 : 700);
+            } else {
+                setTimeout(() => finishBattle(players, type, cost, rng, onFinish), reduceMotion ? 0 : 500);
+            }
+        };
+
+        players.forEach((player, i) => {
+            player.box.classList.remove("is-done");
+            player.labelEl.textContent = "opening…";
+            spinCaseReel({
+                box: player.box,
+                roll,
+                renderItem,
+                winner: drops[i],
+                finish: () => {
+                    if (--spinning === 0) revealRound();
+                }
+            });
+        });
+    };
+
+    playRound();
+}
+
+function finishBattle(players, type, cost, rng = Math.random, onFinish) {
+    const result = document.getElementById("battleResult");
+    const roundLabel = document.getElementById("battleRound");
+    const best = Math.max(...players.map(p => p.total));
+    const leaders = players.filter(p => p.total === best);
+    const winner = leaders[randInt(0, leaders.length - 1, rng)];
+    const potValue = players.reduce((sum, p) => sum + p.total, 0);
+    const tieNote = leaders.length > 1 ? " (tie broken by a coin flip)" : "";
+
+    players.forEach(p => p.el.classList.add(p === winner ? "is-winner" : "is-loser"));
+    roundLabel.textContent = "Battle over";
+
+    if (winner.you) {
+        let prize;
+        if (type === "coin") {
+            balance += potValue;
+            updateBalance(potValue);
+            prize = `<span class="gold">${potValue.toLocaleString()} coins</span>`;
+        } else {
+            const skins = players.flatMap(p => p.drops.map(d => d.skin));
+            inventory.push(...skins);
+            updateInventory();
+            updateUpgradeSelect();
+            prize = `<span class="gold">${skins.length} skins</span> worth ${potValue.toLocaleString()} coins`;
+        }
+
+        const profit = potValue - cost;
+        result.innerHTML = `
+            <div class="win-pop">
+                <strong class="green">You won the battle${tieNote}!</strong><br>
+                You took ${prize}
+                <br>
+                <span class="${profit >= 0 ? "green" : "red"}">${profit >= 0 ? "Profit: +" : "Loss: "}${profit.toLocaleString()} coins</span>
+            </div>`;
+        confettiBurst(winner.el, 90);
+    } else {
+        result.innerHTML = `
+            <span class="red"><strong></strong> won the battle${tieNote}.</span><br>
+            <span class="red">You lost your ${cost.toLocaleString()} coin entry.</span>`;
+        result.querySelector("strong").textContent = winner.name;
+        restartAnimation(document.getElementById("battle"), "lose-shake");
+    }
+
+    battleRunning = false;
+    setBattleControls(false);
+    saveProgress();
+    if (onFinish) onFinish();
+}
+
+// Case battle online (Supabase)
+
+const BATTLE_TABLE = "battle";
+const BATTLE_ROOM_MAX_AGE = 30 * 60 * 1000;
+const BATTLE_CASE_NAMES = {coin: "Coin Case", skin: "All-Skins Case"};
+
+const online = {
+    db: null,
+    lobby: null,
+    lobbyReady: false,
+    dbReady: false,
+    hostsOnline: new Set(),
+    rooms: [],
+    room: null,
+    startedRoomId: null,
+    busy: false,
+    clientId: "",
+    name: "",
+    roomPoll: 0,
+    refreshTimer: 0,
+    me() {
+        return {id: this.clientId, name: this.name};
+    }
+};
+
+function randomBattleId() {
+    const chars = "abcdefghijklmnopqrstuvwxyz0123456789";
+    let id = "";
+    for (let i = 0; i < 12; i++) id += chars[Math.floor(Math.random() * chars.length)];
+    return id;
+}
+
+function newBattleSeed() {
+    return Math.floor(Math.random() * 2147483646) + 1;
+}
+
+// Every join changes the seed, so a stale write can be detected and retried.
+function nextBattleSeed(seed) {
+    return ((Number(seed) || 0) * 48271 + newBattleSeed()) % 2147483647 || 1;
+}
+
+function battleRng(seed) {
+    let a = Number(seed);
+    if (!Number.isFinite(a)) {
+        a = 0;
+        for (const ch of String(seed)) a = Math.imul(a ^ ch.charCodeAt(0), 2654435761);
+    }
+    a >>>= 0;
+    return function () {
+        a = (a + 0x6D2B79F5) >>> 0;
+        let t = a;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+}
+
+// Players are stored as "id:name" strings so they fit a jsonb or text[] column.
+function encodeBattlePlayer(player) {
+    return `${player.id}:${player.name}`;
+}
+
+function decodeBattlePlayer(raw) {
+    if (raw && typeof raw === "object") return {id: String(raw.id ?? ""), name: String(raw.name ?? "Player")};
+    const text = String(raw ?? "");
+    const at = text.indexOf(":");
+    return at === -1 ? {id: text, name: text} : {id: text.slice(0, at), name: text.slice(at + 1) || "Player"};
+}
+
+function roomPlayers(room) {
+    let list = room && room.players;
+    if (typeof list === "string") {
+        try { list = JSON.parse(list); } catch { list = []; }
+    }
+    return Array.isArray(list) ? list.map(decodeBattlePlayer) : [];
+}
+
+function isInRoom(room) {
+    return roomPlayers(room).some(p => p.id === online.clientId);
+}
+
+function setOnlineStatus(state, text) {
+    const el = document.getElementById("battleOnlineStatus");
+    el.dataset.state = state;
+    el.textContent = text;
+}
+
+function initOnlineBattle(client) {
+    try {
+        online.clientId = sessionStorage.getItem("battleClientId") || randomBattleId();
+        sessionStorage.setItem("battleClientId", online.clientId);
+    } catch {
+        online.clientId = randomBattleId();
+    }
+
+    let savedName = "";
+    try { savedName = localStorage.getItem("battleName") || ""; } catch {}
+    online.name = savedName || "Player-" + online.clientId.slice(0, 4).toUpperCase();
+
+    const nameInput = document.getElementById("battleName");
+    nameInput.value = online.name;
+    nameInput.addEventListener("change", () => {
+        online.name = nameInput.value.trim().slice(0, 16) || "Player-" + online.clientId.slice(0, 4).toUpperCase();
+        nameInput.value = online.name;
+        try { localStorage.setItem("battleName", online.name); } catch {}
+        if (online.lobbyReady) online.lobby.track({name: online.name, room: online.room ? online.room.id : null});
+    });
+
+    renderBattleRooms();
+
+    if (!client) {
+        setOnlineStatus("offline", "Offline");
+        return;
+    }
+
+    online.db = client;
+
+    // Lobby: who is online (so rooms of players who left are hidden) + instant room-change pings
+    online.lobby = client.channel("battle-lobby", {
+        config: {presence: {key: online.clientId}, broadcast: {self: false}}
+    });
+    online.lobby
+        .on("presence", {event: "sync"}, () => {
+            online.hostsOnline = new Set(Object.keys(online.lobby.presenceState()));
+            renderBattleRooms();
+        })
+        .on("broadcast", {event: "rooms"}, ({payload}) => {
+            scheduleRoomsRefresh();
+            if (online.room && payload && String(payload.id) === String(online.room.id)) checkMyRoom();
+        })
+        .subscribe(status => {
+            if (status === "SUBSCRIBED") {
+                online.lobbyReady = true;
+                online.lobby.track({name: online.name, room: online.room ? online.room.id : null});
+                setOnlineStatus("online", "Online");
+            } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
+                online.lobbyReady = false;
+                setOnlineStatus("connecting", "Reconnecting…");
+            }
+            renderBattleRooms();
+        });
+
+    // Database changes on the battle table (Supabase Realtime)
+    client.channel("battle-table")
+        .on("postgres_changes", {event: "*", schema: "public", table: BATTLE_TABLE}, payload => {
+            scheduleRoomsRefresh();
+            const row = payload.new && payload.new.id != null ? payload.new : null;
+            if (online.room && row && String(row.id) === String(online.room.id)) checkMyRoom();
+        })
+        .subscribe(status => { online.dbReady = status === "SUBSCRIBED"; });
+
+    refreshBattleRooms();
+    // Safety net in case a realtime event is missed
+    setInterval(refreshBattleRooms, 5000);
+
+    window.addEventListener("pagehide", cancelRoomOnExit);
+}
+
+function scheduleRoomsRefresh() {
+    clearTimeout(online.refreshTimer);
+    online.refreshTimer = setTimeout(refreshBattleRooms, 150);
+}
+
+async function refreshBattleRooms() {
+    if (!online.db) return;
+    const {data, error} = await online.db.from(BATTLE_TABLE)
+        .select("*")
+        .eq("status", "waiting")
+        .order("created_at", {ascending: false})
+        .limit(50);
+
+    if (error) {
+        console.error("Loading rooms failed:", error);
+        if (!online.lobbyReady) setOnlineStatus("offline", "Offline");
+        return;
+    }
+
+    online.rooms = data || [];
+    renderBattleRooms();
+}
+
+function notifyBattleRooms(id) {
+    if (online.lobbyReady) online.lobby.send({type: "broadcast", event: "rooms", payload: {id: id ?? null}});
+    scheduleRoomsRefresh();
+}
+
+function visibleBattleRooms() {
+    const now = Date.now();
+    return online.rooms.filter(room => {
+        if (!battleCases[room.case_type]) return false;
+        const players = roomPlayers(room);
+        if (!players.length || players.length >= Number(room.max_players)) return false;
+        if (online.room && String(online.room.id) === String(room.id)) return true;
+        // When presence is live, only list rooms whose host is still on the site.
+        if (online.lobbyReady && online.hostsOnline.size) return online.hostsOnline.has(players[0].id);
+        return now - new Date(room.created_at).getTime() < BATTLE_ROOM_MAX_AGE;
+    });
+}
+
+function renderBattleRooms() {
+    const list = document.getElementById("battleRooms");
+    if (!list) return;
+    list.innerHTML = "";
+
+    if (!online.db) {
+        const li = document.createElement("li");
+        li.className = "battle-rooms-empty";
+        li.textContent = "Online battles are unavailable right now. Reload the page to try again.";
+        list.appendChild(li);
+        return;
+    }
+
+    const rooms = visibleBattleRooms();
+
+    if (!rooms.length) {
+        const li = document.createElement("li");
+        li.className = "battle-rooms-empty";
+        li.textContent = "No open rooms yet. Create a battle and wait for a real opponent!";
+        list.appendChild(li);
+        return;
+    }
+
+    for (const room of rooms) {
+        const players = roomPlayers(room);
+        const own = isInRoom(room);
+        const max = Number(room.max_players);
+        const li = document.createElement("li");
+        if (own) li.className = "is-own";
+
+        const info = document.createElement("div");
+        info.className = "battle-room-info";
+        const host = document.createElement("span");
+        host.className = "battle-room-host";
+        host.textContent = (own && players[0].id === online.clientId ? "Your room" : players[0].name) +
+            ` · ${Array(max).fill("1").join("v")}`;
+        const meta = document.createElement("span");
+        meta.className = "battle-room-meta";
+        meta.textContent = `${BATTLE_CASE_NAMES[room.case_type]} · ${room.rounds} round${Number(room.rounds) === 1 ? "" : "s"} · ${players.length}/${max} players`;
+        const bet = document.createElement("span");
+        bet.className = "gold";
+        bet.textContent = `Entry: ${Number(room.bet).toLocaleString()} coins`;
+        info.append(host, meta, bet);
+        li.appendChild(info);
+
+        if (!own) {
+            const join = document.createElement("button");
+            join.type = "button";
+            join.textContent = "Join";
+            join.disabled = battleRunning || Boolean(online.room) || online.busy;
+            join.addEventListener("click", () => joinBattleRoom(room.id));
+            li.appendChild(join);
+        }
+
+        list.appendChild(li);
+    }
+}
+
+function enterBattleRoom(room) {
+    online.room = room;
+    setBattleControls(true);
+    document.getElementById("battleArena").innerHTML = "";
+    document.getElementById("battleRound").textContent = "";
+    document.getElementById("battleWaiting").classList.remove("hidden");
+    document.getElementById("leaveBattleBtn").disabled = false;
+    updateWaitingPanel(room);
+    if (online.lobbyReady) online.lobby.track({name: online.name, room: room.id});
+    clearInterval(online.roomPoll);
+    online.roomPoll = setInterval(checkMyRoom, 2500);
+}
+
+function updateWaitingPanel(room) {
+    const players = roomPlayers(room);
+    const max = Number(room.max_players);
+    document.getElementById("battleWaitingText").textContent =
+        `Waiting for real opponents… ${players.length}/${max} players`;
+    document.getElementById("battleWaitingPlayers").textContent =
+        "In the room: " + players.map(p => p.id === online.clientId ? "You" : p.name).join(", ");
+    document.getElementById("leaveBattleBtn").textContent =
+        players[0] && players[0].id === online.clientId ? "Cancel room" : "Leave room";
+}
+
+function leaveRoomState() {
+    clearInterval(online.roomPoll);
+    online.roomPoll = 0;
+    online.room = null;
+    document.getElementById("battleWaiting").classList.add("hidden");
+    if (online.lobbyReady) online.lobby.track({name: online.name, room: null});
+    if (!battleRunning) setBattleControls(false);
+    renderBattleRooms();
+}
+
+function refundRoom(room, message) {
+    const bet = Number(room.bet) || 0;
+    balance += bet;
+    updateBalance(bet);
+    leaveRoomState();
+    document.getElementById("battleResult").innerHTML = `<span class="red"></span>`;
+    document.getElementById("battleResult").querySelector("span").textContent =
+        `${message} Your ${bet.toLocaleString()} coin entry was refunded.`;
+}
+
+async function checkMyRoom() {
+    if (!online.room || online.busy) return;
+    const id = online.room.id;
+    const {data, error} = await online.db.from(BATTLE_TABLE).select("*").eq("id", id).maybeSingle();
+    if (error || !online.room || String(online.room.id) !== String(id)) return;
+    handleMyRoom(data);
+}
+
+function handleMyRoom(row) {
+    const room = online.room;
+    if (!room) return;
+
+    if (!row) {
+        refundRoom(room, "The room was closed.");
+        return;
+    }
+
+    if (!isInRoom(row)) {
+        refundRoom(room, "You are no longer in this room.");
+        return;
+    }
+
+    if (row.status === "playing") {
+        startOnlineBattle(row);
+    } else if (row.status === "waiting") {
+        online.room = row;
+        updateWaitingPanel(row);
+    } else {
+        refundRoom(room, "The host cancelled the room.");
+    }
+}
+
+async function joinBattleRoom(id) {
+    if (battleRunning || online.room || online.busy || !online.db) return;
+    const result = document.getElementById("battleResult");
+
+    online.busy = true;
+    renderBattleRooms();
+
+    let paid = 0;
+    let joined = null;
+    let failure = "";
+
+    for (let attempt = 0; attempt < 5 && !joined && !failure; attempt++) {
+        const {data: room, error} = await online.db.from(BATTLE_TABLE).select("*").eq("id", id).maybeSingle();
+        if (error) { failure = "Couldn’t reach the room. Try again."; break; }
+        if (!room || room.status !== "waiting") { failure = "This room is no longer open."; break; }
+
+        const players = roomPlayers(room);
+        const max = Number(room.max_players);
+        if (players.length >= max) { failure = "This room is already full."; break; }
+        if (isInRoom(room)) { failure = "You are already in this room."; break; }
+
+        const bet = Number(room.bet) || 0;
+        if (!paid) {
+            if (balance < bet) {
+                failure = `Not enough coins! You need ${bet.toLocaleString()} coins.`;
+                break;
+            }
+            balance -= bet;
+            paid = bet;
+            updateBalance();
+        }
+
+        const nextPlayers = (Array.isArray(room.players) ? room.players : players.map(encodeBattlePlayer))
+            .concat(encodeBattlePlayer(online.me()));
+        let query = online.db.from(BATTLE_TABLE)
+            .update({
+                players: nextPlayers,
+                status: nextPlayers.length >= max ? "playing" : "waiting",
+                seed: nextBattleSeed(room.seed)
+            })
+            .eq("id", id)
+            .eq("status", "waiting");
+        query = room.seed == null ? query.is("seed", null) : query.eq("seed", room.seed);
+
+        const {data: updated, error: updateError} = await query.select();
+        if (updateError) { failure = "Couldn’t join the room. Try again."; break; }
+        if (updated && updated.length) joined = updated[0];
+        // No rows means someone joined at the same moment: re-read and try again.
+    }
+
+    online.busy = false;
+
+    if (!joined) {
+        if (paid) {
+            balance += paid;
+            updateBalance(paid);
+        }
+        result.innerHTML = `<span class="red"></span>`;
+        result.querySelector("span").textContent = failure || "Couldn’t join the room. Try again.";
+        renderBattleRooms();
+        scheduleRoomsRefresh();
+        return;
+    }
+
+    notifyBattleRooms(joined.id);
+
+    if (joined.status === "playing") {
+        online.room = joined;
+        startOnlineBattle(joined);
+    } else {
+        result.innerHTML = `<span class="gold">Joined! Waiting for the room to fill…</span>`;
+        enterBattleRoom(joined);
+    }
+}
+
+async function leaveBattleRoom() {
+    const room = online.room;
+    if (!room || online.busy || battleRunning) return;
+
+    online.busy = true;
+    document.getElementById("leaveBattleBtn").disabled = true;
+
+    const players = roomPlayers(room);
+    const isHost = players[0] && players[0].id === online.clientId;
+    let left = false;
+
+    for (let attempt = 0; attempt < 5 && !left; attempt++) {
+        const {data: row} = await online.db.from(BATTLE_TABLE).select("*").eq("id", room.id).maybeSingle();
+        if (!row || row.status !== "waiting" || !isInRoom(row)) break;
+
+        let query;
+        if (isHost) {
+            query = online.db.from(BATTLE_TABLE).update({status: "cancelled"})
+                .eq("id", room.id).eq("status", "waiting");
+        } else {
+            const rest = (Array.isArray(row.players) ? row.players : [])
+                .filter(raw => decodeBattlePlayer(raw).id !== online.clientId);
+            query = online.db.from(BATTLE_TABLE).update({players: rest, seed: nextBattleSeed(row.seed)})
+                .eq("id", room.id).eq("status", "waiting");
+            query = row.seed == null ? query.is("seed", null) : query.eq("seed", row.seed);
+        }
+
+        const {data: updated, error} = await query.select();
+        if (error) break;
+        left = Boolean(updated && updated.length);
+    }
+
+    online.busy = false;
+
+    if (left) {
+        notifyBattleRooms(room.id);
+        refundRoom(room, isHost ? "Room cancelled." : "You left the room.");
+    } else {
+        document.getElementById("leaveBattleBtn").disabled = false;
+        // The room may have just filled up — let the room check start the battle instead.
+        checkMyRoom();
+    }
+}
+
+// Best-effort: close the host's waiting room when the tab is closed.
+function cancelRoomOnExit() {
+    const room = online.room;
+    if (!room || battleRunning) return;
+    const players = roomPlayers(room);
+    if (!players[0] || players[0].id !== online.clientId) return;
+
+    try {
+        fetch(`${supabaseUrl}/rest/v1/${BATTLE_TABLE}?id=eq.${encodeURIComponent(room.id)}&status=eq.waiting`, {
+            method: "PATCH",
+            keepalive: true,
+            headers: {
+                apikey: supabaseKey,
+                "Content-Type": "application/json",
+                Prefer: "return=minimal"
+            },
+            body: JSON.stringify({status: "cancelled"})
+        });
+    } catch {}
+}
+
+function startOnlineBattle(row) {
+    if (online.startedRoomId === row.id) return;
+    if (!battleCases[row.case_type]) {
+        refundRoom(online.room || row, "This room uses an unknown case.");
+        return;
+    }
+
+    online.startedRoomId = row.id;
+    const players = roomPlayers(row);
+    const isHost = players[0] && players[0].id === online.clientId;
+
+    leaveRoomState();
+
+    // Same seed + same player order = the same drops and winner on every screen.
+    runBattle({
+        type: row.case_type,
+        rounds: Number(row.rounds),
+        cost: Number(row.bet),
+        players: players.map(p => p.id === online.clientId
+            ? {name: "You", you: true}
+            : {name: "👤 " + p.name}),
+        rng: battleRng(row.seed),
+        onFinish() {
+            if (isHost) {
+                online.db.from(BATTLE_TABLE).update({status: "finished"})
+                    .eq("id", row.id).eq("status", "playing")
+                    .then(({error}) => { if (error) console.error("Finishing battle failed:", error); });
+            }
+        }
+    });
+}
+
+const SIGNAL_WINDOW = 2000;
+const signalRush = {state: "idle", timer: 0, startedAt: 0, best: Infinity};
+
+function setSignalState(state, label, message) {
+    signalRush.state = state;
+    document.getElementById("signalRush").dataset.state = state;
+    document.getElementById("signalPadLabel").textContent = label;
+    document.getElementById("signalStatus").textContent = message;
+}
+
+function cancelSignalRush() {
+    if (signalRush.state !== "wait" && signalRush.state !== "go") return;
+    clearTimeout(signalRush.timer);
+    setSignalState("idle", "Start round", "Round canceled. Start a new one when you’re ready.");
+}
+
+function expireSignalRush() {
+    setSignalState("miss", "Try again", "Time’s up! Hit the pad within two seconds of GO.");
+}
+
+function playSignalRush() {
+    if (signalRush.state === "wait") {
+        clearTimeout(signalRush.timer);
+        setSignalState("miss", "Try again", "Too early! Wait for GO before hitting the pad.");
+        return;
+    }
+
+    if (signalRush.state === "go") {
+        const elapsed = performance.now() - signalRush.startedAt;
+        clearTimeout(signalRush.timer);
+        if (elapsed >= SIGNAL_WINDOW) {
+            expireSignalRush();
+            return;
+        }
+
+        const reaction = Math.round(elapsed);
+        const coins = reaction <= 250 ? 50 : reaction <= 450 ? 30 : reaction <= 750 ? 15 : 8;
+        const isBest = reaction < signalRush.best;
+        if (isBest) {
+            signalRush.best = reaction;
+            document.getElementById("signalBest").textContent = `${reaction} ms`;
+        }
+
+        balance += coins;
+        updateBalance(coins);
+        setSignalState("win", "Play again", `${reaction} ms · +${coins} coins${isBest ? " · New best!" : ""}`);
+        return;
+    }
+
+    setSignalState("wait", "Wait…", "Hold for the signal.");
+    signalRush.timer = setTimeout(() => {
+        setSignalState("go", "GO!", "Go! Hit the pad now.");
+        signalRush.startedAt = performance.now();
+        signalRush.timer = setTimeout(expireSignalRush, SIGNAL_WINDOW);
+    }, randInt(1000, 3000));
+}
+
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden) cancelSignalRush();
+});
+
+document.getElementById("signalPad").addEventListener("keydown", event => {
+    if (event.repeat && (event.key === "Enter" || event.key === " ")) event.preventDefault();
+});
+
+// Earn
+
+function startGame() {
+    const difficulty = Number(
+        document.getElementById("difficulty").value
+    );
+
+    if (difficulty === 1) {
+        maxNumber = 100;
+        minReward = 100;
+        maxReward = 200;
+    }
+
+    if (difficulty === 2) {
+        maxNumber = 1000;
+        minReward = 300;
+        maxReward = 500;
+    }
+
+    if (difficulty === 3) {
+        maxNumber = 10000;
+        minReward = 800;
+        maxReward = 1000;
+    }
+
+    secretNumber = Math.floor(
+        Math.random() * maxNumber
+    ) + 1;
+
+    document.getElementById("gameArea").classList.remove("hidden");
+
+    document.getElementById("guess").value = "";
+
+    document.getElementById("gameMessage").textContent =
+        `Pick a number (1-${maxNumber})`;
+
+    document.getElementById("earnResult").textContent = "";
+}
+
+function checkGuess() {
+    const guess = Number(
+        document.getElementById("guess").value
+    );
+
+    const message = document.getElementById("gameMessage");
+
+    if (!Number.isInteger(guess) || guess < 1 || guess > maxNumber) {
+        message.textContent = "Enter a valid number!";
+        return;
+    }
+
+    if (guess > secretNumber) {
+        message.textContent = "Kleiner! Try again!";
+    }
+
+    else if (guess < secretNumber) {
+        message.textContent = "Größer! Try again!";
+    }
+
+    else {
+        const win = Math.floor(
+            Math.random() * (maxReward - minReward + 1)
+        ) + minReward;
+
+        balance += win;
+
+        updateBalance(win);
+
+        const earnResult = document.getElementById("earnResult");
+
+        earnResult.innerHTML =
+            `<div class="win-pop green">
+            🎉 GG! You got ${win} coins! 🎉
+            </div>`;
+
+        restartAnimation(document.getElementById("earn"), "win-glow");
+        confettiBurst(earnResult, 60);
+
+        message.textContent = "Correct number!";
+
+        document.getElementById("gameArea").classList.add("hidden");
+    }
+}
+
+// Leaderboard (shared by all players, stored in Supabase)
+
+const LEADERBOARD_TABLE = "leaderboard";
+const LB_COLUMNS = "player_id, name, coins, best_drop";
+const lb = {playerId: "", loading: false, syncing: false, syncAgain: false, syncTimer: 0};
+
+function escapeHtml(text) {
+    return String(text).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+}
+
+function getPlayerName() {
+    const input = document.getElementById("battleName");
+    return (input && input.value.trim()) || "Player-" + lb.playerId.slice(0, 4).toUpperCase();
+}
+
+function initLeaderboard() {
+    try {
+        lb.playerId = localStorage.getItem("leaderboardId") || "";
+        if (!lb.playerId) {
+            lb.playerId = randomBattleId() + randomBattleId();
+            localStorage.setItem("leaderboardId", lb.playerId);
+        }
+    } catch {
+        lb.playerId = lb.playerId || randomBattleId() + randomBattleId();
+    }
+
+    const battleName = document.getElementById("battleName");
+    const lbName = document.getElementById("lbName");
+    lbName.value = getPlayerName();
+
+    // One name for battles and the leaderboard
+    lbName.addEventListener("change", () => {
+        battleName.value = lbName.value;
+        battleName.dispatchEvent(new Event("change"));
+    });
+    battleName.addEventListener("change", () => {
+        lbName.value = getPlayerName();
+        syncLeaderboard();
+    });
+
+    scheduleLeaderboardSync();
+    setInterval(() => {
+        if (!document.getElementById("leaderboard").classList.contains("hidden")) refreshLeaderboard();
+    }, 15000);
+}
+
+function scheduleLeaderboardSync() {
+    clearTimeout(lb.syncTimer);
+    lb.syncTimer = setTimeout(syncLeaderboard, 800);
+}
+
+async function syncLeaderboard() {
+    if (!db) return;
+    if (lb.syncing) {
+        lb.syncAgain = true;
+        return;
+    }
+
+    lb.syncing = true;
+    const {error} = await db.from(LEADERBOARD_TABLE).upsert({
+        player_id: lb.playerId,
+        name: getPlayerName(),
+        coins: Math.max(0, Math.round(balance)),
+        best_drop: Math.max(0, Math.round(bestDrop)),
+        updated_at: new Date().toISOString()
+    });
+    lb.syncing = false;
+    if (error) console.error("Leaderboard sync failed:", error);
+    if (lb.syncAgain) {
+        lb.syncAgain = false;
+        scheduleLeaderboardSync();
+    }
+    if (!error && !document.getElementById("leaderboard").classList.contains("hidden")) refreshLeaderboard();
+}
+
+function renderLeaderboardMe(me) {
+    const el = document.getElementById("lbMe");
+    el.innerHTML = me
+        ? `You: rank <strong>#${me.rank}</strong> · <strong>${me.coins.toLocaleString()}</strong> coins · best drop <strong>${me.bestDrop.toLocaleString()}</strong>`
+        : "Play to join the leaderboard!";
+}
+
+async function refreshLeaderboard() {
+    if (lb.loading) return;
+    const rows = document.getElementById("lbRows");
+
+    if (!db) {
+        rows.innerHTML = `<tr><td colspan="4" class="lb-status">Leaderboard is unavailable right now.</td></tr>`;
+        return;
+    }
+
+    lb.loading = true;
+    try {
+        const {data: top, error} = await db.from(LEADERBOARD_TABLE)
+            .select(LB_COLUMNS)
+            .order("coins", {ascending: false})
+            .order("best_drop", {ascending: false})
+            .order("updated_at", {ascending: true})
+            .limit(50);
+        if (error) throw error;
+
+        let me = null;
+        const myIndex = top.findIndex(row => row.player_id === lb.playerId);
+        if (myIndex !== -1) {
+            const row = top[myIndex];
+            me = {rank: myIndex + 1, coins: Number(row.coins), bestDrop: Number(row.best_drop)};
+        } else {
+            const {data: myRow} = await db.from(LEADERBOARD_TABLE)
+                .select(LB_COLUMNS)
+                .eq("player_id", lb.playerId)
+                .maybeSingle();
+            if (myRow) {
+                const [{count: richer}, {count: tiedAhead}] = await Promise.all([
+                    db.from(LEADERBOARD_TABLE).select("*", {count: "exact", head: true})
+                        .gt("coins", myRow.coins),
+                    db.from(LEADERBOARD_TABLE).select("*", {count: "exact", head: true})
+                        .eq("coins", myRow.coins).gt("best_drop", myRow.best_drop)
+                ]);
+                me = {
+                    rank: 1 + (richer || 0) + (tiedAhead || 0),
+                    coins: Number(myRow.coins),
+                    bestDrop: Number(myRow.best_drop)
+                };
+            }
+        }
+        renderLeaderboardMe(me);
+
+        rows.innerHTML = top.length
+            ? top.map((row, i) => `
+                <tr class="${i < 3 ? `is-top${i + 1}` : ""} ${row.player_id === lb.playerId ? "is-me" : ""}">
+                    <td class="rank">${i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : i + 1}</td>
+                    <td class="name">${escapeHtml(row.name)}</td>
+                    <td class="num">${Number(row.coins).toLocaleString()}</td>
+                    <td class="num">${Number(row.best_drop).toLocaleString()}</td>
+                </tr>`).join("")
+            : `<tr><td colspan="4" class="lb-status">No one is on the leaderboard yet. Be the first!</td></tr>`;
+    } catch (err) {
+        console.error("Loading leaderboard failed:", err);
+        document.getElementById("lbMe").textContent = "Couldn't load your rank.";
+        rows.innerHTML = `<tr><td colspan="4" class="lb-status">Couldn't load the leaderboard. Retrying soon…</td></tr>`;
+    } finally {
+        lb.loading = false;
+    }
+}
+
+// Progress persistence
+
+const SAVE_KEY = "skinUpgradeSave";
+const SAVE_VERSION = 1;
+const BP_MAX_XP = BP_MAX_LEVEL * BP_XP_PER_LEVEL;
+
+function saveProgress() {
+    try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify({
+            v: SAVE_VERSION,
+            balance,
+            inventory,
+            bpXp,
+            bestDrop,
+            signalBest: Number.isFinite(signalRush.best) ? signalRush.best : null,
+            savedAt: Date.now()
+        }));
+    } catch {}
+
+    scheduleLeaderboardSync();
+}
+
+function loadProgress() {
+    let data = null;
+    try {
+        data = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
+    } catch {}
+
+    if (!data || data.v !== SAVE_VERSION) return;
+
+    if (typeof data.balance === "number" && Number.isFinite(data.balance) && data.balance >= 0) {
+        balance = data.balance;
+    }
+
+    if (Array.isArray(data.inventory)) {
+        const known = new Set(shop.map(skin => skin.name));
+        inventory = data.inventory.filter(name => known.has(name));
+    }
+
+    if (typeof data.bpXp === "number" && Number.isFinite(data.bpXp)) {
+        bpXp = Math.min(BP_MAX_XP, Math.max(0, Math.round(data.bpXp)));
+    }
+
+    if (typeof data.bestDrop === "number" && Number.isFinite(data.bestDrop) && data.bestDrop > 0) {
+        bestDrop = Math.round(data.bestDrop);
+    }
+
+    if (typeof data.signalBest === "number" && Number.isFinite(data.signalBest) && data.signalBest > 0) {
+        signalRush.best = data.signalBest;
+        document.getElementById("signalBest").textContent = `${data.signalBest} ms`;
+    }
+}
+
+window.addEventListener("pagehide", saveProgress);
+
+// Initial setup
+const supabaseUrl = 'https://gbbnnuzetvatxuxkamer.supabase.co';
+const supabaseKey = 'sb_publishable_kl4dgzNV-0PltQYdE6hzOQ__XF2GfNQ';
+const db = window.supabase ? window.supabase.createClient(supabaseUrl, supabaseKey) : null;
+
+// Проверка связи с базой
+console.log('База подключена:', Boolean(db));
+
+loadProgress();
+setupWheel();
+updateBalance();
+updateShop();
+setupSkinCase();
+setupBattle();
+initOnlineBattle(db);
+initLeaderboard();
+updateInventory();
+updateUpgradeSelect();
+if (window.location.hash === "#upgrade") showPage("upgrade");
+if (window.location.hash === "#case") showPage("case");
+if (window.location.hash === "#battle") showPage("battle");
+if (window.location.hash === "#earn") showPage("earn");
+updateBattlePass();
+if (window.location.hash === "#pass") showPage("pass");
+if (window.location.hash === "#leaderboard") showPage("leaderboard");
+
+</script>
+
+</body>
+</html><script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="45174ccd-1691-4234-a6e8-41f16ed906ce" data-app-host="app.netlify.com" data-account-tier="free"></script><script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="c6bdbc48-619a-4ca5-bd80-eb4d47fc668a" data-app-host="app.netlify.com" data-account-tier="free"></script><script async src="/.netlify/scripts/hud?variant=owner-private" data-nf-variant="owner-private" data-netlify-site-id="21ad0c4f-5f22-4e79-8f94-abe1b6036e46" data-app-host="app.netlify.com"></script>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="bd1832c4-51ca-43b5-8e40-60709a09273a" data-app-host="app.netlify.com" data-account-tier="free"></script>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="c101828c-fecc-4d7f-ad39-54190e8cabb1" data-app-host="app.netlify.com" data-account-tier="free"></script><script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="84c7c0cf-4972-4c10-93d5-1213dc7395eb" data-app-host="app.netlify.com" data-account-tier="free"></script><script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="57f7da46-d798-4bd9-a815-33b6c9760f03" data-app-host="app.netlify.com" data-account-tier="free"></script>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="9499027e-323c-4c44-9bfc-e38b0dc2acd7" data-app-host="app.netlify.com" data-account-tier="free"></script><script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="653df658-500c-43ef-a36b-5f1e00f600e5" data-app-host="app.netlify.com" data-account-tier="free"></script>
