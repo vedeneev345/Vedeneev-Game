@@ -1955,6 +1955,8 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
                 <select id="battleCase">
                     <option value="coin">Coin Case</option>
                     <option value="skin">All-Skins Case</option>
+                    <option value="dima">DimaCase</option>
+                    <option value="gomun">Gomunkul Case</option>
                 </select>
             </label>
             <label>Rounds
@@ -2169,8 +2171,8 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
                 <label>Skin
                     <select id="devSkinSelect"></select>
                 </label>
-                <label>Pattern 1–1000 (blank = random, VedeneevSkin only)
-                    <input id="devSkinPattern" type="number" min="1" max="1000" placeholder="random">
+                <label>Pattern 1–1000 (blank = random, VedeneevSkin only) or serial 1–10 (GomunkulSkin only, required)
+                    <input id="devSkinPattern" type="number" min="1" max="1000" placeholder="pattern or serial">
                 </label>
                 <button type="button" onclick="devGiveSelfSkin()">Give skin to me</button>
                 <label>Battle Pass XP to add
@@ -2183,7 +2185,7 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
 
         <section class="dev-card">
             <h3>🎁 Gift another player</h3>
-            <p>Coins and skins are delivered as gifts — the player receives them the next time their game checks (within ~20 seconds while online, or on their next visit).</p>
+            <p>Coins and skins are delivered as gifts — the player receives them the next time their game checks (within ~20 seconds while online, or on their next visit). For GomunkulSkin, type a serial 1–10; numbers that already exist are rejected.</p>
             <div class="dev-grid">
                 <label>Player
                     <select id="devTarget"></select>
@@ -2196,8 +2198,8 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
                 <label>Skin
                     <select id="devGiftSkinSelect"></select>
                 </label>
-                <label>Pattern 1–1000 (optional, VedeneevSkin only)
-                    <input id="devGiftPattern" type="number" min="1" max="1000" placeholder="random">
+                <label>Pattern 1–1000 (VedeneevSkin only) or serial 1–10 (GomunkulSkin only, required)
+                    <input id="devGiftPattern" type="number" min="1" max="1000" placeholder="pattern or serial">
                 </label>
                 <button type="button" onclick="devGiftSkin()">Send skin</button>
             </div>
@@ -2206,7 +2208,7 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
 
         <section class="dev-card">
             <h3>🚫 Remove from another player</h3>
-            <p>Takes coins or skins away from a player. It is applied the next time their game checks (within ~20 seconds while online, or on their next visit). Removing a GomunkulSkin frees its serial so it can drop from the case again.</p>
+            <p>Takes coins or skins away from a player. It is applied the next time their game checks (within ~20 seconds while online, or on their next visit). Selling, upgrading or removing a GomunkulSkin retires its serial forever — that number can never be obtained again.</p>
             <div class="dev-grid">
                 <label>Player
                     <select id="devRemoveTarget" onchange="devLoadRemoveSkins()"></select>
@@ -2237,7 +2239,7 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
     <div id="inventory" class="panel hidden">
         <h2>🎒 Your Inventory</h2>
         <p><strong>VedeneevSkin</strong> rolls a <strong>pattern</strong> from <strong>#001</strong> to <strong>#1000</strong> every time you get one — every number is equally likely. Normal patterns are worth <strong>50–90%</strong> of its 75,000 base price; rare patterns (#001–#005, #111, #222, #333, #444, #555, #666, #777, #888, #999) are worth <strong>5×</strong>. The pattern also changes the skin's look, and its value is used for selling and upgrades.</p>
-        <p><strong>GomunkulSkin</strong> is limited: only <strong>10</strong> exist in the whole game and each one has its own serial from <strong>1/10</strong> to <strong>10/10</strong>. The first one is worth <strong>1,000,000 coins</strong>, and every next one is worth <strong>50,000 coins</strong> less.</p>
+        <p><strong>GomunkulSkin</strong> is limited: only <strong>10</strong> exist in the whole game and each one has its own serial from <strong>1/10</strong> to <strong>10/10</strong>. The first one is worth <strong>1,000,000 coins</strong>, and every next one is worth <strong>50,000 coins</strong> less. Once a serial has been owned it is retired forever — if you sell, upgrade or lose it, that number can never be obtained again.</p>
         <div id="inventoryItems"></div>
     </div>
 
@@ -3057,13 +3059,13 @@ function sellSkin(index) {
     if (!item) return;
 
     const value = skinItemValue(item);
+    const gomun = isGomunkulSkin(item.name);
     inventory.splice(index, 1);
-    if (isGomunkulSkin(item.name)) releaseGomunkulSerial(item.pattern);
     balance += value;
     updateBalance(value);
     updateInventory();
     updateUpgradeSelect();
-    toast(`Sold ${skinItemLabel(item)} for ${value.toLocaleString()} coins!`, "gold");
+    toast(`Sold ${skinItemLabel(item)} for ${value.toLocaleString()} coins!${gomun ? ` Serial ${item.pattern}/${GOMUNKUL_TOTAL} is retired forever.` : ""}`, "gold");
 }
 
 // Upgrade
@@ -3285,7 +3287,6 @@ function upgrade() {
 
     // The skin is staked as soon as the roll starts
     inventory.splice(index, 1);
-    if (isGomunkulSkin(skin.name)) releaseGomunkulSerial(skin.pattern);
     updateInventory();
     updateUpgradeSelect();
 
@@ -3633,10 +3634,10 @@ const DIMA_CASE_JACKPOT_CHANCE = 0.01;
 const dimaCoinTier = {name: "Common", cls: "tier-common"};
 const dimaSkinTier = {name: "Unique", cls: "tier-unique"};
 
-function rollDimaCaseDrop() {
-    if (Math.random() < DIMA_CASE_JACKPOT_CHANCE) {
+function rollDimaCaseDrop(rng = Math.random) {
+    if (rng() < DIMA_CASE_JACKPOT_CHANCE) {
         const price = shop.find(({name}) => name === "DimaSkin").price;
-        return {tier: dimaSkinTier, skin: "DimaSkin", value: price};
+        return {tier: dimaSkinTier, skin: "DimaSkin", pattern: null, value: price, label: "DimaSkin"};
     }
     return {tier: dimaCoinTier, value: DIMA_CASE_REWARD};
 }
@@ -3742,16 +3743,65 @@ async function claimGomunkulSerial() {
     throw new Error("Couldn't reserve a GomunkulSkin serial.");
 }
 
-async function releaseGomunkulSerial(serial) {
-    const n = Math.round(Number(serial));
-    if (!db || !Number.isInteger(n) || n < 1 || n > GOMUNKUL_TOTAL) return false;
-    try {
-        const {error} = await db.from(GOMUNKUL_TABLE).delete().eq("serial", n);
+// Serials are permanent: rows in the gomunkul table are never deleted, so a number
+// that was owned (or sold, upgraded away or removed) can never be obtained again.
+
+// Reserves a serial for a GomunkulSkin drop in a battle. All clients of the same battle
+// use the same marker, so they agree on the same serial even when they race.
+async function reserveBattleSerial(marker) {
+    if (!db) return null;
+    for (let attempt = 0; attempt < 10; attempt++) {
+        const {data, error} = await db.from(GOMUNKUL_TABLE).select("serial, owner");
         if (error) throw error;
-        return true;
+        const rows = data || [];
+        const mine = rows.find(row => row.owner === marker);
+        if (mine) return Number(mine.serial);
+        const used = new Set(rows.map(row => Number(row.serial)));
+        let free = 0;
+        for (let n = 1; n <= GOMUNKUL_TOTAL; n++) {
+            if (!used.has(n)) {
+                free = n;
+                break;
+            }
+        }
+        if (!free) return null;
+        const {error: insertError} = await db.from(GOMUNKUL_TABLE).insert({serial: free, owner: marker});
+        if (!insertError) return free;
+        if (insertError.code !== "23505") throw insertError;
+    }
+    throw new Error("Couldn't reserve a GomunkulSkin serial for the battle.");
+}
+
+// Dev tool: assign an explicit serial number that does not exist yet.
+async function reserveGomunkulSerialFor(serial, owner) {
+    const n = Math.round(Number(serial));
+    if (!Number.isInteger(n) || n < 1 || n > GOMUNKUL_TOTAL) {
+        return {ok: false, message: `Serial must be between 1 and ${GOMUNKUL_TOTAL}.`};
+    }
+    if (!db) return {ok: false, message: "Offline — no database connection."};
+    try {
+        const {data, error} = await db.from(GOMUNKUL_TABLE).select("serial").eq("serial", n);
+        if (error) throw error;
+        if (data && data.length) return {ok: false, message: `Serial #${n}/${GOMUNKUL_TOTAL} already exists — pick a free number.`};
+        const {error: insertError} = await db.from(GOMUNKUL_TABLE).insert({serial: n, owner});
+        if (insertError) {
+            if (insertError.code === "23505") return {ok: false, message: `Serial #${n}/${GOMUNKUL_TOTAL} already exists — pick a free number.`};
+            throw insertError;
+        }
+        return {ok: true, message: ""};
     } catch (err) {
-        console.warn("Couldn't release GomunkulSkin serial:", err);
-        return false;
+        console.error("Couldn't reserve GomunkulSkin serial:", err);
+        return {ok: false, message: `Couldn't save the serial: ${err.message || "database error"}`};
+    }
+}
+
+async function rollbackGomunkulSerial(serial) {
+    const n = Math.round(Number(serial));
+    if (!db || !Number.isInteger(n) || n < 1 || n > GOMUNKUL_TOTAL) return;
+    try {
+        await db.from(GOMUNKUL_TABLE).delete().eq("serial", n);
+    } catch (err) {
+        console.warn("Couldn't roll back GomunkulSkin serial:", err);
     }
 }
 
@@ -3787,14 +3837,15 @@ const GOMUN_CASE_DROPS = [
     {skin: GOMUNKUL_SKIN, chance: 1, tier: GOMUN_TIERS.limited}
 ];
 
-function rollGomunCaseDrop(rng = Math.random) {
-    const total = GOMUN_CASE_DROPS.reduce((sum, drop) => sum + drop.chance, 0);
+function rollGomunCaseDrop(rng = Math.random, allowGomun = true) {
+    const drops = allowGomun ? GOMUN_CASE_DROPS : GOMUN_CASE_DROPS.filter(drop => !isGomunkulSkin(drop.skin));
+    const total = drops.reduce((sum, drop) => sum + drop.chance, 0);
     let roll = rng() * total;
-    for (const entry of GOMUN_CASE_DROPS) {
+    for (const entry of drops) {
         if (roll < entry.chance) return entry;
         roll -= entry.chance;
     }
-    return GOMUN_CASE_DROPS[0];
+    return drops[0];
 }
 
 function gomunReelDrop() {
@@ -3901,6 +3952,9 @@ async function openGomunCase() {
 const battleCases = {
     coin: {
         price: CASE_PRICE,
+        art: "coin",
+        reelRoll: randomCoinDrop,
+        renderItem: coinReelItem,
         roll(rng = Math.random) {
             const tier = rollCaseTier(caseTiers, rng);
             const value = randInt(tier.min, tier.max, rng);
@@ -3909,6 +3963,9 @@ const battleCases = {
     },
     skin: {
         price: SKIN_CASE_PRICE,
+        art: "skin",
+        reelRoll: randomSkinDrop,
+        renderItem: skinReelItem,
         roll(rng = Math.random) {
             const tier = rollCaseTier(skinCaseTiers, rng);
             const skin = tier.skins[randInt(0, tier.skins.length - 1, rng)];
@@ -3916,6 +3973,37 @@ const battleCases = {
             const value = patternValue(skin.name, pattern);
             const label = pattern == null ? skin.name : `${skin.name} #${formatPattern(pattern)}`;
             return {tier, value, skin: skin.name, pattern, label};
+        }
+    },
+    dima: {
+        price: DIMA_CASE_PRICE,
+        art: "dima",
+        reelRoll: () => rollDimaCaseDrop(),
+        renderItem: dimaReelItem,
+        roll(rng = Math.random) {
+            const drop = rollDimaCaseDrop(rng);
+            if (drop.skin) {
+                return {tier: drop.tier, value: drop.value, skin: drop.skin, pattern: null, label: drop.label};
+            }
+            return {tier: drop.tier, value: drop.value};
+        }
+    },
+    gomun: {
+        price: GOMUN_CASE_PRICE,
+        art: "gomun",
+        reelRoll: gomunReelDrop,
+        renderItem: skinReelItem,
+        roll(rng = Math.random) {
+            const entry = rollGomunCaseDrop(rng);
+            const pattern = isPatternSkin(entry.skin) ? rollPattern(rng) : null;
+            const gomun = isGomunkulSkin(entry.skin);
+            return {
+                tier: entry.tier,
+                skin: entry.skin,
+                pattern,
+                value: gomun ? 0 : patternValue(entry.skin, pattern),
+                label: gomun ? entry.skin : skinItemLabel({name: entry.skin, pattern})
+            };
         }
     }
 };
@@ -4003,7 +4091,44 @@ async function startBattle() {
     notifyBattleRooms();
 }
 
-function runBattle({type, rounds, cost, players: roster, rng, onFinish}) {
+// Resolves GomunkulSkin drops to real serial numbers in a battle. Every client of the
+// same battle runs this with the same marker, so the serials (and values) always match.
+async function resolveGomunBattleSerials(roundDrops, rng, marker) {
+    let index = 0;
+    for (const drops of roundDrops) {
+        for (const drop of drops) {
+            const dropIndex = index++;
+            if (!isGomunkulSkin(drop.skin)) continue;
+            const dropMarker = `battle:${marker}:${dropIndex}`;
+            let serial = null;
+            if (db) {
+                try {
+                    serial = await reserveBattleSerial(dropMarker);
+                } catch (err) {
+                    console.warn("GomunkulSkin serial reservation failed:", err);
+                }
+            }
+            if (serial == null) {
+                // Every serial already exists: re-roll as a regular Gomunkul Case drop.
+                const entry = rollGomunCaseDrop(rng, false);
+                const pattern = isPatternSkin(entry.skin) ? rollPattern(rng) : null;
+                drop.tier = entry.tier;
+                drop.skin = entry.skin;
+                drop.pattern = pattern;
+                drop.value = patternValue(entry.skin, pattern);
+                drop.label = skinItemLabel({name: entry.skin, pattern});
+                drop.reservedMarker = null;
+            } else {
+                drop.pattern = serial;
+                drop.value = gomunkulValue(serial);
+                drop.label = `${GOMUNKUL_SKIN} #${serial}/${GOMUNKUL_TOTAL}`;
+                drop.reservedMarker = dropMarker;
+            }
+        }
+    }
+}
+
+async function runBattle({type, rounds, cost, players: roster, rng, onFinish, battleId}) {
     const battleCase = battleCases[type];
     const result = document.getElementById("battleResult");
 
@@ -4021,7 +4146,7 @@ function runBattle({type, rounds, cost, players: roster, rng, onFinish}) {
             <div class="battle-total">0</div>
             <div class="case-box has-reel">
                 <div class="case-reel" aria-hidden="true"><div class="case-reel-track"></div></div>
-                <div class="case-icon" aria-hidden="true">${caseArtSvg(type === "coin" ? "coin" : "skin")}</div>
+                <div class="case-icon" aria-hidden="true">${caseArtSvg(battleCase.art)}</div>
                 <div class="case-value">?</div>
                 <div class="case-label">ready</div>
             </div>
@@ -4040,26 +4165,41 @@ function runBattle({type, rounds, cost, players: roster, rng, onFinish}) {
     setBattleControls(true);
     result.innerHTML = `<span class="gold">Battle started!</span>`;
 
+    // Pre-roll every drop with the shared seeded rng so every client sees the same battle.
+    const planned = [];
+    for (let r = 0; r < rounds; r++) {
+        planned.push(players.map(() => battleCase.roll(rng)));
+    }
+    if (type === "gomun") {
+        const marker = String(battleId || `local-${Math.floor(Math.random() * 1e9)}`);
+        try {
+            await resolveGomunBattleSerials(planned, rng, marker);
+        } catch (err) {
+            console.warn("GomunkulSkin serial setup failed:", err);
+        }
+    }
+
     let round = 0;
 
     const playRound = () => {
         round++;
         roundLabel.textContent = `Round ${round} of ${rounds}`;
 
-        const drops = players.map(() => battleCase.roll(rng));
-        const roll = type === "coin" ? randomCoinDrop : randomSkinDrop;
-        const renderItem = type === "coin" ? coinReelItem : skinReelItem;
+        const drops = planned[round - 1];
         let spinning = players.length;
 
         const revealRound = () => {
             players.forEach((player, i) => {
                 const drop = drops[i];
+                const isSkin = Boolean(drop.skin);
                 player.drops.push(drop);
                 player.total += drop.value;
-                if (player.you && type === "skin") recordBestDrop({name: drop.skin, pattern: drop.pattern ?? null});
+                if (player.you && isSkin) recordBestDrop({name: drop.skin, pattern: drop.pattern ?? null});
 
-                player.valueEl.textContent = drop.label;
-                player.labelEl.textContent = type === "coin" ? `${drop.tier.name} · coins` : `${drop.tier.name} · ${drop.value.toLocaleString()}`;
+                player.valueEl.textContent = isSkin ? drop.label : drop.value.toLocaleString();
+                player.labelEl.textContent = isSkin
+                    ? `${drop.tier.name} · ${drop.value.toLocaleString()}`
+                    : `${drop.tier.name} · coins`;
                 setCaseTier(player.box, drop.tier);
                 player.box.classList.remove("is-opening");
                 restartAnimation(player.box, "is-done");
@@ -4068,7 +4208,7 @@ function runBattle({type, rounds, cost, players: roster, rng, onFinish}) {
                 const item = document.createElement("li");
                 item.className = drop.tier.cls;
                 const name = document.createElement("span");
-                name.textContent = type === "coin" ? `R${round}` : drop.label;
+                name.textContent = isSkin ? drop.label : `R${round}`;
                 const val = document.createElement("span");
                 val.textContent = drop.value.toLocaleString();
                 item.append(name, val);
@@ -4087,8 +4227,8 @@ function runBattle({type, rounds, cost, players: roster, rng, onFinish}) {
             player.labelEl.textContent = "opening…";
             spinCaseReel({
                 box: player.box,
-                roll,
-                renderItem,
+                roll: battleCase.reelRoll,
+                renderItem: battleCase.renderItem,
                 winner: drops[i],
                 finish: () => {
                     if (--spinning === 0) revealRound();
@@ -4113,17 +4253,32 @@ function finishBattle(players, type, cost, rng = Math.random, onFinish) {
     roundLabel.textContent = "Battle over";
 
     if (winner.you) {
-        let prize;
-        if (type === "coin") {
-            balance += potValue;
-            updateBalance(potValue);
-            prize = `<span class="gold">${potValue.toLocaleString()} coins</span>`;
-        } else {
-            const skins = players.flatMap(p => p.drops.map(d => ({name: d.skin, pattern: d.pattern ?? null})));
+        const allDrops = players.flatMap(p => p.drops);
+        const coinTotal = allDrops.filter(d => !d.skin).reduce((sum, d) => sum + d.value, 0);
+        const skins = allDrops.filter(d => d.skin).map(d => ({name: d.skin, pattern: d.pattern ?? null}));
+
+        if (coinTotal > 0) {
+            balance += coinTotal;
+            updateBalance(coinTotal);
+        }
+        if (skins.length) {
             inventory.push(...skins);
             updateInventory();
             updateUpgradeSelect();
-            prize = `<span class="gold">${skins.length} skins</span> worth ${potValue.toLocaleString()} coins`;
+            for (const drop of allDrops) {
+                if (drop.reservedMarker && drop.pattern != null) {
+                    updateGomunkulOwner(drop.pattern, lb.playerId || online.clientId || "player");
+                }
+            }
+        }
+
+        let prize;
+        if (skins.length && coinTotal > 0) {
+            prize = `<span class="gold">${coinTotal.toLocaleString()} coins</span> and <span class="gold">${skins.length} ${skins.length === 1 ? "skin" : "skins"}</span> worth ${potValue.toLocaleString()} coins`;
+        } else if (skins.length) {
+            prize = `<span class="gold">${skins.length} ${skins.length === 1 ? "skin" : "skins"}</span> worth ${potValue.toLocaleString()} coins`;
+        } else {
+            prize = `<span class="gold">${coinTotal.toLocaleString()} coins</span>`;
         }
 
         const profit = potValue - cost;
@@ -4153,7 +4308,7 @@ function finishBattle(players, type, cost, rng = Math.random, onFinish) {
 
 const BATTLE_TABLE = "battle";
 const BATTLE_ROOM_MAX_AGE = 30 * 60 * 1000;
-const BATTLE_CASE_NAMES = {coin: "Coin Case", skin: "All-Skins Case"};
+const BATTLE_CASE_NAMES = {coin: "Coin Case", skin: "All-Skins Case", dima: "DimaCase", gomun: "Gomunkul Case"};
 
 const online = {
     db: null,
@@ -4640,6 +4795,7 @@ function startOnlineBattle(row) {
         type: row.case_type,
         rounds: Number(row.rounds),
         cost: Number(row.bet),
+        battleId: row.id,
         players: players.map(p => p.id === online.clientId
             ? {name: "You", you: true}
             : {name: "👤 " + p.name}),
@@ -5158,11 +5314,12 @@ function updateDevAccess() {
 
 function devRefresh() {
     const skinOptions = shop.map(skin => `<option value="${skin.name}">${skin.name} · ${skin.price.toLocaleString()} coins</option>`).join("");
+    const giveOptions = skinOptions + `<option value="${GOMUNKUL_SKIN}">${GOMUNKUL_SKIN} · limited (serial 1–${GOMUNKUL_TOTAL} required)</option>`;
     const selfSelect = document.getElementById("devSkinSelect");
     const giftSelect = document.getElementById("devGiftSkinSelect");
     const bestSelect = document.getElementById("devBestDropSelect");
-    if (!selfSelect.options.length) selfSelect.innerHTML = skinOptions;
-    if (!giftSelect.options.length) giftSelect.innerHTML = skinOptions;
+    if (!selfSelect.options.length) selfSelect.innerHTML = giveOptions;
+    if (!giftSelect.options.length) giftSelect.innerHTML = giveOptions;
     if (!bestSelect.options.length) bestSelect.innerHTML = skinOptions;
     devLoadPlayers();
 }
@@ -5273,13 +5430,10 @@ async function devRemoveSkin() {
     if (!item) return toast("Pick a skin from their profile first.", "red");
     if (!(await devSendRemoval({to_player: target.id, type: "skin", amount: 0, skin: item.name, pattern: item.pattern ?? null}))) return;
     const gomun = isGomunkulSkin(item.name);
-    const serialFreed = gomun ? await releaseGomunkulSerial(item.pattern) : true;
     const status = document.getElementById("devRemoveStatus");
-    status.className = serialFreed ? "result green" : "result red";
-    status.textContent = serialFreed
-        ? `Will remove ${skinItemLabel(item)} from ${target.name} when their game checks.${gomun ? ` Serial ${item.pattern}/${GOMUNKUL_TOTAL} is free again.` : ""}`
-        : "Removal queued, but the GomunkulSkin serial couldn't be freed — check delete permission on the gomunkul table.";
-    if (serialFreed) toast(`Removal sent for ${target.name}.`, "green");
+    status.className = "result green";
+    status.textContent = `Will remove ${skinItemLabel(item)} from ${target.name} when their game checks.${gomun ? ` Serial ${item.pattern}/${GOMUNKUL_TOTAL} is retired forever — it can never be obtained again.` : ""}`;
+    toast(`Removal sent for ${target.name}.`, "green");
     devLoadRemoveSkins();
 }
 
@@ -5338,11 +5492,34 @@ function devParsePattern(input) {
     return {ok: true, value: p};
 }
 
-function devGiveSelfSkin() {
+function devParseGomunSerial(input) {
+    const raw = input.value.trim();
+    const n = Math.round(Number(raw));
+    if (!raw || !Number.isInteger(n) || n < 1 || n > GOMUNKUL_TOTAL) {
+        toast(`Enter a serial number 1–${GOMUNKUL_TOTAL} for GomunkulSkin.`, "red");
+        return null;
+    }
+    return n;
+}
+
+async function devGiveSelfSkin() {
     if (!isDeveloper()) return;
     const name = document.getElementById("devSkinSelect").value;
-    if (!shop.some(s => s.name === name)) return;
+    if (!isKnownSkin(name)) return;
     const patternInput = document.getElementById("devSkinPattern");
+    if (isGomunkulSkin(name)) {
+        const serial = devParseGomunSerial(patternInput);
+        if (serial == null) return;
+        const reserved = await reserveGomunkulSerialFor(serial, lb.playerId || "dev");
+        if (!reserved.ok) return toast(reserved.message, "red");
+        const item = makeSkinItem(name, serial);
+        inventory.push(item);
+        patternInput.value = "";
+        updateInventory();
+        updateUpgradeSelect();
+        toast(`Gave you ${skinItemLabel(item)}.`, "green");
+        return;
+    }
     const parsed = devParsePattern(patternInput);
     if (!parsed.ok) return;
     const item = makeSkinItem(name, parsed.value);
@@ -5405,15 +5582,34 @@ async function devGiftSkin() {
     const target = devTargetInfo();
     const skinName = document.getElementById("devGiftSkinSelect").value;
     const patternInput = document.getElementById("devGiftPattern");
+    const status = document.getElementById("devGiftStatus");
     if (!target.id) return toast("Pick a player first.", "red");
-    if (!shop.some(s => s.name === skinName)) return toast("Pick a skin first.", "red");
+    if (!isKnownSkin(skinName)) return toast("Pick a skin first.", "red");
+    if (isGomunkulSkin(skinName)) {
+        const serial = devParseGomunSerial(patternInput);
+        if (serial == null) return;
+        const reserved = await reserveGomunkulSerialFor(serial, target.id);
+        if (!reserved.ok) {
+            status.className = "result red";
+            status.textContent = reserved.message;
+            return toast(reserved.message, "red");
+        }
+        if (await devSendGift({to_player: target.id, type: "skin", skin: skinName, pattern: serial})) {
+            patternInput.value = "";
+            status.className = "result green";
+            status.textContent = `Sent ${GOMUNKUL_SKIN} #${serial}/${GOMUNKUL_TOTAL} to ${target.name}.`;
+            toast(`Gift sent to ${target.name}!`, "green");
+        } else {
+            await rollbackGomunkulSerial(serial);
+        }
+        return;
+    }
     const parsed = devParsePattern(patternInput);
     if (!parsed.ok) return;
     const pattern = isPatternSkin(skinName) && parsed.value !== undefined ? parsed.value : null;
     if (await devSendGift({to_player: target.id, type: "skin", skin: skinName, pattern})) {
         patternInput.value = "";
         const label = !isPatternSkin(skinName) ? skinName : pattern === null ? `${skinName} (random pattern)` : `${skinName} #${formatPattern(pattern)}`;
-        const status = document.getElementById("devGiftStatus");
         status.className = "result green";
         status.textContent = `Sent ${label} to ${target.name}.`;
         toast(`Gift sent to ${target.name}!`, "green");
@@ -5441,9 +5637,6 @@ function armDevConfirm(btn, label, run) {
 function devResetProgress(btn) {
     if (!isDeveloper()) return;
     armDevConfirm(btn, "Click again to reset EVERYTHING", () => {
-        [...inventory, ...tradeEscrow.map(entry => entry.skin).filter(Boolean)].forEach(item => {
-            if (isGomunkulSkin(item.name)) releaseGomunkulSerial(item.pattern);
-        });
         balance = 0;
         inventory = [{name: "Glock", pattern: null}];
         bpXp = 0;
@@ -5572,7 +5765,6 @@ async function claimRemovals() {
                 if (idx !== -1) {
                     const [item] = inventory.splice(idx, 1);
                     lostSkins.push(item);
-                    if (isGomunkulSkin(item.name)) await releaseGomunkulSerial(item.pattern);
                 }
             }
         }
