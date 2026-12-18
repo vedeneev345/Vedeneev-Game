@@ -1097,6 +1097,9 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
 .tier-epic { color: #f472b6; }
 .tier-legendary { color: #facc15; }
 .tier-unique { color: #22d3ee; }
+.tier-covert { color: #eb4b4b; }
+.tier-mythic { color: #facc15; }
+.tier-gomun { color: #ffd76a; text-shadow: 0 0 14px rgba(255, 200, 80, 0.55); }
 
 .case-box {
     width: 220px;
@@ -1138,7 +1141,8 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
 }
 
 .skin-case .case-value,
-.dima-case .case-value {
+.dima-case .case-value,
+.gomun-case .case-value {
     min-height: 42px;
     display: grid;
     place-items: center;
@@ -1147,6 +1151,7 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
 }
 
 .dima-case .case-icon { color: #22d3ee; }
+.gomun-case .case-icon { color: #fbbf24; }
 
 .case-value {
     font-size: 36px;
@@ -1912,6 +1917,30 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
             <button id="openDimaCaseBtn" onclick="openDimaCase()"></button>
             <div class="result" id="dimaCaseResult" role="status"></div>
         </section>
+
+        <section class="panel case-panel gomun-case" aria-labelledby="gomunCaseTitle">
+            <h2 id="gomunCaseTitle">👑 Gomunkul Case</h2>
+            <p>Open the Gomunkul Case for <span class="gold" id="gomunCasePrice"></span> and win a skin every time — with a <strong>1%</strong> chance at the limited <strong>GomunkulSkin</strong>! Only <strong>10</strong> GomunkulSkins exist in the whole game: the first one is <span class="gold">1/10</span> (worth <span class="gold">1,000,000 coins</span>), every next one is worth <span class="gold">50,000 coins</span> less.</p>
+
+            <div class="case-odds">
+                <span class="tier-epic">AWP · 50%</span>
+                <span class="tier-covert">Karambit · 30%</span>
+                <span class="tier-mythic">Golden AWP · 15%</span>
+                <span class="tier-mythic">VedeneevSkin · 2%</span>
+                <span class="tier-unique">DimaSkin · 2%</span>
+                <span class="tier-gomun">GomunkulSkin · 1%</span>
+            </div>
+
+            <div class="case-box has-reel" id="gomunCaseBox">
+                <div class="case-reel" aria-hidden="true"><div class="case-reel-track"></div></div>
+                <div class="case-icon" data-case="gomun" aria-hidden="true"></div>
+                <div class="case-value" id="gomunCaseValue">?</div>
+                <div class="case-label" id="gomunCaseLabel">Gomunkul Case</div>
+            </div>
+
+            <button id="openGomunCaseBtn" onclick="openGomunCase()"></button>
+            <div class="result" id="gomunCaseResult" role="status"></div>
+        </section>
     </div>
 
     <div id="battle" class="panel hidden">
@@ -2176,6 +2205,26 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
         </section>
 
         <section class="dev-card">
+            <h3>🚫 Remove from another player</h3>
+            <p>Takes coins or skins away from a player. It is applied the next time their game checks (within ~20 seconds while online, or on their next visit). Removing a GomunkulSkin frees its serial so it can drop from the case again.</p>
+            <div class="dev-grid">
+                <label>Player
+                    <select id="devRemoveTarget" onchange="devLoadRemoveSkins()"></select>
+                </label>
+                <button type="button" onclick="devLoadPlayers()">Refresh players</button>
+                <label>Coins
+                    <input id="devRemoveCoins" type="number" min="1" placeholder="e.g. 5000">
+                </label>
+                <button type="button" onclick="devRemoveCoins()">Remove coins</button>
+                <label>Skin (from their public profile)
+                    <select id="devRemoveSkinSelect"></select>
+                </label>
+                <button type="button" onclick="devRemoveSkin()">Remove skin</button>
+            </div>
+            <div class="result" id="devRemoveStatus" role="status"></div>
+        </section>
+
+        <section class="dev-card">
             <h3>⚠️ Danger zone</h3>
             <div class="dev-grid">
                 <button type="button" class="dev-danger" id="devResetBtn" onclick="devResetProgress(this)">Reset my progress</button>
@@ -2188,6 +2237,7 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
     <div id="inventory" class="panel hidden">
         <h2>🎒 Your Inventory</h2>
         <p><strong>VedeneevSkin</strong> rolls a <strong>pattern</strong> from <strong>#001</strong> to <strong>#1000</strong> every time you get one — every number is equally likely. Normal patterns are worth <strong>50–90%</strong> of its 75,000 base price; rare patterns (#001–#005, #111, #222, #333, #444, #555, #666, #777, #888, #999) are worth <strong>5×</strong>. The pattern also changes the skin's look, and its value is used for selling and upgrades.</p>
+        <p><strong>GomunkulSkin</strong> is limited: only <strong>10</strong> exist in the whole game and each one has its own serial from <strong>1/10</strong> to <strong>10/10</strong>. The first one is worth <strong>1,000,000 coins</strong>, and every next one is worth <strong>50,000 coins</strong> less.</p>
         <div id="inventoryItems"></div>
     </div>
 
@@ -2274,7 +2324,8 @@ const SKIN_ART = {
     "Butterfly Knife": {weapon: "butterfly", finish: "Sapphire",      rarity: "covert",    colors: ["#93c5fd", "#2563eb", "#0c1445"], pattern: "dots"},
     "Golden AWP":      {weapon: "sniper",    finish: "24K Gold",      rarity: "mythic",    colors: ["#fff7c2", "#facc15", "#854d0e"], pattern: "shine"},
     "VedeneevSkin":    {weapon: "sniper",    finish: "Frostbite",     rarity: "mythic",    colors: ["#f0f9ff", "#38bdf8", "#1e3a8a"], pattern: "shine"},
-    "DimaSkin":        {weapon: "blade",     finish: "Prismatic",     rarity: "unique",    colors: ["#f472b6", "#a78bfa", "#22d3ee"], pattern: "prism"}
+    "DimaSkin":        {weapon: "blade",     finish: "Prismatic",     rarity: "unique",    colors: ["#f472b6", "#a78bfa", "#22d3ee"], pattern: "prism"},
+    "GomunkulSkin":    {weapon: "sniper",    finish: "Cursed Crown",  rarity: "unique",    colors: ["#fff1b8", "#f59e0b", "#7f1d1d"], pattern: "prism"}
 };
 
 const SKIN_PATTERNS = {
@@ -2295,13 +2346,47 @@ function getSkinArt(name) {
 }
 
 // Skin patterns: VedeneevSkin rolls a pattern from #001 to #1000 every time it is obtained.
+// GomunkulSkin is limited: only 10 exist in the whole game, numbered 1/10 … 10/10 in order.
 
 const PATTERN_COUNT = 1000;
 const PATTERN_RARE_MULTIPLIER = 5;
 const PATTERN_SKIN = "VedeneevSkin";
+const GOMUNKUL_SKIN = "GomunkulSkin";
+const GOMUNKUL_TOTAL = 10;
+const GOMUNKUL_BASE_VALUE = 1000000;
+const GOMUNKUL_STEP = 50000;
 
 function isPatternSkin(name) {
     return name === PATTERN_SKIN;
+}
+
+function isGomunkulSkin(name) {
+    return name === GOMUNKUL_SKIN;
+}
+
+function isKnownSkin(name) {
+    return isGomunkulSkin(name) || shop.some(s => s.name === name);
+}
+
+function gomunkulValue(serial) {
+    return GOMUNKUL_BASE_VALUE - (serial - 1) * GOMUNKUL_STEP;
+}
+
+function formatSkinPattern(name, pattern) {
+    return isGomunkulSkin(name) ? `${pattern}/${GOMUNKUL_TOTAL}` : formatPattern(pattern);
+}
+
+function normalizeSkinEntry(name, pattern) {
+    if (!isKnownSkin(name)) return null;
+    if (isGomunkulSkin(name)) {
+        const p = Math.round(Number(pattern));
+        return Number.isInteger(p) && p >= 1 && p <= GOMUNKUL_TOTAL ? {name, pattern: p} : null;
+    }
+    if (isPatternSkin(name)) {
+        const p = Math.round(Number(pattern));
+        return Number.isInteger(p) && p >= 1 && p <= PATTERN_COUNT ? {name, pattern: p} : null;
+    }
+    return {name, pattern: null};
 }
 
 const RARE_PATTERN_VARIANTS = {
@@ -2355,11 +2440,16 @@ function baseSkinPrice(name) {
 }
 
 function patternValue(name, pattern) {
+    if (isGomunkulSkin(name)) return pattern == null ? 0 : gomunkulValue(pattern);
     if (pattern == null) return baseSkinPrice(name);
     return Math.round(baseSkinPrice(name) * patternMultiplier(pattern));
 }
 
 function makeSkinItem(name, pattern) {
+    if (isGomunkulSkin(name)) {
+        const entry = normalizeSkinEntry(name, pattern);
+        return entry || {name, pattern: null};
+    }
     if (!isPatternSkin(name)) return {name, pattern: null};
     return {name, pattern: pattern === undefined ? rollPattern() : normalizePattern(pattern)};
 }
@@ -2369,7 +2459,7 @@ function skinItemValue(item) {
 }
 
 function skinItemLabel(item) {
-    return item.pattern == null ? item.name : `${item.name} #${formatPattern(item.pattern)}`;
+    return item.pattern == null ? item.name : `${item.name} #${formatSkinPattern(item.name, item.pattern)}`;
 }
 
 function setBestDrop(item) {
@@ -2385,20 +2475,18 @@ function parseBestSkin(raw) {
     if (!raw) return null;
     try {
         const data = typeof raw === "string" ? JSON.parse(raw) : raw;
-        if (!data || typeof data.name !== "string" || !shop.some(s => s.name === data.name)) return null;
-        if (isPatternSkin(data.name)) {
-            const p = Number(data.pattern);
-            if (!Number.isInteger(p) || p < 1 || p > PATTERN_COUNT) return null;
-            return {name: data.name, pattern: p};
-        }
-        return {name: data.name, pattern: null};
+        if (!data || typeof data.name !== "string") return null;
+        return normalizeSkinEntry(data.name, data.pattern);
     } catch {
         return null;
     }
 }
 
-function patternBadgeHtml(pattern) {
+function patternBadgeHtml(pattern, name) {
     if (pattern == null) return "";
+    if (isGomunkulSkin(name)) {
+        return `<span class="pattern-badge is-rare" title="Limited serial #${pattern} of ${GOMUNKUL_TOTAL} · worth ${gomunkulValue(pattern).toLocaleString()} coins">#${pattern}/${GOMUNKUL_TOTAL}</span>`;
+    }
     const variant = RARE_PATTERN_VARIANTS[pattern];
     if (variant) {
         return `<span class="pattern-badge is-rare" title="Rare pattern · value ×${PATTERN_RARE_MULTIPLIER}">#${formatPattern(pattern)} ${variant.name}</span>`;
@@ -2456,6 +2544,9 @@ function shiftHexHue(hex, deg, satMul = 1) {
 function patternColors(name, pattern) {
     const art = getSkinArt(name);
     if (pattern == null) return {colors: art.colors, rare: null};
+    if (isGomunkulSkin(name)) {
+        return {colors: art.colors, rare: {name: `Limited #${pattern}/${GOMUNKUL_TOTAL}`, colors: art.colors}};
+    }
     const variant = RARE_PATTERN_VARIANTS[pattern];
     if (variant) return {colors: variant.colors, rare: variant};
     const hue = patternHue(pattern);
@@ -2522,6 +2613,12 @@ const CASE_ART = {
         bodyA: "#38bdf8", bodyMid: "#a855f7", bodyB: "#ec4899",
         trim: "#1e1b4b", band: "#1e1b4b",
         emblemBg: "#0f172a", emblemFg: "#f0f9ff", emblem: "blade"
+    },
+    gomun: {
+        lidA: "#fde68a", lidB: "#d97706",
+        bodyA: "#f59e0b", bodyMid: "#dc2626", bodyB: "#7f1d1d",
+        trim: "#450a0a", band: "#450a0a",
+        emblemBg: "#1c0a0a", emblemFg: "#fde68a", emblem: "crown"
     }
 };
 
@@ -2542,6 +2639,11 @@ function caseArtSvg(kind) {
             </g>
             <path d="M24 34 l1.5 3.5 3.5 1.5 -3.5 1.5 -1.5 3.5 -1.5 -3.5 -3.5 -1.5 3.5 -1.5 z" fill="#fff"/>
             <path d="M97 78 l1.2 2.8 2.8 1.2 -2.8 1.2 -1.2 2.8 -1.2 -2.8 -2.8 -1.2 2.8 -1.2 z" fill="#fff"/>`
+        : art.emblem === "crown"
+        ? `<circle cx="60" cy="63" r="16" fill="${art.emblemBg}" stroke="#231207" stroke-width="3"/>
+            <path d="M48 70 L45 54 L54 61 L60 49 L66 61 L75 54 L72 70 Z" fill="${art.emblemFg}" stroke="#231207" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="48" y="71" width="24" height="5" rx="2" fill="${art.emblemFg}" stroke="#231207" stroke-width="1.6"/>
+            <circle cx="45" cy="52" r="2.4" fill="#fff"/><circle cx="60" cy="47" r="2.4" fill="#fff"/><circle cx="75" cy="52" r="2.4" fill="#fff"/>`
         : `<circle cx="60" cy="63" r="15" fill="${art.emblemBg}" stroke="#231207" stroke-width="3"/>
             <path d="M60 52 l3.3 6.8 7.5 1.1 -5.4 5.3 1.3 7.4 -6.7 -3.5 -6.7 3.5 1.3 -7.4 -5.4 -5.3 7.5 -1.1 z" fill="${art.emblemFg}"/>`;
     const bodyStops = art.bodyMid
@@ -2938,7 +3040,7 @@ function updateInventory() {
             <div class="skin" style="--rarity:${SKIN_RARITIES[getSkinArt(item.name).rarity].color}">
                 ${skinArtHtml(item.name, "", item.pattern)}
                 <div class="skin-meta">
-                    <strong>${item.name}${patternBadgeHtml(item.pattern)}</strong>
+                    <strong>${item.name}${patternBadgeHtml(item.pattern, item.name)}</strong>
                     ${skinInfoHtml(item.name)}
                     <span class="skin-value">Value: ${value.toLocaleString()} coins</span>
                 </div>
@@ -2956,6 +3058,7 @@ function sellSkin(index) {
 
     const value = skinItemValue(item);
     inventory.splice(index, 1);
+    if (isGomunkulSkin(item.name)) releaseGomunkulSerial(item.pattern);
     balance += value;
     updateBalance(value);
     updateInventory();
@@ -3092,7 +3195,7 @@ function updateWheelInfo() {
 
     const preview = document.getElementById("upgradeSkinPreview");
     preview.innerHTML = skin
-        ? `${skinArtHtml(skin.name, "is-large", skin.pattern)}<div class="skin-meta"><strong>${skin.name}${patternBadgeHtml(skin.pattern)}</strong>${skinInfoHtml(skin.name)}<span class="skin-value">Value: ${skinItemValue(skin).toLocaleString()} coins</span></div>`
+        ? `${skinArtHtml(skin.name, "is-large", skin.pattern)}<div class="skin-meta"><strong>${skin.name}${patternBadgeHtml(skin.pattern, skin.name)}</strong>${skinInfoHtml(skin.name)}<span class="skin-value">Value: ${skinItemValue(skin).toLocaleString()} coins</span></div>`
         : "";
     if (!skin) {
         info.textContent = "Buy a skin in the shop to upgrade!";
@@ -3182,6 +3285,7 @@ function upgrade() {
 
     // The skin is staked as soon as the roll starts
     inventory.splice(index, 1);
+    if (isGomunkulSkin(skin.name)) releaseGomunkulSerial(skin.pattern);
     updateInventory();
     updateUpgradeSelect();
 
@@ -3299,8 +3403,7 @@ function rollCaseTier(tiers = caseTiers, rng = Math.random) {
 }
 
 function setCaseTier(box, tier) {
-    caseTiers.forEach(t => box.classList.remove(t.cls));
-    box.classList.remove("tier-unique");
+    [...caseTiers.map(t => t.cls), "tier-unique", "tier-covert", "tier-mythic", "tier-gomun"].forEach(cls => box.classList.remove(cls));
     if (tier) box.classList.add(tier.cls);
 }
 
@@ -3394,8 +3497,8 @@ function coinReelItem(drop) {
 }
 
 function skinReelItem(drop) {
-    const rare = drop.pattern != null && isRarePattern(drop.pattern);
-    const tag = drop.pattern == null ? "" : `<span class="reel-pattern${rare ? " is-rare" : ""}">#${formatPattern(drop.pattern)}</span>`;
+    const rare = isGomunkulSkin(drop.skin) || (drop.pattern != null && isRarePattern(drop.pattern));
+    const tag = drop.pattern == null ? "" : `<span class="reel-pattern${rare ? " is-rare" : ""}">#${formatSkinPattern(drop.skin, drop.pattern)}</span>`;
     return `<div class="reel-item ${drop.tier.cls}">${skinSvg(drop.skin, drop.pattern)}<span class="reel-name">${drop.skin}</span>${tag}</div>`;
 }
 
@@ -3608,6 +3711,186 @@ function openDimaCase() {
                 ? `<strong class="tier-unique">JACKPOT!</strong> You got <span class="gold">${drop.skin}</span> — worth <span class="gold">${drop.value.toLocaleString()} coins</span>!`
                 : `<strong>Common!</strong> You got <span class="gold">${drop.value} coins</span>. Loss: ${DIMA_CASE_PRICE - drop.value} coins`;
 
+            button.disabled = false;
+        }
+    });
+}
+
+// Limited GomunkulSkin serials: serials 1–10 are recorded in the shared gomunkul table,
+// so the first skin claimed in the whole game is 1/10, the next one 2/10, and so on.
+
+const GOMUNKUL_TABLE = "gomunkul";
+
+async function claimGomunkulSerial() {
+    if (!db || !lb.playerId) return null;
+    for (let attempt = 0; attempt < 6; attempt++) {
+        const {data, error} = await db.from(GOMUNKUL_TABLE).select("serial");
+        if (error) throw error;
+        const used = new Set((data || []).map(row => Number(row.serial)));
+        let free = 0;
+        for (let n = 1; n <= GOMUNKUL_TOTAL; n++) {
+            if (!used.has(n)) {
+                free = n;
+                break;
+            }
+        }
+        if (!free) return null;
+        const {error: insertError} = await db.from(GOMUNKUL_TABLE).insert({serial: free, owner: lb.playerId});
+        if (!insertError) return free;
+        if (insertError.code !== "23505") throw insertError;
+    }
+    throw new Error("Couldn't reserve a GomunkulSkin serial.");
+}
+
+async function releaseGomunkulSerial(serial) {
+    const n = Math.round(Number(serial));
+    if (!db || !Number.isInteger(n) || n < 1 || n > GOMUNKUL_TOTAL) return false;
+    try {
+        const {error} = await db.from(GOMUNKUL_TABLE).delete().eq("serial", n);
+        if (error) throw error;
+        return true;
+    } catch (err) {
+        console.warn("Couldn't release GomunkulSkin serial:", err);
+        return false;
+    }
+}
+
+async function updateGomunkulOwner(serial, owner) {
+    const n = Math.round(Number(serial));
+    if (!db || !Number.isInteger(n) || n < 1 || n > GOMUNKUL_TOTAL || !owner) return;
+    try {
+        const {error} = await db.from(GOMUNKUL_TABLE).update({owner}).eq("serial", n);
+        if (error) throw error;
+    } catch (err) {
+        console.warn("Couldn't update GomunkulSkin owner:", err);
+    }
+}
+
+// Gomunkul Case
+
+const GOMUN_CASE_PRICE = 35000;
+
+const GOMUN_TIERS = {
+    epic: {name: "Epic", cls: "tier-epic"},
+    covert: {name: "Covert", cls: "tier-covert"},
+    mythic: {name: "Mythic", cls: "tier-mythic"},
+    unique: {name: "Unique", cls: "tier-unique"},
+    limited: {name: "Limited", cls: "tier-gomun"}
+};
+
+const GOMUN_CASE_DROPS = [
+    {skin: "AWP", chance: 50, tier: GOMUN_TIERS.epic},
+    {skin: "Karambit", chance: 30, tier: GOMUN_TIERS.covert},
+    {skin: "Golden AWP", chance: 15, tier: GOMUN_TIERS.mythic},
+    {skin: "VedeneevSkin", chance: 2, tier: GOMUN_TIERS.mythic},
+    {skin: "DimaSkin", chance: 2, tier: GOMUN_TIERS.unique},
+    {skin: GOMUNKUL_SKIN, chance: 1, tier: GOMUN_TIERS.limited}
+];
+
+function rollGomunCaseDrop(rng = Math.random) {
+    const total = GOMUN_CASE_DROPS.reduce((sum, drop) => sum + drop.chance, 0);
+    let roll = rng() * total;
+    for (const entry of GOMUN_CASE_DROPS) {
+        if (roll < entry.chance) return entry;
+        roll -= entry.chance;
+    }
+    return GOMUN_CASE_DROPS[0];
+}
+
+function gomunReelDrop() {
+    const entry = rollGomunCaseDrop();
+    const pattern = isPatternSkin(entry.skin)
+        ? rollPattern()
+        : isGomunkulSkin(entry.skin) ? randInt(1, GOMUNKUL_TOTAL) : null;
+    return {tier: entry.tier, skin: entry.skin, pattern, value: patternValue(entry.skin, pattern)};
+}
+
+function setupGomunCase() {
+    const price = `${GOMUN_CASE_PRICE.toLocaleString()} coins`;
+    document.getElementById("gomunCasePrice").textContent = price;
+    document.getElementById("openGomunCaseBtn").textContent = `Open Gomunkul Case (${price})`;
+}
+
+let gomunOpening = false;
+
+async function openGomunCase() {
+    const button = document.getElementById("openGomunCaseBtn");
+    if (button.disabled || gomunOpening) return;
+
+    const result = document.getElementById("gomunCaseResult");
+    const box = document.getElementById("gomunCaseBox");
+    const value = document.getElementById("gomunCaseValue");
+    const label = document.getElementById("gomunCaseLabel");
+
+    if (balance < GOMUN_CASE_PRICE) {
+        result.className = "result red";
+        result.textContent = `Not enough coins! You need ${GOMUN_CASE_PRICE.toLocaleString()} coins.`;
+        return;
+    }
+
+    gomunOpening = true;
+    button.disabled = true;
+    balance -= GOMUN_CASE_PRICE;
+    updateBalance();
+
+    const entry = rollGomunCaseDrop();
+    let item;
+    if (isGomunkulSkin(entry.skin)) {
+        let serial = null;
+        try {
+            serial = await claimGomunkulSerial();
+        } catch (err) {
+            console.warn("GomunkulSkin claim failed:", err);
+        }
+        if (serial == null) {
+            balance += GOMUN_CASE_PRICE;
+            gomunOpening = false;
+            button.disabled = false;
+            updateBalance();
+            result.className = "result red";
+            result.textContent = `All ${GOMUNKUL_TOTAL} GomunkulSkins already exist! Your ${GOMUN_CASE_PRICE.toLocaleString()} coins were refunded.`;
+            return;
+        }
+        item = makeSkinItem(entry.skin, serial);
+    } else {
+        item = makeSkinItem(entry.skin);
+    }
+
+    const drop = {tier: entry.tier, skin: item.name, pattern: item.pattern, value: skinItemValue(item)};
+    const rare = isPatternSkin(item.name) ? RARE_PATTERN_VARIANTS[item.pattern] || null : null;
+
+    box.classList.remove("is-done");
+    box.classList.add("is-opening");
+    label.textContent = "Opening…";
+    result.className = "result gold";
+    result.textContent = "Opening Gomunkul Case…";
+
+    spinCaseReel({
+        box,
+        roll: gomunReelDrop,
+        renderItem: skinReelItem,
+        winner: drop,
+        finish: () => {
+            value.innerHTML = `${skinArtHtml(item.name, "is-case", item.pattern)}<span>${skinItemLabel(item)}</span>`;
+            label.textContent = isGomunkulSkin(item.name)
+                ? `Limited ${item.pattern}/${GOMUNKUL_TOTAL} · GomunkulSkin`
+                : rare ? `Rare · ${rare.name}` : `${entry.tier.name} · ${getSkinArt(item.name).finish}`;
+            setCaseTier(box, entry.tier);
+            box.classList.remove("is-opening");
+            restartAnimation(box, "is-done");
+
+            inventory.push(item);
+            recordBestDrop(item);
+            updateInventory();
+            updateUpgradeSelect();
+
+            result.className = "result green";
+            result.innerHTML = isGomunkulSkin(item.name)
+                ? `<strong class="tier-gomun">GOMUNKULSKIN ${item.pattern}/${GOMUNKUL_TOTAL}!</strong> You got <span class="gold">${skinItemLabel(item)}</span> — serial ${item.pattern} of ${GOMUNKUL_TOTAL}, worth <span class="gold">${drop.value.toLocaleString()} coins</span>!`
+                : `You got <span class="gold">${skinItemLabel(item)}</span> — worth <span class="gold">${drop.value.toLocaleString()} coins</span>!`;
+            if (isGomunkulSkin(item.name)) confettiBurst(box, 140, ["#fde68a", "#f59e0b", "#dc2626", "#ffffff", "#facc15"]);
+            else if (entry.chance <= 4) confettiBurst(box);
+            gomunOpening = false;
             button.disabled = false;
         }
     });
@@ -4703,12 +4986,14 @@ function initLeaderboard() {
     scheduleLeaderboardSync();
     scheduleProfileSync();
     claimGifts();
+    claimRemovals();
     processTrades();
     updateDevAccess();
     setInterval(() => {
         if (!document.getElementById("leaderboard").classList.contains("hidden")) refreshLeaderboard();
     }, 15000);
     setInterval(claimGifts, 20000);
+    setInterval(claimRemovals, 20000);
     setInterval(processTrades, 20000);
 }
 
@@ -4885,25 +5170,117 @@ function devRefresh() {
 async function devLoadPlayers() {
     if (!isDeveloper()) return;
     const select = document.getElementById("devTarget");
+    const removeSelect = document.getElementById("devRemoveTarget");
     if (!db) {
         select.innerHTML = `<option value="">Offline — no database</option>`;
+        removeSelect.innerHTML = `<option value="">Offline — no database</option>`;
         return;
     }
     const prev = select.value;
+    const prevRemove = removeSelect.value;
     try {
         const {data, error} = await db.from(LEADERBOARD_TABLE)
             .select("player_id, name, coins")
             .order("coins", {ascending: false});
         if (error) throw error;
         const others = (data || []).filter(row => row.player_id !== lb.playerId);
-        select.innerHTML = others.length
+        const optionsHtml = others.length
             ? others.map(row => `<option value="${escapeHtml(row.player_id)}">${escapeHtml(row.name)} · ${Number(row.coins).toLocaleString()} coins</option>`).join("")
             : `<option value="">No other players yet</option>`;
+        select.innerHTML = optionsHtml;
+        removeSelect.innerHTML = optionsHtml;
         if (prev && others.some(row => row.player_id === prev)) select.value = prev;
+        if (prevRemove && others.some(row => row.player_id === prevRemove)) removeSelect.value = prevRemove;
+        devLoadRemoveSkins();
     } catch (err) {
         console.error("Dev: couldn't load players:", err);
         select.innerHTML = `<option value="">Couldn't load players</option>`;
+        removeSelect.innerHTML = `<option value="">Couldn't load players</option>`;
     }
+}
+
+function devRemoveTargetInfo() {
+    const select = document.getElementById("devRemoveTarget");
+    const option = select.selectedOptions[0];
+    return {id: select.value, name: option ? option.textContent.split(" · ")[0] : "player"};
+}
+
+let devRemoveTargetInv = [];
+
+async function devLoadRemoveSkins() {
+    if (!isDeveloper()) return;
+    const target = document.getElementById("devRemoveTarget").value;
+    const select = document.getElementById("devRemoveSkinSelect");
+    devRemoveTargetInv = [];
+    select.innerHTML = `<option value="">— pick a player —</option>`;
+    if (!db || !target) return;
+    try {
+        const {data, error} = await db.from(PROFILES_TABLE)
+            .select("player_id, inventory")
+            .eq("player_id", target)
+            .maybeSingle();
+        if (error) throw error;
+        if (document.getElementById("devRemoveTarget").value !== target) return;
+        devRemoveTargetInv = data ? profileItems(data.inventory) : [];
+        select.innerHTML = devRemoveTargetInv.length
+            ? devRemoveTargetInv.map((item, i) => `<option value="${i}">${escapeHtml(skinItemLabel(item))} · ${skinItemValue(item).toLocaleString()} coins</option>`).join("")
+            : `<option value="">${data ? "No skins in their profile" : "They haven't published a profile"}</option>`;
+    } catch (err) {
+        console.error("Dev: couldn't load player skins:", err);
+        select.innerHTML = `<option value="">Couldn't load skins</option>`;
+    }
+}
+
+async function devSendRemoval(removal) {
+    const status = document.getElementById("devRemoveStatus");
+    if (!db) {
+        status.className = "result red";
+        status.textContent = "Offline — no database connection.";
+        return false;
+    }
+    const {error} = await db.from(REMOVALS_TABLE).insert(removal);
+    if (error) {
+        console.error("Removal failed:", error);
+        status.className = "result red";
+        status.textContent = `Removal failed: ${error.message || "unknown error"}`;
+        return false;
+    }
+    return true;
+}
+
+async function devRemoveCoins() {
+    if (!isDeveloper()) return;
+    const target = devRemoveTargetInfo();
+    const input = document.getElementById("devRemoveCoins");
+    const amount = Math.round(Number(input.value));
+    if (!target.id) return toast("Pick a player first.", "red");
+    if (!input.value.trim() || !Number.isFinite(amount) || amount <= 0) return toast("Enter coins above 0.", "red");
+    if (await devSendRemoval({to_player: target.id, type: "coins", amount, skin: null, pattern: null})) {
+        input.value = "";
+        const status = document.getElementById("devRemoveStatus");
+        status.className = "result green";
+        status.textContent = `Will remove ${amount.toLocaleString()} coins from ${target.name} when their game checks.`;
+        toast(`Removal sent for ${target.name}.`, "green");
+    }
+}
+
+async function devRemoveSkin() {
+    if (!isDeveloper()) return;
+    const target = devRemoveTargetInfo();
+    const select = document.getElementById("devRemoveSkinSelect");
+    if (!target.id) return toast("Pick a player first.", "red");
+    const item = select.value === "" ? null : devRemoveTargetInv[Number(select.value)];
+    if (!item) return toast("Pick a skin from their profile first.", "red");
+    if (!(await devSendRemoval({to_player: target.id, type: "skin", amount: 0, skin: item.name, pattern: item.pattern ?? null}))) return;
+    const gomun = isGomunkulSkin(item.name);
+    const serialFreed = gomun ? await releaseGomunkulSerial(item.pattern) : true;
+    const status = document.getElementById("devRemoveStatus");
+    status.className = serialFreed ? "result green" : "result red";
+    status.textContent = serialFreed
+        ? `Will remove ${skinItemLabel(item)} from ${target.name} when their game checks.${gomun ? ` Serial ${item.pattern}/${GOMUNKUL_TOTAL} is free again.` : ""}`
+        : "Removal queued, but the GomunkulSkin serial couldn't be freed — check delete permission on the gomunkul table.";
+    if (serialFreed) toast(`Removal sent for ${target.name}.`, "green");
+    devLoadRemoveSkins();
 }
 
 function devTargetInfo() {
@@ -5064,6 +5441,9 @@ function armDevConfirm(btn, label, run) {
 function devResetProgress(btn) {
     if (!isDeveloper()) return;
     armDevConfirm(btn, "Click again to reset EVERYTHING", () => {
+        [...inventory, ...tradeEscrow.map(entry => entry.skin).filter(Boolean)].forEach(item => {
+            if (isGomunkulSkin(item.name)) releaseGomunkulSerial(item.pattern);
+        });
         balance = 0;
         inventory = [{name: "Glock", pattern: null}];
         bpXp = 0;
@@ -5121,9 +5501,14 @@ async function claimGifts() {
                     balance += amount;
                     coinsGained += amount;
                 }
-            } else if (gift.type === "skin" && shop.some(s => s.name === gift.skin)) {
-                inventory.push(makeSkinItem(gift.skin, gift.pattern == null ? undefined : gift.pattern));
-                gotSkins.push(inventory[inventory.length - 1]);
+            } else if (gift.type === "skin" && isKnownSkin(gift.skin)) {
+                const entry = isPatternSkin(gift.skin) && gift.pattern == null
+                    ? makeSkinItem(gift.skin)
+                    : normalizeSkinEntry(gift.skin, gift.pattern);
+                if (entry) {
+                    inventory.push(entry);
+                    gotSkins.push(entry);
+                }
             }
         }
 
@@ -5145,6 +5530,74 @@ async function claimGifts() {
         }
     } finally {
         claimingGifts = false;
+    }
+}
+
+const REMOVALS_TABLE = "removals";
+let claimingRemovals = false;
+let removalCheckWarned = false;
+
+async function claimRemovals() {
+    if (!db || claimingRemovals || !lb.playerId) return;
+    claimingRemovals = true;
+    try {
+        const {data, error} = await db.from(REMOVALS_TABLE)
+            .select("id, type, amount, skin, pattern")
+            .eq("to_player", lb.playerId)
+            .eq("claimed", false)
+            .order("created_at", {ascending: true});
+        if (error) throw error;
+        if (!data || !data.length) return;
+
+        let coinsLost = 0;
+        const lostSkins = [];
+        for (const removal of data) {
+            const {data: claimed, error: claimError} = await db.from(REMOVALS_TABLE)
+                .update({claimed: true})
+                .eq("id", removal.id)
+                .eq("claimed", false)
+                .select("id");
+            if (claimError || !claimed || !claimed.length) continue;
+            if (removal.type === "coins") {
+                const amount = Math.max(0, Math.round(Number(removal.amount) || 0));
+                const take = Math.min(balance, amount);
+                if (take > 0) {
+                    balance -= take;
+                    coinsLost += take;
+                }
+            } else if (removal.type === "skin" && isKnownSkin(removal.skin)) {
+                const wantPattern = removal.pattern == null ? null : Math.round(Number(removal.pattern));
+                const idx = inventory.findIndex(item =>
+                    item.name === removal.skin && (wantPattern == null || item.pattern === wantPattern));
+                if (idx !== -1) {
+                    const [item] = inventory.splice(idx, 1);
+                    lostSkins.push(item);
+                    if (isGomunkulSkin(item.name)) await releaseGomunkulSerial(item.pattern);
+                }
+            }
+        }
+
+        if (!coinsLost && !lostSkins.length) {
+            saveProgress();
+            return;
+        }
+        if (lostSkins.length) {
+            updateInventory();
+            updateUpgradeSelect();
+        }
+        if (coinsLost > 0) updateBalance();
+        else saveProgress();
+        const parts = [];
+        if (coinsLost > 0) parts.push(`${coinsLost.toLocaleString()} coins`);
+        lostSkins.forEach(item => parts.push(skinItemLabel(item)));
+        toast(`⚠️ Removed by admin: ${parts.join(", ")}`, "red");
+    } catch (err) {
+        if (!removalCheckWarned) {
+            removalCheckWarned = true;
+            console.warn("Removal check failed:", err);
+        }
+    } finally {
+        claimingRemovals = false;
     }
 }
 
@@ -5217,15 +5670,9 @@ function profileItems(raw) {
         try { list = JSON.parse(raw); } catch { return []; }
     }
     if (!Array.isArray(list)) return [];
-    const known = new Set(shop.map(s => s.name));
     return list.map(entry => {
-        if (!entry || typeof entry !== "object" || !known.has(entry.name)) return null;
-        if (isPatternSkin(entry.name)) {
-            const p = Number(entry.pattern);
-            if (!Number.isInteger(p) || p < 1 || p > PATTERN_COUNT) return null;
-            return {name: entry.name, pattern: p};
-        }
-        return {name: entry.name, pattern: null};
+        if (!entry || typeof entry !== "object" || typeof entry.name !== "string") return null;
+        return normalizeSkinEntry(entry.name, entry.pattern);
     }).filter(Boolean);
 }
 
@@ -5250,7 +5697,7 @@ function profileHtml(p, isSelf) {
             <div class="pf-skin">
                 ${skinArtHtml(item.name, "is-pf", item.pattern)}
                 <strong>${escapeHtml(skinItemLabel(item))}</strong>
-                ${patternBadgeHtml(item.pattern)}
+                ${patternBadgeHtml(item.pattern, item.name)}
                 <span class="pf-skin-value">${skinItemValue(item).toLocaleString()} coins</span>
             </div>`).join("")}</div>
             <p class="pf-total">Inventory value: <strong>${total.toLocaleString()} coins</strong></p>`
@@ -5347,7 +5794,7 @@ async function updateProfilePage() {
 
 function tradeOfferText(skin, pattern, coins) {
     const parts = [];
-    if (skin) parts.push(pattern == null ? String(skin) : `${skin} #${formatPattern(pattern)}`);
+    if (skin) parts.push(pattern == null ? String(skin) : `${skin} #${formatSkinPattern(skin, pattern)}`);
     const c = Math.round(Number(coins) || 0);
     if (c > 0) parts.push(`${c.toLocaleString()} coins`);
     return parts.length ? parts.join(" + ") : "nothing";
@@ -5522,14 +5969,20 @@ async function acceptTrade(id) {
     if (reqSkin) {
         const idx = inventory.findIndex(it => it.name === reqSkin.name && (it.pattern ?? null) === reqSkin.pattern);
         if (idx !== -1) inventory.splice(idx, 1);
+        if (isGomunkulSkin(reqSkin.name) && reqSkin.pattern != null) updateGomunkulOwner(reqSkin.pattern, t.from_player);
     }
     balance -= reqCoins;
     const parts = [];
     let gained = 0;
-    if (t.offer_skin && shop.some(s => s.name === t.offer_skin)) {
-        const item = makeSkinItem(t.offer_skin, t.offer_pattern == null ? undefined : t.offer_pattern);
-        inventory.push(item);
-        parts.push(skinItemLabel(item));
+    if (t.offer_skin && isKnownSkin(t.offer_skin)) {
+        const entry = isPatternSkin(t.offer_skin) && t.offer_pattern == null
+            ? makeSkinItem(t.offer_skin)
+            : normalizeSkinEntry(t.offer_skin, t.offer_pattern);
+        if (entry) {
+            inventory.push(entry);
+            parts.push(skinItemLabel(entry));
+            if (isGomunkulSkin(entry.name)) updateGomunkulOwner(entry.pattern, lb.playerId);
+        }
     }
     const offerCoins = Math.round(Number(t.offer_coins) || 0);
     if (offerCoins > 0) {
@@ -5652,10 +6105,18 @@ async function processTrades() {
             if (t.status === "accepted") {
                 if (escIdx !== -1) tradeEscrow.splice(escIdx, 1);
                 const got = [];
-                if (t.request_skin && shop.some(s => s.name === t.request_skin)) {
-                    const item = makeSkinItem(t.request_skin, t.request_pattern == null ? undefined : t.request_pattern);
-                    inventory.push(item);
-                    got.push(skinItemLabel(item));
+                if (t.request_skin && isKnownSkin(t.request_skin)) {
+                    const entry = isPatternSkin(t.request_skin) && t.request_pattern == null
+                        ? makeSkinItem(t.request_skin)
+                        : normalizeSkinEntry(t.request_skin, t.request_pattern);
+                    if (entry) {
+                        inventory.push(entry);
+                        got.push(skinItemLabel(entry));
+                        if (isGomunkulSkin(entry.name)) updateGomunkulOwner(entry.pattern, lb.playerId);
+                    }
+                }
+                if (t.offer_skin && isGomunkulSkin(t.offer_skin) && t.offer_pattern != null) {
+                    updateGomunkulOwner(t.offer_pattern, t.to_player);
                 }
                 const rc = Math.round(Number(t.request_coins) || 0);
                 if (rc > 0) {
@@ -5767,8 +6228,13 @@ function loadProgress() {
     if (Array.isArray(data.inventory)) {
         const known = new Set(shop.map(skin => skin.name));
         inventory = data.inventory.map(entry => {
-            if (typeof entry === "string") return known.has(entry) ? makeSkinItem(entry) : null;
-            if (!entry || typeof entry !== "object" || !known.has(entry.name)) return null;
+            if (typeof entry === "string") {
+                if (isGomunkulSkin(entry)) return null;
+                return known.has(entry) ? makeSkinItem(entry) : null;
+            }
+            if (!entry || typeof entry !== "object") return null;
+            if (isGomunkulSkin(entry.name)) return normalizeSkinEntry(entry.name, entry.pattern);
+            if (!known.has(entry.name)) return null;
             return makeSkinItem(entry.name, entry.pattern ?? undefined);
         }).filter(Boolean);
     }
@@ -5835,6 +6301,7 @@ updateBalance();
 updateShop();
 setupSkinCase();
 setupDimaCase();
+setupGomunCase();
 setupBattle();
 initOnlineBattle(db);
 initLeaderboard();
