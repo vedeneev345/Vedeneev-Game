@@ -235,6 +235,14 @@ h2 {
 .lb-table tr.is-me td { background: rgba(167, 139, 250, 0.15); }
 .lb-table td.name { overflow-wrap: anywhere; }
 .lb-status { color: #aab; text-align: center; padding: 16px; }
+.lb-table td.best-drop { text-align: right; }
+.lb-drop { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.lb-drop .skin-art.is-lb { width: 44px; padding: 2px 3px 4px; border-radius: 7px; }
+.lb-drop .skin-art.is-lb::after { height: 2px; }
+.lb-drop-text { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.3; }
+.lb-drop-name { font-weight: 700; }
+.lb-drop-value { font-size: 13px; color: #facc15; font-variant-numeric: tabular-nums; }
+.lb-drop-none { color: #aab; }
 
 .skin {
     background: #282f43;
@@ -1796,7 +1804,7 @@ button.dev-danger {
 
     <div id="leaderboard" class="panel hidden">
         <h2>🏆 Leaderboard</h2>
-        <p>Every player is ranked by their <strong>coin balance</strong>. <strong>Best drop</strong> is the highest value ever won from a single case or battle drop.</p>
+        <p>Every player is ranked by their <strong>coin balance</strong>. <strong>Best drop</strong> is the most valuable <strong>skin</strong> a player has ever won — from the All-Skins Case, the DimaCase jackpot, or Case Battle skin drops. Coins don't count.</p>
         <div class="lb-head">
             <label>Your name
                 <input id="lbName" type="text" maxlength="16" autocomplete="nickname">
@@ -1828,10 +1836,13 @@ button.dev-danger {
                     <input id="devSetBalance" type="number" min="0" placeholder="0">
                 </label>
                 <button type="button" onclick="devSetBalanceValue()">Set balance</button>
-                <label>Set best drop
-                    <input id="devSetBestDrop" type="number" min="0" placeholder="0">
+                <label>Best drop skin
+                    <select id="devBestDropSelect"></select>
                 </label>
-                <button type="button" onclick="devSetBestDropValue()">Set best drop</button>
+                <label>Pattern 1–1000 for best drop (optional, VedeneevSkin only)
+                    <input id="devBestDropPattern" type="number" min="1" max="1000" placeholder="random">
+                </label>
+                <button type="button" onclick="devSetBestDropSkin()">Set best drop</button>
             </div>
         </section>
 
@@ -1905,6 +1916,7 @@ let balance = 0;
 let inventory = [{name: "Glock", pattern: null}];
 
 let bestDrop = 0;
+let bestSkin = null;
 
 const shop = [
     {name: "Glock", price: 100},
@@ -2070,6 +2082,31 @@ function skinItemValue(item) {
 
 function skinItemLabel(item) {
     return item.pattern == null ? item.name : `${item.name} #${formatPattern(item.pattern)}`;
+}
+
+function setBestDrop(item) {
+    bestSkin = {name: item.name, pattern: item.pattern ?? null};
+    bestDrop = skinItemValue(bestSkin);
+}
+
+function recordBestDrop(item) {
+    if (skinItemValue(item) > bestDrop) setBestDrop(item);
+}
+
+function parseBestSkin(raw) {
+    if (!raw) return null;
+    try {
+        const data = typeof raw === "string" ? JSON.parse(raw) : raw;
+        if (!data || typeof data.name !== "string" || !shop.some(s => s.name === data.name)) return null;
+        if (isPatternSkin(data.name)) {
+            const p = Number(data.pattern);
+            if (!Number.isInteger(p) || p < 1 || p > PATTERN_COUNT) return null;
+            return {name: data.name, pattern: p};
+        }
+        return {name: data.name, pattern: null};
+    } catch {
+        return null;
+    }
 }
 
 function patternBadgeHtml(pattern) {
@@ -2928,7 +2965,6 @@ function openCase() {
         box.classList.remove("is-opening");
         restartAnimation(box, "is-done");
 
-        if (win > bestDrop) bestDrop = win;
         balance += win;
         updateBalance(win);
 
@@ -3097,7 +3133,7 @@ function openSkinCase() {
             restartAnimation(box, "is-done");
 
             inventory.push(item);
-            if (dropValue > bestDrop) bestDrop = dropValue;
+            recordBestDrop(item);
             updateInventory();
             updateUpgradeSelect();
 
@@ -3176,15 +3212,15 @@ function openDimaCase() {
             if (wonSkin) {
                 value.innerHTML = `${skinArtHtml(drop.skin, "is-case")}<span>${drop.skin}</span>`;
                 label.textContent = "Unique · DimaSkin";
-                inventory.push(makeSkinItem(drop.skin));
-                if (drop.value > bestDrop) bestDrop = drop.value;
+                const item = makeSkinItem(drop.skin);
+                inventory.push(item);
+                recordBestDrop(item);
                 updateInventory();
                 updateUpgradeSelect();
                 confettiBurst(box, 120, ["#22d3ee", "#a78bfa", "#f472b6", "#ffffff", "#facc15"]);
             } else {
                 value.textContent = drop.value;
                 label.textContent = "Common · coins";
-                if (drop.value > bestDrop) bestDrop = drop.value;
                 balance += drop.value;
                 updateBalance(drop.value);
             }
@@ -3363,7 +3399,7 @@ function runBattle({type, rounds, cost, players: roster, rng, onFinish}) {
                 const drop = drops[i];
                 player.drops.push(drop);
                 player.total += drop.value;
-                if (player.you && drop.value > bestDrop) bestDrop = drop.value;
+                if (player.you && type === "skin") recordBestDrop({name: drop.skin, pattern: drop.pattern ?? null});
 
                 player.valueEl.textContent = drop.label;
                 player.labelEl.textContent = type === "coin" ? `${drop.tier.name} · coins` : `${drop.tier.name} · ${drop.value.toLocaleString()}`;
@@ -4168,8 +4204,9 @@ function redeemCode() {
 // Leaderboard (shared by all players, stored in Supabase)
 
 const LEADERBOARD_TABLE = "leaderboard";
-const LB_COLUMNS = "player_id, name, coins, best_drop";
-const lb = {playerId: "", name: "", nameCheck: 0, loading: false, syncing: false, syncAgain: false, syncTimer: 0};
+const LB_COLUMNS_BASE = "player_id, name, coins, best_drop";
+const LB_COLUMNS = LB_COLUMNS_BASE + ", best_skin";
+const lb = {playerId: "", name: "", nameCheck: 0, loading: false, syncing: false, syncAgain: false, syncTimer: 0, hasBestSkin: true};
 
 function escapeHtml(text) {
     return String(text).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
@@ -4310,13 +4347,21 @@ async function syncLeaderboard() {
     }
 
     lb.syncing = true;
-    const {error} = await db.from(LEADERBOARD_TABLE).upsert({
+    const row = {
         player_id: lb.playerId,
         name: getPlayerName(),
         coins: Math.max(0, Math.round(balance)),
         best_drop: Math.max(0, Math.round(bestDrop)),
+        best_skin: bestSkin ? JSON.stringify(bestSkin) : null,
         updated_at: new Date().toISOString()
-    });
+    };
+    if (!lb.hasBestSkin) delete row.best_skin;
+    let {error} = await db.from(LEADERBOARD_TABLE).upsert(row);
+    if (error && lb.hasBestSkin && /best_skin/i.test(error.message || "")) {
+        lb.hasBestSkin = false;
+        delete row.best_skin;
+        ({error} = await db.from(LEADERBOARD_TABLE).upsert(row));
+    }
     lb.syncing = false;
     if (error && error.code === "23505") {
         const free = await pickUniqueName(getPlayerName());
@@ -4335,11 +4380,29 @@ async function syncLeaderboard() {
     if (!error && !document.getElementById("leaderboard").classList.contains("hidden")) refreshLeaderboard();
 }
 
+function bestDropCellHtml(rawSkin) {
+    const item = parseBestSkin(rawSkin);
+    if (!item) return `<span class="lb-drop-none">—</span>`;
+    return `<div class="lb-drop">
+        ${skinArtHtml(item.name, "is-lb", item.pattern)}
+        <div class="lb-drop-text">
+            <span class="lb-drop-name">${escapeHtml(skinItemLabel(item))}</span>
+            <span class="lb-drop-value">${skinItemValue(item).toLocaleString()} coins</span>
+        </div>
+    </div>`;
+}
+
 function renderLeaderboardMe(me) {
     const el = document.getElementById("lbMe");
-    el.innerHTML = me
-        ? `You: rank <strong>#${me.rank}</strong> · <strong>${me.coins.toLocaleString()}</strong> coins · best drop <strong>${me.bestDrop.toLocaleString()}</strong>`
-        : "Play to join the leaderboard!";
+    if (!me) {
+        el.textContent = "Play to join the leaderboard!";
+        return;
+    }
+    const item = parseBestSkin(me.bestSkin);
+    const drop = item
+        ? `<strong>${escapeHtml(skinItemLabel(item))}</strong> (${skinItemValue(item).toLocaleString()})`
+        : "—";
+    el.innerHTML = `You: rank <strong>#${me.rank}</strong> · <strong>${me.coins.toLocaleString()}</strong> coins · best drop ${drop}`;
 }
 
 async function refreshLeaderboard() {
@@ -4353,22 +4416,27 @@ async function refreshLeaderboard() {
 
     lb.loading = true;
     try {
-        const {data: top, error} = await db.from(LEADERBOARD_TABLE)
-            .select(LB_COLUMNS)
+        const queryTop = () => db.from(LEADERBOARD_TABLE)
+            .select(lb.hasBestSkin ? LB_COLUMNS : LB_COLUMNS_BASE)
             .order("coins", {ascending: false})
             .order("best_drop", {ascending: false})
             .order("updated_at", {ascending: true})
             .limit(50);
+        let {data: top, error} = await queryTop();
+        if (error && lb.hasBestSkin && /best_skin/i.test(error.message || "")) {
+            lb.hasBestSkin = false;
+            ({data: top, error} = await queryTop());
+        }
         if (error) throw error;
 
         let me = null;
         const myIndex = top.findIndex(row => row.player_id === lb.playerId);
         if (myIndex !== -1) {
             const row = top[myIndex];
-            me = {rank: myIndex + 1, coins: Number(row.coins), bestDrop: Number(row.best_drop)};
+            me = {rank: myIndex + 1, coins: Number(row.coins), bestSkin: row.best_skin};
         } else {
             const {data: myRow} = await db.from(LEADERBOARD_TABLE)
-                .select(LB_COLUMNS)
+                .select(lb.hasBestSkin ? LB_COLUMNS : LB_COLUMNS_BASE)
                 .eq("player_id", lb.playerId)
                 .maybeSingle();
             if (myRow) {
@@ -4381,7 +4449,7 @@ async function refreshLeaderboard() {
                 me = {
                     rank: 1 + (richer || 0) + (tiedAhead || 0),
                     coins: Number(myRow.coins),
-                    bestDrop: Number(myRow.best_drop)
+                    bestSkin: myRow.best_skin
                 };
             }
         }
@@ -4393,7 +4461,7 @@ async function refreshLeaderboard() {
                     <td class="rank">${i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : i + 1}</td>
                     <td class="name">${escapeHtml(row.name)}</td>
                     <td class="num">${Number(row.coins).toLocaleString()}</td>
-                    <td class="num">${Number(row.best_drop).toLocaleString()}</td>
+                    <td class="best-drop">${bestDropCellHtml(row.best_skin)}</td>
                 </tr>`).join("")
             : `<tr><td colspan="4" class="lb-status">No one is on the leaderboard yet. Be the first!</td></tr>`;
     } catch (err) {
@@ -4429,8 +4497,10 @@ function devRefresh() {
     const skinOptions = shop.map(skin => `<option value="${skin.name}">${skin.name} · ${skin.price.toLocaleString()} coins</option>`).join("");
     const selfSelect = document.getElementById("devSkinSelect");
     const giftSelect = document.getElementById("devGiftSkinSelect");
+    const bestSelect = document.getElementById("devBestDropSelect");
     if (!selfSelect.options.length) selfSelect.innerHTML = skinOptions;
     if (!giftSelect.options.length) giftSelect.innerHTML = skinOptions;
+    if (!bestSelect.options.length) bestSelect.innerHTML = skinOptions;
     devLoadPlayers();
 }
 
@@ -4488,15 +4558,18 @@ function devSetBalanceValue() {
     toast(`Balance set to ${value.toLocaleString()} coins.`, "green");
 }
 
-function devSetBestDropValue() {
+function devSetBestDropSkin() {
     if (!isDeveloper()) return;
-    const input = document.getElementById("devSetBestDrop");
-    const value = Math.round(Number(input.value));
-    if (!input.value.trim() || !Number.isFinite(value) || value < 0) return toast("Enter a value of 0 or more.", "red");
-    bestDrop = value;
-    input.value = "";
+    const name = document.getElementById("devBestDropSelect").value;
+    if (!shop.some(s => s.name === name)) return toast("Pick a skin first.", "red");
+    const patternInput = document.getElementById("devBestDropPattern");
+    const parsed = devParsePattern(patternInput);
+    if (!parsed.ok) return;
+    const item = makeSkinItem(name, parsed.value);
+    patternInput.value = "";
+    setBestDrop(item);
     saveProgress();
-    toast(`Best drop set to ${value.toLocaleString()}.`, "green");
+    toast(`Best drop set to ${skinItemLabel(item)} (${skinItemValue(item).toLocaleString()} coins).`, "green");
 }
 
 function devParsePattern(input) {
@@ -4617,6 +4690,7 @@ function devResetProgress(btn) {
         inventory = [{name: "Glock", pattern: null}];
         bpXp = 0;
         bestDrop = 0;
+        bestSkin = null;
         signalRush.best = Infinity;
         document.getElementById("signalBest").textContent = "—";
         redeemedCodes = [];
@@ -4707,6 +4781,7 @@ function saveProgress() {
             inventory,
             bpXp,
             bestDrop,
+            bestSkin,
             signalBest: Number.isFinite(signalRush.best) ? signalRush.best : null,
             redeemedCodes,
             devDisabled,
@@ -4742,8 +4817,9 @@ function loadProgress() {
         bpXp = Math.min(BP_MAX_XP, Math.max(0, Math.round(data.bpXp)));
     }
 
-    if (typeof data.bestDrop === "number" && Number.isFinite(data.bestDrop) && data.bestDrop > 0) {
-        bestDrop = Math.round(data.bestDrop);
+    bestSkin = parseBestSkin(data.bestSkin);
+    if (bestSkin) {
+        bestDrop = skinItemValue(bestSkin);
     }
 
     if (typeof data.signalBest === "number" && Number.isFinite(data.signalBest) && data.signalBest > 0) {
