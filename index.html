@@ -434,6 +434,64 @@ button.signal-pad {
 
 .redeem-row button { margin: 0; }
 
+/* Developer panel */
+.dev-card {
+    margin: 16px 0;
+    padding: 16px 18px;
+    border: 1px solid #3a4a66;
+    border-radius: 12px;
+    background: #141a28;
+}
+
+.dev-card h3 { margin-top: 0; }
+
+.dev-card > p {
+    margin-bottom: 0;
+    color: #9fb0d0;
+    font-size: 13px;
+}
+
+.dev-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 12px 16px;
+    align-items: end;
+    margin: 12px 0;
+}
+
+.dev-grid:last-child { margin-bottom: 0; }
+
+.dev-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #9fb0d0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.dev-grid input, .dev-grid select {
+    margin: 0;
+    width: 100%;
+    min-width: 0;
+}
+
+.dev-grid button { margin: 0; }
+
+button.dev-danger {
+    background: linear-gradient(to bottom, #ff8f8f, #e5484d);
+    color: #2a0f10;
+}
+
+.dev-card .result {
+    margin: 6px 0 0;
+    font-size: 15px;
+    min-height: 0;
+    text-align: left;
+}
+
 /* Upgrade wheel */
 .wheel-wrap {
     display: flex;
@@ -1487,6 +1545,7 @@ button.signal-pad {
     <button onclick="showPage('inventory')">🎒 Inventory</button>
     <button onclick="showPage('pass')">🎖 Battle Pass</button>
     <button onclick="showPage('leaderboard')">🏆 Leaderboard</button>
+    <button id="navDev" class="hidden" onclick="showPage('dev')">🛠 Dev Panel</button>
 </nav>
 
 <div class="container">
@@ -1752,6 +1811,79 @@ button.signal-pad {
                 <tr><td colspan="4" class="lb-status">Loading…</td></tr>
             </tbody>
         </table>
+    </div>
+
+    <div id="dev" class="panel hidden">
+        <h2>🛠 Developer Panel</h2>
+        <p>Secret tools for <strong>Vedeneev</strong> only. Changes apply instantly and are saved.</p>
+
+        <section class="dev-card">
+            <h3>💰 Your account</h3>
+            <div class="dev-grid">
+                <label>Add coins (negative removes)
+                    <input id="devCoinDelta" type="number" placeholder="e.g. 100000 or -500">
+                </label>
+                <button type="button" onclick="devAddCoins()">Add coins</button>
+                <label>Set exact balance
+                    <input id="devSetBalance" type="number" min="0" placeholder="0">
+                </label>
+                <button type="button" onclick="devSetBalanceValue()">Set balance</button>
+                <label>Set best drop
+                    <input id="devSetBestDrop" type="number" min="0" placeholder="0">
+                </label>
+                <button type="button" onclick="devSetBestDropValue()">Set best drop</button>
+            </div>
+        </section>
+
+        <section class="dev-card">
+            <h3>🎒 Skins & Battle Pass</h3>
+            <div class="dev-grid">
+                <label>Skin
+                    <select id="devSkinSelect"></select>
+                </label>
+                <label>Pattern 1–1000 (blank = random, VedeneevSkin only)
+                    <input id="devSkinPattern" type="number" min="1" max="1000" placeholder="random">
+                </label>
+                <button type="button" onclick="devGiveSelfSkin()">Give skin to me</button>
+                <label>Battle Pass XP to add
+                    <input id="devBpXp" type="number" min="1" placeholder="e.g. 5000">
+                </label>
+                <button type="button" onclick="devAddBpXp()">Add XP</button>
+                <button type="button" onclick="devMaxBattlePass()">Max Battle Pass</button>
+            </div>
+        </section>
+
+        <section class="dev-card">
+            <h3>🎁 Gift another player</h3>
+            <p>Coins and skins are delivered as gifts — the player receives them the next time their game checks (within ~20 seconds while online, or on their next visit).</p>
+            <div class="dev-grid">
+                <label>Player
+                    <select id="devTarget"></select>
+                </label>
+                <button type="button" onclick="devLoadPlayers()">Refresh players</button>
+                <label>Coins
+                    <input id="devGiftCoins" type="number" min="1" placeholder="e.g. 10000">
+                </label>
+                <button type="button" onclick="devGiftCoins()">Send coins</button>
+                <label>Skin
+                    <select id="devGiftSkinSelect"></select>
+                </label>
+                <label>Pattern 1–1000 (optional, VedeneevSkin only)
+                    <input id="devGiftPattern" type="number" min="1" max="1000" placeholder="random">
+                </label>
+                <button type="button" onclick="devGiftSkin()">Send skin</button>
+            </div>
+            <div class="result" id="devGiftStatus" role="status"></div>
+        </section>
+
+        <section class="dev-card">
+            <h3>⚠️ Danger zone</h3>
+            <div class="dev-grid">
+                <button type="button" class="dev-danger" id="devResetBtn" onclick="devResetProgress(this)">Reset my progress</button>
+                <button type="button" class="dev-danger" id="devDeleteBtn" onclick="devDeletePanel(this)">Delete dev panel from me</button>
+            </div>
+            <p>“Delete dev panel from me” removes the Dev Panel button and page from this browser for good, even for Vedeneev. Clearing site data is the only way back.</p>
+        </section>
     </div>
 
     <div id="inventory" class="panel hidden">
@@ -2245,9 +2377,10 @@ function updateBalance(gained) {
 // Pages
 
 function showPage(page) {
+    if (page === "dev" && !isDeveloper()) page = "shop";
     if (page !== "earn") cancelSignalRush();
 
-    ["shop", "upgrade", "case", "battle", "earn", "inventory", "pass", "leaderboard"].forEach(id => {
+    ["shop", "upgrade", "case", "battle", "earn", "inventory", "pass", "leaderboard", "dev"].forEach(id => {
         document.getElementById(id).classList.add("hidden");
     });
 
@@ -2257,6 +2390,7 @@ function showPage(page) {
     updateUpgradeSelect();
     if (page === "pass") updateBattlePass();
     if (page === "leaderboard") refreshLeaderboard();
+    if (page === "dev") devRefresh();
 }
 
 // Battle Pass
@@ -4009,7 +4143,7 @@ function redeemCode() {
         return;
     }
 
-    if (reward.onlyFor && getPlayerName().trim().toLowerCase() !== reward.onlyFor.toLowerCase()) {
+    if (reward.onlyFor && lb.name.trim().toLowerCase() !== reward.onlyFor.toLowerCase()) {
         result.className = "result red";
         result.textContent = "Invalid code.";
         return;
@@ -4069,6 +4203,7 @@ function writePlayerName(name) {
     try { localStorage.setItem("battleName", name); } catch {}
     online.name = name;
     if (online.lobbyReady) online.lobby.track({name, room: online.room ? online.room.id : null});
+    updateDevAccess();
 }
 
 async function pickUniqueName(base) {
@@ -4154,9 +4289,12 @@ function initLeaderboard() {
 
     ensureUniqueName();
     scheduleLeaderboardSync();
+    claimGifts();
+    updateDevAccess();
     setInterval(() => {
         if (!document.getElementById("leaderboard").classList.contains("hidden")) refreshLeaderboard();
     }, 15000);
+    setInterval(claimGifts, 20000);
 }
 
 function scheduleLeaderboardSync() {
@@ -4267,6 +4405,294 @@ async function refreshLeaderboard() {
     }
 }
 
+// Developer panel (Vedeneev only) & gifts
+
+const GIFTS_TABLE = "gifts";
+let devDisabled = false;
+let claimingGifts = false;
+let giftCheckWarned = false;
+
+function isDeveloper() {
+    return !devDisabled && lb.name.trim().toLowerCase() === "vedeneev";
+}
+
+function updateDevAccess() {
+    const dev = isDeveloper();
+    document.getElementById("navDev").classList.toggle("hidden", !dev);
+    if (!dev) {
+        const panel = document.getElementById("dev");
+        if (panel && !panel.classList.contains("hidden")) showPage("shop");
+    }
+}
+
+function devRefresh() {
+    const skinOptions = shop.map(skin => `<option value="${skin.name}">${skin.name} · ${skin.price.toLocaleString()} coins</option>`).join("");
+    const selfSelect = document.getElementById("devSkinSelect");
+    const giftSelect = document.getElementById("devGiftSkinSelect");
+    if (!selfSelect.options.length) selfSelect.innerHTML = skinOptions;
+    if (!giftSelect.options.length) giftSelect.innerHTML = skinOptions;
+    devLoadPlayers();
+}
+
+async function devLoadPlayers() {
+    if (!isDeveloper()) return;
+    const select = document.getElementById("devTarget");
+    if (!db) {
+        select.innerHTML = `<option value="">Offline — no database</option>`;
+        return;
+    }
+    const prev = select.value;
+    try {
+        const {data, error} = await db.from(LEADERBOARD_TABLE)
+            .select("player_id, name, coins")
+            .order("coins", {ascending: false});
+        if (error) throw error;
+        const others = (data || []).filter(row => row.player_id !== lb.playerId);
+        select.innerHTML = others.length
+            ? others.map(row => `<option value="${escapeHtml(row.player_id)}">${escapeHtml(row.name)} · ${Number(row.coins).toLocaleString()} coins</option>`).join("")
+            : `<option value="">No other players yet</option>`;
+        if (prev && others.some(row => row.player_id === prev)) select.value = prev;
+    } catch (err) {
+        console.error("Dev: couldn't load players:", err);
+        select.innerHTML = `<option value="">Couldn't load players</option>`;
+    }
+}
+
+function devTargetInfo() {
+    const select = document.getElementById("devTarget");
+    const option = select.selectedOptions[0];
+    return {id: select.value, name: option ? option.textContent.split(" · ")[0] : "player"};
+}
+
+function devAddCoins() {
+    if (!isDeveloper()) return;
+    const input = document.getElementById("devCoinDelta");
+    const delta = Math.round(Number(input.value));
+    if (!input.value.trim() || !Number.isFinite(delta) || delta === 0) return toast("Enter a non-zero amount.", "red");
+    const before = balance;
+    balance = Math.max(0, Math.round(balance + delta));
+    input.value = "";
+    updateBalance(balance > before ? balance - before : 0);
+    toast(`Balance: ${before.toLocaleString()} → ${balance.toLocaleString()} coins`, "green");
+}
+
+function devSetBalanceValue() {
+    if (!isDeveloper()) return;
+    const input = document.getElementById("devSetBalance");
+    const value = Math.round(Number(input.value));
+    if (!input.value.trim() || !Number.isFinite(value) || value < 0) return toast("Enter a balance of 0 or more.", "red");
+    const before = balance;
+    balance = value;
+    input.value = "";
+    updateBalance(value > before ? value - before : 0);
+    toast(`Balance set to ${value.toLocaleString()} coins.`, "green");
+}
+
+function devSetBestDropValue() {
+    if (!isDeveloper()) return;
+    const input = document.getElementById("devSetBestDrop");
+    const value = Math.round(Number(input.value));
+    if (!input.value.trim() || !Number.isFinite(value) || value < 0) return toast("Enter a value of 0 or more.", "red");
+    bestDrop = value;
+    input.value = "";
+    saveProgress();
+    toast(`Best drop set to ${value.toLocaleString()}.`, "green");
+}
+
+function devParsePattern(input) {
+    const raw = input.value.trim();
+    if (raw === "") return {ok: true, value: undefined};
+    const p = Math.round(Number(raw));
+    if (!Number.isInteger(p) || p < 1 || p > PATTERN_COUNT) {
+        toast(`Pattern must be 1–${PATTERN_COUNT}.`, "red");
+        return {ok: false, value: undefined};
+    }
+    return {ok: true, value: p};
+}
+
+function devGiveSelfSkin() {
+    if (!isDeveloper()) return;
+    const name = document.getElementById("devSkinSelect").value;
+    if (!shop.some(s => s.name === name)) return;
+    const patternInput = document.getElementById("devSkinPattern");
+    const parsed = devParsePattern(patternInput);
+    if (!parsed.ok) return;
+    const item = makeSkinItem(name, parsed.value);
+    inventory.push(item);
+    patternInput.value = "";
+    updateInventory();
+    updateUpgradeSelect();
+    toast(`Gave you ${skinItemLabel(item)}.`, "green");
+}
+
+function devAddBpXp() {
+    if (!isDeveloper()) return;
+    const input = document.getElementById("devBpXp");
+    const amount = Math.round(Number(input.value));
+    if (!input.value.trim() || !Number.isFinite(amount) || amount <= 0) return toast("Enter XP above 0.", "red");
+    input.value = "";
+    if (!addBattlePassXp(amount).length) toast("Battle Pass already maxed.", "gold");
+}
+
+function devMaxBattlePass() {
+    if (!isDeveloper()) return;
+    if (!addBattlePassXp(BP_MAX_LEVEL * BP_XP_PER_LEVEL).length) toast("Battle Pass already maxed.", "gold");
+}
+
+async function devSendGift(gift) {
+    const status = document.getElementById("devGiftStatus");
+    if (!db) {
+        status.className = "result red";
+        status.textContent = "Offline — no database connection.";
+        return false;
+    }
+    const {error} = await db.from(GIFTS_TABLE).insert(gift);
+    if (error) {
+        console.error("Gift failed:", error);
+        status.className = "result red";
+        status.textContent = `Gift failed: ${error.message || "unknown error"}`;
+        return false;
+    }
+    return true;
+}
+
+async function devGiftCoins() {
+    if (!isDeveloper()) return;
+    const target = devTargetInfo();
+    const input = document.getElementById("devGiftCoins");
+    const amount = Math.round(Number(input.value));
+    if (!target.id) return toast("Pick a player first.", "red");
+    if (!input.value.trim() || !Number.isFinite(amount) || amount <= 0) return toast("Enter coins above 0.", "red");
+    if (await devSendGift({to_player: target.id, type: "coins", amount})) {
+        input.value = "";
+        const status = document.getElementById("devGiftStatus");
+        status.className = "result green";
+        status.textContent = `Sent ${amount.toLocaleString()} coins to ${target.name}.`;
+        toast(`Gift sent to ${target.name}!`, "green");
+    }
+}
+
+async function devGiftSkin() {
+    if (!isDeveloper()) return;
+    const target = devTargetInfo();
+    const skinName = document.getElementById("devGiftSkinSelect").value;
+    const patternInput = document.getElementById("devGiftPattern");
+    if (!target.id) return toast("Pick a player first.", "red");
+    if (!shop.some(s => s.name === skinName)) return toast("Pick a skin first.", "red");
+    const parsed = devParsePattern(patternInput);
+    if (!parsed.ok) return;
+    const pattern = isPatternSkin(skinName) && parsed.value !== undefined ? parsed.value : null;
+    if (await devSendGift({to_player: target.id, type: "skin", skin: skinName, pattern})) {
+        patternInput.value = "";
+        const label = !isPatternSkin(skinName) ? skinName : pattern === null ? `${skinName} (random pattern)` : `${skinName} #${formatPattern(pattern)}`;
+        const status = document.getElementById("devGiftStatus");
+        status.className = "result green";
+        status.textContent = `Sent ${label} to ${target.name}.`;
+        toast(`Gift sent to ${target.name}!`, "green");
+    }
+}
+
+function armDevConfirm(btn, label, run) {
+    if (btn.dataset.armed !== "1") {
+        btn.dataset.armed = "1";
+        btn.dataset.label = btn.textContent;
+        btn.textContent = label;
+        setTimeout(() => {
+            if (btn.dataset.armed === "1") {
+                btn.dataset.armed = "0";
+                btn.textContent = btn.dataset.label;
+            }
+        }, 4000);
+        return;
+    }
+    btn.dataset.armed = "0";
+    btn.textContent = btn.dataset.label;
+    run();
+}
+
+function devResetProgress(btn) {
+    if (!isDeveloper()) return;
+    armDevConfirm(btn, "Click again to reset EVERYTHING", () => {
+        balance = 0;
+        inventory = [{name: "Glock", pattern: null}];
+        bpXp = 0;
+        bestDrop = 0;
+        signalRush.best = Infinity;
+        document.getElementById("signalBest").textContent = "—";
+        redeemedCodes = [];
+        updateBalance();
+        updateInventory();
+        updateUpgradeSelect();
+        updateBattlePass();
+        updateRedeemUI();
+        toast("Progress reset.", "red");
+    });
+}
+
+function devDeletePanel(btn) {
+    if (!isDeveloper()) return;
+    armDevConfirm(btn, "Click again to delete the panel", () => {
+        devDisabled = true;
+        saveProgress();
+        updateDevAccess();
+        toast("Developer panel deleted from you.", "red");
+    });
+}
+
+async function claimGifts() {
+    if (!db || claimingGifts || !lb.playerId) return;
+    claimingGifts = true;
+    try {
+        const {data, error} = await db.from(GIFTS_TABLE)
+            .select("id, type, amount, skin, pattern")
+            .eq("to_player", lb.playerId)
+            .eq("claimed", false)
+            .order("created_at", {ascending: true});
+        if (error) throw error;
+        if (!data || !data.length) return;
+
+        let coinsGained = 0;
+        const gotSkins = [];
+        for (const gift of data) {
+            const {data: claimed, error: claimError} = await db.from(GIFTS_TABLE)
+                .update({claimed: true})
+                .eq("id", gift.id)
+                .eq("claimed", false)
+                .select("id");
+            if (claimError || !claimed || !claimed.length) continue;
+            if (gift.type === "coins") {
+                const amount = Math.max(0, Math.round(Number(gift.amount) || 0));
+                if (amount > 0) {
+                    balance += amount;
+                    coinsGained += amount;
+                }
+            } else if (gift.type === "skin" && shop.some(s => s.name === gift.skin)) {
+                inventory.push(makeSkinItem(gift.skin, gift.pattern == null ? undefined : gift.pattern));
+                gotSkins.push(inventory[inventory.length - 1]);
+            }
+        }
+
+        if (!coinsGained && !gotSkins.length) return;
+        if (gotSkins.length) {
+            updateInventory();
+            updateUpgradeSelect();
+        }
+        if (coinsGained > 0) updateBalance(coinsGained);
+        else saveProgress();
+        const parts = [];
+        if (coinsGained > 0) parts.push(`${coinsGained.toLocaleString()} coins`);
+        gotSkins.forEach(item => parts.push(skinItemLabel(item)));
+        toast(`🎁 Gift received: ${parts.join(", ")}!`, "gold");
+    } catch (err) {
+        if (!giftCheckWarned) {
+            giftCheckWarned = true;
+            console.warn("Gift check failed:", err);
+        }
+    } finally {
+        claimingGifts = false;
+    }
+}
+
 // Progress persistence
 
 const SAVE_KEY = "skinUpgradeSave";
@@ -4283,6 +4709,7 @@ function saveProgress() {
             bestDrop,
             signalBest: Number.isFinite(signalRush.best) ? signalRush.best : null,
             redeemedCodes,
+            devDisabled,
             savedAt: Date.now()
         }));
     } catch {}
@@ -4326,6 +4753,10 @@ function loadProgress() {
 
     if (Array.isArray(data.redeemedCodes)) {
         redeemedCodes = [...new Set(data.redeemedCodes.filter(code => typeof code === "string" && REDEEM_CODES.has(code)))];
+    }
+
+    if (data.devDisabled === true) {
+        devDisabled = true;
     }
 }
 
