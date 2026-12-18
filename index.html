@@ -419,6 +419,21 @@ button.signal-pad {
     .bg-map .clouds-layer { animation: none; }
 }
 
+.redeem-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.redeem-row input {
+    flex: 1 1 180px;
+    min-width: 0;
+    margin: 0;
+}
+
+.redeem-row button { margin: 0; }
+
 /* Upgrade wheel */
 .wheel-wrap {
     display: flex;
@@ -1699,6 +1714,14 @@ button.signal-pad {
         </div>
 
         <div class="result" id="earnResult"></div>
+
+        <h3>Redeem Code</h3>
+        <p>Got a code? Redeem it for coins!</p>
+        <div class="redeem-row">
+            <input id="redeemInput" type="text" placeholder="Enter code" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Code" onkeydown="if (event.key === 'Enter') redeemCode()">
+            <button id="redeemBtn" type="button" onclick="redeemCode()">Redeem</button>
+        </div>
+        <div class="result" id="codeResult" role="status"></div>
     </div>
 
     <div id="pass" class="panel hidden">
@@ -3953,6 +3976,55 @@ function checkGuess() {
     }
 }
 
+// Promo codes
+
+const REDEEM_CODES = new Map([["test", 100000]]);
+let redeemedCodes = [];
+
+function updateRedeemUI() {
+    const redeemed = redeemedCodes.includes("test");
+    const input = document.getElementById("redeemInput");
+    const btn = document.getElementById("redeemBtn");
+    input.disabled = redeemed;
+    btn.disabled = redeemed;
+    btn.textContent = redeemed ? "Redeemed" : "Redeem";
+    if (redeemed) input.value = "";
+}
+
+function redeemCode() {
+    const input = document.getElementById("redeemInput");
+    const result = document.getElementById("codeResult");
+    const code = input.value.trim().toLowerCase();
+    const reward = REDEEM_CODES.get(code);
+
+    if (!code) {
+        result.className = "result red";
+        result.textContent = "Enter a code first.";
+        return;
+    }
+
+    if (reward === undefined) {
+        result.className = "result red";
+        result.textContent = "Invalid code.";
+        return;
+    }
+
+    if (redeemedCodes.includes(code)) {
+        result.className = "result red";
+        result.textContent = "You already redeemed this code.";
+        return;
+    }
+
+    redeemedCodes.push(code);
+    balance += reward;
+    updateBalance(reward);
+    updateRedeemUI();
+    result.className = "result green";
+    result.innerHTML = `<div class="win-pop">🎉 Code redeemed! +${reward.toLocaleString()} coins 🎉</div>`;
+    toast(`Code redeemed! +${reward.toLocaleString()} coins`, "green");
+    confettiBurst(result, 60);
+}
+
 // Leaderboard (shared by all players, stored in Supabase)
 
 const LEADERBOARD_TABLE = "leaderboard";
@@ -4113,6 +4185,7 @@ function saveProgress() {
             bpXp,
             bestDrop,
             signalBest: Number.isFinite(signalRush.best) ? signalRush.best : null,
+            redeemedCodes,
             savedAt: Date.now()
         }));
     } catch {}
@@ -4153,6 +4226,10 @@ function loadProgress() {
         signalRush.best = data.signalBest;
         document.getElementById("signalBest").textContent = `${data.signalBest} ms`;
     }
+
+    if (Array.isArray(data.redeemedCodes)) {
+        redeemedCodes = [...new Set(data.redeemedCodes.filter(code => typeof code === "string" && REDEEM_CODES.has(code)))];
+    }
 }
 
 window.addEventListener("pagehide", saveProgress);
@@ -4179,6 +4256,7 @@ initOnlineBattle(db);
 initLeaderboard();
 updateInventory();
 updateUpgradeSelect();
+updateRedeemUI();
 if (window.location.hash === "#upgrade") showPage("upgrade");
 if (window.location.hash === "#case") showPage("case");
 if (window.location.hash === "#battle") showPage("battle");
