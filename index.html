@@ -293,6 +293,21 @@ h2 {
 .lb-drop-name { font-weight: 700; }
 .lb-drop-value { font-size: 13px; color: #facc15; font-variant-numeric: tabular-nums; }
 .lb-drop-none { color: #aab; }
+.lb-name-btn {
+    background: none;
+    border: none;
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+    color: #fff;
+    font-size: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: rgba(250, 204, 21, 0.5);
+    text-underline-offset: 3px;
+}
+.lb-name-btn:hover { filter: brightness(1.15); transform: none; box-shadow: none; color: #facc15; }
+.lb-name-btn:active { transform: none; box-shadow: none; }
 
 .skin {
     background: #282f43;
@@ -549,6 +564,170 @@ button.dev-danger {
     min-height: 0;
     text-align: left;
 }
+
+/* Profiles & trades */
+.pf-view-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 10px;
+    margin: 12px 0;
+}
+.pf-view-row label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #9fb0d0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    flex: 1 1 220px;
+    margin: 0;
+}
+.pf-view-row select { margin: 0; width: 100%; min-width: 0; }
+.pf-view-row button { margin: 0; }
+.pf-card {
+    margin: 16px 0;
+    padding: 16px 18px;
+    border: 1px solid #3a4a66;
+    border-radius: 12px;
+    background: #141a28;
+}
+.pf-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.pf-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    font-weight: 800;
+    color: #1b1503;
+    background: linear-gradient(160deg, #facc15, #f59a23);
+    flex-shrink: 0;
+}
+.pf-name { margin: 0; font-size: 22px; overflow-wrap: anywhere; }
+.pf-you {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #a78bfa;
+    border: 1px solid #a78bfa;
+    border-radius: 999px;
+    padding: 1px 8px;
+    vertical-align: middle;
+}
+.pf-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+    gap: 10px;
+    margin: 0 0 14px;
+}
+.pf-stat {
+    background: #10131d;
+    border: 1px solid #343c54;
+    border-radius: 10px;
+    padding: 9px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.pf-stat > span { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #aab; font-weight: 700; }
+.pf-stat > strong { font-size: 19px; }
+.pf-stat.pf-stat-best { grid-column: 1 / -1; }
+.pf-best { display: flex; align-items: center; gap: 8px; }
+.pf-best .skin-art { width: 52px; padding: 2px 4px 5px; border-radius: 8px; }
+.pf-best .skin-art::after { height: 2px; }
+.pf-best-text { display: flex; flex-direction: column; line-height: 1.25; font-size: 14px; overflow-wrap: anywhere; }
+.pf-inv {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px;
+}
+.pf-skin {
+    background: #10131d;
+    border: 1px solid #343c54;
+    border-radius: 10px;
+    padding: 10px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+}
+.pf-skin .skin-art.is-pf { width: 120px; padding: 3px 5px 6px; border-radius: 8px; }
+.pf-skin .skin-art.is-pf::after { height: 3px; }
+.pf-skin strong { font-size: 13px; overflow-wrap: anywhere; }
+.pf-skin .pattern-badge { margin-left: 0; }
+.pf-skin-value { font-size: 12px; color: #facc15; font-variant-numeric: tabular-nums; }
+.pf-total { margin: 12px 0 0; color: #9fb0d0; font-size: 14px; }
+.pf-total strong { color: #facc15; }
+.pf-missing { color: #9fb0d0; }
+.pf-trade-row { margin-top: 12px; }
+
+.tr-card {
+    margin: 16px 0;
+    padding: 16px 18px;
+    border: 1px solid #3a4a66;
+    border-radius: 12px;
+    background: #141a28;
+}
+.tr-card h3 { margin-top: 0; }
+.tr-card > p { color: #9fb0d0; font-size: 13px; }
+.tr-card .result { margin: 6px 0 0; font-size: 15px; min-height: 0; text-align: left; }
+.tr-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 12px 16px;
+    align-items: end;
+    margin: 12px 0;
+}
+.tr-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #9fb0d0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.tr-form input, .tr-form select { margin: 0; width: 100%; min-width: 0; }
+.tr-form button { margin: 0; }
+.tr-hint { margin: 0 0 4px; color: #9fb0d0; font-size: 13px; min-height: 18px; }
+.tr-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    padding: 10px 12px;
+    border: 1px solid #343c54;
+    border-radius: 10px;
+    background: #10131d;
+    margin: 8px 0;
+}
+.tr-item-info { flex: 1 1 220px; line-height: 1.5; overflow-wrap: anywhere; }
+.tr-item-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.tr-item-actions button { margin: 0; padding: 8px 14px; font-size: 13px; }
+button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); color: #2a0f10; }
+.tr-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+.tr-badge.is-pending { background: rgba(250, 204, 21, 0.15); color: #facc15; border: 1px solid rgba(250, 204, 21, 0.5); }
+.tr-badge.is-accepted { background: rgba(74, 222, 128, 0.15); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.5); }
+.tr-badge.is-declined { background: rgba(248, 113, 113, 0.12); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.45); }
+.tr-empty { color: #aab; margin: 6px 0; }
 
 /* Upgrade wheel */
 .wheel-wrap {
@@ -1603,6 +1782,8 @@ button.dev-danger {
     <button onclick="showPage('inventory')">🎒 Inventory</button>
     <button onclick="showPage('pass')">🎖 Battle Pass</button>
     <button onclick="showPage('leaderboard')">🏆 Leaderboard</button>
+    <button onclick="showPage('profile')">👤 Profile</button>
+    <button onclick="showPage('trades')">🤝 Trades</button>
     <button id="navDev" class="hidden" onclick="showPage('dev')">🛠 Dev Panel</button>
 </nav>
 
@@ -1876,6 +2057,56 @@ button.dev-danger {
                 <tr><td colspan="4" class="lb-status">Loading…</td></tr>
             </tbody>
         </table>
+    </div>
+
+    <div id="profile" class="panel hidden">
+        <h2>👤 Profile</h2>
+        <p>Your <strong>public profile</strong> shows your coins, Battle Pass level, best drop and skins to other players. Click any player's name on the leaderboard to open their profile — or pick someone below.</p>
+        <div class="pf-view-row">
+            <label>View player
+                <select id="pfSelect"></select>
+            </label>
+            <button type="button" onclick="viewSelectedProfile()">View profile</button>
+            <button type="button" onclick="openProfile(lb.playerId)">My profile</button>
+        </div>
+        <div id="pfContent"><p class="tr-empty">Loading…</p></div>
+    </div>
+
+    <div id="trades" class="panel hidden">
+        <h2>🤝 Trades</h2>
+        <p>Trade skins and coins with other players. What you offer (a skin and/or coins) is held while the offer is pending and returned if it's declined or cancelled. The other player sees your offer within ~20 seconds while online, or on their next visit.</p>
+        <section class="tr-card">
+            <h3>➕ New trade offer</h3>
+            <div class="tr-form">
+                <label>Trade with
+                    <select id="tradeTarget" onchange="loadTradeTargetInventory()"></select>
+                </label>
+                <button type="button" onclick="loadTradeTargets()">Refresh players</button>
+                <label>You give — skin (optional)
+                    <select id="tradeGiveSkin"></select>
+                </label>
+                <label>You give — coins (optional)
+                    <input id="tradeGiveCoins" type="number" min="0" placeholder="0">
+                </label>
+                <label>You want — skin (optional)
+                    <select id="tradeWantSkin"></select>
+                </label>
+                <label>You want — coins (optional)
+                    <input id="tradeWantCoins" type="number" min="0" placeholder="0">
+                </label>
+                <button type="button" onclick="sendTradeOffer()">Send trade offer</button>
+            </div>
+            <div class="tr-hint" id="tradeHint" role="status"></div>
+            <div class="result" id="tradeStatus" role="status"></div>
+        </section>
+        <section class="tr-card">
+            <h3>📥 Incoming offers</h3>
+            <div id="tradeIncoming"><p class="tr-empty">Loading…</p></div>
+        </section>
+        <section class="tr-card">
+            <h3>📤 Your offers</h3>
+            <div id="tradeOutgoing"><p class="tr-empty">Loading…</p></div>
+        </section>
     </div>
 
     <div id="dev" class="panel hidden">
@@ -2474,7 +2705,7 @@ function showPage(page) {
     if (page === "dev" && !isDeveloper()) page = "shop";
     if (page !== "earn") cancelSignalRush();
 
-    ["shop", "upgrade", "case", "battle", "earn", "inventory", "pass", "leaderboard", "dev"].forEach(id => {
+    ["shop", "upgrade", "case", "battle", "earn", "inventory", "pass", "leaderboard", "profile", "trades", "dev"].forEach(id => {
         document.getElementById(id).classList.add("hidden");
     });
 
@@ -2484,6 +2715,8 @@ function showPage(page) {
     updateUpgradeSelect();
     if (page === "pass") updateBattlePass();
     if (page === "leaderboard") refreshLeaderboard();
+    if (page === "profile") updateProfilePage();
+    if (page === "trades") updateTradesPage();
     if (page === "dev") devRefresh();
 }
 
@@ -2690,6 +2923,7 @@ function buySkin(name) {
 // Inventory
 
 function updateInventory() {
+    refreshTradeGiveSelect();
     const container = document.getElementById("inventoryItems");
 
     if (inventory.length === 0) {
@@ -4381,6 +4615,7 @@ function writePlayerName(name) {
     online.name = name;
     if (online.lobbyReady) online.lobby.track({name, room: online.room ? online.room.id : null});
     updateDevAccess();
+    scheduleProfileSync();
 }
 
 async function pickUniqueName(base) {
@@ -4466,12 +4701,15 @@ function initLeaderboard() {
 
     ensureUniqueName();
     scheduleLeaderboardSync();
+    scheduleProfileSync();
     claimGifts();
+    processTrades();
     updateDevAccess();
     setInterval(() => {
         if (!document.getElementById("leaderboard").classList.contains("hidden")) refreshLeaderboard();
     }, 15000);
     setInterval(claimGifts, 20000);
+    setInterval(processTrades, 20000);
 }
 
 function scheduleLeaderboardSync() {
@@ -4599,7 +4837,7 @@ async function refreshLeaderboard() {
             ? top.map((row, i) => `
                 <tr class="${i < 3 ? `is-top${i + 1}` : ""} ${row.player_id === lb.playerId ? "is-me" : ""}">
                     <td class="rank">${i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : i + 1}</td>
-                    <td class="name">${escapeHtml(row.name)}</td>
+                    <td class="name"><button type="button" class="lb-name-btn" data-id="${escapeHtml(row.player_id)}" onclick="openProfile(this.dataset.id)" title="View profile">${escapeHtml(row.name)}</button></td>
                     <td class="num">${Number(row.coins).toLocaleString()}</td>
                     <td class="best-drop">${bestDropCellHtml(row.best_skin)}</td>
                 </tr>`).join("")
@@ -4835,6 +5073,8 @@ function devResetProgress(btn) {
         signalRush.best = Infinity;
         document.getElementById("signalBest").textContent = "—";
         redeemedCodes = [];
+        tradeEscrow = [];
+        handledTrades = [];
         updateBalance();
         updateInventory();
         updateUpgradeSelect();
@@ -4908,6 +5148,580 @@ async function claimGifts() {
     }
 }
 
+// Public profiles & player-to-player trades
+
+const PROFILES_TABLE = "profiles";
+const TRADES_TABLE = "trades";
+const TRADE_COLUMNS = "id, from_player, from_name, to_player, to_name, offer_skin, offer_pattern, offer_coins, request_skin, request_pattern, request_coins, status, created_at";
+
+let profileSyncTimer = 0;
+let profileSyncing = false;
+let profileSyncAgain = false;
+let profileSyncWarned = false;
+let profileViewId = "";
+let profileReqSeq = 0;
+
+let tradeEscrow = [];
+let handledTrades = [];
+let tradeTargetInv = [];
+let tradeBusy = false;
+let tradeAgain = false;
+let tradeWarned = false;
+let tradePresetTarget = "";
+let incomingTradesCache = [];
+const seenIncomingTrades = new Set();
+
+function scheduleProfileSync() {
+    clearTimeout(profileSyncTimer);
+    profileSyncTimer = setTimeout(syncProfile, 1000);
+}
+
+async function syncProfile() {
+    if (!db || !lb.playerId) return;
+    if (profileSyncing) {
+        profileSyncAgain = true;
+        return;
+    }
+    profileSyncing = true;
+    const row = {
+        player_id: lb.playerId,
+        name: getPlayerName(),
+        coins: Math.max(0, Math.round(balance)),
+        bp_level: bpLevelFor(bpXp),
+        bp_premium: bpPremium,
+        best_skin: bestSkin ? JSON.stringify(bestSkin) : null,
+        inventory: JSON.stringify(inventory),
+        updated_at: new Date().toISOString()
+    };
+    let error = null;
+    try {
+        ({error} = await db.from(PROFILES_TABLE).upsert(row));
+    } catch (err) {
+        error = err;
+    }
+    profileSyncing = false;
+    if (error && !profileSyncWarned) {
+        profileSyncWarned = true;
+        console.warn("Profile sync failed:", error);
+    }
+    if (profileSyncAgain) {
+        profileSyncAgain = false;
+        scheduleProfileSync();
+    }
+}
+
+function profileItems(raw) {
+    if (Array.isArray(raw)) return raw;
+    let list = raw;
+    if (typeof raw === "string") {
+        try { list = JSON.parse(raw); } catch { return []; }
+    }
+    if (!Array.isArray(list)) return [];
+    const known = new Set(shop.map(s => s.name));
+    return list.map(entry => {
+        if (!entry || typeof entry !== "object" || !known.has(entry.name)) return null;
+        if (isPatternSkin(entry.name)) {
+            const p = Number(entry.pattern);
+            if (!Number.isInteger(p) || p < 1 || p > PATTERN_COUNT) return null;
+            return {name: entry.name, pattern: p};
+        }
+        return {name: entry.name, pattern: null};
+    }).filter(Boolean);
+}
+
+function profileBestHtml(rawSkin) {
+    const item = parseBestSkin(rawSkin);
+    if (!item) return `<span class="lb-drop-none">—</span>`;
+    return `<div class="pf-best">
+        ${skinArtHtml(item.name, "", item.pattern)}
+        <div class="pf-best-text">
+            <strong>${escapeHtml(skinItemLabel(item))}</strong>
+            <span class="lb-drop-value">${skinItemValue(item).toLocaleString()} coins</span>
+        </div>
+    </div>`;
+}
+
+function profileHtml(p, isSelf) {
+    const items = profileItems(p.inventory);
+    const total = items.reduce((sum, item) => sum + skinItemValue(item), 0);
+    const bpLevel = Math.max(0, Math.round(Number(p.bp_level) || 0));
+    const invHtml = items.length
+        ? `<div class="pf-inv">${items.map(item => `
+            <div class="pf-skin">
+                ${skinArtHtml(item.name, "is-pf", item.pattern)}
+                <strong>${escapeHtml(skinItemLabel(item))}</strong>
+                ${patternBadgeHtml(item.pattern)}
+                <span class="pf-skin-value">${skinItemValue(item).toLocaleString()} coins</span>
+            </div>`).join("")}</div>
+            <p class="pf-total">Inventory value: <strong>${total.toLocaleString()} coins</strong></p>`
+        : `<p class="tr-empty">No skins in inventory.</p>`;
+    return `<div class="pf-card">
+        <div class="pf-head">
+            <div class="pf-avatar">${escapeHtml(String(p.name || "?").slice(0, 1).toUpperCase())}</div>
+            <h3 class="pf-name">${escapeHtml(p.name || "Unknown")}${isSelf ? ` <span class="pf-you">you</span>` : ""}</h3>
+        </div>
+        <div class="pf-stats">
+            <div class="pf-stat"><span>Coins</span><strong>${Number(p.coins || 0).toLocaleString()}</strong></div>
+            <div class="pf-stat"><span>Battle Pass</span><strong>Lv ${bpLevel}${p.bp_premium ? " ★" : ""}</strong></div>
+            <div class="pf-stat"><span>Skins</span><strong>${items.length}</strong></div>
+            <div class="pf-stat pf-stat-best"><span>Best drop</span>${profileBestHtml(p.best_skin)}</div>
+        </div>
+        <h3>🎒 Skins</h3>
+        ${invHtml}
+    </div>`;
+}
+
+async function loadProfileFor(playerId) {
+    if (!playerId) playerId = lb.playerId;
+    profileViewId = playerId;
+    const box = document.getElementById("pfContent");
+    const sel = document.getElementById("pfSelect");
+    if (sel && [...sel.options].some(o => o.value === playerId)) sel.value = playerId;
+    if (playerId === lb.playerId) {
+        box.innerHTML = profileHtml({
+            name: getPlayerName(),
+            coins: balance,
+            bp_level: bpLevelFor(bpXp),
+            bp_premium: bpPremium,
+            best_skin: bestSkin ? JSON.stringify(bestSkin) : null,
+            inventory
+        }, true);
+        return;
+    }
+    if (!db) {
+        box.innerHTML = `<p class="tr-empty">Offline — profiles are unavailable right now.</p>`;
+        return;
+    }
+    box.innerHTML = `<p class="tr-empty">Loading profile…</p>`;
+    const seq = ++profileReqSeq;
+    try {
+        const {data, error} = await db.from(PROFILES_TABLE)
+            .select("player_id, name, coins, bp_level, bp_premium, best_skin, inventory, updated_at")
+            .eq("player_id", playerId)
+            .maybeSingle();
+        if (seq !== profileReqSeq) return;
+        if (error) throw error;
+        if (!data) {
+            box.innerHTML = `<div class="pf-card pf-missing"><p>This player hasn't published a profile yet. It appears the next time they play the updated game.</p></div>`;
+            return;
+        }
+        box.innerHTML = profileHtml(data, false) +
+            `<div class="tr-item-actions pf-trade-row"><button type="button" data-id="${escapeHtml(data.player_id)}" onclick="startTradeWith(this.dataset.id)">🤝 Make a trade offer</button></div>`;
+    } catch (err) {
+        if (seq !== profileReqSeq) return;
+        console.warn("Loading profile failed:", err);
+        box.innerHTML = `<p class="tr-empty">Couldn't load this profile right now.</p>`;
+    }
+}
+
+function openProfile(playerId) {
+    profileViewId = playerId || lb.playerId;
+    showPage("profile");
+}
+
+function viewSelectedProfile() {
+    const id = document.getElementById("pfSelect").value;
+    if (id) loadProfileFor(id);
+}
+
+async function updateProfilePage() {
+    const sel = document.getElementById("pfSelect");
+    const target = profileViewId || lb.playerId;
+    let rows = [];
+    if (db) {
+        try {
+            const {data, error} = await db.from(LEADERBOARD_TABLE)
+                .select("player_id, name")
+                .order("coins", {ascending: false})
+                .limit(100);
+            if (error) throw error;
+            rows = data || [];
+        } catch (err) {
+            console.warn("Profile player list failed:", err);
+        }
+    }
+    if (!rows.some(r => r.player_id === lb.playerId)) rows.unshift({player_id: lb.playerId, name: getPlayerName()});
+    sel.innerHTML = rows.map(r => `<option value="${escapeHtml(r.player_id)}">${escapeHtml(r.name)}${r.player_id === lb.playerId ? " (you)" : ""}</option>`).join("");
+    loadProfileFor(target);
+}
+
+function tradeOfferText(skin, pattern, coins) {
+    const parts = [];
+    if (skin) parts.push(pattern == null ? String(skin) : `${skin} #${formatPattern(pattern)}`);
+    const c = Math.round(Number(coins) || 0);
+    if (c > 0) parts.push(`${c.toLocaleString()} coins`);
+    return parts.length ? parts.join(" + ") : "nothing";
+}
+
+function setTradeStatus(text, cls) {
+    const el = document.getElementById("tradeStatus");
+    if (!el) return;
+    el.className = "result" + (cls ? " " + cls : "");
+    el.textContent = text;
+}
+
+function refreshTradeGiveSelect() {
+    const select = document.getElementById("tradeGiveSkin");
+    if (!select) return;
+    const prev = select.value;
+    select.innerHTML = `<option value="">— none —</option>` + inventory.map((item, i) =>
+        `<option value="${i}">${escapeHtml(skinItemLabel(item))} · ${skinItemValue(item).toLocaleString()} coins</option>`).join("");
+    if (prev !== "" && Number(prev) < inventory.length) select.value = prev;
+}
+
+async function loadTradeTargets() {
+    const select = document.getElementById("tradeTarget");
+    if (!db) {
+        select.innerHTML = `<option value="">Offline — no database</option>`;
+        return;
+    }
+    const prev = tradePresetTarget || select.value;
+    try {
+        const {data, error} = await db.from(LEADERBOARD_TABLE)
+            .select("player_id, name, coins")
+            .order("coins", {ascending: false})
+            .limit(100);
+        if (error) throw error;
+        const others = (data || []).filter(row => row.player_id !== lb.playerId);
+        select.innerHTML = others.length
+            ? others.map(row => `<option value="${escapeHtml(row.player_id)}" data-name="${escapeHtml(row.name)}">${escapeHtml(row.name)} · ${Number(row.coins).toLocaleString()} coins</option>`).join("")
+            : `<option value="">No other players yet</option>`;
+        if (prev && others.some(row => row.player_id === prev)) select.value = prev;
+    } catch (err) {
+        console.warn("Trades: couldn't load players:", err);
+        select.innerHTML = `<option value="">Couldn't load players</option>`;
+    }
+    tradePresetTarget = "";
+    loadTradeTargetInventory();
+}
+
+async function loadTradeTargetInventory() {
+    const select = document.getElementById("tradeWantSkin");
+    const hint = document.getElementById("tradeHint");
+    const target = document.getElementById("tradeTarget").value;
+    tradeTargetInv = [];
+    select.innerHTML = `<option value="">— none —</option>`;
+    if (hint) hint.textContent = "";
+    if (!db || !target || target === lb.playerId) return;
+    try {
+        const {data, error} = await db.from(PROFILES_TABLE)
+            .select("player_id, inventory")
+            .eq("player_id", target)
+            .maybeSingle();
+        if (error) throw error;
+        if (document.getElementById("tradeTarget").value !== target) return;
+        tradeTargetInv = data ? profileItems(data.inventory) : [];
+        select.innerHTML = `<option value="">— none —</option>` + tradeTargetInv.map((item, i) =>
+            `<option value="${i}">${escapeHtml(skinItemLabel(item))} · ${skinItemValue(item).toLocaleString()} coins</option>`).join("");
+        if (!data && hint) hint.textContent = "This player hasn't published a profile yet — you can only ask for coins.";
+        else if (!tradeTargetInv.length && hint) hint.textContent = "This player has no skins in their public profile — you can only ask for coins.";
+    } catch (err) {
+        console.warn("Trades: couldn't load player inventory:", err);
+        if (hint) hint.textContent = "Couldn't load this player's skins — you can only ask for coins.";
+    }
+}
+
+function updateTradesPage() {
+    refreshTradeGiveSelect();
+    loadTradeTargets();
+    processTrades();
+}
+
+function startTradeWith(playerId) {
+    tradePresetTarget = playerId;
+    showPage("trades");
+}
+
+async function sendTradeOffer() {
+    const targetSel = document.getElementById("tradeTarget");
+    const targetId = targetSel.value;
+    const targetOpt = targetSel.selectedOptions[0];
+    const targetName = targetOpt ? (targetOpt.dataset.name || targetOpt.textContent.split(" · ")[0]) : "player";
+    if (!db) return setTradeStatus("Offline — no database connection.", "red");
+    if (!targetId) return setTradeStatus("Pick a player to trade with.", "red");
+    if (targetId === lb.playerId) return setTradeStatus("You can't trade with yourself.", "red");
+
+    const giveSel = document.getElementById("tradeGiveSkin");
+    const giveIdx = giveSel.value === "" ? -1 : Number(giveSel.value);
+    const giveSkin = giveIdx >= 0 && giveIdx < inventory.length ? inventory[giveIdx] : null;
+    if (giveIdx >= 0 && !giveSkin) {
+        refreshTradeGiveSelect();
+        return setTradeStatus("That skin is no longer in your inventory.", "red");
+    }
+    const giveRaw = document.getElementById("tradeGiveCoins").value.trim();
+    const giveCoins = giveRaw === "" ? 0 : Math.round(Number(giveRaw));
+    if (!Number.isFinite(giveCoins) || giveCoins < 0) return setTradeStatus("Enter a valid coin amount.", "red");
+
+    const wantSel = document.getElementById("tradeWantSkin");
+    const wantIdx = wantSel.value === "" ? -1 : Number(wantSel.value);
+    const wantSkin = wantIdx >= 0 && wantIdx < tradeTargetInv.length ? tradeTargetInv[wantIdx] : null;
+    const wantRaw = document.getElementById("tradeWantCoins").value.trim();
+    const wantCoins = wantRaw === "" ? 0 : Math.round(Number(wantRaw));
+    if (!Number.isFinite(wantCoins) || wantCoins < 0) return setTradeStatus("Enter a valid coin amount.", "red");
+
+    if (!giveSkin && giveCoins <= 0) return setTradeStatus("Offer at least one skin or some coins.", "red");
+    if (!wantSkin && wantCoins <= 0) return setTradeStatus("Ask for at least one skin or some coins.", "red");
+    if (giveCoins > balance) return setTradeStatus("You don't have that many coins.", "red");
+
+    const row = {
+        from_player: lb.playerId,
+        from_name: getPlayerName(),
+        to_player: targetId,
+        to_name: targetName,
+        offer_skin: giveSkin ? giveSkin.name : null,
+        offer_pattern: giveSkin ? giveSkin.pattern : null,
+        offer_coins: giveCoins,
+        request_skin: wantSkin ? wantSkin.name : null,
+        request_pattern: wantSkin ? wantSkin.pattern : null,
+        request_coins: wantCoins,
+        status: "pending"
+    };
+    const {data, error} = await db.from(TRADES_TABLE).insert(row).select("id").single();
+    if (error || !data) {
+        setTradeStatus(`Trade failed: ${error ? error.message : "no reply"}`, "red");
+        return;
+    }
+    if (giveSkin) {
+        const idx = inventory.indexOf(giveSkin);
+        if (idx !== -1) inventory.splice(idx, 1);
+    }
+    balance -= giveCoins;
+    tradeEscrow.push({id: data.id, skin: giveSkin ? {name: giveSkin.name, pattern: giveSkin.pattern} : null, coins: giveCoins});
+    document.getElementById("tradeGiveCoins").value = "";
+    document.getElementById("tradeWantCoins").value = "";
+    updateBalance();
+    updateInventory();
+    updateUpgradeSelect();
+    setTradeStatus(`Offer sent to ${targetName}.`, "green");
+    toast(`🤝 Trade offer sent to ${targetName}.`, "gold");
+    processTrades();
+}
+
+async function acceptTrade(id) {
+    const t = incomingTradesCache.find(x => x.id === id);
+    if (!t) return;
+    if (!db) return toast("Offline — no database connection.", "red");
+    const reqSkin = t.request_skin ? {name: t.request_skin, pattern: t.request_pattern ?? null} : null;
+    if (reqSkin) {
+        const has = inventory.some(it => it.name === reqSkin.name && (it.pattern ?? null) === reqSkin.pattern);
+        if (!has) return toast("You no longer have the requested skin.", "red");
+    }
+    const reqCoins = Math.round(Number(t.request_coins) || 0);
+    if (balance < reqCoins) return toast("You don't have enough coins for this trade.", "red");
+    const {data: flipped, error} = await db.from(TRADES_TABLE)
+        .update({status: "accepted", resolved_at: new Date().toISOString()})
+        .eq("id", id)
+        .eq("status", "pending")
+        .select("id");
+    if (error) return toast(`Trade failed: ${error.message}`, "red");
+    if (!flipped || !flipped.length) {
+        toast("This trade is no longer pending.", "red");
+        processTrades();
+        return;
+    }
+    if (reqSkin) {
+        const idx = inventory.findIndex(it => it.name === reqSkin.name && (it.pattern ?? null) === reqSkin.pattern);
+        if (idx !== -1) inventory.splice(idx, 1);
+    }
+    balance -= reqCoins;
+    const parts = [];
+    let gained = 0;
+    if (t.offer_skin && shop.some(s => s.name === t.offer_skin)) {
+        const item = makeSkinItem(t.offer_skin, t.offer_pattern == null ? undefined : t.offer_pattern);
+        inventory.push(item);
+        parts.push(skinItemLabel(item));
+    }
+    const offerCoins = Math.round(Number(t.offer_coins) || 0);
+    if (offerCoins > 0) {
+        balance += offerCoins;
+        gained += offerCoins;
+        parts.push(`${offerCoins.toLocaleString()} coins`);
+    }
+    updateBalance(Math.max(0, gained - reqCoins));
+    updateInventory();
+    updateUpgradeSelect();
+    toast(`🤝 Trade accepted! You got ${parts.join(" + ") || "nothing"}.`, "gold");
+    processTrades();
+}
+
+async function declineTrade(id) {
+    if (!db) return;
+    const {data: flipped, error} = await db.from(TRADES_TABLE)
+        .update({status: "declined", resolved_at: new Date().toISOString()})
+        .eq("id", id)
+        .eq("status", "pending")
+        .select("id");
+    if (error) return toast(`Trade failed: ${error.message}`, "red");
+    if (!flipped || !flipped.length) return toast("This trade is no longer pending.", "red");
+    toast("Trade declined.", "gold");
+    processTrades();
+}
+
+async function cancelTrade(id) {
+    if (!db) return;
+    const {data: flipped, error} = await db.from(TRADES_TABLE)
+        .update({status: "cancelled", resolved_at: new Date().toISOString()})
+        .eq("id", id)
+        .eq("status", "pending")
+        .select("id");
+    if (error) return toast(`Trade failed: ${error.message}`, "red");
+    if (!flipped || !flipped.length) {
+        toast("This trade is no longer pending.", "red");
+        processTrades();
+        return;
+    }
+    const escIdx = tradeEscrow.findIndex(e => e.id === id);
+    let refunded = 0;
+    if (escIdx !== -1) {
+        const esc = tradeEscrow.splice(escIdx, 1)[0];
+        if (esc.skin) inventory.push(makeSkinItem(esc.skin.name, esc.skin.pattern === null ? undefined : esc.skin.pattern));
+        refunded = Math.round(Number(esc.coins) || 0);
+        balance += refunded;
+    }
+    if (!handledTrades.includes(id)) handledTrades.push(id);
+    updateBalance(refunded);
+    updateInventory();
+    updateUpgradeSelect();
+    toast("Offer cancelled — your items were returned.", "gold");
+    processTrades();
+}
+
+function renderTradeLists(outRows, inRows) {
+    incomingTradesCache = inRows;
+    const incEl = document.getElementById("tradeIncoming");
+    const outEl = document.getElementById("tradeOutgoing");
+    incEl.innerHTML = inRows.length
+        ? inRows.map(t => `<div class="tr-item">
+                <div class="tr-item-info">
+                    <strong>${escapeHtml(t.from_name)}</strong> offers <span class="gold">${escapeHtml(tradeOfferText(t.offer_skin, t.offer_pattern, t.offer_coins))}</span>
+                    for your <span class="gold">${escapeHtml(tradeOfferText(t.request_skin, t.request_pattern, t.request_coins))}</span>
+                </div>
+                <div class="tr-item-actions">
+                    <button type="button" data-id="${escapeHtml(t.id)}" onclick="acceptTrade(this.dataset.id)">Accept</button>
+                    <button type="button" class="tr-secondary" data-id="${escapeHtml(t.id)}" onclick="declineTrade(this.dataset.id)">Decline</button>
+                </div>
+            </div>`).join("")
+        : `<p class="tr-empty">No incoming offers.</p>`;
+    outEl.innerHTML = outRows.length
+        ? outRows.map(t => {
+            const badge = t.status === "pending"
+                ? `<span class="tr-badge is-pending">⏳ Pending</span>`
+                : t.status === "accepted"
+                    ? `<span class="tr-badge is-accepted">✔ Accepted</span>`
+                    : t.status === "declined"
+                        ? `<span class="tr-badge is-declined">✖ Declined</span>`
+                        : `<span class="tr-badge is-declined">✖ Cancelled</span>`;
+            const cancel = t.status === "pending"
+                ? `<div class="tr-item-actions"><button type="button" class="tr-secondary" data-id="${escapeHtml(t.id)}" onclick="cancelTrade(this.dataset.id)">Cancel</button></div>`
+                : "";
+            return `<div class="tr-item">
+                <div class="tr-item-info">
+                    To <strong>${escapeHtml(t.to_name)}</strong>: you give <span class="gold">${escapeHtml(tradeOfferText(t.offer_skin, t.offer_pattern, t.offer_coins))}</span>,
+                    you get <span class="gold">${escapeHtml(tradeOfferText(t.request_skin, t.request_pattern, t.request_coins))}</span> ${badge}
+                </div>
+                ${cancel}
+            </div>`;
+        }).join("")
+        : `<p class="tr-empty">You have no offers yet.</p>`;
+}
+
+async function processTrades() {
+    if (!db || !lb.playerId) return;
+    if (tradeBusy) {
+        tradeAgain = true;
+        return;
+    }
+    tradeBusy = true;
+    try {
+        const [outRes, inRes] = await Promise.all([
+            db.from(TRADES_TABLE).select(TRADE_COLUMNS).eq("from_player", lb.playerId).order("created_at", {ascending: false}).limit(30),
+            db.from(TRADES_TABLE).select(TRADE_COLUMNS).eq("to_player", lb.playerId).eq("status", "pending").order("created_at", {ascending: false}).limit(30)
+        ]);
+        if (outRes.error) throw outRes.error;
+        if (inRes.error) throw inRes.error;
+        const outRows = outRes.data || [];
+        const inRows = inRes.data || [];
+
+        let changed = false;
+        let coinsDelta = 0;
+        const gainedParts = [];
+        const refundParts = [];
+        for (const t of outRows) {
+            if (t.status === "pending" || handledTrades.includes(t.id)) continue;
+            const escIdx = tradeEscrow.findIndex(e => e.id === t.id);
+            if (t.status === "accepted") {
+                if (escIdx !== -1) tradeEscrow.splice(escIdx, 1);
+                const got = [];
+                if (t.request_skin && shop.some(s => s.name === t.request_skin)) {
+                    const item = makeSkinItem(t.request_skin, t.request_pattern == null ? undefined : t.request_pattern);
+                    inventory.push(item);
+                    got.push(skinItemLabel(item));
+                }
+                const rc = Math.round(Number(t.request_coins) || 0);
+                if (rc > 0) {
+                    coinsDelta += rc;
+                    got.push(`${rc.toLocaleString()} coins`);
+                }
+                gainedParts.push(`${t.to_name}: ${got.join(" + ") || "nothing"}`);
+            } else if (escIdx !== -1) {
+                const esc = tradeEscrow.splice(escIdx, 1)[0];
+                const got = [];
+                if (esc.skin) {
+                    inventory.push(makeSkinItem(esc.skin.name, esc.skin.pattern === null ? undefined : esc.skin.pattern));
+                    got.push(skinItemLabel(esc.skin));
+                }
+                const cc = Math.round(Number(esc.coins) || 0);
+                if (cc > 0) {
+                    coinsDelta += cc;
+                    got.push(`${cc.toLocaleString()} coins`);
+                }
+                refundParts.push(`${t.to_name}: ${got.join(" + ") || "offer"}`);
+            }
+            if (!handledTrades.includes(t.id)) handledTrades.push(t.id);
+            changed = true;
+        }
+        if (handledTrades.length > 300) handledTrades = handledTrades.slice(-300);
+
+        if (changed) {
+            if (coinsDelta > 0) balance += coinsDelta;
+            updateBalance(coinsDelta);
+            updateInventory();
+            updateUpgradeSelect();
+            saveProgress();
+            if (refundParts.length) toast(`Trade declined — returned: ${refundParts.join(" | ")}.`, "gold");
+            if (gainedParts.length) toast(`🤝 Trade accepted! You got ${gainedParts.join(" | ")}.`, "gold");
+        }
+
+        const fresh = inRows.filter(t => !seenIncomingTrades.has(t.id));
+        inRows.forEach(t => seenIncomingTrades.add(t.id));
+        if (fresh.length) {
+            toast(fresh.length > 1 ? `🤝 You have ${fresh.length} new trade offers!` : `🤝 New trade offer from ${fresh[0].from_name}!`, "gold");
+        }
+
+        const page = document.getElementById("trades");
+        if (page && !page.classList.contains("hidden")) {
+            renderTradeLists(outRows, inRows);
+            refreshTradeGiveSelect();
+        }
+    } catch (err) {
+        if (!tradeWarned) {
+            tradeWarned = true;
+            console.warn("Trades check failed:", err);
+        }
+        const page = document.getElementById("trades");
+        if (page && !page.classList.contains("hidden")) {
+            document.getElementById("tradeIncoming").innerHTML = `<p class="tr-empty">Couldn't load trades right now.</p>`;
+            document.getElementById("tradeOutgoing").innerHTML = `<p class="tr-empty">Couldn't load trades right now.</p>`;
+        }
+    } finally {
+        tradeBusy = false;
+        if (tradeAgain) {
+            tradeAgain = false;
+            processTrades();
+        }
+    }
+}
+
 // Progress persistence
 
 const SAVE_KEY = "skinUpgradeSave";
@@ -4928,11 +5742,14 @@ function saveProgress() {
             signalBest: Number.isFinite(signalRush.best) ? signalRush.best : null,
             redeemedCodes,
             devDisabled,
+            tradeEscrow,
+            handledTrades,
             savedAt: Date.now()
         }));
     } catch {}
 
     scheduleLeaderboardSync();
+    scheduleProfileSync();
 }
 
 function loadProgress() {
@@ -4982,6 +5799,20 @@ function loadProgress() {
 
     if (data.devDisabled === true) {
         devDisabled = true;
+    }
+
+    if (Array.isArray(data.tradeEscrow)) {
+        tradeEscrow = data.tradeEscrow
+            .filter(entry => entry && typeof entry === "object" && typeof entry.id === "string")
+            .map(entry => ({
+                id: entry.id,
+                skin: parseBestSkin(entry.skin),
+                coins: Math.max(0, Math.round(Number(entry.coins) || 0))
+            }));
+    }
+
+    if (Array.isArray(data.handledTrades)) {
+        handledTrades = [...new Set(data.handledTrades.filter(id => typeof id === "string"))].slice(-300);
     }
 }
 
