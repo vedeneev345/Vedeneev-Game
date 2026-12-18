@@ -3978,7 +3978,7 @@ function checkGuess() {
 
 // Promo codes
 
-const REDEEM_CODES = new Map([["test", 100000]]);
+const REDEEM_CODES = new Map([["test", {coins: 100000, onlyFor: "Vedeneev"}]]);
 let redeemedCodes = [];
 
 function updateRedeemUI() {
@@ -4009,6 +4009,12 @@ function redeemCode() {
         return;
     }
 
+    if (reward.onlyFor && getPlayerName().trim().toLowerCase() !== reward.onlyFor.toLowerCase()) {
+        result.className = "result red";
+        result.textContent = "Invalid code.";
+        return;
+    }
+
     if (redeemedCodes.includes(code)) {
         result.className = "result red";
         result.textContent = "You already redeemed this code.";
@@ -4016,12 +4022,12 @@ function redeemCode() {
     }
 
     redeemedCodes.push(code);
-    balance += reward;
-    updateBalance(reward);
+    balance += reward.coins;
+    updateBalance(reward.coins);
     updateRedeemUI();
     result.className = "result green";
-    result.innerHTML = `<div class="win-pop">🎉 Code redeemed! +${reward.toLocaleString()} coins 🎉</div>`;
-    toast(`Code redeemed! +${reward.toLocaleString()} coins`, "green");
+    result.innerHTML = `<div class="win-pop">🎉 Code redeemed! +${reward.coins.toLocaleString()} coins 🎉</div>`;
+    toast(`Code redeemed! +${reward.coins.toLocaleString()} coins`, "green");
     confettiBurst(result, 60);
 }
 
@@ -4029,7 +4035,7 @@ function redeemCode() {
 
 const LEADERBOARD_TABLE = "leaderboard";
 const LB_COLUMNS = "player_id, name, coins, best_drop";
-const lb = {playerId: "", loading: false, syncing: false, syncAgain: false, syncTimer: 0};
+const lb = {playerId: "", name: "", nameCheck: 0, loading: false, syncing: false, syncAgain: false, syncTimer: 0};
 
 function escapeHtml(text) {
     return String(text).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
@@ -4038,6 +4044,87 @@ function escapeHtml(text) {
 function getPlayerName() {
     const input = document.getElementById("battleName");
     return (input && input.value.trim()) || "Player-" + lb.playerId.slice(0, 4).toUpperCase();
+}
+
+function normalizePlayerName(raw) {
+    return (raw || "").trim().slice(0, 16) || "Player-" + lb.playerId.slice(0, 4).toUpperCase();
+}
+
+async function nameTaken(name) {
+    if (!db) return false;
+    const pattern = name.replace(/[\\%_]/g, c => "\\" + c);
+    const {data, error} = await db.from(LEADERBOARD_TABLE)
+        .select("player_id, name")
+        .ilike("name", pattern)
+        .neq("player_id", lb.playerId);
+    if (error) throw error;
+    const lower = name.toLowerCase();
+    return (data || []).some(row => String(row.name || "").trim().toLowerCase() === lower);
+}
+
+function writePlayerName(name) {
+    lb.name = name;
+    document.getElementById("battleName").value = name;
+    document.getElementById("lbName").value = name;
+    try { localStorage.setItem("battleName", name); } catch {}
+    online.name = name;
+    if (online.lobbyReady) online.lobby.track({name, room: online.room ? online.room.id : null});
+}
+
+async function pickUniqueName(base) {
+    const stem = base.slice(0, 11);
+    for (let i = 0; i < 5; i++) {
+        const candidate = `${stem}-${randomBattleId().slice(0, 4).toUpperCase()}`;
+        try {
+            if (!(await nameTaken(candidate))) return candidate;
+        } catch {
+            return null;
+        }
+    }
+    return null;
+}
+
+async function requestPlayerName(raw) {
+    const name = normalizePlayerName(raw);
+    const prev = lb.name;
+    if (name === prev) {
+        writePlayerName(prev);
+        syncLeaderboard();
+        return;
+    }
+    const seq = ++lb.nameCheck;
+    let taken = false;
+    try {
+        taken = await nameTaken(name);
+    } catch (err) {
+        console.warn("Nickname check failed:", err);
+    }
+    if (seq !== lb.nameCheck) return;
+    if (taken) {
+        writePlayerName(prev);
+        toast(`Nickname "${name}" is already taken.`, "red");
+        return;
+    }
+    writePlayerName(name);
+    syncLeaderboard();
+}
+
+async function ensureUniqueName() {
+    const current = lb.name;
+    const seq = lb.nameCheck;
+    let taken = false;
+    try {
+        taken = await nameTaken(current);
+    } catch (err) {
+        console.warn("Nickname check failed:", err);
+        return;
+    }
+    if (!taken || seq !== lb.nameCheck || lb.name !== current) return;
+    const free = await pickUniqueName(current);
+    if (!free || seq !== lb.nameCheck || lb.name !== current) return;
+    writePlayerName(free);
+    toast(`Nickname "${current}" is taken — you are now ${free}.`, "gold");
+    syncLeaderboard();
 }
 
 function initLeaderboard() {
@@ -4054,6 +4141,7 @@ function initLeaderboard() {
     const battleName = document.getElementById("battleName");
     const lbName = document.getElementById("lbName");
     lbName.value = getPlayerName();
+    lb.name = normalizePlayerName(lbName.value);
 
     // One name for battles and the leaderboard
     lbName.addEventListener("change", () => {
@@ -4061,10 +4149,10 @@ function initLeaderboard() {
         battleName.dispatchEvent(new Event("change"));
     });
     battleName.addEventListener("change", () => {
-        lbName.value = getPlayerName();
-        syncLeaderboard();
+        requestPlayerName(battleName.value);
     });
 
+    ensureUniqueName();
     scheduleLeaderboardSync();
     setInterval(() => {
         if (!document.getElementById("leaderboard").classList.contains("hidden")) refreshLeaderboard();
@@ -4092,6 +4180,15 @@ async function syncLeaderboard() {
         updated_at: new Date().toISOString()
     });
     lb.syncing = false;
+    if (error && error.code === "23505") {
+        const free = await pickUniqueName(getPlayerName());
+        if (free) {
+            writePlayerName(free);
+            toast(`Nickname already taken — you are now ${free}.`, "gold");
+            scheduleLeaderboardSync();
+            return;
+        }
+    }
     if (error) console.error("Leaderboard sync failed:", error);
     if (lb.syncAgain) {
         lb.syncAgain = false;
