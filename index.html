@@ -951,12 +951,23 @@ button.signal-pad {
     color: #dbe2f0;
 }
 
+.reel-pattern {
+    font-size: 9px;
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: #8b97b4;
+}
+
+.reel-pattern.is-rare { color: #facc15; }
+
 .battle-player .case-box.has-reel { min-height: 118px; }
 .battle-player .case-reel { height: 76px; }
 .battle-player .reel-item { width: 62px; height: 62px; gap: 2px; padding: 4px 3px; }
 .battle-player .reel-value { font-size: 11px; }
 .battle-player .reel-item svg { width: 42px; }
 .battle-player .reel-name { font-size: 8px; }
+.battle-player .reel-pattern { font-size: 7px; }
 
 /* Skin artwork */
 .skin {
@@ -1005,6 +1016,39 @@ button.signal-pad {
     padding: 9px 14px;
     font-size: 13px;
     white-space: nowrap;
+}
+
+/* Skin patterns */
+.pattern-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #1c2233;
+    border: 1px solid #3a4a66;
+    color: #9fb0d0;
+    font-size: 12px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.pattern-badge.is-rare {
+    background: linear-gradient(to bottom, #ffe08a, #f5a623);
+    border-color: #7a4a12;
+    color: #3a2614;
+    box-shadow: 0 0 10px rgba(250, 204, 21, 0.55);
+}
+
+.skin-value {
+    color: #facc15;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.skin-svg.is-rare {
+    filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 12px var(--rare-glow, #facc15));
 }
 
 .skin-art.is-case {
@@ -1689,6 +1733,7 @@ button.signal-pad {
 
     <div id="inventory" class="panel hidden">
         <h2>🎒 Your Inventory</h2>
+        <p><strong>VedeneevSkin</strong> rolls a <strong>pattern</strong> from <strong>#001</strong> to <strong>#1000</strong> every time you get one — every number is equally likely. Normal patterns are worth <strong>50–90%</strong> of its 75,000 base price; rare patterns (#001–#005, #111, #222, #333, #444, #555, #666, #777, #888, #999) are worth <strong>5×</strong>. The pattern also changes the skin's look, and its value is used for selling and upgrades.</p>
         <div id="inventoryItems"></div>
     </div>
 
@@ -1702,7 +1747,7 @@ button.signal-pad {
 
 let balance = 0;
 
-let inventory = ["Glock"];
+let inventory = [{name: "Glock", pattern: null}];
 
 let bestDrop = 0;
 
@@ -1715,6 +1760,7 @@ const shop = [
     {name: "Karambit", price: 10000},
     {name: "Butterfly Knife", price: 25000},
     {name: "Golden AWP", price: 50000},
+    {name: "VedeneevSkin", price: 75000},
     {name: "DimaSkin", price: 100000}
 ];
 
@@ -1772,6 +1818,7 @@ const SKIN_ART = {
     "Karambit":        {weapon: "karambit",  finish: "Twilight Fade", rarity: "covert",    colors: ["#f9a8d4", "#a855f7", "#1e1b4b"], pattern: "none"},
     "Butterfly Knife": {weapon: "butterfly", finish: "Sapphire",      rarity: "covert",    colors: ["#93c5fd", "#2563eb", "#0c1445"], pattern: "dots"},
     "Golden AWP":      {weapon: "sniper",    finish: "24K Gold",      rarity: "mythic",    colors: ["#fff7c2", "#facc15", "#854d0e"], pattern: "shine"},
+    "VedeneevSkin":    {weapon: "sniper",    finish: "Frostbite",     rarity: "mythic",    colors: ["#f0f9ff", "#38bdf8", "#1e3a8a"], pattern: "shine"},
     "DimaSkin":        {weapon: "blade",     finish: "Prismatic",     rarity: "unique",    colors: ["#f472b6", "#a78bfa", "#22d3ee"], pattern: "prism"}
 };
 
@@ -1792,12 +1839,158 @@ function getSkinArt(name) {
     return SKIN_ART[name] || {weapon: "pistol", finish: "Factory", rarity: "common", colors: ["#cbd5e1", "#64748b", "#334155"], pattern: "none"};
 }
 
-function skinSvg(name) {
+// Skin patterns: VedeneevSkin rolls a pattern from #001 to #1000 every time it is obtained.
+
+const PATTERN_COUNT = 1000;
+const PATTERN_RARE_MULTIPLIER = 5;
+const PATTERN_SKIN = "VedeneevSkin";
+
+function isPatternSkin(name) {
+    return name === PATTERN_SKIN;
+}
+
+const RARE_PATTERN_VARIANTS = {
+    1: {name: "Blue Gem", colors: ["#93c5fd", "#2563eb", "#1e3a8a"]},
+    2: {name: "Ruby", colors: ["#fca5a5", "#dc2626", "#7f1d1d"]},
+    3: {name: "Emerald", colors: ["#86efac", "#16a34a", "#14532d"]},
+    4: {name: "Amethyst", colors: ["#d8b4fe", "#9333ea", "#4c1d95"]},
+    5: {name: "Diamond", colors: ["#ffffff", "#a5f3fc", "#0e7490"]},
+    111: {name: "Crimson", colors: ["#fda4af", "#e11d48", "#881337"]},
+    222: {name: "Sunset", colors: ["#fdba74", "#ea580c", "#7c2d12"]},
+    333: {name: "Golden", colors: ["#fef08a", "#eab308", "#854d0e"]},
+    444: {name: "Venom", colors: ["#bef264", "#65a30d", "#365314"]},
+    555: {name: "Ocean", colors: ["#99f6e4", "#0d9488", "#134e4a"]},
+    666: {name: "Void", colors: ["#a5b4fc", "#4f46e5", "#1e1b4b"]},
+    777: {name: "Magenta", colors: ["#f0abfc", "#c026d3", "#701a75"]},
+    888: {name: "Glacier", colors: ["#bae6fd", "#0284c7", "#0c4a6e"]},
+    999: {name: "Prismatic", colors: ["#f472b6", "#a78bfa", "#22d3ee"]}
+};
+
+function isRarePattern(pattern) {
+    return Object.prototype.hasOwnProperty.call(RARE_PATTERN_VARIANTS, pattern);
+}
+
+// Every pattern number 1–1000 is equally likely.
+function rollPattern(rng = Math.random) {
+    return randInt(1, PATTERN_COUNT, rng);
+}
+
+function formatPattern(pattern) {
+    return String(pattern).padStart(3, "0");
+}
+
+function normalizePattern(pattern) {
+    const n = Math.round(Number(pattern));
+    return Number.isFinite(n) && n >= 1 && n <= PATTERN_COUNT ? n : rollPattern();
+}
+
+function patternHue(pattern) {
+    return Math.round((pattern * 137.508) % 360);
+}
+
+function patternMultiplier(pattern) {
+    if (isRarePattern(pattern)) return PATTERN_RARE_MULTIPLIER;
+    const h = Math.imul(pattern, 2654435761) >>> 0;
+    return 0.5 + (h % 41) / 100;
+}
+
+function baseSkinPrice(name) {
+    const item = shop.find(entry => entry.name === name);
+    return item ? item.price : 0;
+}
+
+function patternValue(name, pattern) {
+    if (pattern == null) return baseSkinPrice(name);
+    return Math.round(baseSkinPrice(name) * patternMultiplier(pattern));
+}
+
+function makeSkinItem(name, pattern) {
+    if (!isPatternSkin(name)) return {name, pattern: null};
+    return {name, pattern: pattern === undefined ? rollPattern() : normalizePattern(pattern)};
+}
+
+function skinItemValue(item) {
+    return patternValue(item.name, item.pattern);
+}
+
+function skinItemLabel(item) {
+    return item.pattern == null ? item.name : `${item.name} #${formatPattern(item.pattern)}`;
+}
+
+function patternBadgeHtml(pattern) {
+    if (pattern == null) return "";
+    const variant = RARE_PATTERN_VARIANTS[pattern];
+    if (variant) {
+        return `<span class="pattern-badge is-rare" title="Rare pattern · value ×${PATTERN_RARE_MULTIPLIER}">#${formatPattern(pattern)} ${variant.name}</span>`;
+    }
+    return `<span class="pattern-badge" title="Pattern value: ${Math.round(patternMultiplier(pattern) * 100)}% of base price">#${formatPattern(pattern)}</span>`;
+}
+
+function hexToRgb(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+function rgbToHsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    const l = (max + min) / 2;
+    let h = 0;
+    let s = 0;
+    if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+        else if (max === g) h = (b - r) / d + 2;
+        else h = (r - g) / d + 4;
+        h *= 60;
+    }
+    return [h, s, l];
+}
+
+function hslToHex(h, s, l) {
+    h = ((h % 360) + 360) % 360;
+    const c = (1 - Math.abs(2 * l - 1)) * s;
+    const x = c * (1 - Math.abs((h / 60) % 2 - 1));
+    const m = l - c / 2;
+    let r = 0, g = 0, b = 0;
+    if (h < 60) [r, g, b] = [c, x, 0];
+    else if (h < 120) [r, g, b] = [x, c, 0];
+    else if (h < 180) [r, g, b] = [0, c, x];
+    else if (h < 240) [r, g, b] = [0, x, c];
+    else if (h < 300) [r, g, b] = [x, 0, c];
+    else [r, g, b] = [c, 0, x];
+    const toHex = v => Math.round((v + m) * 255).toString(16).padStart(2, "0");
+    return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+}
+
+function shiftHexHue(hex, deg, satMul = 1) {
+    const [r, g, b] = hexToRgb(hex);
+    const [h, s, l] = rgbToHsl(r, g, b);
+    return hslToHex(h + deg, Math.min(1, s * satMul), l);
+}
+
+// Every pattern number gets its own variant: rare patterns use named gem palettes,
+// normal patterns rotate hue and saturation deterministically.
+function patternColors(name, pattern) {
+    const art = getSkinArt(name);
+    if (pattern == null) return {colors: art.colors, rare: null};
+    const variant = RARE_PATTERN_VARIANTS[pattern];
+    if (variant) return {colors: variant.colors, rare: variant};
+    const hue = patternHue(pattern);
+    const sat = 0.85 + ((pattern * 7) % 31) / 100;
+    return {colors: art.colors.map(color => shiftHexHue(color, hue, sat)), rare: null};
+}
+
+function skinSvg(name, pattern) {
     const art = getSkinArt(name);
     const shape = WEAPON_SHAPES[art.weapon];
     const id = `skn${++skinArtId}`;
-    const [light, mid, dark] = art.colors;
-    return `<svg class="skin-svg${art.pattern === "prism" ? " is-prism" : ""}" viewBox="0 0 120 48" aria-hidden="true">
+    const {colors: [light, mid, dark], rare} = patternColors(name, pattern);
+    const rareClass = rare ? " is-rare" : "";
+    const rareStyle = rare ? ` style="--rare-glow:${rare.colors[1]}"` : "";
+    return `<svg class="skin-svg${art.pattern === "prism" ? " is-prism" : ""}${rareClass}" viewBox="0 0 120 48" aria-hidden="true"${rareStyle}>
         <defs>
             <linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" stop-color="${light}"/>
@@ -1808,7 +2001,7 @@ function skinSvg(name) {
         </defs>
         <path d="${shape.body}" transform="translate(2 3)" fill="rgba(0,0,0,0.45)"/>
         <path d="${shape.body}" fill="url(#${id}g)"/>
-        <g clip-path="url(#${id}c)">${SKIN_PATTERNS[art.pattern] || ""}
+        <g clip-path="url(#${id}c)">${SKIN_PATTERNS[art.pattern] || ""}${rare ? SKIN_PATTERNS.shine : ""}
             <rect x="0" y="0" width="120" height="17" fill="rgba(255,255,255,0.14)"/>
         </g>
         <path d="${shape.body}" fill="none" stroke="#0b0d14" stroke-width="1.6" stroke-linejoin="round"/>
@@ -1816,10 +2009,10 @@ function skinSvg(name) {
     </svg>`;
 }
 
-function skinArtHtml(name, size = "") {
+function skinArtHtml(name, size = "", pattern) {
     const art = getSkinArt(name);
     const rarity = SKIN_RARITIES[art.rarity];
-    return `<div class="skin-art ${size}" style="--rarity:${rarity.color}">${skinSvg(name)}</div>`;
+    return `<div class="skin-art ${size}" style="--rarity:${rarity.color}">${skinSvg(name, pattern)}</div>`;
 }
 
 function skinInfoHtml(name) {
@@ -2072,7 +2265,7 @@ function addBattlePassXp(amount) {
     let coins = 0;
 
     granted.forEach(reward => {
-        if (reward.skin) inventory.push(reward.skin);
+        if (reward.skin) inventory.push(makeSkinItem(reward.skin));
         else coins += reward.coins;
     });
 
@@ -2132,6 +2325,7 @@ function updateShop() {
                     <strong>${skin.name}</strong>
                     ${skinInfoHtml(skin.name)}
                     <span class="gold">${skin.price.toLocaleString()} coins</span>
+                    ${isPatternSkin(skin.name) ? `<span class="skin-finish">Rolls a random pattern #001–#1000 (50–90% or 5× value)</span>` : ""}
                 </div>
                 <button onclick="buySkin('${skin.name}')">
                     Buy
@@ -2149,13 +2343,14 @@ function buySkin(name) {
     }
 
     balance -= skin.price;
-    inventory.push(name);
+    const item = makeSkinItem(name);
+    inventory.push(item);
 
     updateBalance();
     updateInventory();
     updateUpgradeSelect();
 
-    toast(name + " was added to your inventory!", "green");
+    toast(skinItemLabel(item) + " was added to your inventory!", "green");
 }
 
 // Inventory
@@ -2169,18 +2364,17 @@ function updateInventory() {
         return;
     }
 
-    container.innerHTML = inventory.map((skin, index) => {
-        const item = shop.find(({name}) => name === skin);
+    container.innerHTML = inventory.map((item, index) => {
+        const value = skinItemValue(item);
         return `
-            <div class="skin" style="--rarity:${SKIN_RARITIES[getSkinArt(skin).rarity].color}">
-                ${skinArtHtml(skin)}
+            <div class="skin" style="--rarity:${SKIN_RARITIES[getSkinArt(item.name).rarity].color}">
+                ${skinArtHtml(item.name, "", item.pattern)}
                 <div class="skin-meta">
-                    <strong>${skin}</strong>
-                    ${skinInfoHtml(skin)}
+                    <strong>${item.name}${patternBadgeHtml(item.pattern)}</strong>
+                    ${skinInfoHtml(item.name)}
+                    <span class="skin-value">Value: ${value.toLocaleString()} coins</span>
                 </div>
-                ${item
-                    ? `<button type="button" class="sell-btn" onclick="sellSkin(${index})">Sell · ${item.price.toLocaleString()} coins</button>`
-                    : `<span class="green">Owned</span>`}
+                <button type="button" class="sell-btn" onclick="sellSkin(${index})">Sell · ${value.toLocaleString()} coins</button>
             </div>
         `;
     }).join("");
@@ -2189,16 +2383,16 @@ function updateInventory() {
 }
 
 function sellSkin(index) {
-    const skin = inventory[index];
-    const item = skin && shop.find(({name}) => name === skin);
+    const item = inventory[index];
     if (!item) return;
 
+    const value = skinItemValue(item);
     inventory.splice(index, 1);
-    balance += item.price;
-    updateBalance(item.price);
+    balance += value;
+    updateBalance(value);
     updateInventory();
     updateUpgradeSelect();
-    toast(`Sold ${skin} for ${item.price.toLocaleString()} coins!`, "gold");
+    toast(`Sold ${skinItemLabel(item)} for ${value.toLocaleString()} coins!`, "gold");
 }
 
 // Upgrade
@@ -2210,10 +2404,10 @@ function updateUpgradeSelect() {
 
     select.innerHTML = "";
 
-    inventory.forEach((skin, index) => {
+    inventory.forEach((item, index) => {
         const option = document.createElement("option");
         option.value = index;
-        option.textContent = skin;
+        option.textContent = `${skinItemLabel(item)} · ${skinItemValue(item).toLocaleString()} coins`;
         select.appendChild(option);
     });
 
@@ -2310,7 +2504,7 @@ function setWheelChance(chance) {
 }
 
 function getUpgradeReward(skin, chance) {
-    const {price} = shop.find(item => item.name === skin);
+    const price = skinItemValue(skin);
 
     if (chance < 25) {
         const jackpotBonus = UPGRADE_JACKPOT_MULTIPLIER - 1;
@@ -2330,14 +2524,14 @@ function updateWheelInfo() {
 
     const preview = document.getElementById("upgradeSkinPreview");
     preview.innerHTML = skin
-        ? `${skinArtHtml(skin, "is-large")}<div class="skin-meta"><strong>${skin}</strong>${skinInfoHtml(skin)}</div>`
+        ? `${skinArtHtml(skin.name, "is-large", skin.pattern)}<div class="skin-meta"><strong>${skin.name}${patternBadgeHtml(skin.pattern)}</strong>${skinInfoHtml(skin.name)}<span class="skin-value">Value: ${skinItemValue(skin).toLocaleString()} coins</span></div>`
         : "";
     if (!skin) {
         info.textContent = "Buy a skin in the shop to upgrade!";
         return;
     }
 
-    info.textContent = `${skin} → win ${getUpgradeReward(skin, wheelChance)} coins · +${getUpgradeXp(wheelChance)} Battle Pass XP if you win`;
+    info.textContent = `${skinItemLabel(skin)} → win ${getUpgradeReward(skin, wheelChance)} coins · +${getUpgradeXp(wheelChance)} Battle Pass XP if you win`;
 }
 
 function angleToNumber(angle) {
@@ -2426,9 +2620,11 @@ function upgrade() {
     panel.classList.remove("win-glow", "lose-hit");
     wheel.classList.remove("is-win", "is-lose");
 
+    const skinLabel = skinItemLabel(skin);
+
     document.getElementById("wheelReward").textContent =
-        `${skin} → win ${win} coins`;
-    result.innerHTML = `<span class="gold">Upgrading ${skin}…</span>`;
+        `${skinLabel} → win ${win} coins`;
+    result.innerHTML = `<span class="gold">Upgrading ${skinLabel}…</span>`;
 
     spinWheel(roll, () => {
         let message = `Chance went to: <strong>${roll}</strong><br>`;
@@ -2476,7 +2672,7 @@ function upgrade() {
         else {
             message += `
                 <span class="red lose-drop">
-                💥 You lost your ${skin}!
+                💥 You lost your ${skinLabel}!
                 </span>
             `;
 
@@ -2621,7 +2817,9 @@ function randomCoinDrop() {
 
 function randomSkinDrop() {
     const tier = rollCaseTier(skinCaseTiers);
-    return {tier, skin: tier.skins[randInt(0, tier.skins.length - 1)].name};
+    const skin = tier.skins[randInt(0, tier.skins.length - 1)];
+    const pattern = isPatternSkin(skin.name) ? rollPattern() : null;
+    return {tier, skin: skin.name, pattern, value: patternValue(skin.name, pattern)};
 }
 
 function coinReelItem(drop) {
@@ -2629,7 +2827,9 @@ function coinReelItem(drop) {
 }
 
 function skinReelItem(drop) {
-    return `<div class="reel-item ${drop.tier.cls}">${skinSvg(drop.skin)}<span class="reel-name">${drop.skin}</span></div>`;
+    const rare = drop.pattern != null && isRarePattern(drop.pattern);
+    const tag = drop.pattern == null ? "" : `<span class="reel-pattern${rare ? " is-rare" : ""}">#${formatPattern(drop.pattern)}</span>`;
+    return `<div class="reel-item ${drop.tier.cls}">${skinSvg(drop.skin, drop.pattern)}<span class="reel-name">${drop.skin}</span>${tag}</div>`;
 }
 
 function spinCaseReel({box, roll, renderItem, winner, finish}) {
@@ -2714,6 +2914,9 @@ function openSkinCase() {
 
     const tier = rollCaseTier(skinCaseTiers);
     const skin = tier.skins[randInt(0, tier.skins.length - 1)];
+    const item = makeSkinItem(skin.name);
+    const dropValue = skinItemValue(item);
+    const rare = RARE_PATTERN_VARIANTS[item.pattern] || null;
     const box = document.getElementById("skinCaseBox");
     const value = document.getElementById("skinCaseValue");
     const label = document.getElementById("skinCaseLabel");
@@ -2728,22 +2931,24 @@ function openSkinCase() {
         box,
         roll: randomSkinDrop,
         renderItem: skinReelItem,
-        winner: {tier, skin: skin.name},
+        winner: {tier, skin: skin.name, pattern: item.pattern, value: dropValue},
         finish: () => {
-            value.innerHTML = `${skinArtHtml(skin.name, "is-case")}<span>${skin.name}</span>`;
-            label.textContent = getSkinArt(skin.name).finish;
+            value.innerHTML = `${skinArtHtml(skin.name, "is-case", item.pattern)}<span>${skinItemLabel(item)}</span>`;
+            label.textContent = rare ? `Rare · ${rare.name}` : getSkinArt(skin.name).finish;
             setCaseTier(box, tier);
             box.classList.remove("is-opening");
             restartAnimation(box, "is-done");
 
-            inventory.push(skin.name);
-            if (skin.price > bestDrop) bestDrop = skin.price;
+            inventory.push(item);
+            if (dropValue > bestDrop) bestDrop = dropValue;
             updateInventory();
             updateUpgradeSelect();
 
             result.className = "result green";
-            result.textContent = `${skin.name} added to your inventory!`;
-            if (tier.weight <= 6) confettiBurst(box);
+            result.textContent = item.pattern == null
+                ? `${skin.name} added to your inventory!`
+                : `${skinItemLabel(item)} added to your inventory! Worth ${dropValue.toLocaleString()} coins`;
+            if (tier.weight <= 6 || rare) confettiBurst(box);
             button.disabled = false;
         }
     });
@@ -2814,7 +3019,7 @@ function openDimaCase() {
             if (wonSkin) {
                 value.innerHTML = `${skinArtHtml(drop.skin, "is-case")}<span>${drop.skin}</span>`;
                 label.textContent = "Unique · DimaSkin";
-                inventory.push(drop.skin);
+                inventory.push(makeSkinItem(drop.skin));
                 if (drop.value > bestDrop) bestDrop = drop.value;
                 updateInventory();
                 updateUpgradeSelect();
@@ -2857,7 +3062,10 @@ const battleCases = {
         roll(rng = Math.random) {
             const tier = rollCaseTier(skinCaseTiers, rng);
             const skin = tier.skins[randInt(0, tier.skins.length - 1, rng)];
-            return {tier, value: skin.price, skin: skin.name, label: skin.name};
+            const pattern = isPatternSkin(skin.name) ? rollPattern(rng) : null;
+            const value = patternValue(skin.name, pattern);
+            const label = pattern == null ? skin.name : `${skin.name} #${formatPattern(pattern)}`;
+            return {tier, value, skin: skin.name, pattern, label};
         }
     }
 };
@@ -3010,7 +3218,7 @@ function runBattle({type, rounds, cost, players: roster, rng, onFinish}) {
                 const item = document.createElement("li");
                 item.className = drop.tier.cls;
                 const name = document.createElement("span");
-                name.textContent = type === "coin" ? `R${round}` : drop.skin;
+                name.textContent = type === "coin" ? `R${round}` : drop.label;
                 const val = document.createElement("span");
                 val.textContent = drop.value.toLocaleString();
                 item.append(name, val);
@@ -3061,7 +3269,7 @@ function finishBattle(players, type, cost, rng = Math.random, onFinish) {
             updateBalance(potValue);
             prize = `<span class="gold">${potValue.toLocaleString()} coins</span>`;
         } else {
-            const skins = players.flatMap(p => p.drops.map(d => d.skin));
+            const skins = players.flatMap(p => p.drops.map(d => ({name: d.skin, pattern: d.pattern ?? null})));
             inventory.push(...skins);
             updateInventory();
             updateUpgradeSelect();
@@ -3926,7 +4134,11 @@ function loadProgress() {
 
     if (Array.isArray(data.inventory)) {
         const known = new Set(shop.map(skin => skin.name));
-        inventory = data.inventory.filter(name => known.has(name));
+        inventory = data.inventory.map(entry => {
+            if (typeof entry === "string") return known.has(entry) ? makeSkinItem(entry) : null;
+            if (!entry || typeof entry !== "object" || !known.has(entry.name)) return null;
+            return makeSkinItem(entry.name, entry.pattern ?? undefined);
+        }).filter(Boolean);
     }
 
     if (typeof data.bpXp === "number" && Number.isFinite(data.bpXp)) {
