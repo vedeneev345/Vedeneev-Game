@@ -500,6 +500,110 @@ button.signal-pad {
     .bg-map .clouds-layer { animation: none; }
 }
 
+/* Mines mini game */
+.mines-game {
+    padding: clamp(14px, 3vw, 24px);
+    border: 1px solid #4a3f6b;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #262045, #171b2a 72%);
+}
+.mines-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px 12px;
+}
+.mines-controls label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    color: #cfd6ea;
+    font-size: 13px;
+    font-weight: 700;
+}
+.mines-controls input { margin: 0; width: 130px; }
+.mines-controls button { margin: 0; }
+.mines-controls .mines-cash {
+    background: linear-gradient(to bottom, #86efac, #22c55e);
+    box-shadow: 0 5px 0 #14532d;
+}
+.mines-controls .mines-cash:hover { box-shadow: 0 7px 0 #14532d; }
+.mines-controls .mines-cash:active { box-shadow: 0 0 0 #14532d; }
+.mines-controls button:disabled { transform: none; box-shadow: 0 4px 0 #3a2614; }
+.mines-controls .mines-cash:disabled { background: #8a7a68; }
+.mines-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin-top: 14px;
+    color: #b0b8cc;
+    font-size: 14px;
+}
+.mines-stats strong { color: #fff; font-size: 16px; }
+.mines-stats #minesMult { color: #c4b5fd; }
+.mines-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    max-width: 400px;
+    margin: 16px auto 4px;
+}
+button.mines-tile {
+    aspect-ratio: 1;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    font-size: clamp(20px, 5vw, 28px);
+    line-height: 1;
+    color: #fff;
+    background: linear-gradient(to bottom, #323b59, #242b42);
+    border: 2px solid #465174;
+    border-radius: 10px;
+    box-shadow: 0 4px 0 #151a29;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.15s ease, background 0.15s ease;
+    user-select: none;
+    -webkit-user-select: none;
+}
+button.mines-tile:hover:not(:disabled) {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #151a29;
+    border-color: #8b7cf6;
+}
+button.mines-tile:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #151a29;
+}
+button.mines-tile:disabled {
+    filter: none;
+    transform: none;
+    opacity: 0.6;
+    box-shadow: 0 4px 0 #151a29;
+    background: linear-gradient(to bottom, #323b59, #242b42);
+    border-color: #465174;
+}
+button.mines-tile.is-safe {
+    opacity: 1;
+    background: linear-gradient(to bottom, #1f5148, #143a34);
+    border-color: #34d399;
+    box-shadow: 0 4px 0 #0b2723;
+}
+button.mines-tile.is-mine {
+    opacity: 1;
+    background: linear-gradient(to bottom, #52222e, #391622);
+    border-color: #c05252;
+    box-shadow: 0 4px 0 #250c13;
+}
+button.mines-tile.is-hit {
+    opacity: 1;
+    background: linear-gradient(to bottom, #ef4444, #b91c1c);
+    border-color: #fecaca;
+    box-shadow: 0 4px 0 #6b1010;
+}
+.mines-game .result { margin: 14px 0 0; font-size: 18px; }
+
 .redeem-row {
     display: flex;
     flex-wrap: wrap;
@@ -2107,6 +2211,7 @@ body.case-menu-open { overflow: hidden; }
     <button onclick="showPage('case')">🎁 Cases</button>
     <button onclick="showPage('battle')">⚔ Case Battle</button>
     <button onclick="showPage('earn')">🎮 Earn</button>
+    <button onclick="showPage('mines')">💣 Mines</button>
     <button onclick="showPage('inventory')">🎒 Inventory</button>
     <button onclick="showPage('pass')">🎖 Battle Pass</button>
     <button onclick="showPage('leaderboard')">🏆 Leaderboard</button>
@@ -2358,6 +2463,26 @@ body.case-menu-open { overflow: hidden; }
             <button id="redeemBtn" type="button" onclick="redeemCode()">Redeem</button>
         </div>
         <div class="result" id="codeResult" role="status"></div>
+    </div>
+
+    <div id="mines" class="panel hidden">
+        <h2>💣 Mines</h2>
+        <p>Bet coins, then flip tiles one by one. <strong>3 of the 25 tiles hide a mine</strong> — every safe tile raises your multiplier. Cash out whenever you like; hit a mine and you lose your bet. Find all 22 gems and the round cashes out automatically.</p>
+        <section class="mines-game" id="minesGame" data-state="idle" aria-label="Mines mini game">
+            <div class="mines-controls">
+                <label for="minesBet">Bet (coins)
+                    <input id="minesBet" type="number" min="10" step="10" value="100" inputmode="numeric">
+                </label>
+                <button type="button" id="minesStartBtn" onclick="minesStart()">Start round</button>
+                <button type="button" id="minesCashBtn" class="mines-cash" onclick="minesCashOut()" disabled>Cash out</button>
+            </div>
+            <div class="mines-stats">
+                <span>Multiplier: <strong id="minesMult">×1.10</strong></span>
+                <span>Payout: <strong id="minesPayout">110 coins</strong></span>
+            </div>
+            <div class="mines-grid" id="minesGrid" role="group" aria-label="Mines board"></div>
+            <div class="result" id="minesResult" role="status">Enter a bet and start a round.</div>
+        </section>
     </div>
 
     <div id="pass" class="panel hidden">
@@ -3164,7 +3289,7 @@ function showPage(page) {
     if (page === "dev" && !isDeveloper()) page = "shop";
     if (page !== "earn") cancelSignalRush();
 
-    ["shop", "upgrade", "case", "battle", "earn", "inventory", "pass", "leaderboard", "profile", "trades", "dev"].forEach(id => {
+    ["shop", "upgrade", "case", "battle", "earn", "mines", "inventory", "pass", "leaderboard", "profile", "trades", "dev"].forEach(id => {
         document.getElementById(id).classList.add("hidden");
     });
 
@@ -3176,6 +3301,7 @@ function showPage(page) {
     if (page === "leaderboard") refreshLeaderboard();
     if (page === "profile") updateProfilePage();
     if (page === "trades") updateTradesPage();
+    if (page === "mines") renderMines();
     if (page === "dev") devRefresh();
 }
 
@@ -5466,6 +5592,169 @@ document.getElementById("signalPad").addEventListener("keydown", event => {
     if (event.repeat && (event.key === "Enter" || event.key === " ")) event.preventDefault();
 });
 
+// Mines mini game
+
+const MINES_TILES = 25;
+const MINES_COUNT = 3;
+const MINES_MIN_BET = 10;
+const MINES_HOUSE_EDGE = 0.97;
+let minesRound = null; // active round: {bet, mines: number[], picks: number[]}
+let minesLast = null;  // ended round shown on the board: {mines: number[], picks: number[], hit: number|null}
+
+function minesSurvivalProb(picks) {
+    let prob = 1;
+    for (let i = 0; i < picks; i++) prob *= (MINES_TILES - MINES_COUNT - i) / (MINES_TILES - i);
+    return prob;
+}
+
+function minesMultiplier(picks) {
+    return picks <= 0 ? 1 : MINES_HOUSE_EDGE / minesSurvivalProb(picks);
+}
+
+function minesPayoutFor(bet, picks) {
+    return Math.floor(bet * minesMultiplier(picks));
+}
+
+function minesSetResult(text, cls = "") {
+    const el = document.getElementById("minesResult");
+    el.className = "result" + (cls ? " " + cls : "");
+    el.textContent = text;
+}
+
+function minesUpdateStats() {
+    const multEl = document.getElementById("minesMult");
+    const payEl = document.getElementById("minesPayout");
+    if (minesRound) {
+        const picks = minesRound.picks.length;
+        multEl.textContent = "×" + minesMultiplier(picks).toFixed(2);
+        payEl.textContent = picks ? `${minesPayoutFor(minesRound.bet, picks).toLocaleString()} coins` : "—";
+        return;
+    }
+    const raw = Math.floor(Number(document.getElementById("minesBet").value));
+    const bet = Number.isFinite(raw) && raw >= MINES_MIN_BET ? raw : MINES_MIN_BET;
+    multEl.textContent = "×" + minesMultiplier(1).toFixed(2);
+    payEl.textContent = `${minesPayoutFor(bet, 1).toLocaleString()} coins`;
+}
+
+function renderMines() {
+    const grid = document.getElementById("minesGrid");
+    const tiles = grid.children;
+    const picked = minesRound ? minesRound.picks : [];
+    document.getElementById("minesGame").dataset.state = minesRound ? "playing" : "idle";
+    document.getElementById("minesStartBtn").disabled = !!minesRound;
+    document.getElementById("minesBet").disabled = !!minesRound;
+    document.getElementById("minesCashBtn").disabled = !minesRound || minesRound.picks.length === 0;
+    for (let i = 0; i < tiles.length; i++) {
+        const tile = tiles[i];
+        tile.className = "mines-tile";
+        tile.textContent = "";
+        tile.disabled = true;
+        if (minesRound) {
+            if (picked.includes(i)) {
+                tile.classList.add("is-safe");
+                tile.textContent = "💎";
+            } else {
+                tile.disabled = false;
+            }
+        } else if (minesLast) {
+            if (minesLast.hit === i) {
+                tile.classList.add("is-hit");
+                tile.textContent = "💥";
+            } else if (minesLast.mines.includes(i)) {
+                tile.classList.add("is-mine");
+                tile.textContent = "💣";
+            } else if (minesLast.picks.includes(i)) {
+                tile.classList.add("is-safe");
+                tile.textContent = "💎";
+            }
+        }
+    }
+    minesUpdateStats();
+}
+
+function setupMines() {
+    const grid = document.getElementById("minesGrid");
+    grid.innerHTML = "";
+    for (let i = 0; i < MINES_TILES; i++) {
+        const tile = document.createElement("button");
+        tile.type = "button";
+        tile.className = "mines-tile";
+        tile.dataset.index = String(i);
+        tile.setAttribute("aria-label", `Tile ${i + 1}`);
+        tile.addEventListener("click", () => minesPick(i));
+        grid.appendChild(tile);
+    }
+    document.getElementById("minesBet").addEventListener("input", () => {
+        if (!minesRound) minesUpdateStats();
+    });
+    renderMines();
+    if (minesRound) minesSetResult(`Round resumed — bet ${minesRound.bet.toLocaleString()} coins. Pick a tile or cash out.`);
+}
+
+function minesStart() {
+    if (minesRound) return;
+    const input = document.getElementById("minesBet");
+    const bet = Number(input.value);
+    if (!Number.isInteger(bet) || bet < MINES_MIN_BET) {
+        minesSetResult(`Enter a whole-number bet of at least ${MINES_MIN_BET} coins.`, "red");
+        return;
+    }
+    if (bet > balance) {
+        minesSetResult(`Not enough coins! You have ${balance.toLocaleString()} coins.`, "red");
+        return;
+    }
+    input.value = String(bet);
+    const pool = Array.from({length: MINES_TILES}, (_, i) => i);
+    const mines = [];
+    for (let i = 0; i < MINES_COUNT; i++) {
+        mines.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+    }
+    minesLast = null;
+    minesRound = {bet, mines, picks: []};
+    balance -= bet;
+    updateBalance();
+    renderMines();
+    minesSetResult(`Bet ${bet.toLocaleString()} coins placed. Pick a tile — 3 of 25 hide mines.`);
+}
+
+function minesPick(index) {
+    if (!minesRound || !Number.isInteger(index) || index < 0 || index >= MINES_TILES) return;
+    if (minesRound.picks.includes(index)) return;
+    if (minesRound.mines.includes(index)) {
+        const bet = minesRound.bet;
+        minesLast = {mines: minesRound.mines, picks: minesRound.picks.slice(), hit: index};
+        minesRound = null;
+        saveProgress();
+        renderMines();
+        minesSetResult(`💥 Boom! You hit a mine and lost ${bet.toLocaleString()} coins.`, "red");
+        toast(`💥 Mine! Lost ${bet.toLocaleString()} coins.`, "red");
+        return;
+    }
+    minesRound.picks.push(index);
+    if (minesRound.picks.length === MINES_TILES - MINES_COUNT) {
+        minesCashOut();
+        return;
+    }
+    saveProgress();
+    renderMines();
+    minesSetResult(`💎 Safe! ${minesRound.picks.length} gem${minesRound.picks.length === 1 ? "" : "s"} found — keep going or cash out.`);
+}
+
+function minesCashOut() {
+    if (!minesRound || minesRound.picks.length === 0) return;
+    const {bet, mines, picks} = minesRound;
+    const mult = minesMultiplier(picks.length);
+    const payout = minesPayoutFor(bet, picks.length);
+    const profit = payout - bet;
+    minesLast = {mines, picks: picks.slice(), hit: null};
+    minesRound = null;
+    balance += payout;
+    updateBalance(payout);
+    renderMines();
+    minesSetResult(`💰 Cashed out ${payout.toLocaleString()} coins (${profit >= 0 ? "+" : ""}${profit.toLocaleString()} profit) at ×${mult.toFixed(2)}.`, "green");
+    toast(`💰 Cashed out ${payout.toLocaleString()} coins!`, "gold");
+}
+
 // Earn
 
 function startGame() {
@@ -6334,6 +6623,10 @@ function resetLocalProgress() {
     bestSkin = null;
     signalRush.best = Infinity;
     document.getElementById("signalBest").textContent = "—";
+    minesRound = null;
+    minesLast = null;
+    renderMines();
+    minesSetResult("Enter a bet and start a round.");
     redeemedCodes = [];
     tradeEscrow = [];
     tradesResetAt = new Date().toISOString();
@@ -7211,6 +7504,7 @@ function saveProgress() {
             tradeEscrow,
             handledTrades,
             tradesResetAt,
+            minesRound: minesRound ? {bet: minesRound.bet, mines: minesRound.mines, picks: minesRound.picks} : null,
             savedAt: Date.now()
         }));
     } catch {}
@@ -7295,6 +7589,18 @@ function loadProgress() {
     if (typeof data.tradesResetAt === "string" && Number.isFinite(Date.parse(data.tradesResetAt))) {
         tradesResetAt = data.tradesResetAt;
     }
+
+    if (data.minesRound && typeof data.minesRound === "object") {
+        const bet = data.minesRound.bet;
+        const mines = Array.isArray(data.minesRound.mines) ? [...new Set(data.minesRound.mines.filter(n => Number.isInteger(n) && n >= 0 && n < MINES_TILES))] : [];
+        const picks = Array.isArray(data.minesRound.picks) ? data.minesRound.picks.filter(n => Number.isInteger(n) && n >= 0 && n < MINES_TILES) : null;
+        const uniquePicks = picks ? [...new Set(picks)] : [];
+        if (Number.isInteger(bet) && bet >= MINES_MIN_BET && mines.length === MINES_COUNT
+            && picks && uniquePicks.length === picks.length && uniquePicks.length < MINES_TILES - MINES_COUNT
+            && uniquePicks.every(i => !mines.includes(i))) {
+            minesRound = {bet, mines, picks: uniquePicks};
+        }
+    }
 }
 
 window.addEventListener("pagehide", saveProgress);
@@ -7330,6 +7636,7 @@ setupSkinCase();
 setupDimaCase();
 setupGomunCase();
 renderAutoOpenUI();
+setupMines();
 setupBattle();
 initOnlineBattle(db);
 initLeaderboard();
