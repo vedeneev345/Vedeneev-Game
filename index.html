@@ -2287,6 +2287,15 @@ body.case-menu-open { overflow: hidden; }
 .contract-reveal-name { font-size: 20px; font-weight: 800; overflow-wrap: anywhere; }
 .contract-reveal-sub { color: #b0b8cc; font-size: 13px; }
 .contract-reveal-value { color: #facc15; font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.contract-coin-icon {
+    width: 200px;
+    max-width: 100%;
+    padding: 16px 0;
+    font-size: 110px;
+    line-height: 1;
+    text-align: center;
+    filter: drop-shadow(0 0 18px rgba(250, 204, 21, 0.55));
+}
 .contract-lucky-badge {
     margin-top: 2px;
     padding: 4px 12px;
@@ -2356,6 +2365,208 @@ body.case-menu-open { overflow: hidden; }
     .wheel.is-win, .wheel.is-lose { animation: none; }
     .wheel-win { transition: none; }
 }
+
+/* Jackpot */
+
+.jp-card, .jp-deposit {
+    margin-top: 16px;
+    background: linear-gradient(180deg, #1d2233, #171b29);
+    border: 2px solid #343c54;
+    border-radius: 14px;
+    padding: 16px;
+}
+.jp-card h3, .jp-deposit h3 { margin: 0 0 10px; }
+.jp-pot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 6px;
+}
+.jp-wheel {
+    position: relative;
+    width: 190px;
+    height: 190px;
+    flex: 0 0 auto;
+}
+.jp-wheel-pointer {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    font-size: 22px;
+    line-height: 1;
+    color: #facc15;
+    text-shadow: 0 2px 4px #000;
+}
+.jp-wheel-disc {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 4px solid #facc15;
+    box-sizing: border-box;
+    background: conic-gradient(#343c54 0deg 360deg);
+    box-shadow: 0 0 24px rgba(250, 204, 21, 0.3), inset 0 0 0 2px #0b0d14;
+    transform: rotate(0deg);
+    will-change: transform;
+}
+.jp-info {
+    flex: 1 1 240px;
+    min-width: 0;
+    display: grid;
+    gap: 8px;
+}
+.jp-timer {
+    font-size: 22px;
+    font-weight: 800;
+    color: #facc15;
+    font-variant-numeric: tabular-nums;
+}
+.jp-timer.is-countdown { color: #fb923c; }
+.jp-timer.is-spinning { color: #a78bfa; }
+.jp-pot-meta { color: #b0b8cc; font-size: 14px; }
+.jp-bar {
+    display: flex;
+    height: 14px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: #232838;
+    border: 1px solid #343c54;
+}
+.jp-bar span { display: block; height: 100%; }
+.jp-players {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+}
+.jp-player {
+    background: #232838;
+    border: 1px solid #343c54;
+    border-radius: 8px;
+    padding: 6px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px 8px;
+    flex-wrap: wrap;
+    font-size: 14px;
+}
+.jp-player.is-me { border-color: #f59a23; }
+.jp-player-name {
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.jp-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    flex: 0 0 auto;
+}
+.jp-player-share { color: #facc15; font-weight: 800; white-space: nowrap; }
+.jp-player-skins { flex-basis: 100%; color: #b0b8cc; font-size: 12px; overflow-wrap: anywhere; }
+.jp-pick-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: flex-end;
+}
+.jp-pick-row label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1 1 240px;
+    min-width: 0;
+    margin: 0;
+    color: #cfd6ea;
+    font-size: 13px;
+    font-weight: 700;
+}
+.jp-pick-row select { margin: 0; width: 100%; }
+.jp-pick-row button { margin: 0; }
+.jp-hint { margin: 10px 0 0; color: #9aa4bd; font-size: 12px; }
+.jp-empty { color: #9aa4bd; font-size: 13px; padding: 6px 2px; }
+
+/* Mines PvP */
+
+.mines-modes {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 4px 0 14px;
+}
+.mines-mode-btn {
+    margin: 0;
+    padding: 10px 18px;
+    background: linear-gradient(to bottom, #3a4260, #262c42);
+    box-shadow: 0 4px 0 #121620;
+}
+.mines-mode-btn[aria-selected="true"] {
+    background: linear-gradient(to bottom, #c4b5fd, #8b5cf6);
+    box-shadow: 0 4px 0 #4c1d95;
+}
+.mines-pvp-setup {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px 14px;
+    margin-top: 12px;
+}
+.mines-pvp-setup label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    color: #cfd6ea;
+    font-size: 13px;
+    font-weight: 700;
+}
+.mines-pvp-setup input { margin: 0; width: 130px; }
+.mines-pvp-setup button { margin: 0; }
+.mines-pvp-lobby {
+    margin-top: 16px;
+    background: #1b2030;
+    border: 2px solid #343c54;
+    border-radius: 14px;
+    padding: 14px;
+}
+.mines-pvp-lobby .battle-online-head { margin-bottom: 8px; }
+.mines-pvp-refresh { margin: 0; padding: 6px 12px; font-size: 13px; }
+.mines-pvp-game { margin-top: 16px; }
+.mines-pvp-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 10px;
+    align-items: stretch;
+    margin-bottom: 10px;
+}
+.mines-pvp-side {
+    background: #232838;
+    border: 2px solid #343c54;
+    border-radius: 10px;
+    padding: 8px 10px;
+    text-align: center;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+.mines-pvp-side.is-me { border-color: #f59a23; }
+.mines-pvp-side.is-turn { border-color: #facc15; box-shadow: 0 0 14px rgba(250, 204, 21, 0.35); }
+.mines-pvp-side.is-winner { border-color: #34d399; box-shadow: 0 0 14px rgba(52, 211, 153, 0.4); }
+.mines-pvp-side-name { font-size: 15px; }
+.mines-pvp-side-tag { font-size: 11px; color: #b0b8cc; min-height: 15px; margin-top: 2px; font-weight: 700; }
+.mines-pvp-vs { display: grid; place-items: center; font-weight: 900; color: #facc15; }
+.mines-pvp-pot { text-align: center; color: #b0b8cc; font-size: 14px; margin-top: 4px; }
+.mines-pvp-turn { text-align: center; font-weight: 800; color: #e5e7eb; margin: 6px 0 10px; min-height: 20px; }
+.mines-pvp-actions { display: flex; justify-content: center; margin-top: 12px; }
+.mines-pvp-actions button { margin: 0; }
 </style>
 </head>
 
@@ -2527,6 +2738,7 @@ body.case-menu-open { overflow: hidden; }
     <button onclick="showPage('contracts')">📜 Contracts</button>
     <button onclick="showPage('case')">🎁 Cases</button>
     <button onclick="showPage('battle')">⚔ Case Battle</button>
+    <button onclick="showPage('jackpot')">🎰 Jackpot</button>
     <button onclick="showPage('earn')">🎮 Earn</button>
     <button onclick="showPage('mines')">💣 Mines</button>
     <button onclick="showPage('inventory')">🎒 Inventory</button>
@@ -2603,7 +2815,7 @@ body.case-menu-open { overflow: hidden; }
     <div id="contracts" class="panel hidden">
         <h2>📜 Trade-Up Contracts</h2>
 
-        <p>Put <strong>3 to 10 skins</strong> from your inventory into a contract and sign it to trade them for <strong>one new random skin</strong>. The reward is worth roughly <strong>85%–130%</strong> of the total value you put in — with a small chance for a <strong>2× lucky roll</strong>!</p>
+        <p>Put <strong>3 to 10 skins</strong> from your inventory into a contract and sign it to trade them for <strong>one new random skin</strong>. The reward is worth roughly <strong>85%–130%</strong> of the total value you put in — with a small chance for a <strong>2× lucky roll</strong>! Rewards worth more than <strong>1,000,000 coins</strong> are paid out in coins instead of the skin.</p>
 
         <p class="contracts-hint">🔒 <strong>Safety locks:</strong> GomunkulSkin (serials 1/10–10/10) and VedeneevSkin with rare patterns (#001–#005, #111, #222, #333, #444, #555, #666, #777, #888, #999) can never be put into a contract. GomunkulSkin can never be crafted — it only comes from cases.</p>
 
@@ -2784,6 +2996,42 @@ body.case-menu-open { overflow: hidden; }
         <div class="result" id="battleResult" role="status"></div>
     </div>
 
+    <div id="jackpot" class="panel hidden">
+        <h2>🎰 Jackpot</h2>
+        <p>Put <strong>one skin</strong> into the shared pot and watch your odds grow. As soon as at least <strong>2 unique players</strong> have joined, a <strong>20-second countdown</strong> starts. When the timer runs out, one <strong>weighted random winner</strong> takes <strong>every skin in the pot</strong> — the more value you deposit, the bigger your chance to win.</p>
+
+        <section class="jp-card" aria-labelledby="jackpotRoundTitle">
+            <div class="battle-online-head">
+                <h3 id="jackpotRoundTitle">Current round</h3>
+                <span class="battle-online-status" id="jackpotStatus" data-state="connecting">Connecting…</span>
+            </div>
+            <div class="jp-pot">
+                <div class="jp-wheel" id="jackpotWheel" aria-hidden="true">
+                    <div class="jp-wheel-pointer">▼</div>
+                    <div class="jp-wheel-disc" id="jackpotWheelDisc"></div>
+                </div>
+                <div class="jp-info">
+                    <div class="jp-timer" id="jackpotTimer" role="status">Loading…</div>
+                    <div class="jp-pot-meta">Pot value: <strong class="gold" id="jackpotPotValue">0 coins</strong> · <span id="jackpotEntriesCount">0 entries</span></div>
+                    <div class="jp-bar" id="jackpotBar" role="img" aria-label="Pot share by player"></div>
+                    <ul class="jp-players" id="jackpotPlayers"></ul>
+                </div>
+            </div>
+            <div class="result" id="jackpotResult" role="status">Waiting for the round to load…</div>
+        </section>
+
+        <section class="jp-deposit" aria-labelledby="jackpotDepositTitle">
+            <h3 id="jackpotDepositTitle">💎 Deposit a skin</h3>
+            <div class="jp-pick-row">
+                <label for="jackpotSkin">Skin from your inventory
+                    <select id="jackpotSkin"></select>
+                </label>
+                <button type="button" id="jackpotDepositBtn" onclick="jackpotDeposit()">Deposit skin</button>
+            </div>
+            <p class="jp-hint">The skin is removed from your inventory immediately and locked into the pot. The winner receives every deposited skin with its exact pattern or GomunkulSkin serial preserved.</p>
+        </section>
+    </div>
+
     <div id="earn" class="panel hidden">
         <h2>🎮 Earn Coins</h2>
 
@@ -2840,22 +3088,59 @@ body.case-menu-open { overflow: hidden; }
 
     <div id="mines" class="panel hidden">
         <h2>💣 Mines</h2>
-        <p>Bet coins, then flip tiles one by one. <strong>3 of the 25 tiles hide a mine</strong> — every safe tile raises your multiplier. Cash out whenever you like; hit a mine and you lose your bet. Find all 22 gems and the round cashes out automatically.</p>
-        <section class="mines-game" id="minesGame" data-state="idle" aria-label="Mines mini game">
-            <div class="mines-controls">
-                <label for="minesBet">Bet (coins)
-                    <input id="minesBet" type="number" min="10" step="10" value="100" inputmode="numeric">
+        <div class="mines-modes" role="tablist" aria-label="Mines mode">
+            <button type="button" class="mines-mode-btn" id="minesModeSolo" role="tab" aria-selected="true" onclick="setMinesMode('solo')">Solo Mines</button>
+            <button type="button" class="mines-mode-btn" id="minesModePvp" role="tab" aria-selected="false" onclick="setMinesMode('pvp')">⚔️ Mines PvP (1v1)</button>
+        </div>
+        <div id="minesSolo">
+            <p>Bet coins, then flip tiles one by one. <strong>3 of the 25 tiles hide a mine</strong> — every safe tile raises your multiplier. Cash out whenever you like; hit a mine and you lose your bet. Find all 22 gems and the round cashes out automatically.</p>
+            <section class="mines-game" id="minesGame" data-state="idle" aria-label="Mines mini game">
+                <div class="mines-controls">
+                    <label for="minesBet">Bet (coins)
+                        <input id="minesBet" type="number" min="10" step="10" value="100" inputmode="numeric">
+                    </label>
+                    <button type="button" id="minesStartBtn" onclick="minesStart()">Start round</button>
+                    <button type="button" id="minesCashBtn" class="mines-cash" onclick="minesCashOut()" disabled>Cash out</button>
+                </div>
+                <div class="mines-stats">
+                    <span>Multiplier: <strong id="minesMult">×1.10</strong></span>
+                    <span>Payout: <strong id="minesPayout">110 coins</strong></span>
+                </div>
+                <div class="mines-grid" id="minesGrid" role="group" aria-label="Mines board"></div>
+                <div class="result" id="minesResult" role="status">Enter a bet and start a round.</div>
+            </section>
+        </div>
+        <div id="minesPvp" class="mines-pvp hidden">
+            <p>Challenge another player to a <strong>1v1 Mines duel</strong>. Create a room with a coin bet or join an open room below. <strong>5 of the 25 tiles hide mines</strong> — players take turns revealing tiles: a safe tile passes the turn, and whoever hits a mine loses immediately, so the other player wins <strong>bet × 2 coins</strong>.</p>
+            <section class="mines-pvp-setup">
+                <label for="minesPvpBet">Bet (coins)
+                    <input id="minesPvpBet" type="number" min="10" step="10" value="100" inputmode="numeric">
                 </label>
-                <button type="button" id="minesStartBtn" onclick="minesStart()">Start round</button>
-                <button type="button" id="minesCashBtn" class="mines-cash" onclick="minesCashOut()" disabled>Cash out</button>
-            </div>
-            <div class="mines-stats">
-                <span>Multiplier: <strong id="minesMult">×1.10</strong></span>
-                <span>Payout: <strong id="minesPayout">110 coins</strong></span>
-            </div>
-            <div class="mines-grid" id="minesGrid" role="group" aria-label="Mines board"></div>
-            <div class="result" id="minesResult" role="status">Enter a bet and start a round.</div>
-        </section>
+                <button type="button" id="minesPvpCreateBtn" onclick="minesPvpCreate()">Create room</button>
+                <span class="battle-online-status" id="minesPvpStatus" data-state="connecting">Connecting…</span>
+            </section>
+            <section class="mines-pvp-lobby" aria-labelledby="minesPvpRoomsTitle">
+                <div class="battle-online-head">
+                    <h3 id="minesPvpRoomsTitle">🌐 Open rooms</h3>
+                    <button type="button" class="mines-pvp-refresh" onclick="minesPvpRefreshRooms()">Refresh</button>
+                </div>
+                <ul class="battle-rooms" id="minesPvpRooms"></ul>
+            </section>
+            <section class="mines-game mines-pvp-game hidden" id="minesPvpArena" aria-label="Mines PvP game">
+                <div class="mines-pvp-head">
+                    <div class="mines-pvp-side" id="minesPvpP1"></div>
+                    <div class="mines-pvp-vs">VS</div>
+                    <div class="mines-pvp-side" id="minesPvpP2"></div>
+                </div>
+                <div class="mines-pvp-pot" id="minesPvpPot"></div>
+                <div class="mines-pvp-turn" id="minesPvpTurn" role="status"></div>
+                <div class="mines-grid" id="minesPvpGrid" role="group" aria-label="Mines PvP board"></div>
+                <div class="mines-pvp-actions">
+                    <button type="button" id="minesPvpLeaveBtn" onclick="minesPvpLeave()">Cancel room</button>
+                </div>
+                <div class="result" id="minesPvpResult" role="status"></div>
+            </section>
+        </div>
     </div>
 
     <div id="pass" class="panel hidden">
@@ -3689,7 +3974,7 @@ function showPage(page) {
     if (page === "dev" && !isDeveloper()) page = "shop";
     if (page !== "earn") cancelSignalRush();
 
-    ["shop", "upgrade", "contracts", "case", "battle", "earn", "mines", "inventory", "pass", "leaderboard", "profile", "trades", "dev"].forEach(id => {
+    ["shop", "upgrade", "contracts", "case", "battle", "jackpot", "earn", "mines", "inventory", "pass", "leaderboard", "profile", "trades", "dev"].forEach(id => {
         document.getElementById(id).classList.add("hidden");
     });
 
@@ -3702,7 +3987,8 @@ function showPage(page) {
     if (page === "leaderboard") refreshLeaderboard();
     if (page === "profile") updateProfilePage();
     if (page === "trades") updateTradesPage();
-    if (page === "mines") renderMines();
+    if (page === "jackpot") showJackpotPage();
+    if (page === "mines") showMinesPage();
     if (page === "dev") devRefresh();
 }
 
@@ -4005,6 +4291,7 @@ function updateInventory() {
     refreshTradeGiveSelect();
     updateInventoryBar();
     renderContracts();
+    renderJackpotDeposit();
     const container = document.getElementById("inventoryItems");
 
     if (inventory.length === 0) {
@@ -6277,6 +6564,650 @@ document.getElementById("signalPad").addEventListener("keydown", event => {
     if (event.repeat && (event.key === "Enter" || event.key === " ")) event.preventDefault();
 });
 
+// Jackpot (Supabase realtime)
+
+const JACKPOT_TABLE = "jackpot_rounds";
+const JACKPOT_COUNTDOWN_MS = 20000;
+const JACKPOT_REVEAL_MS = 2600;
+const JACKPOT_POLL_MS = 1500;
+const JACKPOT_CREDITED_KEY = "jackpotCredited";
+const JACKPOT_COLORS = ["#f59a23", "#8b5cf6", "#22d3ee", "#34d399", "#f472b6", "#facc15", "#f87171", "#60a5fa", "#fb923c", "#a3e635"];
+
+const jackpot = {
+    db: null,
+    round: null,
+    anim: null,
+    animTimer: 0,
+    shownFinishedId: "",
+    pending: null,
+    again: false,
+    refreshTimer: 0,
+    ticker: 0,
+    poll: 0,
+    resolvingId: "",
+    lastResolveAt: 0,
+    wheelKey: "",
+    credited: []
+};
+
+function jackpotMe() {
+    return normalizePlayerName(getPlayerName());
+}
+
+function jackpotLoadCredited() {
+    try {
+        const raw = JSON.parse(localStorage.getItem(JACKPOT_CREDITED_KEY) || "[]");
+        jackpot.credited = Array.isArray(raw) ? raw.filter(id => typeof id === "string").slice(-100) : [];
+    } catch {
+        jackpot.credited = [];
+    }
+    return jackpot.credited;
+}
+
+function jackpotWasCredited(id) {
+    return jackpotLoadCredited().includes(String(id));
+}
+
+function jackpotMarkCredited(id) {
+    const key = String(id);
+    const list = jackpotLoadCredited();
+    if (!list.includes(key)) {
+        list.push(key);
+        jackpot.credited = list.slice(-100);
+        try { localStorage.setItem(JACKPOT_CREDITED_KEY, JSON.stringify(jackpot.credited)); } catch {}
+    }
+}
+
+function jackpotEntries(row) {
+    let list = row && row.entries;
+    if (typeof list === "string") {
+        try { list = JSON.parse(list); } catch { list = []; }
+    }
+    if (!Array.isArray(list)) return [];
+    const out = [];
+    list.forEach(raw => {
+        if (!raw || typeof raw !== "object" || !raw.skin || typeof raw.skin !== "object") return;
+        const playerName = typeof raw.playerName === "string" ? raw.playerName.trim().slice(0, 16) : "";
+        if (!playerName) return;
+        const skin = normalizeSkinEntry(raw.skin.name, raw.skin.pattern ?? null);
+        if (!skin) return;
+        const value = skinItemValue(skin);
+        if (!(value > 0)) return;
+        out.push({playerName, skin, value});
+    });
+    return out;
+}
+
+function jackpotShares(entries) {
+    const total = entries.reduce((sum, entry) => sum + entry.value, 0);
+    const order = [];
+    const map = new Map();
+    entries.forEach(entry => {
+        let share = map.get(entry.playerName);
+        if (!share) {
+            share = {name: entry.playerName, value: 0, entries: []};
+            map.set(entry.playerName, share);
+            order.push(share);
+        }
+        share.value += entry.value;
+        share.entries.push(entry);
+    });
+    order.forEach((share, i) => {
+        share.color = JACKPOT_COLORS[i % JACKPOT_COLORS.length];
+        share.percent = total > 0 ? (share.value / total) * 100 : 0;
+    });
+    return {total, shares: order};
+}
+
+function jackpotPercentText(percent) {
+    if (percent >= 100) return "100%";
+    if (!(percent > 0)) return "0%";
+    if (percent < 0.01) return "<0.01%";
+    return Math.min(99.99, percent).toFixed(2).replace(/\.?0+$/, "") + "%";
+}
+
+function jackpotFormatRemaining(ms) {
+    const total = Math.max(0, Math.ceil(ms / 1000));
+    return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
+}
+
+// Deterministic weighted pick: every client computes the same winner for the same round row.
+function jackpotPickWinner(row, entries) {
+    const total = entries.reduce((sum, entry) => sum + entry.value, 0);
+    if (!entries.length || !(total > 0)) return {winnerName: "", ticket: 0};
+    const seed = String(row && row.id != null ? row.id : "round") + "|" + entries.map(entry =>
+        `${entry.playerName}:${entry.skin.name}:${entry.skin.pattern == null ? "" : entry.skin.pattern}:${entry.value}`
+    ).join("|");
+    const rng = battleRng(seed);
+    const ticket = Math.min(total - 1, Math.floor(rng() * total));
+    let acc = 0;
+    for (const entry of entries) {
+        acc += entry.value;
+        if (ticket < acc) return {winnerName: entry.playerName, ticket};
+    }
+    return {winnerName: entries[entries.length - 1].playerName, ticket};
+}
+
+function jackpotSetStatus(state, text) {
+    const el = document.getElementById("jackpotStatus");
+    if (!el) return;
+    el.dataset.state = state;
+    el.textContent = text;
+}
+
+function jackpotShowResult(text, cls) {
+    const el = document.getElementById("jackpotResult");
+    if (!el) return;
+    el.className = "result" + (cls ? " " + cls : "");
+    el.textContent = text;
+}
+
+function scheduleJackpotRefresh() {
+    clearTimeout(jackpot.refreshTimer);
+    jackpot.refreshTimer = setTimeout(() => jackpotRefresh(), 120);
+}
+
+function jackpotCleanupRound(id) {
+    try {
+        jackpot.db.from(JACKPOT_TABLE).delete().eq("id", id).eq("status", "waiting").then(() => {}, () => {});
+    } catch (err) { /* ignore cleanup failures */ }
+}
+
+function jackpotAdopt(rows) {
+    const list = (rows || []).filter(Boolean);
+    for (let i = 1; i < list.length; i++) {
+        const extra = list[i];
+        if (extra.status === "waiting" && jackpotEntries(extra).length === 0) jackpotCleanupRound(extra.id);
+    }
+    return list[0] || null;
+}
+
+async function jackpotCreateRound() {
+    if (!jackpot.db) return;
+    const {data, error} = await jackpot.db.from(JACKPOT_TABLE).insert({
+        created_at: new Date().toISOString(),
+        status: "waiting",
+        entries: [],
+        ends_at: null,
+        winner_name: null,
+        winning_ticket: null
+    }).select().single();
+    if (error) {
+        console.warn("Jackpot round create failed:", error);
+        return;
+    }
+    const {data: rows, error: listErr} = await jackpot.db.from(JACKPOT_TABLE)
+        .select("*")
+        .in("status", ["waiting", "countdown"])
+        .order("created_at", {ascending: true})
+        .order("id", {ascending: true})
+        .limit(5);
+    const list = (!listErr && Array.isArray(rows) && rows.length) ? rows : (data ? [data] : []);
+    const active = jackpotAdopt(list);
+    if (active) jackpot.round = active;
+}
+
+async function jackpotDoRefresh() {
+    if (!jackpot.db) return;
+    const {data, error} = await jackpot.db.from(JACKPOT_TABLE)
+        .select("*")
+        .in("status", ["waiting", "countdown"])
+        .order("created_at", {ascending: true})
+        .order("id", {ascending: true})
+        .limit(5);
+    if (error) {
+        console.warn("Jackpot round load failed:", error);
+        jackpotSetStatus("offline", "Offline");
+        return;
+    }
+    jackpotSetStatus("online", "Online");
+    const active = jackpotAdopt(data || []);
+    const prev = jackpot.round;
+    if (prev && (!active || String(active.id) !== String(prev.id))) {
+        const {data: oldRows, error: oldErr} = await jackpot.db.from(JACKPOT_TABLE).select("*").eq("id", prev.id).limit(1);
+        if (!oldErr && Array.isArray(oldRows) && oldRows.length && oldRows[0].status === "finished") {
+            jackpotOnFinished(oldRows[0]);
+        }
+    }
+    if (active) {
+        jackpot.round = active;
+        jackpotHandleActive(active);
+    } else {
+        jackpot.round = null;
+        await jackpotCreateRound();
+    }
+    renderJackpot();
+}
+
+function jackpotRefresh() {
+    if (!jackpot.db) return Promise.resolve();
+    if (jackpot.pending) {
+        jackpot.again = true;
+        return jackpot.pending;
+    }
+    jackpot.pending = jackpotDoRefresh().catch(err => {
+        console.warn("Jackpot refresh failed:", err);
+    }).finally(() => {
+        jackpot.pending = null;
+        if (jackpot.again) {
+            jackpot.again = false;
+            jackpotRefresh();
+        }
+    });
+    return jackpot.pending;
+}
+
+function jackpotHandleActive(row) {
+    if (!row) return;
+    const entries = jackpotEntries(row);
+    const unique = new Set(entries.map(entry => entry.playerName)).size;
+    if (row.status === "waiting" && unique >= 2) {
+        jackpotStartCountdown(row);
+        return;
+    }
+    if (row.status === "countdown") {
+        const ends = Date.parse(row.ends_at);
+        if (!Number.isFinite(ends)) {
+            jackpotStartCountdown(row);
+            return;
+        }
+        if (Date.now() >= ends) jackpotResolve(row);
+    }
+}
+
+async function jackpotStartCountdown(row) {
+    if (!jackpot.db) return;
+    const {data, error} = await jackpot.db.from(JACKPOT_TABLE)
+        .update({status: "countdown", ends_at: new Date(Date.now() + JACKPOT_COUNTDOWN_MS).toISOString()})
+        .eq("id", row.id)
+        .eq("status", "waiting")
+        .select();
+    if (error) {
+        console.warn("Jackpot countdown start failed:", error);
+        return;
+    }
+    if (Array.isArray(data) && data.length) {
+        jackpot.round = data[0];
+        renderJackpot();
+    } else {
+        scheduleJackpotRefresh();
+    }
+}
+
+async function jackpotResolve(row) {
+    if (!jackpot.db || !row || row.status !== "countdown") return;
+    const id = String(row.id);
+    if (jackpot.resolvingId === id) return;
+    if (Date.now() - jackpot.lastResolveAt < 1000) return;
+    const entries = jackpotEntries(row);
+    if (!entries.length) return;
+    jackpot.resolvingId = id;
+    jackpot.lastResolveAt = Date.now();
+    const {winnerName, ticket} = jackpotPickWinner(row, entries);
+    const {data, error} = await jackpot.db.from(JACKPOT_TABLE)
+        .update({status: "finished", winner_name: winnerName, winning_ticket: ticket})
+        .eq("id", row.id)
+        .eq("status", "countdown")
+        .select();
+    jackpot.resolvingId = "";
+    if (error) {
+        console.warn("Jackpot resolve failed:", error);
+        return;
+    }
+    if (Array.isArray(data) && data.length) {
+        jackpot.lastResolveAt = 0;
+        jackpotOnFinished(data[0]);
+        jackpotRefresh();
+    } else {
+        scheduleJackpotRefresh();
+    }
+}
+
+function jackpotOnFinished(row) {
+    if (!row || row.status !== "finished") return;
+    const id = String(row.id);
+    if (jackpot.shownFinishedId === id) return;
+    jackpot.shownFinishedId = id;
+    const entries = jackpotEntries(row);
+    const {total} = jackpotShares(entries);
+    let winnerName = typeof row.winner_name === "string" ? row.winner_name.trim() : "";
+    let ticket = Number(row.winning_ticket);
+    if (!winnerName || !Number.isFinite(ticket)) {
+        const pick = jackpotPickWinner(row, entries);
+        winnerName = pick.winnerName;
+        ticket = pick.ticket;
+    }
+    const me = jackpotMe();
+    const iWon = Boolean(winnerName) && winnerName === me;
+    let awarded = 0;
+    let awardedValue = 0;
+    if (iWon && !jackpotWasCredited(id)) {
+        jackpotMarkCredited(id);
+        entries.forEach(entry => {
+            const item = normalizeSkinEntry(entry.skin.name, entry.skin.pattern);
+            if (!item) return;
+            const value = skinItemValue(item);
+            inventory.push(item);
+            recordBestDrop(item);
+            awarded += 1;
+            awardedValue += value;
+        });
+        if (awarded > 0) {
+            updateInventory();
+            updateUpgradeSelect();
+            saveProgress();
+            toast(`🎰 Jackpot won! ${awarded} skin${awarded === 1 ? "" : "s"} worth ${awardedValue.toLocaleString()} coins added to your inventory.`, "gold");
+        }
+    }
+    const skinCount = entries.length;
+    let text;
+    let cls;
+    if (iWon && awarded > 0) {
+        text = `🏆 You won the Jackpot! ${skinCount} skin${skinCount === 1 ? "" : "s"} worth ${total.toLocaleString()} coins were added to your inventory.`;
+        cls = "green";
+    } else {
+        text = `🏆 ${winnerName || "Nobody"} won the pot of ${skinCount} skin${skinCount === 1 ? "" : "s"} worth ${total.toLocaleString()} coins!`;
+        cls = "gold";
+    }
+    jackpotShowResult(text, cls);
+    jackpot.anim = {row, entries, winnerName, ticket, spun: false};
+    clearTimeout(jackpot.animTimer);
+    jackpot.animTimer = setTimeout(() => {
+        jackpot.anim = null;
+        jackpot.animTimer = 0;
+        jackpotRefresh();
+        renderJackpot();
+    }, (reduceMotion || autoOpenMode) ? 0 : JACKPOT_REVEAL_MS);
+    renderJackpot();
+    if (iWon && awarded > 0 && !reduceMotion) {
+        const wheel = document.getElementById("jackpotWheel");
+        if (wheel) confettiBurst(wheel, 60);
+    }
+}
+
+async function jackpotDeposit() {
+    if (jackpot.depositing || jackpot.anim) return;
+    if (!jackpot.db) {
+        jackpotShowResult("Jackpot is offline right now. Reload the page to try again.", "red");
+        return;
+    }
+    const select = document.getElementById("jackpotSkin");
+    const index = Number(select && select.value);
+    const item = (select && select.value !== "" && Number.isInteger(index) && index >= 0) ? inventory[index] : null;
+    if (!item) {
+        jackpotShowResult("Select a skin from your inventory first.", "red");
+        return;
+    }
+    jackpot.depositing = true;
+    renderJackpotDeposit();
+    const entry = {
+        playerName: jackpotMe(),
+        skin: {name: item.name, pattern: item.pattern == null ? null : item.pattern},
+        value: skinItemValue(item)
+    };
+    let placed = null;
+    let failure = "";
+    try {
+        for (let attempt = 0; attempt < 6 && !placed && !failure; attempt++) {
+            if (!jackpot.round) await jackpotRefresh();
+            if (!jackpot.round) {
+                failure = "Couldn't open a jackpot round. Try again.";
+                break;
+            }
+            const id = jackpot.round.id;
+            const {data: row, error} = await jackpot.db.from(JACKPOT_TABLE).select("*").eq("id", id).maybeSingle();
+            if (error) {
+                failure = "Couldn't reach the jackpot. Try again.";
+                break;
+            }
+            if (!row || (row.status !== "waiting" && row.status !== "countdown")) {
+                jackpot.round = null;
+                await jackpotRefresh();
+                continue;
+            }
+            const entries = jackpotEntries(row);
+            const next = entries.concat([entry]);
+            const unique = new Set(next.map(e => e.playerName)).size;
+            const patch = {entries: next};
+            if (row.status === "waiting" && unique >= 2) {
+                patch.status = "countdown";
+                patch.ends_at = new Date(Date.now() + JACKPOT_COUNTDOWN_MS).toISOString();
+            }
+            const {data: updated, error: upErr} = await jackpot.db.from(JACKPOT_TABLE)
+                .update(patch)
+                .eq("id", id)
+                .eq("status", row.status)
+                .select();
+            if (upErr) {
+                failure = "Couldn't deposit your skin. Try again.";
+                break;
+            }
+            if (Array.isArray(updated) && updated.length) placed = updated[0];
+        }
+    } catch (err) {
+        console.warn("Jackpot deposit failed:", err);
+        failure = "Couldn't deposit your skin. Try again.";
+    }
+    if (!placed) {
+        jackpot.depositing = false;
+        renderJackpot();
+        jackpotShowResult(failure || "Couldn't deposit your skin. Try again.", "red");
+        return;
+    }
+    // The skin is in the pot now — remove exactly one matching copy from the inventory.
+    let idx = inventory.indexOf(item);
+    if (idx < 0) idx = inventory.findIndex(it => it.name === entry.skin.name && (it.pattern == null ? null : it.pattern) === entry.skin.pattern);
+    if (idx >= 0) inventory.splice(idx, 1);
+    jackpot.round = placed;
+    jackpot.depositing = false;
+    updateInventory();
+    updateUpgradeSelect();
+    saveProgress();
+    jackpotHandleActive(placed);
+    renderJackpot();
+    toast(`🎰 Deposited ${skinItemLabel(item)} (${entry.value.toLocaleString()} coins) into the Jackpot!`, "gold");
+    const uniqueNow = new Set(jackpotEntries(placed).map(e => e.playerName)).size;
+    if (placed.status === "countdown") {
+        jackpotShowResult(`Skin deposited! Countdown started — ${uniqueNow} players in the pot. Winner takes everything!`, "green");
+    } else {
+        jackpotShowResult("Skin deposited! Waiting for at least one more player to start the 20-second countdown.", "gold");
+    }
+}
+
+function jackpotTick() {
+    if (jackpot.anim) return;
+    const row = jackpot.round;
+    if (!row || row.status !== "countdown") return;
+    const ends = Date.parse(row.ends_at);
+    if (!Number.isFinite(ends)) return;
+    const rem = Math.max(0, ends - Date.now());
+    const timerEl = document.getElementById("jackpotTimer");
+    if (timerEl) {
+        timerEl.textContent = `⏳ Drawing in ${jackpotFormatRemaining(rem)}`;
+        timerEl.classList.add("is-countdown");
+        timerEl.classList.remove("is-spinning");
+    }
+    if (rem <= 0) jackpotResolve(row);
+}
+
+function renderJackpotDeposit() {
+    const select = document.getElementById("jackpotSkin");
+    const btn = document.getElementById("jackpotDepositBtn");
+    if (!select || !btn) return;
+    const prev = select.value;
+    select.innerHTML = "";
+    if (!inventory.length) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "Your inventory is empty";
+        select.appendChild(opt);
+        select.disabled = true;
+        btn.disabled = true;
+        btn.textContent = "Deposit skin";
+        return;
+    }
+    select.disabled = false;
+    inventory.forEach((item, index) => {
+        const opt = document.createElement("option");
+        opt.value = String(index);
+        opt.textContent = `${skinItemLabel(item)} — ${skinItemValue(item).toLocaleString()} coins`;
+        select.appendChild(opt);
+    });
+    if (prev !== "" && Number(prev) < inventory.length) select.value = prev;
+    const spinning = Boolean(jackpot.anim);
+    btn.disabled = !jackpot.db || spinning || jackpot.depositing;
+    btn.textContent = jackpot.depositing ? "Depositing…" : spinning ? "Spinning…" : "Deposit skin";
+}
+
+function jackpotApplyWheel(disc, shares, total) {
+    if (!shares.length || !(total > 0)) {
+        disc.style.background = "conic-gradient(#343c54 0deg 360deg)";
+        return 0;
+    }
+    let acc = 0;
+    const stops = shares.map(share => {
+        const start = (acc / total) * 360;
+        acc += share.value;
+        const end = (acc / total) * 360;
+        return `${share.color} ${start.toFixed(2)}deg ${end.toFixed(2)}deg`;
+    });
+    disc.style.background = `conic-gradient(${stops.join(", ")})`;
+    return 0;
+}
+
+function jackpotWinnerCenterAngle(shares, total, winnerName) {
+    if (!shares.length || !(total > 0)) return 0;
+    let index = shares.findIndex(share => share.name === winnerName);
+    if (index < 0) index = 0;
+    let acc = 0;
+    for (let i = 0; i < index; i++) acc += shares[i].value;
+    const center = acc + shares[index].value / 2;
+    return (center / total) * 360;
+}
+
+function renderJackpot() {
+    const root = document.getElementById("jackpot");
+    if (!root) return;
+    const anim = jackpot.anim;
+    const row = anim ? anim.row : jackpot.round;
+    const entries = anim ? anim.entries : jackpotEntries(row);
+    const {total, shares} = jackpotShares(entries);
+    const myName = jackpotMe();
+    const meKey = myName.toLowerCase();
+
+    const wheelDisc = document.getElementById("jackpotWheelDisc");
+    const bar = document.getElementById("jackpotBar");
+    const playersEl = document.getElementById("jackpotPlayers");
+    const timerEl = document.getElementById("jackpotTimer");
+    const potEl = document.getElementById("jackpotPotValue");
+    const countEl = document.getElementById("jackpotEntriesCount");
+
+    if (potEl) potEl.textContent = `${total.toLocaleString()} coins`;
+    if (countEl) countEl.textContent = `${entries.length} entr${entries.length === 1 ? "y" : "ies"}`;
+
+    if (wheelDisc) {
+        jackpotApplyWheel(wheelDisc, shares, total);
+        if (anim) {
+            const key = "anim:" + String(anim.row.id);
+            if (jackpot.wheelKey !== key) {
+                jackpot.wheelKey = key;
+                const center = jackpotWinnerCenterAngle(shares, total, anim.winnerName);
+                const target = (reduceMotion ? 0 : 360 * 5) + ((360 - (center % 360)) % 360);
+                wheelDisc.style.transition = "none";
+                wheelDisc.style.transform = "rotate(0deg)";
+                void wheelDisc.offsetWidth;
+                if (!reduceMotion) {
+                    wheelDisc.style.transition = `transform ${JACKPOT_REVEAL_MS}ms cubic-bezier(0.15, 0.8, 0.25, 1)`;
+                    wheelDisc.style.transform = `rotate(${target}deg)`;
+                }
+            }
+        } else {
+            const key = row ? String(row.id) : "none";
+            if (jackpot.wheelKey !== key) {
+                jackpot.wheelKey = key;
+                wheelDisc.style.transition = "none";
+                wheelDisc.style.transform = "rotate(0deg)";
+            }
+        }
+    }
+
+    if (bar) {
+        bar.innerHTML = shares.map(share =>
+            `<span style="width:${share.percent.toFixed(3)}%;background:${share.color}"></span>`
+        ).join("");
+    }
+
+    if (playersEl) {
+        if (!shares.length) {
+            playersEl.innerHTML = `<li class="jp-empty">No deposits yet — be the first to join the pot!</li>`;
+        } else {
+            playersEl.innerHTML = shares.map(share => {
+                const isMe = share.name.toLowerCase() === meKey;
+                const skins = share.entries.map(entry => skinItemLabel(entry.skin)).join(", ");
+                return `
+                    <li class="jp-player${isMe ? " is-me" : ""}">
+                        <span class="jp-player-name"><span class="jp-swatch" style="background:${share.color}"></span>${escapeHtml(share.name)}${isMe ? " (You)" : ""}</span>
+                        <span class="jp-player-share">${jackpotPercentText(share.percent)} · ${share.value.toLocaleString()} coins</span>
+                        <span class="jp-player-skins">${escapeHtml(skins)}</span>
+                    </li>
+                `;
+            }).join("");
+        }
+    }
+
+    if (timerEl) {
+        timerEl.classList.remove("is-countdown", "is-spinning");
+        if (anim) {
+            timerEl.textContent = "🎡 Spinning…";
+            timerEl.classList.add("is-spinning");
+        } else if (!row) {
+            timerEl.textContent = "Loading…";
+        } else if (row.status === "countdown") {
+            const rem = Math.max(0, Date.parse(row.ends_at) - Date.now());
+            timerEl.textContent = `⏳ Drawing in ${jackpotFormatRemaining(rem)}`;
+            timerEl.classList.add("is-countdown");
+        } else {
+            const unique = shares.length;
+            if (unique >= 2) timerEl.textContent = "Starting countdown…";
+            else if (!entries.length) timerEl.textContent = "Waiting for deposits — pot is empty.";
+            else timerEl.textContent = `Waiting for players (${unique}/2 joined) — countdown starts when 2 players join.`;
+        }
+    }
+
+    renderJackpotDeposit();
+}
+
+function showJackpotPage() {
+    renderJackpot();
+    if (jackpot.db) jackpotRefresh();
+}
+
+function initJackpot(client) {
+    jackpotLoadCredited();
+    jackpot.db = client || null;
+    if (!client) {
+        jackpotSetStatus("offline", "Offline");
+        renderJackpot();
+        return;
+    }
+    if (typeof client.channel === "function") {
+        try {
+            client.channel("jackpot-table")
+                .on("postgres_changes", {event: "*", schema: "public", table: JACKPOT_TABLE}, () => scheduleJackpotRefresh())
+                .subscribe();
+        } catch (err) {
+            console.warn("Jackpot realtime subscribe failed:", err);
+        }
+    }
+    jackpotSetStatus("connecting", "Connecting…");
+    jackpotRefresh();
+    clearInterval(jackpot.ticker);
+    jackpot.ticker = setInterval(jackpotTick, 250);
+    clearInterval(jackpot.poll);
+    jackpot.poll = setInterval(() => jackpotRefresh(), JACKPOT_POLL_MS);
+    renderJackpot();
+}
+
 // Mines mini game
 
 const MINES_TILES = 25;
@@ -6439,6 +7370,844 @@ function minesCashOut() {
     renderMines();
     minesSetResult(`💰 Cashed out ${payout.toLocaleString()} coins (${profit >= 0 ? "+" : ""}${profit.toLocaleString()} profit) at ×${mult.toFixed(2)}.`, "green");
     toast(`💰 Cashed out ${payout.toLocaleString()} coins!`, "gold");
+}
+
+// Mines PvP (1v1, Supabase realtime)
+
+const MINES_PVP_TABLE = "mines_pvp";
+const MINES_PVP_MINES = 5;
+const MINES_PVP_POLL_MS = 1500;
+const MINES_PVP_ROOM_MAX_AGE = 30 * 60 * 1000;
+const MINES_PVP_CREDITED_KEY = "minesPvpCredited";
+
+const minesPvp = {
+    db: null,
+    mode: "solo",
+    rooms: [],
+    room: null,
+    note: null,
+    hitTile: null,
+    busy: false,
+    resuming: false,
+    resyncing: false,
+    finishedShown: "",
+    refreshTimer: 0,
+    pollTimer: 0,
+    tick: 0,
+    credited: []
+};
+
+function minesPvpMe() {
+    return {id: String(lb.playerId || online.clientId || "player"), name: normalizePlayerName(getPlayerName())};
+}
+
+function minesPvpLoadCredited() {
+    try {
+        const raw = JSON.parse(localStorage.getItem(MINES_PVP_CREDITED_KEY) || "[]");
+        minesPvp.credited = Array.isArray(raw) ? raw.filter(id => typeof id === "string").slice(-100) : [];
+    } catch {
+        minesPvp.credited = [];
+    }
+    return minesPvp.credited;
+}
+
+function minesPvpWasCredited(id) {
+    return minesPvpLoadCredited().includes(String(id));
+}
+
+function minesPvpMarkCredited(id) {
+    const key = String(id);
+    const list = minesPvpLoadCredited();
+    if (!list.includes(key)) {
+        list.push(key);
+        minesPvp.credited = list.slice(-100);
+        try { localStorage.setItem(MINES_PVP_CREDITED_KEY, JSON.stringify(minesPvp.credited)); } catch {}
+    }
+}
+
+function minesPvpRow(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    let mines = raw.mines;
+    if (typeof mines === "string") {
+        try { mines = JSON.parse(mines); } catch { mines = []; }
+    }
+    let revealed = raw.revealed;
+    if (typeof revealed === "string") {
+        try { revealed = JSON.parse(revealed); } catch { revealed = []; }
+    }
+    const isIndex = n => Number.isInteger(n) && n >= 0 && n < MINES_TILES;
+    const mineList = Array.isArray(mines) ? [...new Set(mines.filter(isIndex))].sort((a, b) => a - b) : [];
+    const revealedList = Array.isArray(revealed) ? [...new Set(revealed.filter(isIndex))].sort((a, b) => a - b) : [];
+    return {
+        id: String(raw.id),
+        created_at: raw.created_at ? String(raw.created_at) : "",
+        bet: Math.max(0, Math.round(Number(raw.bet) || 0)),
+        player1: decodeBattlePlayer(raw.player1),
+        player2: raw.player2 == null || raw.player2 === "" ? null : decodeBattlePlayer(raw.player2),
+        turn: raw.turn == null ? "" : String(raw.turn),
+        mines: mineList,
+        revealed: revealedList,
+        status: String(raw.status || "waiting"),
+        winner: raw.winner == null ? "" : String(raw.winner)
+    };
+}
+
+function minesPvpSide(room, myId) {
+    if (!room) return "";
+    if (room.player1 && room.player1.id === myId) return "player1";
+    if (room.player2 && room.player2.id === myId) return "player2";
+    return "";
+}
+
+function minesPvpName(room, id) {
+    if (!room || !id) return "Opponent";
+    if (room.player1 && room.player1.id === id) return room.player1.name;
+    if (room.player2 && room.player2.id === id) return room.player2.name;
+    return "Opponent";
+}
+
+function minesPvpSetStatus(state, text) {
+    const el = document.getElementById("minesPvpStatus");
+    if (!el) return;
+    el.dataset.state = state;
+    el.textContent = text;
+}
+
+function minesPvpSetNote(text, cls) {
+    const room = minesPvp.room;
+    minesPvp.note = room ? {roomId: room.id, text, cls: cls || ""} : null;
+}
+
+function minesPvpRollMines() {
+    const pool = Array.from({length: MINES_TILES}, (_, i) => i);
+    const mines = [];
+    for (let i = 0; i < MINES_PVP_MINES; i++) {
+        mines.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+    }
+    return mines.sort((a, b) => a - b);
+}
+
+function minesPvpClearRoom() {
+    minesPvp.room = null;
+    minesPvp.note = null;
+    minesPvp.hitTile = null;
+    renderMinesPvp();
+    if (minesPvp.mode === "pvp" && minesPvp.db) minesPvpRefreshRooms();
+}
+
+function minesPvpOpenRooms() {
+    const now = Date.now();
+    const me = minesPvpMe();
+    return minesPvp.rooms.filter(room => {
+        if (room.status !== "waiting" || room.player2) return false;
+        const own = room.player1.id === me.id;
+        if (own) return Boolean(minesPvp.room && room.id === minesPvp.room.id);
+        const age = now - Date.parse(room.created_at || "");
+        if (online.presenceReady) return online.playersOnline.has(room.player1.id);
+        return !Number.isFinite(age) || age < MINES_PVP_ROOM_MAX_AGE;
+    });
+}
+
+function renderMinesPvpRooms() {
+    const list = document.getElementById("minesPvpRooms");
+    if (!list) return;
+    list.innerHTML = "";
+    if (!minesPvp.db) {
+        const li = document.createElement("li");
+        li.className = "jp-empty";
+        li.textContent = "Mines PvP is unavailable right now. Reload the page to try again.";
+        list.appendChild(li);
+        return;
+    }
+    const rooms = minesPvpOpenRooms();
+    if (!rooms.length) {
+        const li = document.createElement("li");
+        li.className = "jp-empty";
+        li.textContent = "No open rooms yet — create a room and wait for a real opponent!";
+        list.appendChild(li);
+        return;
+    }
+    const me = minesPvpMe();
+    rooms.forEach(room => {
+        const li = document.createElement("li");
+        const own = room.player1.id === me.id;
+        if (own) li.className = "is-own";
+        const info = document.createElement("div");
+        info.className = "battle-room-info";
+        const host = document.createElement("span");
+        host.className = "battle-room-host";
+        host.textContent = own ? "Your room" : room.player1.name;
+        const meta = document.createElement("span");
+        meta.className = "battle-room-meta";
+        meta.textContent = "Mines PvP · 1v1 · 5 mines";
+        const bet = document.createElement("span");
+        bet.className = "battle-room-meta gold";
+        bet.textContent = `Bet ${room.bet.toLocaleString()} coins · Winner takes ${(room.bet * 2).toLocaleString()}`;
+        info.append(host, meta, bet);
+        li.appendChild(info);
+        if (!own) {
+            const join = document.createElement("button");
+            join.type = "button";
+            join.textContent = "Join";
+            join.disabled = minesPvp.busy || Boolean(minesPvp.room) || balance < room.bet;
+            join.addEventListener("click", () => minesPvpJoin(room.id));
+            li.appendChild(join);
+        } else {
+            const tag = document.createElement("span");
+            tag.className = "battle-room-meta";
+            tag.textContent = "Waiting for an opponent…";
+            li.appendChild(tag);
+        }
+        list.appendChild(li);
+    });
+}
+
+async function minesPvpRefreshRooms() {
+    if (!minesPvp.db) {
+        minesPvp.rooms = [];
+        minesPvpSetStatus("offline", "Offline");
+        renderMinesPvpRooms();
+        return;
+    }
+    try {
+        const {data, error} = await minesPvp.db.from(MINES_PVP_TABLE)
+            .select("*")
+            .eq("status", "waiting")
+            .order("created_at", {ascending: false})
+            .limit(50);
+        if (error) {
+            console.warn("Mines PvP room list failed:", error);
+            minesPvpSetStatus("offline", "Offline");
+            renderMinesPvpRooms();
+            return;
+        }
+        minesPvpSetStatus("online", "Online");
+        minesPvp.rooms = (data || []).map(minesPvpRow).filter(room => room && room.player1 && !room.player2 && room.bet >= MINES_MIN_BET);
+        renderMinesPvpRooms();
+    } catch (err) {
+        console.warn("Mines PvP room list failed:", err);
+        minesPvpSetStatus("offline", "Offline");
+        renderMinesPvpRooms();
+    }
+}
+
+function scheduleMinesPvpRefresh() {
+    clearTimeout(minesPvp.refreshTimer);
+    minesPvp.refreshTimer = setTimeout(() => {
+        if (minesPvp.mode !== "pvp" || !minesPvp.db) return;
+        minesPvpRefreshRooms();
+        minesPvpRefreshRoom();
+    }, 150);
+}
+
+function minesPvpHandleFinished(room) {
+    if (!room || room.status !== "finished") return;
+    const myId = minesPvpMe().id;
+    if (minesPvpSide(room, myId) === "") return;
+    if (minesPvp.finishedShown === room.id) return;
+    minesPvp.finishedShown = room.id;
+    const iWon = room.winner === myId;
+    const prize = room.bet * 2;
+    const winnerName = minesPvpName(room, room.winner);
+    if (iWon) {
+        if (!minesPvpWasCredited(room.id)) {
+            minesPvpMarkCredited(room.id);
+            balance += prize;
+            updateBalance(prize);
+            saveProgress();
+            toast(`🏆 Mines PvP win! +${prize.toLocaleString()} coins.`, "gold");
+        }
+        minesPvp.note = {roomId: room.id, text: `🏆 You win! Your opponent hit a mine — ${prize.toLocaleString()} coins (bet × 2) added to your balance.`, cls: "green"};
+        if (!reduceMotion) {
+            const grid = document.getElementById("minesPvpGrid");
+            if (grid) confettiBurst(grid, 50);
+        }
+    } else {
+        minesPvp.note = {roomId: room.id, text: `💥 Boom! ${winnerName} wins ${prize.toLocaleString()} coins (bet × 2).`, cls: "red"};
+    }
+    renderMinesPvp();
+}
+
+async function minesPvpRefreshRoom() {
+    if (!minesPvp.db || !minesPvp.room || minesPvp.busy || minesPvp.resyncing) return;
+    minesPvp.resyncing = true;
+    const myId = minesPvpMe().id;
+    try {
+        const id = minesPvp.room.id;
+        const {data, error} = await minesPvp.db.from(MINES_PVP_TABLE).select("*").eq("id", id).maybeSingle();
+        if (error) return;
+        const prev = minesPvp.room;
+        if (!prev || prev.id !== id) return;
+        if (!data) {
+            if (prev.status === "waiting" && minesPvpSide(prev, myId) === "player1") {
+                balance += prev.bet;
+                updateBalance(prev.bet);
+                saveProgress();
+                toast(`Room closed — ${prev.bet.toLocaleString()} coin bet refunded.`, "gold");
+            }
+            minesPvpClearRoom();
+            return;
+        }
+        const room = minesPvpRow(data);
+        if (!room) return;
+        if (minesPvpSide(room, myId) === "" || room.status === "cancelled") {
+            minesPvpClearRoom();
+            return;
+        }
+        minesPvp.room = room;
+        if (room.status === "finished") {
+            minesPvpHandleFinished(room);
+            return;
+        }
+        if (room.status === "playing") {
+            if (prev.status === "waiting") {
+                const joinedBy = room.player2 ? room.player2.name : "Opponent";
+                if (minesPvpSide(room, myId) === "player1") {
+                    minesPvp.note = {roomId: room.id, text: `⚔ ${joinedBy} joined! Game on — your turn.`, cls: "gold"};
+                }
+            } else {
+                const added = room.revealed.filter(i => !prev.revealed.includes(i));
+                if (added.length && prev.turn && prev.turn !== myId) {
+                    const mover = minesPvpName(room, prev.turn);
+                    minesPvp.note = {roomId: room.id, text: `💎 ${mover} revealed a safe tile`, cls: "green"};
+                }
+            }
+        }
+        renderMinesPvp();
+    } finally {
+        minesPvp.resyncing = false;
+    }
+}
+
+async function minesPvpCreate() {
+    if (minesPvp.busy || minesPvp.room) return;
+    if (!minesPvp.db) {
+        minesPvpSetStatus("offline", "Offline");
+        renderMinesPvp();
+        return;
+    }
+    const input = document.getElementById("minesPvpBet");
+    const bet = Number(input && input.value);
+    if (!Number.isInteger(bet) || bet < MINES_MIN_BET) {
+        toast(`Enter a whole-number bet of at least ${MINES_MIN_BET} coins.`, "red");
+        return;
+    }
+    if (bet > balance) {
+        toast(`Not enough coins! You have ${balance.toLocaleString()} coins.`, "red");
+        return;
+    }
+    input.value = String(bet);
+    minesPvp.busy = true;
+    renderMinesPvp();
+    balance -= bet;
+    updateBalance();
+    const me = minesPvpMe();
+    let data = null;
+    let error = null;
+    try {
+        const res = await minesPvp.db.from(MINES_PVP_TABLE).insert({
+            created_at: new Date().toISOString(),
+            bet,
+            player1: encodeBattlePlayer(me),
+            player2: null,
+            turn: me.id,
+            mines: minesPvpRollMines(),
+            revealed: [],
+            status: "waiting",
+            winner: null
+        }).select().single();
+        data = res.data;
+        error = res.error;
+    } catch (err) {
+        error = err;
+    }
+    minesPvp.busy = false;
+    if (error || !data) {
+        console.warn("Mines PvP create failed:", error);
+        balance += bet;
+        updateBalance(bet);
+        renderMinesPvp();
+        toast("Couldn't create the room. Try again.", "red");
+        return;
+    }
+    minesPvp.room = minesPvpRow(data);
+    minesPvp.note = null;
+    minesPvp.hitTile = null;
+    toast(`Room created — ${bet.toLocaleString()} coin bet is held until an opponent joins.`, "gold");
+    renderMinesPvp();
+    minesPvpRefreshRooms();
+}
+
+async function minesPvpJoin(roomId) {
+    if (minesPvp.busy || minesPvp.room || !minesPvp.db) return;
+    const id = String(roomId);
+    minesPvp.busy = true;
+    renderMinesPvp();
+    let paid = 0;
+    let joined = null;
+    let failure = "";
+    const me = minesPvpMe();
+    for (let attempt = 0; attempt < 4 && !joined && !failure; attempt++) {
+        let raw = null;
+        let error = null;
+        try {
+            const res = await minesPvp.db.from(MINES_PVP_TABLE).select("*").eq("id", id).maybeSingle();
+            raw = res.data;
+            error = res.error;
+        } catch (err) {
+            error = err;
+        }
+        if (error) {
+            failure = "Couldn't reach the room. Try again.";
+            break;
+        }
+        const room = minesPvpRow(raw);
+        if (!room || room.status !== "waiting" || room.player2) {
+            failure = "This room is no longer open.";
+            break;
+        }
+        if (room.player1.id === me.id) {
+            failure = "This is your own room.";
+            break;
+        }
+        if (!paid) {
+            if (balance < room.bet) {
+                failure = `Not enough coins! You need ${room.bet.toLocaleString()} coins.`;
+                break;
+            }
+            balance -= room.bet;
+            paid = room.bet;
+            updateBalance();
+        }
+        let updated = null;
+        let upErr = null;
+        try {
+            const res = await minesPvp.db.from(MINES_PVP_TABLE)
+                .update({player2: encodeBattlePlayer(me), status: "playing", turn: room.player1.id})
+                .eq("id", id)
+                .eq("status", "waiting")
+                .select();
+            updated = res.data;
+            upErr = res.error;
+        } catch (err) {
+            upErr = err;
+        }
+        if (upErr) {
+            failure = "Couldn't join the room. Try again.";
+            break;
+        }
+        if (Array.isArray(updated) && updated.length) joined = minesPvpRow(updated[0]);
+    }
+    minesPvp.busy = false;
+    if (!joined) {
+        if (paid) {
+            balance += paid;
+            updateBalance(paid);
+            saveProgress();
+        }
+        renderMinesPvp();
+        toast(failure || "Couldn't join the room. Try again.", "red");
+        minesPvpRefreshRooms();
+        return;
+    }
+    minesPvp.room = joined;
+    minesPvp.hitTile = null;
+    minesPvp.finishedShown = "";
+    minesPvp.note = {roomId: joined.id, text: `⚔ Joined! ${joined.player1.name} goes first — wait for their move.`, cls: "gold"};
+    renderMinesPvp();
+    minesPvpRefreshRooms();
+}
+
+async function minesPvpPick(index) {
+    if (minesPvp.busy) return;
+    const room = minesPvp.room;
+    if (!room || room.status !== "playing" || !minesPvp.db) return;
+    if (!Number.isInteger(index) || index < 0 || index >= MINES_TILES) return;
+    if (room.revealed.includes(index)) return;
+    const myId = minesPvpMe().id;
+    if (minesPvpSide(room, myId) === "") return;
+    if (room.turn !== myId) {
+        minesPvpSetNote("⏳ It's not your turn yet.", "red");
+        renderMinesPvp();
+        return;
+    }
+    const otherId = room.player1.id === myId ? (room.player2 ? room.player2.id : "") : room.player1.id;
+    const otherName = minesPvpName(room, otherId);
+    const hit = room.mines.includes(index);
+    const patch = hit
+        ? {status: "finished", winner: otherId}
+        : {revealed: room.revealed.concat([index]).sort((a, b) => a - b), turn: otherId};
+    minesPvp.busy = true;
+    renderMinesPvp();
+    let updated = null;
+    let error = null;
+    try {
+        const res = await minesPvp.db.from(MINES_PVP_TABLE)
+            .update(patch)
+            .eq("id", room.id)
+            .eq("status", "playing")
+            .eq("turn", myId)
+            .select();
+        updated = res.data;
+        error = res.error;
+    } catch (err) {
+        error = err;
+    }
+    minesPvp.busy = false;
+    if (error) {
+        console.warn("Mines PvP pick failed:", error);
+        minesPvpSetNote("Connection problem — try again.", "red");
+        renderMinesPvp();
+        return;
+    }
+    if (!Array.isArray(updated) || !updated.length) {
+        minesPvpSetNote("The board changed — refreshing…", "gold");
+        renderMinesPvp();
+        await minesPvpRefreshRoom();
+        renderMinesPvp();
+        return;
+    }
+    const next = minesPvpRow(updated[0]);
+    minesPvp.room = next;
+    if (hit) {
+        minesPvp.hitTile = {roomId: next.id, index};
+        minesPvpHandleFinished(next);
+        if (next.winner !== myId) {
+            minesPvp.note = {roomId: next.id, text: `💥 Boom! You hit a mine — ${otherName} wins ${(next.bet * 2).toLocaleString()} coins (bet × 2).`, cls: "red"};
+        }
+        renderMinesPvp();
+        return;
+    }
+    addQuestProgress("gems", 1);
+    saveProgress();
+    minesPvp.note = {roomId: next.id, text: `💎 Safe! Tile revealed — ${otherName}'s turn.`, cls: "green"};
+    renderMinesPvp();
+}
+
+async function minesPvpLeave() {
+    const room = minesPvp.room;
+    if (!room || minesPvp.busy || !minesPvp.db) return;
+    const myId = minesPvpMe().id;
+    if (room.status === "finished" || room.status === "cancelled") {
+        minesPvpClearRoom();
+        return;
+    }
+    if (room.status !== "waiting") return;
+    if (minesPvpSide(room, myId) !== "player1") {
+        minesPvpClearRoom();
+        return;
+    }
+    minesPvp.busy = true;
+    renderMinesPvp();
+    let cancelled = null;
+    let error = null;
+    try {
+        const res = await minesPvp.db.from(MINES_PVP_TABLE)
+            .update({status: "cancelled"})
+            .eq("id", room.id)
+            .eq("status", "waiting")
+            .select();
+        cancelled = res.data;
+        error = res.error;
+    } catch (err) {
+        error = err;
+    }
+    minesPvp.busy = false;
+    if (!error && Array.isArray(cancelled) && cancelled.length) {
+        balance += room.bet;
+        updateBalance(room.bet);
+        saveProgress();
+        toast(`Room cancelled — ${room.bet.toLocaleString()} coin bet refunded.`, "gold");
+        minesPvpClearRoom();
+        return;
+    }
+    if (error) {
+        toast("Couldn't cancel the room — try again.", "red");
+        renderMinesPvp();
+        return;
+    }
+    // Someone joined right as we cancelled: resync and play on.
+    await minesPvpRefreshRoom();
+    if (minesPvp.room && minesPvp.room.status === "waiting") {
+        minesPvpSetNote("Couldn't cancel the room — try again.", "red");
+    }
+    renderMinesPvp();
+}
+
+async function minesPvpSettlePast() {
+    if (!minesPvp.db || !lb.playerId) return;
+    const myId = minesPvpMe().id;
+    try {
+        const {data, error} = await minesPvp.db.from(MINES_PVP_TABLE)
+            .select("*")
+            .eq("status", "finished")
+            .eq("winner", myId)
+            .order("created_at", {ascending: false})
+            .limit(10);
+        if (error || !Array.isArray(data)) return;
+        let collected = 0;
+        data.forEach(raw => {
+            const room = minesPvpRow(raw);
+            if (!room || room.winner !== myId) return;
+            if (minesPvpSide(room, myId) === "") return;
+            if (minesPvpWasCredited(room.id)) return;
+            minesPvpMarkCredited(room.id);
+            const prize = room.bet * 2;
+            balance += prize;
+            updateBalance(prize);
+            collected += prize;
+        });
+        if (collected > 0) {
+            saveProgress();
+            toast(`🏆 Mines PvP winnings collected: +${collected.toLocaleString()} coins.`, "gold");
+            renderMinesPvp();
+        }
+    } catch (err) {
+        console.warn("Mines PvP settle failed:", err);
+    }
+}
+
+async function minesPvpResumeRoom() {
+    if (!minesPvp.db || !lb.playerId || minesPvp.room || minesPvp.resuming) return;
+    minesPvp.resuming = true;
+    try {
+        const myId = minesPvpMe().id;
+        const {data, error} = await minesPvp.db.from(MINES_PVP_TABLE)
+            .select("*")
+            .in("status", ["waiting", "playing"])
+            .order("created_at", {ascending: false})
+            .limit(30);
+        if (error || !Array.isArray(data) || minesPvp.room) return;
+        const mine = data.map(minesPvpRow).find(room => room && minesPvpSide(room, myId) !== "");
+        if (!mine) return;
+        if (mine.status === "waiting" && mine.player1.id === myId) {
+            const age = Date.now() - Date.parse(mine.created_at);
+            if (Number.isFinite(age) && age > MINES_PVP_ROOM_MAX_AGE) {
+                const {data: cancelled} = await minesPvp.db.from(MINES_PVP_TABLE)
+                    .update({status: "cancelled"})
+                    .eq("id", mine.id)
+                    .eq("status", "waiting")
+                    .select();
+                if (Array.isArray(cancelled) && cancelled.length) {
+                    balance += mine.bet;
+                    updateBalance(mine.bet);
+                    saveProgress();
+                    toast(`Old room closed — ${mine.bet.toLocaleString()} coin bet refunded.`, "gold");
+                }
+                return;
+            }
+        }
+        minesPvp.room = mine;
+        minesPvp.finishedShown = "";
+        minesPvp.hitTile = null;
+        minesPvp.note = null;
+        renderMinesPvp();
+    } catch (err) {
+        console.warn("Mines PvP resume failed:", err);
+    } finally {
+        minesPvp.resuming = false;
+    }
+}
+
+function renderMinesPvpArena() {
+    const arena = document.getElementById("minesPvpArena");
+    if (!arena) return;
+    const room = minesPvp.room;
+    if (!room) {
+        arena.classList.add("hidden");
+        return;
+    }
+    arena.classList.remove("hidden");
+    const myId = minesPvpMe().id;
+    const p1El = document.getElementById("minesPvpP1");
+    const p2El = document.getElementById("minesPvpP2");
+    const potEl = document.getElementById("minesPvpPot");
+    const turnEl = document.getElementById("minesPvpTurn");
+    const resultEl = document.getElementById("minesPvpResult");
+    const leaveBtn = document.getElementById("minesPvpLeaveBtn");
+
+    const sideHtml = (player, isTurn) => {
+        const name = player ? (player.id === myId ? "You" : escapeHtml(player.name)) : "Waiting…";
+        const tag = isTurn ? "● Turn" : (room.status === "playing" ? "Waiting" : "");
+        return `<div class="mines-pvp-side-name">${name}</div><div class="mines-pvp-side-tag">${tag}</div>`;
+    };
+    if (p1El) {
+        p1El.className = "mines-pvp-side"
+            + (room.player1.id === myId ? " is-me" : "")
+            + (room.status === "playing" && room.turn === room.player1.id ? " is-turn" : "")
+            + (room.status === "finished" && room.winner === room.player1.id ? " is-winner" : "");
+        p1El.innerHTML = sideHtml(room.player1, room.status === "playing" && room.turn === room.player1.id);
+    }
+    if (p2El) {
+        const p2 = room.player2;
+        p2El.className = "mines-pvp-side"
+            + (p2 && p2.id === myId ? " is-me" : "")
+            + (room.status === "playing" && p2 && room.turn === p2.id ? " is-turn" : "")
+            + (room.status === "finished" && p2 && room.winner === p2.id ? " is-winner" : "");
+        p2El.innerHTML = sideHtml(p2, Boolean(p2) && room.status === "playing" && room.turn === p2.id);
+    }
+    if (potEl) {
+        if (room.player2) potEl.textContent = `Pot: ${(room.bet * 2).toLocaleString()} coins (bet ${room.bet.toLocaleString()} each)`;
+        else potEl.textContent = `Bet: ${room.bet.toLocaleString()} coins · Winner takes ${(room.bet * 2).toLocaleString()}`;
+    }
+    if (turnEl) {
+        if (room.status === "waiting") turnEl.textContent = "Waiting for an opponent to join…";
+        else if (room.status === "playing") turnEl.textContent = room.turn === myId ? "Your turn — pick a tile!" : `${minesPvpName(room, room.turn)} is picking…`;
+        else turnEl.textContent = "Round finished";
+    }
+    if (resultEl) {
+        let text = "";
+        let cls = "";
+        if (minesPvp.note && minesPvp.note.roomId === room.id) {
+            text = minesPvp.note.text;
+            cls = minesPvp.note.cls || "";
+        } else if (room.status === "waiting") {
+            text = `Waiting for an opponent — your ${room.bet.toLocaleString()} coin bet is held in escrow until someone joins.`;
+        } else if (room.status === "playing") {
+            text = `Both bets (${room.bet.toLocaleString()} each) are in the pot — the winner takes ${(room.bet * 2).toLocaleString()} coins.`;
+        }
+        resultEl.className = "result" + (cls ? " " + cls : "");
+        resultEl.textContent = text;
+    }
+    if (leaveBtn) {
+        if (room.status === "playing") {
+            leaveBtn.classList.add("hidden");
+        } else if (room.status === "waiting") {
+            leaveBtn.classList.remove("hidden");
+            leaveBtn.textContent = minesPvpSide(room, myId) === "player1" ? "Cancel room (refund bet)" : "Leave room";
+            leaveBtn.disabled = minesPvp.busy;
+        } else {
+            leaveBtn.classList.remove("hidden");
+            leaveBtn.textContent = "Back to rooms";
+            leaveBtn.disabled = false;
+        }
+    }
+    renderMinesPvpGrid();
+}
+
+function renderMinesPvpGrid() {
+    const grid = document.getElementById("minesPvpGrid");
+    if (!grid) return;
+    const room = minesPvp.room;
+    const myId = minesPvpMe().id;
+    const tiles = grid.children;
+    const playing = Boolean(room) && room.status === "playing";
+    const myTurn = playing && room.turn === myId;
+    const over = Boolean(room) && (room.status === "finished" || room.status === "cancelled");
+    for (let i = 0; i < tiles.length; i++) {
+        const tile = tiles[i];
+        tile.className = "mines-tile";
+        tile.textContent = "";
+        tile.disabled = true;
+        if (!room || room.status === "waiting" || room.status === "cancelled") continue;
+        if (over) {
+            if (room.mines.includes(i)) {
+                const isHit = minesPvp.hitTile && minesPvp.hitTile.roomId === room.id && minesPvp.hitTile.index === i;
+                tile.classList.add(isHit ? "is-hit" : "is-mine");
+                tile.textContent = isHit ? "💥" : "💣";
+            } else if (room.revealed.includes(i)) {
+                tile.classList.add("is-safe");
+                tile.textContent = "💎";
+            }
+            continue;
+        }
+        if (room.revealed.includes(i)) {
+            tile.classList.add("is-safe");
+            tile.textContent = "💎";
+        } else {
+            tile.disabled = !myTurn || minesPvp.busy;
+        }
+    }
+}
+
+function renderMinesPvp() {
+    const pvp = document.getElementById("minesPvp");
+    const solo = document.getElementById("minesSolo");
+    if (!pvp || !solo) return;
+    const pvpMode = minesPvp.mode === "pvp";
+    const soloBtn = document.getElementById("minesModeSolo");
+    const pvpBtn = document.getElementById("minesModePvp");
+    if (soloBtn) soloBtn.setAttribute("aria-selected", String(!pvpMode));
+    if (pvpBtn) pvpBtn.setAttribute("aria-selected", String(pvpMode));
+    solo.classList.toggle("hidden", pvpMode);
+    pvp.classList.toggle("hidden", !pvpMode);
+    const blocked = !minesPvp.db || minesPvp.busy || Boolean(minesPvp.room);
+    const createBtn = document.getElementById("minesPvpCreateBtn");
+    const betInput = document.getElementById("minesPvpBet");
+    if (createBtn) createBtn.disabled = blocked;
+    if (betInput) betInput.disabled = blocked;
+    renderMinesPvpRooms();
+    renderMinesPvpArena();
+}
+
+function setupMinesPvp() {
+    const grid = document.getElementById("minesPvpGrid");
+    if (!grid || grid.children.length) return;
+    grid.innerHTML = "";
+    for (let i = 0; i < MINES_TILES; i++) {
+        const tile = document.createElement("button");
+        tile.type = "button";
+        tile.className = "mines-tile";
+        tile.dataset.index = String(i);
+        tile.setAttribute("aria-label", `Tile ${i + 1}`);
+        tile.disabled = true;
+        tile.addEventListener("click", () => minesPvpPick(i));
+        grid.appendChild(tile);
+    }
+}
+
+function showMinesPage() {
+    renderMines();
+    renderMinesPvp();
+    if (minesPvp.mode === "pvp" && minesPvp.db) {
+        minesPvpRefreshRooms();
+        minesPvpRefreshRoom();
+    }
+}
+
+function setMinesMode(mode) {
+    minesPvp.mode = mode === "pvp" ? "pvp" : "solo";
+    renderMines();
+    renderMinesPvp();
+    if (minesPvp.mode === "pvp" && minesPvp.db) {
+        minesPvpRefreshRooms();
+        minesPvpRefreshRoom();
+        minesPvpSettlePast();
+        minesPvpResumeRoom();
+    }
+}
+
+function initMinesPvp(client) {
+    minesPvpLoadCredited();
+    minesPvp.db = client || null;
+    setupMinesPvp();
+    if (!client) {
+        minesPvpSetStatus("offline", "Offline");
+        renderMinesPvp();
+        return;
+    }
+    if (typeof client.channel === "function") {
+        try {
+            client.channel("mines-pvp-table")
+                .on("postgres_changes", {event: "*", schema: "public", table: MINES_PVP_TABLE}, () => scheduleMinesPvpRefresh())
+                .subscribe();
+        } catch (err) {
+            console.warn("Mines PvP realtime subscribe failed:", err);
+        }
+    }
+    minesPvpSetStatus("connecting", "Connecting…");
+    minesPvpRefreshRooms();
+    minesPvpResumeRoom();
+    minesPvpSettlePast();
+    clearInterval(minesPvp.pollTimer);
+    minesPvp.pollTimer = setInterval(() => {
+        const page = document.getElementById("mines");
+        if (!page || page.classList.contains("hidden") || minesPvp.mode !== "pvp") return;
+        minesPvpRefreshRoom();
+        minesPvp.tick += 1;
+        if (minesPvp.tick % 4 === 0) minesPvpRefreshRooms();
+    }, MINES_PVP_POLL_MS);
+    renderMinesPvp();
 }
 
 // Earn
@@ -8190,6 +9959,7 @@ const CONTRACT_RANGE_MIN = 0.85;
 const CONTRACT_RANGE_MAX = 1.30;
 const CONTRACT_LUCKY_CHANCE = 0.05;
 const CONTRACT_LUCKY_MULT = 2;
+const CONTRACT_COIN_REWARD_LIMIT = 1000000;
 const CONTRACT_REVEAL_MS = 1900;
 const CONTRACT_REVEAL_TICK_MS = 85;
 const CONTRACT_IDLE_TEXT = "Select 3–10 skins from your inventory to sign a contract.";
@@ -8323,6 +10093,9 @@ function contractSummaryHtml(selected) {
     const vedeneevNote = outcomes.possible.includes(PATTERN_SKIN)
         ? `<p class="contract-note"><strong>VedeneevSkin</strong> rolls a random pattern #001–#1000 when awarded, so its final value can vary from the base price.</p>`
         : "";
+    const coinPayoutNote = outcomes.possible.some(name => baseSkinPrice(name) > CONTRACT_COIN_REWARD_LIMIT)
+        ? `<p class="contract-note">Rewards worth more than <strong>${CONTRACT_COIN_REWARD_LIMIT.toLocaleString()} coins</strong> are paid out in coins instead of the skin.</p>`
+        : "";
     return `
         <div class="contract-stats">
             <div class="contract-stat">
@@ -8341,6 +10114,7 @@ function contractSummaryHtml(selected) {
         <div class="contract-outcomes-title">Possible reward skins <span>· from shop &amp; cases, fitting the reward range</span></div>
         <div class="contract-outcomes">${outcomeCards}</div>
         ${fallbackNote}
+        ${coinPayoutNote}
         ${vedeneevNote}
     `;
 }
@@ -8474,6 +10248,18 @@ function renderContractReveal(reward) {
     const rarity = SKIN_RARITIES[art.rarity];
     const value = skinItemValue(item);
     const label = skinItemLabel(item);
+    if (value > CONTRACT_COIN_REWARD_LIMIT) {
+        reveal.innerHTML = `
+            <div class="contract-reveal-box" style="--rarity:#facc15">
+                <div class="contract-coin-icon" aria-hidden="true">💰</div>
+                <div class="contract-reveal-name">${value.toLocaleString()} coins</div>
+                <div class="contract-reveal-sub">${label} reward paid in coins</div>
+                <div class="contract-reveal-value">Worth ${value.toLocaleString()} coins</div>
+                ${reward.lucky ? `<div class="contract-lucky-badge">🍀 LUCKY 2× ROLL</div>` : ""}
+            </div>
+        `;
+        return;
+    }
     const rarePattern = isPatternSkin(item.name) && isRarePattern(item.pattern);
     const patternLine = isPatternSkin(item.name)
         ? `<div class="contract-reveal-sub">Pattern #${formatPattern(item.pattern)}${rarePattern ? ` · ${RARE_PATTERN_VARIANTS[item.pattern].name} (value ×${PATTERN_RARE_MULTIPLIER})` : ""}</div>`
@@ -8517,6 +10303,7 @@ function signContract() {
     const art = getSkinArt(item.name);
     const value = skinItemValue(item);
     const label = skinItemLabel(item);
+    const paidInCoins = value > CONTRACT_COIN_REWARD_LIMIT;
 
     items.forEach(entry => {
         const index = inventory.indexOf(entry);
@@ -8524,8 +10311,13 @@ function signContract() {
     });
     contractSelection = [];
     contractRolling = true;
-    inventory.push(item);
-    recordBestDrop(item);
+    if (paidInCoins) {
+        balance += value;
+        updateBalance(value);
+    } else {
+        inventory.push(item);
+        recordBestDrop(item);
+    }
     updateInventory();
     updateUpgradeSelect();
     saveProgress();
@@ -8552,7 +10344,9 @@ function signContract() {
         const bigWin = reward.lucky || rarePattern || CASE_CONFETTI_RARITIES[art.rarity];
         if (result) {
             result.className = `result ${bigWin ? "green" : "gold"}`;
-            result.textContent = `Contract signed! You traded ${items.length} skins (${total.toLocaleString()} coins) and received ${label} — worth ${value.toLocaleString()} coins!${reward.lucky ? " 🍀 Lucky 2× roll!" : ""}`;
+            result.textContent = paidInCoins
+                ? `Contract signed! You traded ${items.length} skins (${total.toLocaleString()} coins) and received ${value.toLocaleString()} coins — rewards over ${CONTRACT_COIN_REWARD_LIMIT.toLocaleString()} coins are paid in coins!${reward.lucky ? " 🍀 Lucky 2× roll!" : ""}`
+                : `Contract signed! You traded ${items.length} skins (${total.toLocaleString()} coins) and received ${label} — worth ${value.toLocaleString()} coins!${reward.lucky ? " 🍀 Lucky 2× roll!" : ""}`;
         }
         const reveal = document.getElementById("contractReveal");
         const box = reveal ? reveal.querySelector(".contract-reveal-box") : null;
@@ -8560,8 +10354,8 @@ function signContract() {
         if (reveal && !reduceMotion && bigWin) {
             confettiBurst(box || reveal, reward.lucky ? 60 : 40, reward.lucky ? ["#facc15", "#fde68a", "#4ade80", "#ffffff"] : undefined);
         }
-        announceRareSkin(item);
-        toast(`Contract complete! You got ${label}.`, "gold");
+        if (!paidInCoins) announceRareSkin(item);
+        toast(paidInCoins ? `Contract complete! You got ${value.toLocaleString()} coins.` : `Contract complete! You got ${label}.`, "gold");
     };
 
     if (reduceMotion || autoOpenMode) {
@@ -8787,6 +10581,8 @@ setupMines();
 setupBattle();
 initOnlineBattle(db);
 initLeaderboard();
+initJackpot(db);
+initMinesPvp(db);
 updateInventory();
 updateUpgradeSelect();
 updateRedeemUI();
@@ -8794,6 +10590,7 @@ if (window.location.hash === "#upgrade") showPage("upgrade");
 if (window.location.hash === "#contracts") showPage("contracts");
 if (window.location.hash === "#case") showPage("case");
 if (window.location.hash === "#battle") showPage("battle");
+if (window.location.hash === "#jackpot") showPage("jackpot");
 if (window.location.hash === "#earn") showPage("earn");
 updateBattlePass();
 if (window.location.hash === "#pass") showPage("pass");
