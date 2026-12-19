@@ -1538,6 +1538,40 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
 .case-contents-btn:hover { box-shadow: 0 6px 0 #161b2a; }
 .case-contents-btn:active { box-shadow: 0 0 0 #161b2a; }
 
+.auto-open-bar {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 18px;
+    margin-top: 20px;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, #2a3148, #1e2436);
+    border: 2px solid #3d4866;
+    border-radius: 15px;
+}
+.auto-open-bar.is-on {
+    border-color: #facc15;
+    box-shadow: 0 0 24px rgba(250, 204, 21, 0.22);
+}
+.auto-open-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1 1 260px;
+    min-width: 0;
+}
+.auto-open-info strong { color: #fff3b0; font-size: 16px; }
+.auto-open-info span { color: #b0b8cc; font-size: 13px; line-height: 1.4; }
+.auto-open-btn { margin: 0; padding: 10px 18px; font-size: 14px; flex: 0 0 auto; }
+.auto-open-btn.is-active {
+    background: linear-gradient(to bottom, #fde68a, #facc15);
+    box-shadow: 0 5px 0 #a16207;
+}
+.auto-open-btn.is-active:hover { box-shadow: 0 7px 0 #a16207; }
+.auto-open-btn.is-active:active { box-shadow: 0 0 0 #a16207; }
+
 .case-box.is-clickable { cursor: pointer; }
 .case-box.is-clickable:hover { box-shadow: 0 6px 0 #3a2614, 0 0 22px rgba(250, 204, 21, 0.3); }
 .case-box.is-clickable:focus-visible { outline: 3px solid #fff3b0; outline-offset: 3px; }
@@ -2129,6 +2163,13 @@ body.case-menu-open { overflow: hidden; }
     </div>
 
     <div id="case" class="cases hidden">
+        <div class="auto-open-bar" id="autoOpenBar">
+            <div class="auto-open-info">
+                <strong>⚡ Skip case animation</strong>
+                <span id="autoOpenText"></span>
+            </div>
+            <button type="button" class="auto-open-btn" id="autoOpenBtn" onclick="autoOpenAction()"></button>
+        </div>
         <section class="panel case-panel skin-case" aria-labelledby="skinCaseTitle">
             <h2 id="skinCaseTitle">All-Skins Case</h2>
             <p>Win <strong>one random skin</strong> from the entire shop for <span class="gold" id="skinCasePrice"></span>.</p>
@@ -2538,14 +2579,22 @@ let bestSkin = null;
 
 const shop = [
     {name: "Glock", price: 100},
+    {name: "P250", price: 200},
     {name: "M4a1-s", price: 300},
     {name: "AK-47", price: 500},
+    {name: "USP-S", price: 750},
     {name: "AWP", price: 1000},
+    {name: "FAMAS", price: 2500},
     {name: "Desert Eagle", price: 5000},
+    {name: "Stiletto Knife", price: 7000},
     {name: "Karambit", price: 10000},
+    {name: "M4A4", price: 14000},
     {name: "Butterfly Knife", price: 25000},
+    {name: "SSG 08", price: 35000},
     {name: "Golden AWP", price: 50000},
+    {name: "M249", price: 60000},
     {name: "VedeneevSkin", price: 75000},
+    {name: "Talon Knife", price: 90000},
     {name: "DimaSkin", price: 100000}
 ];
 
@@ -2596,14 +2645,22 @@ const SKIN_RARITIES = {
 
 const SKIN_ART = {
     "Glock":           {weapon: "pistol",    finish: "Slate Steel",   rarity: "common",    colors: ["#cbd5e1", "#64748b", "#334155"], pattern: "none"},
+    "P250":            {weapon: "pistol",    finish: "Bluebird",      rarity: "common",    colors: ["#e0f2fe", "#38bdf8", "#1e40af"], pattern: "waves"},
     "M4a1-s":          {weapon: "rifle",     finish: "Tidewave",      rarity: "uncommon",  colors: ["#67e8f9", "#0ea5e9", "#1e3a8a"], pattern: "waves"},
     "AK-47":           {weapon: "rifle",     finish: "Ember Stripe",  rarity: "rare",      colors: ["#fdba74", "#ef4444", "#450a0a"], pattern: "stripes"},
+    "USP-S":           {weapon: "pistol",    finish: "Nightshade",    rarity: "rare",      colors: ["#ede9fe", "#8b5cf6", "#2e1065"], pattern: "stripes"},
     "AWP":             {weapon: "sniper",    finish: "Jungle Camo",   rarity: "epic",      colors: ["#a3e635", "#4d7c0f", "#1a2e05"], pattern: "camo"},
+    "FAMAS":           {weapon: "rifle",     finish: "Sakura Storm",  rarity: "epic",      colors: ["#ffe4f1", "#f472b6", "#831843"], pattern: "dots"},
     "Desert Eagle":    {weapon: "deagle",    finish: "Solar Blaze",   rarity: "legendary", colors: ["#fde047", "#f97316", "#7c2d12"], pattern: "flames"},
+    "Stiletto Knife":  {weapon: "blade",     finish: "Crimson Fang",  rarity: "legendary", colors: ["#fecdd3", "#e11d48", "#4c0519"], pattern: "none"},
     "Karambit":        {weapon: "karambit",  finish: "Twilight Fade", rarity: "covert",    colors: ["#f9a8d4", "#a855f7", "#1e1b4b"], pattern: "none"},
+    "M4A4":            {weapon: "rifle",     finish: "Neon Circuit",  rarity: "covert",    colors: ["#cffafe", "#22d3ee", "#4338ca"], pattern: "dots"},
     "Butterfly Knife": {weapon: "butterfly", finish: "Sapphire",      rarity: "covert",    colors: ["#93c5fd", "#2563eb", "#0c1445"], pattern: "dots"},
+    "SSG 08":          {weapon: "sniper",    finish: "Dragonfire",    rarity: "mythic",    colors: ["#fde68a", "#f59e0b", "#991b1b"], pattern: "flames"},
     "Golden AWP":      {weapon: "sniper",    finish: "24K Gold",      rarity: "mythic",    colors: ["#fff7c2", "#facc15", "#854d0e"], pattern: "shine"},
+    "M249":            {weapon: "rifle",     finish: "Aurora",        rarity: "mythic",    colors: ["#a7f3d0", "#34d399", "#1e1b4b"], pattern: "waves"},
     "VedeneevSkin":    {weapon: "sniper",    finish: "Frostbite",     rarity: "mythic",    colors: ["#f0f9ff", "#38bdf8", "#1e3a8a"], pattern: "shine"},
+    "Talon Knife":     {weapon: "karambit",  finish: "Nebula",        rarity: "unique",    colors: ["#fbcfe8", "#818cf8", "#0f172a"], pattern: "dots"},
     "DimaSkin":        {weapon: "blade",     finish: "Prismatic",     rarity: "unique",    colors: ["#f472b6", "#a78bfa", "#22d3ee"], pattern: "prism"},
     "GomunkulSkin":    {weapon: "sniper",    finish: "Cursed Crown",  rarity: "unique",    colors: ["#fff1b8", "#f59e0b", "#7f1d1d"], pattern: "prism"}
 };
@@ -3655,15 +3712,9 @@ function upgrade() {
     });
 }
 
-// Case tiers (also reused by the All-Skins Case buckets)
+// Case tiers
 
-const caseTiers = [
-    {name: "Common", cls: "tier-common", weight: 55},
-    {name: "Uncommon", cls: "tier-uncommon", weight: 25},
-    {name: "Rare", cls: "tier-rare", weight: 12},
-    {name: "Epic", cls: "tier-epic", weight: 6},
-    {name: "Legendary", cls: "tier-legendary", weight: 2}
-];
+const CASE_TIER_CLASSES = ["tier-common", "tier-uncommon", "tier-rare", "tier-epic", "tier-legendary", "tier-covert", "tier-mythic", "tier-unique", "tier-gomun"];
 
 function randInt(min, max, rng = Math.random) {
     return Math.floor(rng() * (max - min + 1)) + min;
@@ -3682,7 +3733,7 @@ function rollCaseTier(tiers, rng = Math.random) {
 }
 
 function setCaseTier(box, tier) {
-    [...caseTiers.map(t => t.cls), "tier-unique", "tier-covert", "tier-mythic", "tier-gomun"].forEach(cls => box.classList.remove(cls));
+    CASE_TIER_CLASSES.forEach(cls => box.classList.remove(cls));
     if (tier) box.classList.add(tier.cls);
 }
 
@@ -3743,9 +3794,24 @@ function spinCaseReel({box, roll, renderItem, winner, finish}) {
 }
 
 const SKIN_CASE_PRICE = 7500;
-const skinCaseTiers = [300, 1000, 10000, 50000, Infinity].map((maxPrice, index, limits) => ({
-    ...caseTiers[index],
-    skins: shop.filter(({price}) => price > (limits[index - 1] ?? 0) && price <= maxPrice)
+
+// All-Skins Case: every rarity has its own chance; skins of the same rarity split it evenly
+
+const skinCaseTiers = [
+    {rarity: "common", cls: "tier-common", weight: 40},
+    {rarity: "uncommon", cls: "tier-uncommon", weight: 16},
+    {rarity: "rare", cls: "tier-rare", weight: 14},
+    {rarity: "epic", cls: "tier-epic", weight: 11, confetti: true},
+    {rarity: "legendary", cls: "tier-legendary", weight: 8, confetti: true},
+    {rarity: "covert", cls: "tier-covert", weight: 6, confetti: true},
+    {rarity: "mythic", cls: "tier-mythic", weight: 4, confetti: true},
+    {rarity: "unique", cls: "tier-unique", weight: 1, confetti: true}
+].map(tier => ({
+    name: SKIN_RARITIES[tier.rarity].label,
+    cls: tier.cls,
+    weight: tier.weight,
+    confetti: !!tier.confetti,
+    skins: shop.filter(({name}) => getSkinArt(name).rarity === tier.rarity)
 })).filter(tier => tier.skins.length > 0);
 
 function setupSkinCase() {
@@ -3767,6 +3833,52 @@ function setupSkinCase() {
             odds.appendChild(badge);
         }
     }
+}
+
+// Skip case animation: a one-time unlock that skips the reel animation
+
+const AUTO_OPEN_PRICE = 10000;
+let autoOpenUnlocked = false;
+let autoOpenMode = false;
+
+function renderAutoOpenUI() {
+    const bar = document.getElementById("autoOpenBar");
+    const text = document.getElementById("autoOpenText");
+    const btn = document.getElementById("autoOpenBtn");
+    bar.classList.toggle("is-on", autoOpenUnlocked && autoOpenMode);
+    if (!autoOpenUnlocked) {
+        text.textContent = `Unlock once for ${AUTO_OPEN_PRICE.toLocaleString()} coins — cases then open instantly with no reel animation. Every open still costs its normal price.`;
+        btn.textContent = `Unlock for ${AUTO_OPEN_PRICE.toLocaleString()} coins`;
+        btn.classList.remove("is-active");
+        btn.setAttribute("aria-pressed", "false");
+        return;
+    }
+    text.textContent = autoOpenMode
+        ? "ON — cases open instantly with no animation. Every open still costs its normal price."
+        : "OFF — cases play the normal reel animation.";
+    btn.textContent = autoOpenMode ? "⚡ Skip case animation: ON" : "Skip case animation: OFF";
+    btn.classList.toggle("is-active", autoOpenMode);
+    btn.setAttribute("aria-pressed", String(autoOpenMode));
+}
+
+function autoOpenAction() {
+    if (!autoOpenUnlocked) {
+        if (balance < AUTO_OPEN_PRICE) {
+            toast(`Not enough coins! You need ${AUTO_OPEN_PRICE.toLocaleString()} coins.`, "red");
+            return;
+        }
+        balance -= AUTO_OPEN_PRICE;
+        autoOpenUnlocked = true;
+        autoOpenMode = true;
+        updateBalance();
+        renderAutoOpenUI();
+        toast("⚡ Skip case animation unlocked! Cases now open instantly.", "gold");
+        return;
+    }
+    autoOpenMode = !autoOpenMode;
+    renderAutoOpenUI();
+    saveProgress();
+    toast(autoOpenMode ? "⚡ Skip case animation ON." : "Skip case animation OFF.");
 }
 
 function openSkinCase() {
@@ -3793,6 +3905,32 @@ function openSkinCase() {
     const value = document.getElementById("skinCaseValue");
     const label = document.getElementById("skinCaseLabel");
 
+    const finish = () => {
+        value.innerHTML = `${skinArtHtml(skin.name, "is-case", item.pattern)}<span>${skinItemLabel(item)}</span>`;
+        label.textContent = rare ? `Rare · ${rare.name}` : getSkinArt(skin.name).finish;
+        setCaseTier(box, tier);
+        box.classList.remove("is-opening");
+        restartAnimation(box, "is-done");
+
+        inventory.push(item);
+        recordBestDrop(item);
+        updateInventory();
+        updateUpgradeSelect();
+        announceRareSkin(item);
+
+        result.className = "result green";
+        result.textContent = item.pattern == null
+            ? `${skin.name} added to your inventory!`
+            : `${skinItemLabel(item)} added to your inventory! Worth ${dropValue.toLocaleString()} coins`;
+        if (tier.confetti || rare) confettiBurst(box);
+        button.disabled = false;
+    };
+
+    if (autoOpenMode) {
+        finish();
+        return;
+    }
+
     box.classList.remove("is-done");
     box.classList.add("is-opening");
     label.textContent = "Opening…";
@@ -3804,26 +3942,7 @@ function openSkinCase() {
         roll: randomSkinDrop,
         renderItem: skinReelItem,
         winner: {tier, skin: skin.name, pattern: item.pattern, value: dropValue},
-        finish: () => {
-            value.innerHTML = `${skinArtHtml(skin.name, "is-case", item.pattern)}<span>${skinItemLabel(item)}</span>`;
-            label.textContent = rare ? `Rare · ${rare.name}` : getSkinArt(skin.name).finish;
-            setCaseTier(box, tier);
-            box.classList.remove("is-opening");
-            restartAnimation(box, "is-done");
-
-            inventory.push(item);
-            recordBestDrop(item);
-            updateInventory();
-            updateUpgradeSelect();
-            announceRareSkin(item);
-
-            result.className = "result green";
-            result.textContent = item.pattern == null
-                ? `${skin.name} added to your inventory!`
-                : `${skinItemLabel(item)} added to your inventory! Worth ${dropValue.toLocaleString()} coins`;
-            if (tier.weight <= 6 || rare) confettiBurst(box);
-            button.disabled = false;
-        }
+        finish
     });
 }
 
@@ -3875,6 +3994,38 @@ function openDimaCase() {
 
     const drop = rollDimaCaseDrop();
 
+    const finish = () => {
+        const jackpot = drop.skin === "DimaSkin";
+        value.innerHTML = `${skinArtHtml(drop.skin, "is-case")}<span>${drop.skin}</span>`;
+        label.textContent = jackpot ? "Unique · DimaSkin" : "Common · M4a1-s";
+        const item = makeSkinItem(drop.skin);
+        inventory.push(item);
+        recordBestDrop(item);
+        updateInventory();
+        updateUpgradeSelect();
+        announceRareSkin(item);
+
+        setCaseTier(box, drop.tier);
+        box.classList.remove("is-opening");
+        restartAnimation(box, "is-done");
+
+        if (jackpot) {
+            confettiBurst(box, 120, ["#22d3ee", "#a78bfa", "#f472b6", "#ffffff", "#facc15"]);
+            result.className = "result green";
+            result.innerHTML = `<strong class="tier-unique">JACKPOT!</strong> You got <span class="gold">${drop.skin}</span> — worth <span class="gold">${drop.value.toLocaleString()} coins</span>!`;
+        } else {
+            result.className = "result red";
+            result.innerHTML = `<strong>Common!</strong> You got <span class="gold">${drop.skin}</span> — worth <span class="gold">${drop.value.toLocaleString()} coins</span>. Loss: ${(DIMA_CASE_PRICE - drop.value).toLocaleString()} coins`;
+        }
+
+        button.disabled = false;
+    };
+
+    if (autoOpenMode) {
+        finish();
+        return;
+    }
+
     box.classList.remove("is-done");
     box.classList.add("is-opening");
     label.textContent = "Opening…";
@@ -3886,32 +4037,7 @@ function openDimaCase() {
         roll: rollDimaCaseDrop,
         renderItem: skinReelItem,
         winner: drop,
-        finish: () => {
-            const jackpot = drop.skin === "DimaSkin";
-            value.innerHTML = `${skinArtHtml(drop.skin, "is-case")}<span>${drop.skin}</span>`;
-            label.textContent = jackpot ? "Unique · DimaSkin" : "Common · M4a1-s";
-            const item = makeSkinItem(drop.skin);
-            inventory.push(item);
-            recordBestDrop(item);
-            updateInventory();
-            updateUpgradeSelect();
-            announceRareSkin(item);
-
-            setCaseTier(box, drop.tier);
-            box.classList.remove("is-opening");
-            restartAnimation(box, "is-done");
-
-            if (jackpot) {
-                confettiBurst(box, 120, ["#22d3ee", "#a78bfa", "#f472b6", "#ffffff", "#facc15"]);
-                result.className = "result green";
-                result.innerHTML = `<strong class="tier-unique">JACKPOT!</strong> You got <span class="gold">${drop.skin}</span> — worth <span class="gold">${drop.value.toLocaleString()} coins</span>!`;
-            } else {
-                result.className = "result red";
-                result.innerHTML = `<strong>Common!</strong> You got <span class="gold">${drop.skin}</span> — worth <span class="gold">${drop.value.toLocaleString()} coins</span>. Loss: ${(DIMA_CASE_PRICE - drop.value).toLocaleString()} coins`;
-            }
-
-            button.disabled = false;
-        }
+        finish
     });
 }
 
@@ -4119,6 +4245,36 @@ async function openGomunCase() {
     const drop = {tier: entry.tier, skin: item.name, pattern: item.pattern, value: skinItemValue(item)};
     const rare = isPatternSkin(item.name) ? RARE_PATTERN_VARIANTS[item.pattern] || null : null;
 
+    const finish = () => {
+        value.innerHTML = `${skinArtHtml(item.name, "is-case", item.pattern)}<span>${skinItemLabel(item)}</span>`;
+        label.textContent = isGomunkulSkin(item.name)
+            ? `Limited ${item.pattern}/${GOMUNKUL_TOTAL} · GomunkulSkin`
+            : rare ? `Rare · ${rare.name}` : `${entry.tier.name} · ${getSkinArt(item.name).finish}`;
+        setCaseTier(box, entry.tier);
+        box.classList.remove("is-opening");
+        restartAnimation(box, "is-done");
+
+        inventory.push(item);
+        recordBestDrop(item);
+        updateInventory();
+        updateUpgradeSelect();
+        announceRareSkin(item);
+
+        result.className = "result green";
+        result.innerHTML = isGomunkulSkin(item.name)
+            ? `<strong class="tier-gomun">GOMUNKULSKIN ${item.pattern}/${GOMUNKUL_TOTAL}!</strong> You got <span class="gold">${skinItemLabel(item)}</span> — serial ${item.pattern} of ${GOMUNKUL_TOTAL}, worth <span class="gold">${drop.value.toLocaleString()} coins</span>!`
+            : `You got <span class="gold">${skinItemLabel(item)}</span> — worth <span class="gold">${drop.value.toLocaleString()} coins</span>!`;
+        if (isGomunkulSkin(item.name)) confettiBurst(box, 140, ["#fde68a", "#f59e0b", "#dc2626", "#ffffff", "#facc15"]);
+        else if (entry.chance <= 4) confettiBurst(box);
+        gomunOpening = false;
+        button.disabled = false;
+    };
+
+    if (autoOpenMode) {
+        finish();
+        return;
+    }
+
     box.classList.remove("is-done");
     box.classList.add("is-opening");
     label.textContent = "Opening…";
@@ -4130,30 +4286,7 @@ async function openGomunCase() {
         roll: gomunReelDrop,
         renderItem: skinReelItem,
         winner: drop,
-        finish: () => {
-            value.innerHTML = `${skinArtHtml(item.name, "is-case", item.pattern)}<span>${skinItemLabel(item)}</span>`;
-            label.textContent = isGomunkulSkin(item.name)
-                ? `Limited ${item.pattern}/${GOMUNKUL_TOTAL} · GomunkulSkin`
-                : rare ? `Rare · ${rare.name}` : `${entry.tier.name} · ${getSkinArt(item.name).finish}`;
-            setCaseTier(box, entry.tier);
-            box.classList.remove("is-opening");
-            restartAnimation(box, "is-done");
-
-            inventory.push(item);
-            recordBestDrop(item);
-            updateInventory();
-            updateUpgradeSelect();
-            announceRareSkin(item);
-
-            result.className = "result green";
-            result.innerHTML = isGomunkulSkin(item.name)
-                ? `<strong class="tier-gomun">GOMUNKULSKIN ${item.pattern}/${GOMUNKUL_TOTAL}!</strong> You got <span class="gold">${skinItemLabel(item)}</span> — serial ${item.pattern} of ${GOMUNKUL_TOTAL}, worth <span class="gold">${drop.value.toLocaleString()} coins</span>!`
-                : `You got <span class="gold">${skinItemLabel(item)}</span> — worth <span class="gold">${drop.value.toLocaleString()} coins</span>!`;
-            if (isGomunkulSkin(item.name)) confettiBurst(box, 140, ["#fde68a", "#f59e0b", "#dc2626", "#ffffff", "#facc15"]);
-            else if (entry.chance <= 4) confettiBurst(box);
-            gomunOpening = false;
-            button.disabled = false;
-        }
+        finish
     });
 }
 
@@ -6139,6 +6272,8 @@ function resetLocalProgress() {
     inventory = [{name: "Glock", pattern: null}];
     bpXp = 0;
     bpPremium = false;
+    autoOpenUnlocked = false;
+    autoOpenMode = false;
     bestDrop = 0;
     bestSkin = null;
     signalRush.best = Infinity;
@@ -6151,6 +6286,7 @@ function resetLocalProgress() {
     updateUpgradeSelect();
     updateBattlePass();
     updateRedeemUI();
+    renderAutoOpenUI();
     saveProgress();
 }
 
@@ -7009,6 +7145,8 @@ function saveProgress() {
             bpXp,
             bpCurve: BP_CURVE_VERSION,
             bpPremium,
+            autoOpenUnlocked,
+            autoOpenMode,
             bestDrop,
             bestSkin,
             signalBest: Number.isFinite(signalRush.best) ? signalRush.best : null,
@@ -7059,6 +7197,11 @@ function loadProgress() {
 
     if (data.bpPremium === true) {
         bpPremium = true;
+    }
+
+    if (data.autoOpenUnlocked === true) {
+        autoOpenUnlocked = true;
+        autoOpenMode = data.autoOpenMode === true;
     }
 
     bestSkin = parseBestSkin(data.bestSkin);
@@ -7130,6 +7273,7 @@ updateShop();
 setupSkinCase();
 setupDimaCase();
 setupGomunCase();
+renderAutoOpenUI();
 setupBattle();
 initOnlineBattle(db);
 initLeaderboard();
