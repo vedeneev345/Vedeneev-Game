@@ -1287,13 +1287,10 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
     box-shadow: 0 6px 0 #3a2614, 0 0 26px rgba(250, 204, 21, 0.45);
 }
 
-.ra-banner.tier-unique {
-    border-color: #22d3ee;
-    box-shadow: 0 6px 0 #164e63, 0 0 26px rgba(34, 211, 238, 0.5);
-}
-
-.ra-banner.tier-mythic {
-    border-color: #facc15;
+.ra-banner.tier-secret {
+    border-color: #ff5c00;
+    background: linear-gradient(135deg, #3a1608, #1c2338 55%, #451a0a);
+    box-shadow: 0 6px 0 #451a0a, 0 0 30px rgba(255, 92, 0, 0.6);
 }
 
 .ra-banner.tier-gomun {
@@ -1337,8 +1334,7 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
     color: #facc15;
 }
 
-.ra-skin.tier-unique { color: #22d3ee; }
-.ra-skin.tier-mythic { color: #facc15; }
+.ra-skin.tier-secret { color: #ff7a2f; text-shadow: 0 0 12px rgba(255, 92, 0, 0.65); }
 .ra-skin.tier-gomun { color: #ffd76a; text-shadow: 0 0 10px rgba(255, 200, 80, 0.55); }
 
 /* Confetti */
@@ -2346,6 +2342,26 @@ body.case-menu-open { overflow: hidden; }
 .contract-item-btn.is-selected:not(:disabled):active { box-shadow: 0 0 0 #14532d; }
 .contract-item.is-locked .contract-item-btn:disabled { background: #4a4258; color: #d6cfe4; }
 
+.contract-skin-tag {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    border: 1px solid #22d3ee;
+    background: rgba(14, 116, 144, 0.35);
+    color: #a5f3fc;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    line-height: 1.5;
+    vertical-align: middle;
+    white-space: nowrap;
+    text-shadow: none;
+}
+.pf-best-text .contract-skin-tag { margin-left: 0; }
+.contract-slot-name .contract-skin-tag { margin-left: 3px; padding: 0 4px; font-size: 8px; }
+.contract-reveal-name .contract-skin-tag { font-size: 11px; margin-left: 7px; vertical-align: 2px; }
+
 @media (max-width: 560px) {
     .contract-slots { gap: 6px; padding: 8px 6px; }
     .contract-slot { min-height: 88px; padding: 6px 3px 5px; }
@@ -2567,6 +2583,321 @@ body.case-menu-open { overflow: hidden; }
 .mines-pvp-turn { text-align: center; font-weight: 800; color: #e5e7eb; margin: 6px 0 10px; min-height: 20px; }
 .mines-pvp-actions { display: flex; justify-content: center; margin-top: 12px; }
 .mines-pvp-actions button { margin: 0; }
+
+/* ===== Compact grouped top navigation bar ===== */
+
+.topnav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: block;
+    padding: 0;
+    margin: 0;
+    background: linear-gradient(180deg, rgba(21, 31, 52, 0.97), rgba(12, 19, 34, 0.96));
+    border-top: 1px solid rgba(125, 211, 252, 0.22);
+    border-bottom: 1px solid #2c4166;
+    box-shadow: 0 8px 24px rgba(2, 8, 23, 0.5);
+}
+.topnav-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+}
+.topnav-inner::-webkit-scrollbar { height: 5px; }
+.topnav-inner::-webkit-scrollbar-thumb { background: #3b4f75; border-radius: 999px; }
+.topnav-inner::-webkit-scrollbar-track { background: transparent; }
+
+.topnav .nav-item { flex: 0 0 auto; position: relative; }
+.topnav .hidden { display: none !important; }
+
+.topnav button.nav-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex: 0 0 auto;
+    height: 32px;
+    margin: 0;
+    padding: 0 13px;
+    border: 1px solid rgba(148, 180, 220, 0.28);
+    border-radius: 999px;
+    background: rgba(42, 56, 84, 0.78);
+    color: #e8f1ff;
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.15;
+    white-space: nowrap;
+    box-shadow: none;
+    transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.1s ease;
+}
+.topnav button.nav-link:hover {
+    filter: none;
+    transform: none;
+    background: rgba(64, 90, 132, 0.92);
+    border-color: rgba(125, 211, 252, 0.65);
+    color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+}
+.topnav button.nav-link:active {
+    transform: scale(0.96);
+    box-shadow: none;
+}
+.topnav button.nav-link:focus-visible {
+    outline: 2px solid #7dd3fc;
+    outline-offset: 2px;
+}
+.topnav button.nav-link.is-active,
+.topnav .nav-dd.open > .nav-link {
+    background: linear-gradient(180deg, #ffd166, #f59a23);
+    color: #2b1c0e;
+    border-color: #ffd166;
+    box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.18);
+}
+.topnav .nav-caret {
+    font-size: 10px;
+    line-height: 1;
+    opacity: 0.85;
+    transition: transform 0.18s ease;
+}
+.topnav .nav-dd.open > .nav-link .nav-caret { transform: rotate(180deg); }
+
+.topnav .nav-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #38bdf8;
+    color: #062033;
+    font-size: 11px;
+    font-weight: 900;
+    line-height: 1;
+}
+.topnav button.nav-link.is-active .nav-badge {
+    background: #2b1c0e;
+    color: #ffd166;
+}
+.topnav .nav-badge.hidden { display: none !important; }
+
+.topnav button.nav-dev {
+    margin-left: auto;
+    background: rgba(110, 62, 28, 0.6);
+    border-color: rgba(251, 146, 60, 0.5);
+    color: #ffe3c2;
+}
+.topnav button.nav-dev:hover {
+    background: rgba(154, 88, 36, 0.8);
+    border-color: rgba(253, 186, 116, 0.8);
+}
+
+.topnav .nav-dd { position: relative; }
+/* invisible hover bridge between pill and menu */
+.topnav .nav-dd::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 10px;
+}
+.topnav .nav-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 216px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: rgba(16, 24, 41, 0.98);
+    border: 1px solid #34496c;
+    border-radius: 14px;
+    box-shadow: 0 16px 36px rgba(2, 8, 23, 0.62), 0 0 0 1px rgba(125, 211, 252, 0.08);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px) scale(0.98);
+    transform-origin: top left;
+    pointer-events: none;
+    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
+    z-index: 60;
+}
+.topnav .nav-dd.open > .nav-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+@media (hover: hover) and (pointer: fine) {
+    .topnav .nav-dd:hover > .nav-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0) scale(1);
+        pointer-events: auto;
+    }
+    .topnav .nav-dd:hover > .nav-link {
+        background: linear-gradient(180deg, #ffd166, #f59a23);
+        color: #2b1c0e;
+        border-color: #ffd166;
+        box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.18);
+    }
+    .topnav .nav-dd:hover > .nav-link .nav-caret { transform: rotate(180deg); }
+}
+
+.topnav button.nav-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+    padding: 8px 11px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: #dbe7fb;
+    box-shadow: none;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition: background 0.14s ease, color 0.14s ease;
+}
+.topnav button.nav-option:hover {
+    filter: none;
+    transform: none;
+    background: rgba(56, 130, 246, 0.2);
+    color: #ffffff;
+    box-shadow: none;
+}
+.topnav button.nav-option:active {
+    transform: none;
+    box-shadow: none;
+}
+.topnav button.nav-option.is-active {
+    background: rgba(250, 204, 21, 0.14);
+    color: #fde68a;
+}
+.topnav .nav-option .nav-ico {
+    width: 18px;
+    text-align: center;
+    flex: 0 0 auto;
+}
+
+@media (max-width: 1000px) {
+    .topnav-inner {
+        padding: 7px 10px;
+        gap: 5px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: thin;
+        scrollbar-color: #3b4f75 transparent;
+        -webkit-overflow-scrolling: touch;
+    }
+    .topnav button.nav-link { height: 28px; padding: 0 11px; font-size: 12.5px; }
+    .topnav .nav-menu {
+        position: fixed;
+        top: var(--nav-menu-top, 52px);
+        left: var(--nav-menu-left, 8px);
+        width: var(--nav-menu-width, min(260px, calc(100vw - 16px)));
+        min-width: 0;
+        transform-origin: top center;
+        transform: translateY(-6px) scale(0.98);
+    }
+    .topnav .nav-dd.open > .nav-menu { transform: translateY(0) scale(1); }
+    .topnav .nav-dd::before { display: none; }
+}
+
+/* ===== Winter theme ===== */
+
+body {
+    background: linear-gradient(180deg, #0b1526 0%, #10131d 45%, #0a1a2e 100%) fixed;
+}
+header {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(26, 42, 70, 0.94), rgba(17, 27, 47, 0.92));
+    border-bottom: 2px solid #3d5a8a;
+}
+/* snow caps hanging off the top of the header */
+header::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 24px;
+    background:
+        radial-gradient(22px 16px at 10% 0%, rgba(255, 255, 255, 0.55), transparent 72%),
+        radial-gradient(30px 18px at 32% 0%, rgba(255, 255, 255, 0.42), transparent 72%),
+        radial-gradient(24px 15px at 55% 0%, rgba(255, 255, 255, 0.5), transparent 72%),
+        radial-gradient(34px 18px at 78% 0%, rgba(255, 255, 255, 0.42), transparent 72%),
+        radial-gradient(20px 14px at 94% 0%, rgba(255, 255, 255, 0.5), transparent 72%);
+    pointer-events: none;
+}
+header h1 {
+    color: #d4ecff;
+    text-shadow: 0 0 20px rgba(125, 211, 252, 0.55), 0 2px 0 #0b1a2e;
+}
+header h1::before,
+header h1::after {
+    content: "❄";
+    color: #7dd3fc;
+    font-size: 0.62em;
+    vertical-align: 0.28em;
+    margin: 0 10px;
+    text-shadow: 0 0 12px rgba(125, 211, 252, 0.8);
+}
+header p { color: #bcd7f5; }
+.balance { color: #fde68a; }
+
+.bg-map::after {
+    background:
+        linear-gradient(to bottom, rgba(126, 190, 255, 0.32), rgba(16, 19, 29, 0.28) 45%, rgba(226, 243, 255, 0.32)),
+        linear-gradient(to bottom, rgba(16, 19, 29, 0.22), rgba(16, 19, 29, 0.5));
+}
+
+.panel {
+    background: rgba(22, 32, 52, 0.94);
+    border-color: #33486b;
+    box-shadow: 0 0 0 1px rgba(125, 211, 252, 0.05), 0 16px 36px rgba(2, 8, 23, 0.45);
+}
+footer { color: #b9cbe4; }
+
+/* Falling snow layer (behind page content, above the map) */
+.snowfall {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+.snowflake {
+    position: absolute;
+    top: -6vh;
+    left: var(--x, 50%);
+    width: var(--size, 6px);
+    height: var(--size, 6px);
+    border-radius: 50%;
+    background: #ffffff;
+    opacity: var(--o, 0.8);
+    box-shadow: 0 0 6px rgba(191, 228, 255, 0.9);
+    animation: snowfall-fall var(--dur, 12s) linear var(--delay, 0s) infinite;
+    will-change: transform;
+}
+@keyframes snowfall-fall {
+    0% { transform: translate3d(0, -8vh, 0); }
+    50% { transform: translate3d(var(--drift, 24px), 52vh, 0); }
+    100% { transform: translate3d(0, 112vh, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .snowflake { animation: none; display: none; }
+}
 </style>
 </head>
 
@@ -2722,6 +3053,8 @@ body.case-menu-open { overflow: hidden; }
 </svg>
 </div>
 
+<!-- Winter snow layer -->
+<div class="snowfall" id="snowfall" aria-hidden="true"></div>
 
 <header>
     <h1>SKIN UPGRADE</h1>
@@ -2732,21 +3065,51 @@ body.case-menu-open { overflow: hidden; }
     💰 Balance: <span id="balance">100000</span> coins
 </div>
 
-<nav>
-    <button onclick="showPage('shop')">🛒 Shop</button>
-    <button onclick="showPage('upgrade')">⬆ Upgrade</button>
-    <button onclick="showPage('contracts')">📜 Contracts</button>
-    <button onclick="showPage('case')">🎁 Cases</button>
-    <button onclick="showPage('battle')">⚔ Case Battle</button>
-    <button onclick="showPage('jackpot')">🎰 Jackpot</button>
-    <button onclick="showPage('earn')">🎮 Earn</button>
-    <button onclick="showPage('mines')">💣 Mines</button>
-    <button onclick="showPage('inventory')">🎒 Inventory</button>
-    <button onclick="showPage('pass')">🎖 Battle Pass</button>
-    <button onclick="showPage('leaderboard')">🏆 Leaderboard</button>
-    <button onclick="showPage('profile')">👤 Profile</button>
-    <button onclick="showPage('trades')">🤝 Trades</button>
-    <button id="navDev" class="hidden" onclick="showPage('dev')">🛠 Dev Panel</button>
+<nav class="topnav" id="topnav" aria-label="Main navigation">
+    <div class="topnav-inner">
+        <div class="nav-item">
+            <button type="button" class="nav-link" data-nav-keys="case" onclick="navGo('case')">🎁 Cases</button>
+        </div>
+
+        <div class="nav-item nav-dd">
+            <button type="button" class="nav-link nav-toggle" data-nav-keys="battle,jackpot,mines:pvp" aria-haspopup="true" aria-expanded="false" onclick="toggleNavMenu(this)">⚔️ Multiplayer <span class="nav-caret" aria-hidden="true">▾</span></button>
+            <div class="nav-menu" role="menu" aria-label="Multiplayer">
+                <button type="button" class="nav-option" role="menuitem" data-nav-keys="battle" onclick="navGo('battle')"><span class="nav-ico">⚔</span> Case Battle</button>
+                <button type="button" class="nav-option" role="menuitem" data-nav-keys="jackpot" onclick="navGo('jackpot')"><span class="nav-ico">🎰</span> Jackpot</button>
+                <button type="button" class="nav-option" role="menuitem" data-nav-keys="mines:pvp" onclick="navGo('mines', 'pvp')"><span class="nav-ico">💣</span> Mines PvP</button>
+            </div>
+        </div>
+
+        <div class="nav-item nav-dd">
+            <button type="button" class="nav-link nav-toggle" data-nav-keys="upgrade,contracts,mines:solo,earn" aria-haspopup="true" aria-expanded="false" onclick="toggleNavMenu(this)">🎮 Play &amp; Craft <span class="nav-caret" aria-hidden="true">▾</span></button>
+            <div class="nav-menu" role="menu" aria-label="Play &amp; Craft">
+                <button type="button" class="nav-option" role="menuitem" data-nav-keys="upgrade" onclick="navGo('upgrade')"><span class="nav-ico">⬆</span> Skin Upgrade</button>
+                <button type="button" class="nav-option" role="menuitem" data-nav-keys="contracts" onclick="navGo('contracts')"><span class="nav-ico">📜</span> Contracts</button>
+                <button type="button" class="nav-option" role="menuitem" data-nav-keys="mines:solo" onclick="navGo('mines', 'solo')"><span class="nav-ico">💣</span> Solo Mines</button>
+                <button type="button" class="nav-option" role="menuitem" data-nav-keys="earn" onclick="navGo('earn')"><span class="nav-ico">🎮</span> Earn Coins</button>
+            </div>
+        </div>
+
+        <div class="nav-item">
+            <button type="button" class="nav-link" data-nav-keys="inventory" onclick="navGo('inventory')">🎒 Inventory <span class="nav-badge hidden" id="navInventoryCount">0</span></button>
+        </div>
+
+        <div class="nav-item nav-dd">
+            <button type="button" class="nav-link nav-toggle" data-nav-keys="pass,leaderboard,trades,profile" aria-haspopup="true" aria-expanded="false" onclick="toggleNavMenu(this)">🏆 Community <span class="nav-caret" aria-hidden="true">▾</span></button>
+            <div class="nav-menu" role="menu" aria-label="Community">
+                <button type="button" class="nav-option" role="menuitem" data-nav-keys="pass" onclick="navGo('pass')"><span class="nav-ico">🎖</span> Battle Pass</button>
+                <button type="button" class="nav-option" role="menuitem" data-nav-keys="leaderboard" onclick="navGo('leaderboard')"><span class="nav-ico">🏆</span> Leaderboard</button>
+                <button type="button" class="nav-option" role="menuitem" data-nav-keys="trades" onclick="navGo('trades')"><span class="nav-ico">🤝</span> Trades</button>
+                <button type="button" class="nav-option" role="menuitem" data-nav-keys="profile" onclick="navGo('profile')"><span class="nav-ico">👤</span> Profile</button>
+            </div>
+        </div>
+
+        <div class="nav-item">
+            <button type="button" class="nav-link" data-nav-keys="shop" onclick="navGo('shop')">🛒 Shop</button>
+        </div>
+
+        <button type="button" id="navDev" class="nav-link nav-dev hidden" onclick="navGo('dev')">🛠️ Dev Panel</button>
+    </div>
 </nav>
 
 <div class="container">
@@ -2815,7 +3178,7 @@ body.case-menu-open { overflow: hidden; }
     <div id="contracts" class="panel hidden">
         <h2>📜 Trade-Up Contracts</h2>
 
-        <p>Put <strong>3 to 10 skins</strong> from your inventory into a contract and sign it to trade them for <strong>one new random skin</strong>. The reward is worth roughly <strong>85%–130%</strong> of the total value you put in — with a small chance for a <strong>2× lucky roll</strong>! Rewards worth more than <strong>1,000,000 coins</strong> are paid out in coins instead of the skin.</p>
+        <p>Put <strong>3 to 10 skins</strong> from your inventory into a contract and sign it to trade them for <strong>one new skin</strong>. The total value of <strong>all</strong> skins in the slots sets the reward: it rolls a target worth <strong>85%–130%</strong> of that total — with a small chance for a <strong>2× lucky roll</strong> — and awards the shop skin whose base value is closest to the target. If no shop skin costs exactly the target, the awarded skin's value is set to the exact target value.</p>
 
         <p class="contracts-hint">🔒 <strong>Safety locks:</strong> GomunkulSkin (serials 1/10–10/10) and VedeneevSkin with rare patterns (#001–#005, #111, #222, #333, #444, #555, #666, #777, #888, #999) can never be put into a contract. GomunkulSkin can never be crafted — it only comes from cases.</p>
 
@@ -3610,7 +3973,39 @@ function makeSkinItem(name, pattern) {
     return {name, pattern: pattern === undefined ? rollPattern() : normalizePattern(pattern)};
 }
 
+function itemCustomValue(value) {
+    if (typeof value !== "number" || !Number.isFinite(value) || value <= 0) return null;
+    return Math.round(value);
+}
+
+function withItemValue(item, value) {
+    if (!item) return item;
+    const custom = itemCustomValue(value);
+    if (custom != null) item.value = custom;
+    return item;
+}
+
+function withItemContractTag(item, flag) {
+    if (!item) return item;
+    if (flag === true) item.contract = true;
+    return item;
+}
+
+function contractTagHtml(item) {
+    return item && item.contract === true ? `<span class="contract-skin-tag" title="Obtained from a Trade-Up Contract">ContractSkin</span>` : "";
+}
+
+function itemSnapshot(item) {
+    const snap = {name: item.name, pattern: item.pattern ?? null};
+    const custom = itemCustomValue(item.value);
+    if (custom != null) snap.value = custom;
+    if (item.contract === true) snap.contract = true;
+    return snap;
+}
+
 function skinItemValue(item) {
+    const custom = itemCustomValue(item.value);
+    if (custom != null) return custom;
     return patternValue(item.name, item.pattern);
 }
 
@@ -3619,7 +4014,7 @@ function skinItemLabel(item) {
 }
 
 function setBestDrop(item) {
-    bestSkin = {name: item.name, pattern: item.pattern ?? null};
+    bestSkin = itemSnapshot(item);
     bestDrop = skinItemValue(bestSkin);
 }
 
@@ -3632,7 +4027,7 @@ function parseBestSkin(raw) {
     try {
         const data = typeof raw === "string" ? JSON.parse(raw) : raw;
         if (!data || typeof data.name !== "string") return null;
-        return normalizeSkinEntry(data.name, data.pattern);
+        return withItemContractTag(withItemValue(normalizeSkinEntry(data.name, data.pattern), data.value), data.contract === true);
     } catch {
         return null;
     }
@@ -3970,7 +4365,86 @@ function updateBalance(gained) {
 
 // Pages
 
+// Top navigation bar
+
+function closeNavMenus(except) {
+    document.querySelectorAll("#topnav .nav-dd.open").forEach(dd => {
+        if (dd === except) return;
+        dd.classList.remove("open");
+        const btn = dd.querySelector(".nav-toggle");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+    });
+}
+
+function positionNavMenu(dd) {
+    const toggle = dd.querySelector(".nav-toggle");
+    const menu = dd.querySelector(".nav-menu");
+    if (!toggle || !menu) return;
+    if (!window.matchMedia("(max-width: 1000px)").matches) {
+        menu.style.removeProperty("--nav-menu-top");
+        menu.style.removeProperty("--nav-menu-left");
+        menu.style.removeProperty("--nav-menu-width");
+        return;
+    }
+    const rect = toggle.getBoundingClientRect();
+    const width = Math.min(270, window.innerWidth - 16);
+    const left = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8));
+    menu.style.setProperty("--nav-menu-top", (rect.bottom + 8) + "px");
+    menu.style.setProperty("--nav-menu-left", left + "px");
+    menu.style.setProperty("--nav-menu-width", width + "px");
+}
+
+function toggleNavMenu(btn) {
+    const dd = btn.closest(".nav-dd");
+    if (!dd) return;
+    const wasOpen = dd.classList.contains("open");
+    closeNavMenus(dd);
+    if (!wasOpen) positionNavMenu(dd);
+    dd.classList.toggle("open", !wasOpen);
+    btn.setAttribute("aria-expanded", String(!wasOpen));
+}
+
+function navKeyFor(page) {
+    if (page === "mines") return "mines:" + ((typeof minesPvp !== "undefined" && minesPvp && minesPvp.mode === "pvp") ? "pvp" : "solo");
+    return page;
+}
+
+function navSyncActive(page) {
+    const key = navKeyFor(page);
+    document.querySelectorAll("#topnav [data-nav-keys]").forEach(el => {
+        const keys = String(el.dataset.navKeys || "").split(",");
+        el.classList.toggle("is-active", keys.includes(key));
+    });
+}
+
+function navGo(page, minesMode) {
+    closeNavMenus();
+    showPage(page);
+    if (page === "mines" && (minesMode === "solo" || minesMode === "pvp")) {
+        setMinesMode(minesMode);
+    }
+    navSyncActive(page);
+    if (document.activeElement && typeof document.activeElement.blur === "function") document.activeElement.blur();
+}
+
+function updateNavInventoryCount() {
+    const badge = document.getElementById("navInventoryCount");
+    if (!badge) return;
+    const count = inventory.length;
+    badge.textContent = count > 99 ? "99+" : String(count);
+    badge.classList.toggle("hidden", count === 0);
+}
+
+document.addEventListener("click", event => {
+    if (!event.target.closest("#topnav .nav-dd")) closeNavMenus();
+});
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeNavMenus();
+});
+window.addEventListener("resize", () => closeNavMenus());
+
 function showPage(page) {
+    closeNavMenus();
     if (page === "dev" && !isDeveloper()) page = "shop";
     if (page !== "earn") cancelSignalRush();
 
@@ -3990,6 +4464,7 @@ function showPage(page) {
     if (page === "jackpot") showJackpotPage();
     if (page === "mines") showMinesPage();
     if (page === "dev") devRefresh();
+    navSyncActive(page);
 }
 
 // Battle Pass
@@ -4047,7 +4522,6 @@ function grantBpRewards(rewards) {
         if (reward.skin) {
             const item = makeSkinItem(reward.skin);
             inventory.push(item);
-            announceRareSkin(item);
         } else coins += reward.coins;
     });
     return coins;
@@ -4275,7 +4749,6 @@ function buySkin(name) {
     balance -= skin.price;
     const item = makeSkinItem(name);
     inventory.push(item);
-    announceRareSkin(item);
 
     updateBalance();
     updateInventory();
@@ -4288,6 +4761,7 @@ function buySkin(name) {
 // Inventory
 
 function updateInventory() {
+    updateNavInventoryCount();
     refreshTradeGiveSelect();
     updateInventoryBar();
     renderContracts();
@@ -4306,7 +4780,7 @@ function updateInventory() {
             <div class="skin" style="--rarity:${SKIN_RARITIES[getSkinArt(item.name).rarity].color}">
                 ${skinArtHtml(item.name, "", item.pattern)}
                 <div class="skin-meta">
-                    <strong>${item.name}${patternBadgeHtml(item.pattern, item.name)}</strong>
+                    <strong>${item.name}${patternBadgeHtml(item.pattern, item.name)}${contractTagHtml(item)}</strong>
                     ${skinInfoHtml(item.name)}
                     <span class="skin-value">Value: ${value.toLocaleString()} coins</span>
                 </div>
@@ -6099,7 +6573,7 @@ function notifyBattleRooms(id) {
 
 // Global rare-drop announcements (Supabase Realtime broadcast)
 
-const RARE_ANNOUNCE_TIERS = {DimaSkin: "tier-unique", VedeneevSkin: "tier-mythic", GomunkulSkin: "tier-gomun"};
+const RARE_ANNOUNCE_TIERS = {GomunkulSkin: "tier-gomun", "Royal Butterfly": "tier-secret", "Supernova Deagle": "tier-secret", "Eclipse AWP": "tier-secret", "Ascendant Blade": "tier-secret"};
 const seenRareAnnouncements = new Set();
 let rareBannerEl = null;
 let rareBannerQueue = [];
@@ -6160,11 +6634,12 @@ function pumpRareBanner() {
     }
     const a = rareBannerQueue.shift();
     const tier = RARE_ANNOUNCE_TIERS[a.skin];
+    const kicker = tier === "tier-secret" ? "🔥 Secret drop!" : "🎉 Rare drop!";
     const label = skinItemLabel({name: a.skin, pattern: a.pattern});
     rareBannerEl.innerHTML = `<div class="ra-banner ${tier}">
         ${skinArtHtml(a.skin, "is-ra", a.pattern)}
         <div class="ra-text">
-            <span class="ra-kicker">🎉 Rare drop!</span>
+            <span class="ra-kicker">${kicker}</span>
             <span class="ra-line"><strong>${escapeHtml(a.name)}</strong> just got <span class="ra-skin ${tier}">${escapeHtml(label)}</span>!</span>
         </div>
     </div>`;
@@ -6629,7 +7104,7 @@ function jackpotEntries(row) {
         if (!raw || typeof raw !== "object" || !raw.skin || typeof raw.skin !== "object") return;
         const playerName = typeof raw.playerName === "string" ? raw.playerName.trim().slice(0, 16) : "";
         if (!playerName) return;
-        const skin = normalizeSkinEntry(raw.skin.name, raw.skin.pattern ?? null);
+        const skin = withItemContractTag(withItemValue(normalizeSkinEntry(raw.skin.name, raw.skin.pattern ?? null), raw.skin.value), raw.skin.contract === true);
         if (!skin) return;
         const value = skinItemValue(skin);
         if (!(value > 0)) return;
@@ -6884,7 +7359,7 @@ function jackpotOnFinished(row) {
     if (iWon && !jackpotWasCredited(id)) {
         jackpotMarkCredited(id);
         entries.forEach(entry => {
-            const item = normalizeSkinEntry(entry.skin.name, entry.skin.pattern);
+            const item = withItemContractTag(withItemValue(normalizeSkinEntry(entry.skin.name, entry.skin.pattern), entry.skin.value), entry.skin.contract === true);
             if (!item) return;
             const value = skinItemValue(item);
             inventory.push(item);
@@ -6942,7 +7417,7 @@ async function jackpotDeposit() {
     renderJackpotDeposit();
     const entry = {
         playerName: jackpotMe(),
-        skin: {name: item.name, pattern: item.pattern == null ? null : item.pattern},
+        skin: itemSnapshot(item),
         value: skinItemValue(item)
     };
     let placed = null;
@@ -8939,7 +9414,6 @@ async function devGiveSelfSkin() {
         patternInput.value = "";
         updateInventory();
         updateUpgradeSelect();
-        announceRareSkin(item);
         setStatus(true, `Gave you ${skinItemLabel(item)}.`);
         devLoadGomunSerials();
         toast(`Gave you ${skinItemLabel(item)}.`, "green");
@@ -8952,7 +9426,6 @@ async function devGiveSelfSkin() {
     patternInput.value = "";
     updateInventory();
     updateUpgradeSelect();
-    announceRareSkin(item);
     setStatus(true, `Gave you ${skinItemLabel(item)}.`);
     toast(`Gave you ${skinItemLabel(item)}.`, "green");
 }
@@ -9264,7 +9737,6 @@ async function claimGifts() {
         if (gotSkins.length) {
             updateInventory();
             updateUpgradeSelect();
-            gotSkins.forEach(announceRareSkin);
         }
         if (coinsGained > 0) updateBalance(coinsGained);
         else saveProgress();
@@ -9421,7 +9893,6 @@ async function syncProfile() {
 }
 
 function profileItems(raw) {
-    if (Array.isArray(raw)) return raw;
     let list = raw;
     if (typeof raw === "string") {
         try { list = JSON.parse(raw); } catch { return []; }
@@ -9429,7 +9900,7 @@ function profileItems(raw) {
     if (!Array.isArray(list)) return [];
     return list.map(entry => {
         if (!entry || typeof entry !== "object" || typeof entry.name !== "string") return null;
-        return normalizeSkinEntry(entry.name, entry.pattern);
+        return withItemContractTag(withItemValue(normalizeSkinEntry(entry.name, entry.pattern), entry.value), entry.contract === true);
     }).filter(Boolean);
 }
 
@@ -9439,7 +9910,7 @@ function profileBestHtml(rawSkin) {
     return `<div class="pf-best">
         ${skinArtHtml(item.name, "", item.pattern)}
         <div class="pf-best-text">
-            <strong>${escapeHtml(skinItemLabel(item))}</strong>
+            <strong>${escapeHtml(skinItemLabel(item))}${contractTagHtml(item)}</strong>
             <span class="lb-drop-value">${skinItemValue(item).toLocaleString()} coins</span>
         </div>
     </div>`;
@@ -9455,6 +9926,7 @@ function profileHtml(p, isSelf) {
                 ${skinArtHtml(item.name, "is-pf", item.pattern)}
                 <strong>${escapeHtml(skinItemLabel(item))}</strong>
                 ${patternBadgeHtml(item.pattern, item.name)}
+                ${contractTagHtml(item)}
                 <span class="pf-skin-value">${skinItemValue(item).toLocaleString()} coins</span>
             </div>`).join("")}</div>
             <p class="pf-total">Inventory value: <strong>${total.toLocaleString()} coins</strong></p>`
@@ -9690,7 +10162,7 @@ async function sendTradeOffer() {
         if (idx !== -1) inventory.splice(idx, 1);
     }
     balance -= giveCoins;
-    tradeEscrow.push({id: data.id, skin: giveSkin ? {name: giveSkin.name, pattern: giveSkin.pattern} : null, coins: giveCoins});
+    tradeEscrow.push({id: data.id, skin: giveSkin ? itemSnapshot(giveSkin) : null, coins: giveCoins});
     document.getElementById("tradeGiveCoins").value = "";
     document.getElementById("tradeWantCoins").value = "";
     updateBalance();
@@ -9739,7 +10211,6 @@ async function acceptTrade(id) {
             inventory.push(entry);
             parts.push(skinItemLabel(entry));
             if (isGomunkulSkin(entry.name)) updateGomunkulOwner(entry.pattern, lb.playerId);
-            announceRareSkin(entry);
         }
     }
     const offerCoins = Math.round(Number(t.offer_coins) || 0);
@@ -9785,7 +10256,7 @@ async function cancelTrade(id) {
     let refunded = 0;
     if (escIdx !== -1) {
         const esc = tradeEscrow.splice(escIdx, 1)[0];
-        if (esc.skin) inventory.push(makeSkinItem(esc.skin.name, esc.skin.pattern === null ? undefined : esc.skin.pattern));
+        if (esc.skin) inventory.push(withItemContractTag(withItemValue(makeSkinItem(esc.skin.name, esc.skin.pattern === null ? undefined : esc.skin.pattern), esc.skin.value), esc.skin.contract === true));
         refunded = Math.round(Number(esc.coins) || 0);
         balance += refunded;
     }
@@ -9880,7 +10351,6 @@ async function processTrades() {
                         inventory.push(entry);
                         got.push(skinItemLabel(entry));
                         if (isGomunkulSkin(entry.name)) updateGomunkulOwner(entry.pattern, lb.playerId);
-                        announceRareSkin(entry);
                     }
                 }
                 if (t.offer_skin && isGomunkulSkin(t.offer_skin) && t.offer_pattern != null) {
@@ -9896,7 +10366,7 @@ async function processTrades() {
                 const esc = tradeEscrow.splice(escIdx, 1)[0];
                 const got = [];
                 if (esc.skin) {
-                    inventory.push(makeSkinItem(esc.skin.name, esc.skin.pattern === null ? undefined : esc.skin.pattern));
+                    inventory.push(withItemContractTag(withItemValue(makeSkinItem(esc.skin.name, esc.skin.pattern === null ? undefined : esc.skin.pattern), esc.skin.value), esc.skin.contract === true));
                     got.push(skinItemLabel(esc.skin));
                 }
                 const cc = Math.round(Number(esc.coins) || 0);
@@ -9959,7 +10429,6 @@ const CONTRACT_RANGE_MIN = 0.85;
 const CONTRACT_RANGE_MAX = 1.30;
 const CONTRACT_LUCKY_CHANCE = 0.05;
 const CONTRACT_LUCKY_MULT = 2;
-const CONTRACT_COIN_REWARD_LIMIT = 1000000;
 const CONTRACT_REVEAL_MS = 1900;
 const CONTRACT_REVEAL_TICK_MS = 85;
 const CONTRACT_IDLE_TEXT = "Select 3–10 skins from your inventory to sign a contract.";
@@ -10011,40 +10480,36 @@ function contractNearestTo(value, names) {
 
 function contractOutcomes(total) {
     const range = contractRange(total);
-    const inRange = contractShopNames.filter(name => {
-        const price = baseSkinPrice(name);
-        return price >= range.low && price <= range.high;
-    });
-    let possible = inRange;
-    let fallback = false;
-    if (!inRange.length) {
-        fallback = true;
-        possible = [];
-        const below = contractShopNames.filter(name => baseSkinPrice(name) < range.low);
-        const above = contractShopNames.filter(name => baseSkinPrice(name) > range.high);
-        if (below.length) {
-            const maxBelow = Math.max(...below.map(baseSkinPrice));
-            possible.push(...below.filter(name => baseSkinPrice(name) === maxBelow));
-        }
-        if (above.length) {
-            const minAbove = Math.min(...above.map(baseSkinPrice));
-            possible.push(...above.filter(name => baseSkinPrice(name) === minAbove));
-        }
+    const prices = contractShopNames.map(name => ({name, price: baseSkinPrice(name)}));
+    const inRange = prices.filter(entry => entry.price >= range.low && entry.price <= range.high).map(entry => entry.name);
+    const possibleSet = new Set(inRange);
+    const below = prices.filter(entry => entry.price < range.low);
+    const above = prices.filter(entry => entry.price > range.high);
+    if (below.length) {
+        const maxBelow = Math.max(...below.map(entry => entry.price));
+        below.filter(entry => entry.price === maxBelow).forEach(entry => possibleSet.add(entry.name));
     }
-    return {range, inRange, possible, fallback, luckyPick: contractNearestTo(range.lucky, contractShopNames)};
+    if (above.length) {
+        const minAbove = Math.min(...above.map(entry => entry.price));
+        above.filter(entry => entry.price === minAbove).forEach(entry => possibleSet.add(entry.name));
+    }
+    const possible = contractShopNames.filter(name => possibleSet.has(name));
+    return {range, inRange, possible, fallback: !inRange.length, luckyPick: contractNearestTo(range.lucky, contractShopNames)};
 }
 
 function rollContractReward(total, rng = Math.random) {
-    const outcomes = contractOutcomes(total);
     const lucky = rng() < CONTRACT_LUCKY_CHANCE;
     const target = lucky
         ? Math.round(total * CONTRACT_LUCKY_MULT)
         : Math.round(total * (CONTRACT_RANGE_MIN + rng() * (CONTRACT_RANGE_MAX - CONTRACT_RANGE_MIN)));
-    const pool = lucky ? contractShopNames : outcomes.possible;
-    const tied = contractNearestTo(target, pool);
-    const skin = tied[randInt(0, tied.length - 1, rng)];
+    const exact = contractShopNames.filter(name => baseSkinPrice(name) === target);
+    const pool = exact.length ? exact : contractNearestTo(target, contractShopNames);
+    const skin = pool[randInt(0, pool.length - 1, rng)];
     const item = makeSkinItem(skin);
-    return {lucky, target, skin, item, total};
+    const natural = skinItemValue(item);
+    if (natural !== target) item.value = target;
+    item.contract = true;
+    return {lucky, target, skin, item, total, exactMatch: natural === target};
 }
 
 function contractSlotHtml(item, index) {
@@ -10056,7 +10521,7 @@ function contractSlotHtml(item, index) {
         <div class="contract-slot is-filled" style="--rarity:${rarity.color}">
             <button type="button" class="contract-slot-remove" onclick="removeFromContract(${index})" ${contractRolling ? "disabled" : ""} aria-label="Remove ${label} from contract" title="Remove">✕</button>
             ${skinArtHtml(item.name, "", item.pattern)}
-            <div class="contract-slot-name">${label}</div>
+            <div class="contract-slot-name">${label}${contractTagHtml(item)}</div>
             <div class="contract-slot-value">${skinItemValue(item).toLocaleString()} coins</div>
         </div>
     `;
@@ -10087,14 +10552,9 @@ function contractSummaryHtml(selected) {
     const luckyPct = Math.round(CONTRACT_LUCKY_CHANCE * 100);
     const luckyNames = outcomes.luckyPick.join(" / ");
     const outcomeCards = outcomes.possible.map(contractOutcomeHtml).join("");
-    const fallbackNote = outcomes.fallback
-        ? `<p class="contract-note">No shop skin fits this range exactly — the closest skins below/above it are shown and will be awarded instead.</p>`
-        : "";
+    const matchNote = `<p class="contract-note">The reward is the shop skin whose base value is closest to the rolled target. If no shop skin costs exactly the target value, the awarded skin's value is set to the exact target value.</p>`;
     const vedeneevNote = outcomes.possible.includes(PATTERN_SKIN)
-        ? `<p class="contract-note"><strong>VedeneevSkin</strong> rolls a random pattern #001–#1000 when awarded, so its final value can vary from the base price.</p>`
-        : "";
-    const coinPayoutNote = outcomes.possible.some(name => baseSkinPrice(name) > CONTRACT_COIN_REWARD_LIMIT)
-        ? `<p class="contract-note">Rewards worth more than <strong>${CONTRACT_COIN_REWARD_LIMIT.toLocaleString()} coins</strong> are paid out in coins instead of the skin.</p>`
+        ? `<p class="contract-note"><strong>VedeneevSkin</strong> rolls a random pattern #001–#1000 when awarded; its value is still set to the rolled target value.</p>`
         : "";
     return `
         <div class="contract-stats">
@@ -10111,10 +10571,9 @@ function contractSummaryHtml(selected) {
                 <strong>≈ ${range.lucky.toLocaleString()} coins → ${luckyNames}</strong>
             </div>
         </div>
-        <div class="contract-outcomes-title">Possible reward skins <span>· from shop &amp; cases, fitting the reward range</span></div>
+        <div class="contract-outcomes-title">Possible reward skins <span>· shop skins closest to the rolled target</span></div>
         <div class="contract-outcomes">${outcomeCards}</div>
-        ${fallbackNote}
-        ${coinPayoutNote}
+        ${matchNote}
         ${vedeneevNote}
     `;
 }
@@ -10145,7 +10604,7 @@ function contractPoolHtml() {
             <div class="contract-item${selectedCls}${lock ? " is-locked" : ""}" style="--rarity:${rarity.color}">
                 ${skinArtHtml(item.name, "", item.pattern)}
                 <div class="contract-item-info">
-                    <strong>${item.name}${patternBadgeHtml(item.pattern, item.name)}</strong>
+                    <strong>${item.name}${patternBadgeHtml(item.pattern, item.name)}${contractTagHtml(item)}</strong>
                     <span class="skin-finish">${rarity.label} · ${art.finish} · ${value.toLocaleString()} coins</span>
                     ${lock ? `<span class="contract-item-lock">🔒 ${lock}</span>` : ""}
                 </div>
@@ -10248,29 +10707,22 @@ function renderContractReveal(reward) {
     const rarity = SKIN_RARITIES[art.rarity];
     const value = skinItemValue(item);
     const label = skinItemLabel(item);
-    if (value > CONTRACT_COIN_REWARD_LIMIT) {
-        reveal.innerHTML = `
-            <div class="contract-reveal-box" style="--rarity:#facc15">
-                <div class="contract-coin-icon" aria-hidden="true">💰</div>
-                <div class="contract-reveal-name">${value.toLocaleString()} coins</div>
-                <div class="contract-reveal-sub">${label} reward paid in coins</div>
-                <div class="contract-reveal-value">Worth ${value.toLocaleString()} coins</div>
-                ${reward.lucky ? `<div class="contract-lucky-badge">🍀 LUCKY 2× ROLL</div>` : ""}
-            </div>
-        `;
-        return;
-    }
+    const overridden = itemCustomValue(item.value) != null;
     const rarePattern = isPatternSkin(item.name) && isRarePattern(item.pattern);
     const patternLine = isPatternSkin(item.name)
-        ? `<div class="contract-reveal-sub">Pattern #${formatPattern(item.pattern)}${rarePattern ? ` · ${RARE_PATTERN_VARIANTS[item.pattern].name} (value ×${PATTERN_RARE_MULTIPLIER})` : ""}</div>`
+        ? `<div class="contract-reveal-sub">Pattern #${formatPattern(item.pattern)}${rarePattern ? ` · ${RARE_PATTERN_VARIANTS[item.pattern].name}${overridden ? "" : ` (value ×${PATTERN_RARE_MULTIPLIER})`}` : ""}</div>`
+        : "";
+    const valueNote = overridden
+        ? `<div class="contract-reveal-sub">Value set to the exact contract target${baseSkinPrice(item.name) !== value ? ` (shop price ${baseSkinPrice(item.name).toLocaleString()} coins)` : ""}</div>`
         : "";
     reveal.innerHTML = `
         <div class="contract-reveal-box" style="--rarity:${rarity.color}">
             ${skinArtHtml(item.name, "is-large", item.pattern)}
-            <div class="contract-reveal-name">${label}</div>
+            <div class="contract-reveal-name">${label}${contractTagHtml(item)}</div>
             <div class="contract-reveal-sub">${rarity.label} · ${art.finish}</div>
             ${patternLine}
             <div class="contract-reveal-value">Worth ${value.toLocaleString()} coins</div>
+            ${valueNote}
             ${reward.lucky ? `<div class="contract-lucky-badge">🍀 LUCKY 2× ROLL</div>` : ""}
         </div>
     `;
@@ -10291,10 +10743,10 @@ function signContract() {
         return;
     }
 
-    const total = contractTotalValue(items);
+    const totalInputValue = contractTotalValue(items);
     let reward;
     try {
-        reward = rollContractReward(total);
+        reward = rollContractReward(totalInputValue);
     } catch (err) {
         console.error("Contract reward roll failed:", err);
         return;
@@ -10303,7 +10755,6 @@ function signContract() {
     const art = getSkinArt(item.name);
     const value = skinItemValue(item);
     const label = skinItemLabel(item);
-    const paidInCoins = value > CONTRACT_COIN_REWARD_LIMIT;
 
     items.forEach(entry => {
         const index = inventory.indexOf(entry);
@@ -10311,13 +10762,8 @@ function signContract() {
     });
     contractSelection = [];
     contractRolling = true;
-    if (paidInCoins) {
-        balance += value;
-        updateBalance(value);
-    } else {
-        inventory.push(item);
-        recordBestDrop(item);
-    }
+    inventory.push(item);
+    recordBestDrop(item);
     updateInventory();
     updateUpgradeSelect();
     saveProgress();
@@ -10329,7 +10775,7 @@ function signContract() {
     const result = document.getElementById("contractResult");
     if (result) {
         result.className = "result";
-        result.textContent = `Signing contract… trading ${items.length} skins worth ${total.toLocaleString()} coins.`;
+        result.textContent = `Signing contract… trading ${items.length} skins worth ${totalInputValue.toLocaleString()} coins.`;
     }
     renderContracts();
 
@@ -10344,9 +10790,7 @@ function signContract() {
         const bigWin = reward.lucky || rarePattern || CASE_CONFETTI_RARITIES[art.rarity];
         if (result) {
             result.className = `result ${bigWin ? "green" : "gold"}`;
-            result.textContent = paidInCoins
-                ? `Contract signed! You traded ${items.length} skins (${total.toLocaleString()} coins) and received ${value.toLocaleString()} coins — rewards over ${CONTRACT_COIN_REWARD_LIMIT.toLocaleString()} coins are paid in coins!${reward.lucky ? " 🍀 Lucky 2× roll!" : ""}`
-                : `Contract signed! You traded ${items.length} skins (${total.toLocaleString()} coins) and received ${label} — worth ${value.toLocaleString()} coins!${reward.lucky ? " 🍀 Lucky 2× roll!" : ""}`;
+            result.textContent = `Contract signed! You traded ${items.length} skins (${totalInputValue.toLocaleString()} coins) and received ${label} — worth ${value.toLocaleString()} coins!${reward.lucky ? " 🍀 Lucky 2× roll!" : ""}`;
         }
         const reveal = document.getElementById("contractReveal");
         const box = reveal ? reveal.querySelector(".contract-reveal-box") : null;
@@ -10354,8 +10798,7 @@ function signContract() {
         if (reveal && !reduceMotion && bigWin) {
             confettiBurst(box || reveal, reward.lucky ? 60 : 40, reward.lucky ? ["#facc15", "#fde68a", "#4ade80", "#ffffff"] : undefined);
         }
-        if (!paidInCoins) announceRareSkin(item);
-        toast(paidInCoins ? `Contract complete! You got ${value.toLocaleString()} coins.` : `Contract complete! You got ${label}.`, "gold");
+        toast(`Contract complete! You got ${label}.`, "gold");
     };
 
     if (reduceMotion || autoOpenMode) {
@@ -10455,9 +10898,9 @@ function loadProgress() {
                 return known.has(entry) ? makeSkinItem(entry) : null;
             }
             if (!entry || typeof entry !== "object") return null;
-            if (isGomunkulSkin(entry.name)) return normalizeSkinEntry(entry.name, entry.pattern);
+            if (isGomunkulSkin(entry.name)) return withItemContractTag(withItemValue(normalizeSkinEntry(entry.name, entry.pattern), entry.value), entry.contract === true);
             if (!known.has(entry.name)) return null;
-            return makeSkinItem(entry.name, entry.pattern ?? undefined);
+            return withItemContractTag(withItemValue(makeSkinItem(entry.name, entry.pattern ?? undefined), entry.value), entry.contract === true);
         }).filter(Boolean);
     }
 
@@ -10544,6 +10987,24 @@ function loadProgress() {
 
 window.addEventListener("pagehide", saveProgress);
 
+function buildSnowfall() {
+    if (reduceMotion) return;
+    const layer = document.getElementById("snowfall");
+    if (!layer || layer.childElementCount) return;
+    const count = window.matchMedia("(max-width: 600px)").matches ? 28 : 55;
+    let html = "";
+    for (let i = 0; i < count; i++) {
+        const size = (2 + Math.random() * 5).toFixed(1);
+        const x = (Math.random() * 100).toFixed(2);
+        const dur = (9 + Math.random() * 13).toFixed(1);
+        const delay = (-Math.random() * 22).toFixed(1);
+        const drift = Math.round((Math.random() - 0.5) * 90);
+        const opacity = (0.35 + Math.random() * 0.55).toFixed(2);
+        html += `<span class="snowflake" style="--x:${x}%;--size:${size}px;--dur:${dur}s;--delay:${delay}s;--drift:${drift}px;--o:${opacity}"></span>`;
+    }
+    layer.innerHTML = html;
+}
+
 // Initial setup
 const supabaseUrl = 'https://gbbnnuzetvatxuxkamer.supabase.co';
 const supabaseKey = 'sb_publishable_kl4dgzNV-0PltQYdE6hzOQ__XF2GfNQ';
@@ -10586,6 +11047,8 @@ initMinesPvp(db);
 updateInventory();
 updateUpgradeSelect();
 updateRedeemUI();
+navSyncActive("shop");
+buildSnowfall();
 if (window.location.hash === "#upgrade") showPage("upgrade");
 if (window.location.hash === "#contracts") showPage("contracts");
 if (window.location.hash === "#case") showPage("case");
