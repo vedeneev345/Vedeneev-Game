@@ -5780,7 +5780,7 @@ function resetLocalProgress() {
     document.getElementById("signalBest").textContent = "—";
     redeemedCodes = [];
     tradeEscrow = [];
-    handledTrades = [];
+    tradesResetAt = new Date().toISOString();
     updateBalance();
     updateInventory();
     updateUpgradeSelect();
@@ -6039,7 +6039,7 @@ async function claimRemovals() {
 
 const PROFILES_TABLE = "profiles";
 const TRADES_TABLE = "trades";
-const TRADE_COLUMNS = "id, from_player, from_name, to_player, to_name, offer_skin, offer_pattern, offer_coins, request_skin, request_pattern, request_coins, status, created_at";
+const TRADE_COLUMNS = "id, from_player, from_name, to_player, to_name, offer_skin, offer_pattern, offer_coins, request_skin, request_pattern, request_coins, status, created_at, resolved_at";
 
 let profileSyncTimer = 0;
 let profileSyncing = false;
@@ -6050,6 +6050,7 @@ let profileReqSeq = 0;
 
 let tradeEscrow = [];
 let handledTrades = [];
+let tradesResetAt = "";
 let tradeTargetInv = [];
 let tradeBusy = false;
 let tradeAgain = false;
@@ -6536,6 +6537,15 @@ async function processTrades() {
         const refundParts = [];
         for (const t of outRows) {
             if (t.status === "pending" || handledTrades.includes(t.id)) continue;
+            if (tradesResetAt) {
+                const resolvedMs = Date.parse(t.resolved_at || t.created_at || "");
+                const resetMs = Date.parse(tradesResetAt);
+                if (Number.isFinite(resolvedMs) && Number.isFinite(resetMs) && resolvedMs <= resetMs) {
+                    handledTrades.push(t.id);
+                    changed = true;
+                    continue;
+                }
+            }
             const escIdx = tradeEscrow.findIndex(e => e.id === t.id);
             if (t.status === "accepted") {
                 if (escIdx !== -1) tradeEscrow.splice(escIdx, 1);
@@ -6641,6 +6651,7 @@ function saveProgress() {
             devDisabled,
             tradeEscrow,
             handledTrades,
+            tradesResetAt,
             savedAt: Date.now()
         }));
     } catch {}
@@ -6715,6 +6726,10 @@ function loadProgress() {
 
     if (Array.isArray(data.handledTrades)) {
         handledTrades = [...new Set(data.handledTrades.filter(id => typeof id === "string"))].slice(-300);
+    }
+
+    if (typeof data.tradesResetAt === "string" && Number.isFinite(Date.parse(data.tradesResetAt))) {
+        tradesResetAt = data.tradesResetAt;
     }
 }
 
