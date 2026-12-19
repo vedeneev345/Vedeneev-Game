@@ -1433,7 +1433,8 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
 
 .skin-case .case-value,
 .dima-case .case-value,
-.gomun-case .case-value {
+.gomun-case .case-value,
+.hourly-case .case-value {
     min-height: 42px;
     display: grid;
     place-items: center;
@@ -1441,6 +1442,7 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
     overflow-wrap: anywhere;
 }
 
+.hourly-case .case-icon { color: #2dd4bf; }
 .dima-case .case-icon { color: #22d3ee; }
 .gomun-case .case-icon { color: #fbbf24; }
 
@@ -2377,6 +2379,34 @@ body.case-menu-open { overflow: hidden; }
             </div>
             <button type="button" class="auto-open-btn" id="autoOpenBtn" onclick="autoOpenAction()"></button>
         </div>
+        <section class="panel case-panel hourly-case" aria-labelledby="hourlyCaseTitle">
+            <h2 id="hourlyCaseTitle">⏰ Hourly Case</h2>
+            <p>Open the Hourly Case <strong>free once every hour</strong> and win one random skin — with a <strong>0.05%</strong> chance at the limited <strong>GomunkulSkin</strong>!</p>
+
+            <div class="case-odds">
+                <span class="tier-common">Common · 60%</span>
+                <span class="tier-uncommon">Uncommon · 20%</span>
+                <span class="tier-rare">Rare · 15%</span>
+                <span class="tier-epic">Epic · 3%</span>
+                <span class="tier-legendary">Legendary · 1%</span>
+                <span class="tier-covert">Covert · 0.5%</span>
+                <span class="tier-mythic">Mythic · 0.35%</span>
+                <span class="tier-unique">Unique · 0.1%</span>
+                <span class="tier-gomun">GomunkulSkin · 0.05%</span>
+            </div>
+
+            <div class="case-box has-reel is-clickable" id="hourlyCaseBox" data-case-menu="hourly" role="button" tabindex="0" title="View case contents">
+                <div class="case-reel" aria-hidden="true"><div class="case-reel-track"></div></div>
+                <div class="case-icon" data-case="hourly" aria-hidden="true"></div>
+                <div class="case-value" id="hourlyCaseValue">?</div>
+                <div class="case-label" id="hourlyCaseLabel">Hourly Case</div>
+            </div>
+
+            <button id="openHourlyCaseBtn" onclick="openHourlyCase()"></button>
+            <button type="button" class="case-contents-btn" onclick="openCaseMenu('hourly')">📦 View contents</button>
+            <div class="result" id="hourlyCaseResult" role="status"></div>
+        </section>
+
         <section class="panel case-panel skin-case" aria-labelledby="skinCaseTitle">
             <h2 id="skinCaseTitle">All-Skins Case</h2>
             <p>Win <strong>one random skin</strong> from the entire shop for <span class="gold" id="skinCasePrice"></span>.</p>
@@ -2596,7 +2626,7 @@ body.case-menu-open { overflow: hidden; }
 
     <div id="leaderboard" class="panel hidden">
         <h2>🏆 Leaderboard</h2>
-        <p>Every player is ranked by their <strong>coin balance</strong>. <strong>Best drop</strong> is the most valuable <strong>skin</strong> a player has ever won — from the All-Skins Case, the DimaCase jackpot, or Case Battle skin drops. Coins don't count.</p>
+        <p>Every player is ranked by their <strong>coin balance</strong>. <strong>Best drop</strong> is the most valuable <strong>skin</strong> a player has ever won — from the All-Skins Case, the Hourly Case, the DimaCase jackpot, or Case Battle skin drops. Coins don't count.</p>
         <div class="lb-head">
             <label>Your name
                 <input id="lbName" type="text" maxlength="16" autocomplete="nickname">
@@ -3192,6 +3222,12 @@ const CASE_ART = {
         bodyA: "#f59e0b", bodyMid: "#dc2626", bodyB: "#7f1d1d",
         trim: "#450a0a", band: "#450a0a",
         emblemBg: "#1c0a0a", emblemFg: "#fde68a", emblem: "crown"
+    },
+    hourly: {
+        lidA: "#99f6e4", lidB: "#0d9488",
+        bodyA: "#2dd4bf", bodyMid: "#0ea5e9", bodyB: "#1e3a8a",
+        trim: "#083344", band: "#083344",
+        emblemBg: "#082f49", emblemFg: "#fef08a", emblem: "clock"
     }
 };
 
@@ -3217,6 +3253,11 @@ function caseArtSvg(kind) {
             <path d="M48 70 L45 54 L54 61 L60 49 L66 61 L75 54 L72 70 Z" fill="${art.emblemFg}" stroke="#231207" stroke-width="2" stroke-linejoin="round"/>
             <rect x="48" y="71" width="24" height="5" rx="2" fill="${art.emblemFg}" stroke="#231207" stroke-width="1.6"/>
             <circle cx="45" cy="52" r="2.4" fill="#fff"/><circle cx="60" cy="47" r="2.4" fill="#fff"/><circle cx="75" cy="52" r="2.4" fill="#fff"/>`
+        : art.emblem === "clock"
+        ? `<circle cx="60" cy="63" r="16" fill="${art.emblemBg}" stroke="#083344" stroke-width="3"/>
+            <circle cx="60" cy="63" r="10" fill="none" stroke="${art.emblemFg}" stroke-width="2.4"/>
+            <path d="M60 56 L60 63 L65.5 66" fill="none" stroke="${art.emblemFg}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="60" cy="63" r="1.8" fill="${art.emblemFg}"/>`
         : `<circle cx="60" cy="63" r="15" fill="${art.emblemBg}" stroke="#231207" stroke-width="3"/>
             <path d="M60 52 l3.3 6.8 7.5 1.1 -5.4 5.3 1.3 7.4 -6.7 -3.5 -6.7 3.5 1.3 -7.4 -5.4 -5.3 7.5 -1.1 z" fill="${art.emblemFg}"/>`;
     const bodyStops = art.bodyMid
@@ -3564,7 +3605,7 @@ function updateBattlePass() {
 // Battle Pass daily quests
 
 const QUESTS = [
-    {id: "cases", icon: "🎁", title: "Open 3 cases", desc: "Open any case — All-Skins, Dima or Gomunkul.", target: 3, xp: 100},
+    {id: "cases", icon: "🎁", title: "Open 3 cases", desc: "Open any case — Hourly, All-Skins, Dima or Gomunkul.", target: 3, xp: 100},
     {id: "upgrades", icon: "⬆", title: "Win 2 upgrades", desc: "Win any skin upgrade.", target: 2, xp: 100},
     {id: "gems", icon: "💣", title: "Find 10 gems", desc: "Reveal safe tiles in Mines.", target: 10, xp: 100},
     {id: "sells", icon: "💰", title: "Sell 3 skins", desc: "Sell skins from your inventory — Sell all counts each skin.", target: 3, xp: 75},
@@ -4162,22 +4203,22 @@ const SKIN_CASE_PRICE = 7500;
 
 // All-Skins Case: every rarity has its own chance; skins of the same rarity split it evenly
 
-const skinCaseTiers = [
-    {rarity: "common", cls: "tier-common", weight: 40},
-    {rarity: "uncommon", cls: "tier-uncommon", weight: 16},
-    {rarity: "rare", cls: "tier-rare", weight: 14},
-    {rarity: "epic", cls: "tier-epic", weight: 11, confetti: true},
-    {rarity: "legendary", cls: "tier-legendary", weight: 8, confetti: true},
-    {rarity: "covert", cls: "tier-covert", weight: 6, confetti: true},
-    {rarity: "mythic", cls: "tier-mythic", weight: 4, confetti: true},
-    {rarity: "unique", cls: "tier-unique", weight: 1, confetti: true}
-].map(tier => ({
-    name: SKIN_RARITIES[tier.rarity].label,
-    cls: tier.cls,
-    weight: tier.weight,
-    confetti: !!tier.confetti,
-    skins: shop.filter(({name}) => getSkinArt(name).rarity === tier.rarity)
-})).filter(tier => tier.skins.length > 0);
+const CASE_CONFETTI_RARITIES = {epic: true, legendary: true, covert: true, mythic: true, unique: true};
+
+function makeCaseTiers(weights) {
+    return Object.keys(weights).filter(rarity => weights[rarity] > 0).map(rarity => ({
+        name: SKIN_RARITIES[rarity].label,
+        cls: "tier-" + rarity,
+        weight: weights[rarity],
+        confetti: !!CASE_CONFETTI_RARITIES[rarity],
+        skins: shop.filter(({name}) => getSkinArt(name).rarity === rarity)
+    })).filter(tier => tier.skins.length > 0);
+}
+
+const skinCaseTiers = makeCaseTiers({
+    common: 40, uncommon: 16, rare: 14, epic: 11,
+    legendary: 8, covert: 6, mythic: 4, unique: 1
+});
 
 function setupSkinCase() {
     const price = `${SKIN_CASE_PRICE.toLocaleString()} coins`;
@@ -4658,9 +4699,175 @@ async function openGomunCase() {
     });
 }
 
+// Hourly Case: free once every hour; fixed rarity chances, one random skin per open
+
+const HOURLY_CASE_COOLDOWN = 60 * 60 * 1000;
+const HOURLY_GOMUN_CHANCE = 0.05;
+const hourlyGomunTier = {name: "Limited", cls: "tier-gomun"};
+const hourlyCaseTiers = makeCaseTiers({
+    common: 60, uncommon: 20, rare: 15, epic: 3,
+    legendary: 1, covert: 0.5, mythic: 0.35, unique: 0.1
+});
+let hourlyLastOpen = 0;
+let hourlyOpening = false;
+let hourlyTicker = 0;
+
+function hourlyCaseRemaining(now = Date.now()) {
+    if (!hourlyLastOpen) return 0;
+    return Math.max(0, Math.min(HOURLY_CASE_COOLDOWN, hourlyLastOpen + HOURLY_CASE_COOLDOWN - now));
+}
+
+function formatHourlyCountdown(ms) {
+    const total = Math.max(0, Math.ceil(ms / 1000));
+    const m = Math.floor(total / 60);
+    const s = total % 60;
+    return `${m}:${String(s).padStart(2, "0")}`;
+}
+
+function rollHourlyCaseEntry(rng = Math.random, allowGomun = true) {
+    const total = hourlyCaseTiers.reduce((sum, tier) => sum + tier.weight, 0) + (allowGomun ? HOURLY_GOMUN_CHANCE : 0);
+    let roll = rng() * total;
+
+    for (const tier of hourlyCaseTiers) {
+        if (roll < tier.weight) {
+            const skin = tier.skins[randInt(0, tier.skins.length - 1, rng)];
+            return {tier, skin: skin.name};
+        }
+        roll -= tier.weight;
+    }
+
+    if (allowGomun) return {tier: hourlyGomunTier, skin: GOMUNKUL_SKIN};
+    const tier = hourlyCaseTiers[0];
+    return {tier, skin: tier.skins[randInt(0, tier.skins.length - 1, rng)]};
+}
+
+function hourlyReelDrop() {
+    const entry = rollHourlyCaseEntry();
+    const pattern = isPatternSkin(entry.skin)
+        ? rollPattern()
+        : isGomunkulSkin(entry.skin) ? randInt(1, GOMUNKUL_TOTAL) : null;
+    return {tier: entry.tier, skin: entry.skin, pattern, value: patternValue(entry.skin, pattern)};
+}
+
+function renderHourlyCase() {
+    const btn = document.getElementById("openHourlyCaseBtn");
+    if (!btn) return;
+    if (hourlyOpening) {
+        btn.disabled = true;
+        btn.textContent = "Opening…";
+        return;
+    }
+    const remaining = hourlyCaseRemaining();
+    btn.disabled = remaining > 0;
+    btn.textContent = remaining > 0
+        ? `Next free case in ${formatHourlyCountdown(remaining)}`
+        : "Open Hourly Case (Free)";
+}
+
+function setupHourlyCase() {
+    renderHourlyCase();
+    clearInterval(hourlyTicker);
+    hourlyTicker = setInterval(renderHourlyCase, 1000);
+}
+
+async function openHourlyCase() {
+    const button = document.getElementById("openHourlyCaseBtn");
+    if (button.disabled || hourlyOpening) return;
+    if (hourlyCaseRemaining() > 0) {
+        renderHourlyCase();
+        return;
+    }
+
+    const result = document.getElementById("hourlyCaseResult");
+    const box = document.getElementById("hourlyCaseBox");
+    const value = document.getElementById("hourlyCaseValue");
+    const label = document.getElementById("hourlyCaseLabel");
+
+    hourlyOpening = true;
+    hourlyLastOpen = Date.now();
+    renderHourlyCase();
+    saveProgress();
+
+    let entry = rollHourlyCaseEntry();
+    let item = null;
+    let fallback = false;
+
+    if (isGomunkulSkin(entry.skin)) {
+        let serial = null;
+        try {
+            serial = await claimGomunkulSerial();
+        } catch (err) {
+            console.warn("GomunkulSkin claim failed:", err);
+        }
+        if (serial == null) {
+            // All 10 serials already exist: roll a regular drop instead of the GomunkulSkin.
+            fallback = true;
+            entry = rollHourlyCaseEntry(Math.random, false);
+        } else {
+            item = makeSkinItem(entry.skin, serial);
+        }
+    }
+    if (!item) item = makeSkinItem(entry.skin);
+
+    const drop = {tier: entry.tier, skin: item.name, pattern: item.pattern, value: skinItemValue(item)};
+    const rare = isPatternSkin(item.name) ? RARE_PATTERN_VARIANTS[item.pattern] || null : null;
+
+    const finish = () => {
+        value.innerHTML = `${skinArtHtml(item.name, "is-case", item.pattern)}<span>${skinItemLabel(item)}</span>`;
+        label.textContent = isGomunkulSkin(item.name)
+            ? `Limited ${item.pattern}/${GOMUNKUL_TOTAL} · GomunkulSkin`
+            : rare ? `Rare · ${rare.name}` : `${entry.tier.name} · ${getSkinArt(item.name).finish}`;
+        setCaseTier(box, entry.tier);
+        box.classList.remove("is-opening");
+        restartAnimation(box, "is-done");
+
+        inventory.push(item);
+        recordBestDrop(item);
+        updateInventory();
+        updateUpgradeSelect();
+        announceRareSkin(item);
+        addQuestProgress("cases");
+
+        result.className = "result green";
+        const fallbackNote = fallback ? ` All ${GOMUNKUL_TOTAL} GomunkulSkins already exist, so the case rolled a regular drop.` : "";
+        result.innerHTML = isGomunkulSkin(item.name)
+            ? `<strong class="tier-gomun">GOMUNKULSKIN ${item.pattern}/${GOMUNKUL_TOTAL}!</strong> You got <span class="gold">${skinItemLabel(item)}</span> — serial ${item.pattern} of ${GOMUNKUL_TOTAL}, worth <span class="gold">${drop.value.toLocaleString()} coins</span>!`
+            : `You got <span class="gold">${skinItemLabel(item)}</span> — worth <span class="gold">${drop.value.toLocaleString()} coins</span>!${fallbackNote}`;
+        if (isGomunkulSkin(item.name)) confettiBurst(box, 140, ["#fde68a", "#f59e0b", "#dc2626", "#ffffff", "#facc15"]);
+        else if (entry.tier.confetti) confettiBurst(box);
+        hourlyOpening = false;
+        renderHourlyCase();
+    };
+
+    if (autoOpenMode) {
+        finish();
+        return;
+    }
+
+    box.classList.remove("is-done");
+    box.classList.add("is-opening");
+    label.textContent = "Opening…";
+    result.className = "result gold";
+    result.textContent = "Opening Hourly Case…";
+
+    spinCaseReel({
+        box,
+        roll: hourlyReelDrop,
+        renderItem: skinReelItem,
+        winner: drop,
+        finish
+    });
+}
+
 // Case contents menu
 
 const CASE_MENU_META = {
+    hourly: {
+        title: "Hourly Case",
+        sub: "Free to open once every hour — one random skin per open.",
+        price: "Free · 1 per hour",
+        art: "hourly"
+    },
     skin: {
         title: "All-Skins Case",
         sub: "One random skin from the entire shop — every item below can drop.",
@@ -4694,6 +4901,24 @@ const CASE_TIER_COLORS = {
 };
 
 function caseMenuEntries(kind) {
+    if (kind === "hourly") {
+        const entries = [];
+        hourlyCaseTiers.forEach(tier => tier.skins.forEach(skin => entries.push({
+            skin: skin.name,
+            tier: tier.name,
+            cls: tier.cls,
+            chance: tier.weight / tier.skins.length,
+            note: isPatternSkin(skin.name) ? "Rolls a pattern #001–#1000" : getSkinArt(skin.name).finish
+        })));
+        entries.push({
+            skin: GOMUNKUL_SKIN,
+            tier: hourlyGomunTier.name,
+            cls: hourlyGomunTier.cls,
+            chance: HOURLY_GOMUN_CHANCE,
+            note: `Only ${GOMUNKUL_TOTAL} exist in the whole game`
+        });
+        return entries;
+    }
     if (kind === "skin") {
         const total = skinCaseTiers.reduce((sum, tier) => sum + tier.weight, 0);
         const entries = [];
@@ -4728,7 +4953,9 @@ function renderCaseMenu(kind) {
     if (!meta) return;
     document.getElementById("caseMenuTitle").textContent = meta.title;
     document.getElementById("caseMenuSub").textContent = meta.sub;
-    document.getElementById("caseMenuPrice").textContent = `${meta.price().toLocaleString()} coins`;
+    document.getElementById("caseMenuPrice").textContent = typeof meta.price === "function"
+        ? `${meta.price().toLocaleString()} coins`
+        : meta.price;
     document.getElementById("caseMenuArt").innerHTML = caseArtSvg(meta.art);
     document.getElementById("caseMenuGrid").innerHTML = caseMenuEntries(kind).map(entry => {
         const color = CASE_TIER_COLORS[entry.cls] || "#b0b8cc";
@@ -6815,6 +7042,9 @@ function resetLocalProgress() {
     minesLast = null;
     renderMines();
     minesSetResult("Enter a bet and start a round.");
+    hourlyLastOpen = 0;
+    hourlyOpening = false;
+    renderHourlyCase();
     questDay = questTodayKey();
     questProgress = {};
     questClaimed = {};
@@ -7696,6 +7926,7 @@ function saveProgress() {
             handledTrades,
             tradesResetAt,
             minesRound: minesRound ? {bet: minesRound.bet, mines: minesRound.mines, picks: minesRound.picks} : null,
+            hourlyLastOpen,
             questDay,
             questProgress,
             questClaimed,
@@ -7796,6 +8027,10 @@ function loadProgress() {
         }
     }
 
+    if (typeof data.hourlyLastOpen === "number" && Number.isFinite(data.hourlyLastOpen) && data.hourlyLastOpen > 0) {
+        hourlyLastOpen = data.hourlyLastOpen;
+    }
+
     if (typeof data.questDay === "string") questDay = data.questDay;
     if (data.questProgress && typeof data.questProgress === "object") {
         QUESTS.forEach(quest => {
@@ -7843,6 +8078,7 @@ updateShop();
 setupSkinCase();
 setupDimaCase();
 setupGomunCase();
+setupHourlyCase();
 renderAutoOpenUI();
 setupMines();
 setupBattle();
