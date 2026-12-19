@@ -2119,7 +2119,234 @@ body.case-menu-open { overflow: hidden; }
     to { transform: rotate(8deg) scale(1.08); }
 }
 
+/* Trade-Up Contracts */
+
+.contracts-hint { color: #b0b8cc; font-size: 13px; line-height: 1.5; }
+.contracts-hint strong { color: #fde68a; }
+
+.contract-slots-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 12px;
+    margin: 14px 0 8px;
+    font-size: 15px;
+}
+#contractSlotsCount { color: #facc15; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+.contract-slots {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    padding: 10px;
+    background: #232838;
+    border: 2px solid #343c54;
+    border-radius: 12px;
+}
+.contract-slot {
+    position: relative;
+    min-height: 104px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 8px 4px 6px;
+    border: 2px dashed #3d4866;
+    border-radius: 10px;
+    background: #1a1f2e;
+    color: #7d87a0;
+    font-size: 12px;
+    text-align: center;
+}
+.contract-slot.is-filled {
+    border-style: solid;
+    border-color: var(--rarity, #343c54);
+    background: #282f43;
+    color: #fff;
+}
+.contract-slot .skin-art { width: 100%; max-width: 64px; padding: 2px 3px 5px; border-radius: 6px; }
+.contract-slot .skin-art::after { height: 2px; }
+.contract-slot-name { font-weight: 700; font-size: 11px; line-height: 1.2; overflow-wrap: anywhere; max-width: 100%; }
+.contract-slot-value { color: #facc15; font-weight: 800; font-size: 11px; font-variant-numeric: tabular-nums; }
+.contract-slot-remove {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    z-index: 1;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    margin: 0;
+    border-radius: 50%;
+    border: 2px solid #3a2614;
+    box-shadow: none;
+    background: #e8574a;
+    color: #fff;
+    font-size: 10px;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+}
+.contract-slot-remove:hover { transform: none; box-shadow: none; filter: brightness(1.12); }
+.contract-slot-remove:active { transform: none; box-shadow: none; }
+
+.contract-summary { margin: 14px 0 0; }
+.contract-summary-empty {
+    padding: 14px 16px;
+    background: #232838;
+    border: 2px solid #343c54;
+    border-radius: 12px;
+    color: #b0b8cc;
+    font-size: 14px;
+}
+.contract-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 8px; }
+.contract-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 10px 12px;
+    background: #232838;
+    border: 2px solid #343c54;
+    border-radius: 10px;
+    min-width: 0;
+    text-align: left;
+}
+.contract-stat span { color: #b0b8cc; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
+.contract-stat strong { color: #facc15; font-size: 16px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.contract-stat.is-lucky { border-color: #a16207; background: linear-gradient(135deg, #2c2616, #232838); }
+.contract-stat.is-lucky span { color: #fde68a; }
+.contract-stat.is-lucky strong { color: #4ade80; }
+
+.contract-outcomes-title { margin: 14px 0 8px; font-weight: 800; font-size: 15px; }
+.contract-outcomes-title span { color: #b0b8cc; font-size: 12px; font-weight: 600; }
+.contract-outcomes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 148px), 1fr)); gap: 8px; }
+.contract-outcome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 8px 10px;
+    background: #232838;
+    border: 2px solid #343c54;
+    border-top: 3px solid var(--rarity, #343c54);
+    border-radius: 10px;
+    text-align: center;
+    min-width: 0;
+}
+.contract-outcome .skin-art { width: 100%; max-width: 118px; padding: 4px 5px 7px; border-radius: 8px; }
+.contract-outcome strong { font-size: 13px; overflow-wrap: anywhere; }
+.contract-outcome-meta { color: #b0b8cc; font-size: 11px; line-height: 1.3; }
+.contract-outcome .skin-value { font-size: 12px; }
+.contract-note { margin: 8px 0 0; color: #b0b8cc; font-size: 13px; line-height: 1.45; }
+.contract-note strong { color: #fde68a; }
+
+.contract-sign-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; margin: 16px 0 0; }
+#contractSignBtn { margin: 0; padding: 13px 30px; font-size: 17px; }
+.contract-clear-btn {
+    margin: 0;
+    padding: 10px 16px;
+    font-size: 13px;
+    background: #2b3349;
+    color: #dbe3f5;
+    border: 2px solid #46506e;
+    box-shadow: 0 4px 0 #161b2a;
+}
+.contract-clear-btn:hover { box-shadow: 0 6px 0 #161b2a; }
+.contract-clear-btn:active { box-shadow: 0 0 0 #161b2a; }
+
+.contract-reveal:empty { display: none; }
+.contract-reveal { margin: 16px 0 0; display: grid; place-items: center; }
+.contract-reveal-box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    max-width: 420px;
+    padding: 16px 16px 18px;
+    background:
+        radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--rarity, #facc15) 30%, transparent), transparent 72%),
+        linear-gradient(160deg, #1f2536, #121520);
+    border: 3px solid var(--rarity, #facc15);
+    border-radius: 16px;
+    box-shadow: 0 0 28px color-mix(in srgb, var(--rarity, #facc15) 35%, transparent);
+    text-align: center;
+}
+.contract-reveal-box .skin-art { width: 200px; max-width: 100%; }
+.contract-reveal-box.is-rolling .skin-art { animation: contractPulse 0.16s ease-in-out infinite alternate; }
+@keyframes contractPulse {
+    from { transform: scale(0.96); opacity: 0.75; }
+    to { transform: scale(1.05); opacity: 1; }
+}
+.contract-reveal-label { color: #b0b8cc; font-size: 14px; font-weight: 700; }
+.contract-reveal-name { font-size: 20px; font-weight: 800; overflow-wrap: anywhere; }
+.contract-reveal-sub { color: #b0b8cc; font-size: 13px; }
+.contract-reveal-value { color: #facc15; font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.contract-lucky-badge {
+    margin-top: 2px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: linear-gradient(to bottom, #fde68a, #f59a23);
+    border: 2px solid #3a2614;
+    color: #3a2614;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.contracts-sub { margin: 22px 0 4px; font-size: 18px; }
+.contract-pool { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.contract-pool-empty {
+    margin: 0;
+    padding: 14px 16px;
+    background: #232838;
+    border: 2px solid #343c54;
+    border-radius: 10px;
+    color: #b0b8cc;
+    font-size: 14px;
+}
+.contract-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 8px 10px;
+    background: #282f43;
+    border: 2px solid #343c54;
+    border-left: 4px solid var(--rarity, #343c54);
+    border-radius: 10px;
+}
+.contract-item.is-selected { border-color: #4ade80; border-left-color: var(--rarity, #4ade80); background: #23342f; }
+.contract-item.is-locked { opacity: 0.62; }
+.contract-item .skin-art { width: 84px; padding: 3px 4px 6px; border-radius: 8px; }
+.contract-item-info { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 130px; }
+.contract-item-info strong { font-size: 14px; overflow-wrap: anywhere; }
+.contract-item-lock { color: #fca5a5; font-size: 12px; font-weight: 700; }
+.contract-item-btn { margin: 0; padding: 8px 14px; font-size: 13px; white-space: nowrap; }
+.contract-item-btn.is-selected:not(:disabled) {
+    background: linear-gradient(to bottom, #86efac, #22c55e);
+    color: #052e16;
+    box-shadow: 0 4px 0 #14532d;
+}
+.contract-item-btn.is-selected:not(:disabled):hover { box-shadow: 0 6px 0 #14532d; }
+.contract-item-btn.is-selected:not(:disabled):active { box-shadow: 0 0 0 #14532d; }
+.contract-item.is-locked .contract-item-btn:disabled { background: #4a4258; color: #d6cfe4; }
+
+@media (max-width: 560px) {
+    .contract-slots { gap: 6px; padding: 8px 6px; }
+    .contract-slot { min-height: 88px; padding: 6px 3px 5px; }
+    .contract-slot .skin-art { max-width: 48px; }
+    .contract-slot-name { font-size: 10px; }
+    .contract-slot-value { font-size: 10px; }
+    .contract-slot-remove { width: 18px; height: 18px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+    .contract-reveal-box.is-rolling .skin-art { animation: none; }
     .case-box.is-opening .case-icon { animation: none; }
     .case-art { animation: none; }
     .ripple, .confetti, .float-coins { display: none; }
@@ -2296,6 +2523,7 @@ body.case-menu-open { overflow: hidden; }
 <nav>
     <button onclick="showPage('shop')">🛒 Shop</button>
     <button onclick="showPage('upgrade')">⬆ Upgrade</button>
+    <button onclick="showPage('contracts')">📜 Contracts</button>
     <button onclick="showPage('case')">🎁 Cases</button>
     <button onclick="showPage('battle')">⚔ Case Battle</button>
     <button onclick="showPage('earn')">🎮 Earn</button>
@@ -2369,6 +2597,34 @@ body.case-menu-open { overflow: hidden; }
         <div class="result" id="upgradeResult" role="status">
             Choose a skin and chance, then select Upgrade Skin.
         </div>
+    </div>
+
+    <div id="contracts" class="panel hidden">
+        <h2>📜 Trade-Up Contracts</h2>
+
+        <p>Put <strong>3 to 10 skins</strong> from your inventory into a contract and sign it to trade them for <strong>one new random skin</strong>. The reward is worth roughly <strong>85%–130%</strong> of the total value you put in — with a small chance for a <strong>2× lucky roll</strong>!</p>
+
+        <p class="contracts-hint">🔒 <strong>Safety locks:</strong> GomunkulSkin (serials 1/10–10/10) and VedeneevSkin with rare patterns (#001–#005, #111, #222, #333, #444, #555, #666, #777, #888, #999) can never be put into a contract. GomunkulSkin can never be crafted — it only comes from cases.</p>
+
+        <div class="contract-slots-head">
+            <strong>Contract slots</strong>
+            <span id="contractSlotsCount">0 / 10 · select at least 3</span>
+        </div>
+        <div class="contract-slots" id="contractSlots" aria-label="Contract slots"></div>
+
+        <div class="contract-summary" id="contractSummary" aria-live="polite"></div>
+
+        <div class="contract-sign-wrap">
+            <button id="contractSignBtn" type="button" onclick="signContract()" disabled>Sign Contract</button>
+            <button id="contractClearBtn" type="button" class="contract-clear-btn" onclick="clearContract()" disabled>Clear</button>
+        </div>
+
+        <div class="contract-reveal" id="contractReveal" aria-live="polite"></div>
+        <div class="result" id="contractResult" role="status">Select 3–10 skins from your inventory to sign a contract.</div>
+
+        <h3 class="contracts-sub">Your inventory</h3>
+        <p class="contracts-hint">Pick 3 to 10 skins to add them to the contract. Protected skins are marked 🔒 and can't be selected.</p>
+        <div class="contract-pool" id="contractPool"></div>
     </div>
 
     <div id="case" class="cases hidden">
@@ -2448,7 +2704,7 @@ body.case-menu-open { overflow: hidden; }
 
         <section class="panel case-panel gomun-case" aria-labelledby="gomunCaseTitle">
             <h2 id="gomunCaseTitle">👑 Gomunkul Case</h2>
-            <p>Open the Gomunkul Case for <span class="gold" id="gomunCasePrice"></span> and win a skin every time — with a <strong>1%</strong> chance at the limited <strong>GomunkulSkin</strong>! Only <strong>10</strong> GomunkulSkins exist in the whole game: the first one is <span class="gold">1/10</span> (worth <span class="gold">1,000,000 coins</span>), every next one is worth <span class="gold">50,000 coins</span> less.</p>
+            <p>Open the Gomunkul Case for <span class="gold" id="gomunCasePrice"></span> and win a skin every time — with a <strong>1%</strong> chance at the limited <strong>GomunkulSkin</strong>! Only <strong>10</strong> GomunkulSkins exist in the whole game: the first one is <span class="gold">1/10</span> (worth <span class="gold">10,000,000 coins</span>), every next one is worth <span class="gold">500,000 coins</span> less.</p>
 
             <div class="case-odds">
                 <span class="tier-epic">AWP · 50%</span>
@@ -2785,7 +3041,7 @@ body.case-menu-open { overflow: hidden; }
 
         <section class="dev-card">
             <h3>🧹 Reset EVERYONE's progress</h3>
-            <p>Wipes the whole progress of every player on the leaderboard: coins, skins (back to only Glock), Battle Pass XP and Premium, best drop, redeemed codes, pending trades, and any gifts/removals still waiting to be delivered. Leaderboard and profiles are zeroed immediately, and every player's game resets itself the next time it checks (within ~20 seconds while online, or on their next visit). GomunkulSkin serials stay retired forever. This cannot be undone.</p>
+            <p>Wipes the whole progress of every player on the leaderboard: coins, skins (back to only Glock), Battle Pass XP and Premium, best drop, redeemed codes, pending trades, and any gifts/removals still waiting to be delivered. Leaderboard and profiles are zeroed immediately, and every player's game resets itself the next time it checks (within ~20 seconds while online, or on their next visit). Every GomunkulSkin is reset too: all 10 serials (1/10–10/10) are freed and can be dropped again. This cannot be undone.</p>
             <div class="dev-grid">
                 <button type="button" class="dev-danger" id="devResetAllBtn" onclick="devResetEveryone(this)">Reset everyone's progress</button>
             </div>
@@ -2805,7 +3061,7 @@ body.case-menu-open { overflow: hidden; }
     <div id="inventory" class="panel hidden">
         <h2>🎒 Your Inventory</h2>
         <p><strong>VedeneevSkin</strong> rolls a <strong>pattern</strong> from <strong>#001</strong> to <strong>#1000</strong> every time you get one — every number is equally likely. Normal patterns are worth <strong>50–90%</strong> of its 75,000 base price; rare patterns (#001–#005, #111, #222, #333, #444, #555, #666, #777, #888, #999) are worth <strong>5×</strong>. The pattern also changes the skin's look, and its value is used for selling and upgrades.</p>
-        <p><strong>GomunkulSkin</strong> is limited: only <strong>10</strong> exist in the whole game and each one has its own serial from <strong>1/10</strong> to <strong>10/10</strong>. The first one is worth <strong>1,000,000 coins</strong>, and every next one is worth <strong>50,000 coins</strong> less. Once a serial has been owned it is retired forever — if you sell, upgrade or lose it, that number can never be obtained again.</p>
+        <p><strong>GomunkulSkin</strong> is limited: only <strong>10</strong> exist in the whole game and each one has its own serial from <strong>1/10</strong> to <strong>10/10</strong>. The first one is worth <strong>10,000,000 coins</strong>, and every next one is worth <strong>500,000 coins</strong> less. Once a serial has been owned it is retired forever — if you sell, upgrade or lose it, that number can never be obtained again.</p>
         <div class="inventory-bar hidden" id="inventoryBar">
             <span class="inventory-summary" id="inventorySummary"></span>
             <button type="button" class="inventory-sell-all" id="sellAllBtn" onclick="sellAllSkins(this)">Sell all</button>
@@ -2861,7 +3117,12 @@ const shop = [
     {name: "M249", price: 60000},
     {name: "VedeneevSkin", price: 75000},
     {name: "Talon Knife", price: 90000},
-    {name: "DimaSkin", price: 100000}
+    {name: "DimaSkin", price: 100000},
+    {name: "Obsidian Karambit", price: 250000},
+    {name: "Royal Butterfly", price: 500000},
+    {name: "Supernova Deagle", price: 1000000},
+    {name: "Eclipse AWP", price: 2500000},
+    {name: "Ascendant Blade", price: 5000000}
 ];
 
 // Skin artwork: each skin gets a weapon silhouette, a finish and a rarity
@@ -2928,6 +3189,11 @@ const SKIN_ART = {
     "VedeneevSkin":    {weapon: "sniper",    finish: "Frostbite",     rarity: "mythic",    colors: ["#f0f9ff", "#38bdf8", "#1e3a8a"], pattern: "shine"},
     "Talon Knife":     {weapon: "karambit",  finish: "Nebula",        rarity: "unique",    colors: ["#fbcfe8", "#818cf8", "#0f172a"], pattern: "dots"},
     "DimaSkin":        {weapon: "blade",     finish: "Prismatic",     rarity: "unique",    colors: ["#f472b6", "#a78bfa", "#22d3ee"], pattern: "prism"},
+    "Obsidian Karambit": {weapon: "karambit", finish: "Obsidian Edge", rarity: "unique",   colors: ["#e2e8f0", "#475569", "#0f172a"], pattern: "shine"},
+    "Royal Butterfly": {weapon: "butterfly", finish: "Crown Velvet",  rarity: "unique",    colors: ["#f5d0fe", "#c026d3", "#4a044e"], pattern: "dots"},
+    "Supernova Deagle": {weapon: "deagle",   finish: "Supernova",     rarity: "unique",    colors: ["#fff7ed", "#f97316", "#7c2d12"], pattern: "flames"},
+    "Eclipse AWP":     {weapon: "sniper",    finish: "Eclipse",       rarity: "unique",    colors: ["#e0e7ff", "#6366f1", "#0b1020"], pattern: "waves"},
+    "Ascendant Blade": {weapon: "blade",     finish: "Ascension",     rarity: "unique",    colors: ["#fef3c7", "#f472b6", "#7c3aed"], pattern: "prism"},
     "GomunkulSkin":    {weapon: "sniper",    finish: "Cursed Crown",  rarity: "unique",    colors: ["#fff1b8", "#f59e0b", "#7f1d1d"], pattern: "prism"}
 };
 
@@ -2956,8 +3222,8 @@ const PATTERN_RARE_MULTIPLIER = 5;
 const PATTERN_SKIN = "VedeneevSkin";
 const GOMUNKUL_SKIN = "GomunkulSkin";
 const GOMUNKUL_TOTAL = 10;
-const GOMUNKUL_BASE_VALUE = 1000000;
-const GOMUNKUL_STEP = 50000;
+const GOMUNKUL_BASE_VALUE = 10000000;
+const GOMUNKUL_STEP = 500000;
 
 function isPatternSkin(name) {
     return name === PATTERN_SKIN;
@@ -3421,7 +3687,7 @@ function showPage(page) {
     if (page === "dev" && !isDeveloper()) page = "shop";
     if (page !== "earn") cancelSignalRush();
 
-    ["shop", "upgrade", "case", "battle", "earn", "mines", "inventory", "pass", "leaderboard", "profile", "trades", "dev"].forEach(id => {
+    ["shop", "upgrade", "contracts", "case", "battle", "earn", "mines", "inventory", "pass", "leaderboard", "profile", "trades", "dev"].forEach(id => {
         document.getElementById(id).classList.add("hidden");
     });
 
@@ -3429,6 +3695,7 @@ function showPage(page) {
 
     updateInventory();
     updateUpgradeSelect();
+    if (page === "contracts") renderContracts();
     if (page === "pass") updateBattlePass();
     if (page === "leaderboard") refreshLeaderboard();
     if (page === "profile") updateProfilePage();
@@ -3735,6 +4002,7 @@ function buySkin(name) {
 function updateInventory() {
     refreshTradeGiveSelect();
     updateInventoryBar();
+    renderContracts();
     const container = document.getElementById("inventoryItems");
 
     if (inventory.length === 0) {
@@ -7045,6 +7313,7 @@ function resetLocalProgress() {
     hourlyLastOpen = 0;
     hourlyOpening = false;
     renderHourlyCase();
+    resetContracts();
     questDay = questTodayKey();
     questProgress = {};
     questClaimed = {};
@@ -7101,6 +7370,14 @@ async function devResetEveryone(btn) {
             ignore(db.from(REMOVALS_TABLE).update({claimed: true}).eq("claimed", false))
         ]);
 
+        // Free every GomunkulSkin serial so the 1–10 serials can be obtained again after the wipe.
+        let gomunError = null;
+        {
+            const {error} = await db.from(GOMUNKUL_TABLE).delete().neq("serial", 0);
+            if (error) gomunError = error;
+        }
+        if (gomunError) errors.push(`gomunkul (${gomunError.message || "error"})`);
+
         const others = players.filter(row => row.player_id !== lb.playerId);
         let resetQueued = 0;
         if (others.length) {
@@ -7151,6 +7428,7 @@ async function devResetEveryone(btn) {
         summary.push(profileError
             ? `profiles not reset (${profileError.message || "error"})`
             : `profiles reset ${profilesReset}/${players.length}`);
+        summary.push(gomunError ? "GomunkulSkin serials not reset" : "GomunkulSkin serials reset (1–10 available again)");
         if (errors.length) summary.push(`warnings: ${errors.join("; ")}`);
         status.className = errors.length && !boardZeroed ? "result red" : "result green";
         status.textContent = `Everyone reset (your progress included): ${summary.join(" · ")}. Other players' games reset within ~20s or on their next visit.`;
@@ -7158,6 +7436,7 @@ async function devResetEveryone(btn) {
         const board = document.getElementById("leaderboard");
         if (board && !board.classList.contains("hidden")) refreshLeaderboard();
         devLoadPlayers();
+        devLoadGomunSerials();
     });
 }
 
@@ -7900,6 +8179,427 @@ async function processTrades() {
     }
 }
 
+// Trade-Up Contracts: trade 3–10 inventory skins for 1 new skin worth ~85%–130% of the input value
+
+const CONTRACT_MIN_SKINS = 3;
+const CONTRACT_MAX_SKINS = 10;
+const CONTRACT_RANGE_MIN = 0.85;
+const CONTRACT_RANGE_MAX = 1.30;
+const CONTRACT_LUCKY_CHANCE = 0.05;
+const CONTRACT_LUCKY_MULT = 2;
+const CONTRACT_REVEAL_MS = 1900;
+const CONTRACT_REVEAL_TICK_MS = 85;
+const CONTRACT_IDLE_TEXT = "Select 3–10 skins from your inventory to sign a contract.";
+const contractShopNames = shop.map(entry => entry.name);
+
+let contractSelection = [];
+let contractRolling = false;
+let contractRevealTicker = 0;
+let contractRevealTimeout = 0;
+let contractRevealToken = 0;
+
+function contractLockReason(item) {
+    if (isGomunkulSkin(item.name)) return "GomunkulSkin is a limited serial (1/10–10/10) — protected";
+    if (isPatternSkin(item.name) && isRarePattern(item.pattern)) return `Rare pattern #${formatPattern(item.pattern)} — protected`;
+    return "";
+}
+
+function contractReconcile() {
+    contractSelection = contractSelection.filter(item => inventory.includes(item));
+    if (contractSelection.length > CONTRACT_MAX_SKINS) contractSelection.length = CONTRACT_MAX_SKINS;
+}
+
+function contractTotalValue(items) {
+    return items.reduce((sum, item) => sum + skinItemValue(item), 0);
+}
+
+function contractRange(total) {
+    return {
+        low: Math.round(total * CONTRACT_RANGE_MIN),
+        high: Math.round(total * CONTRACT_RANGE_MAX),
+        lucky: Math.round(total * CONTRACT_LUCKY_MULT)
+    };
+}
+
+function contractNearestTo(value, names) {
+    let best = [];
+    let bestDist = Infinity;
+    names.forEach(name => {
+        const dist = Math.abs(baseSkinPrice(name) - value);
+        if (dist < bestDist - 1e-9) {
+            bestDist = dist;
+            best = [name];
+        } else if (Math.abs(dist - bestDist) <= 1e-9) {
+            best.push(name);
+        }
+    });
+    return best;
+}
+
+function contractOutcomes(total) {
+    const range = contractRange(total);
+    const inRange = contractShopNames.filter(name => {
+        const price = baseSkinPrice(name);
+        return price >= range.low && price <= range.high;
+    });
+    let possible = inRange;
+    let fallback = false;
+    if (!inRange.length) {
+        fallback = true;
+        possible = [];
+        const below = contractShopNames.filter(name => baseSkinPrice(name) < range.low);
+        const above = contractShopNames.filter(name => baseSkinPrice(name) > range.high);
+        if (below.length) {
+            const maxBelow = Math.max(...below.map(baseSkinPrice));
+            possible.push(...below.filter(name => baseSkinPrice(name) === maxBelow));
+        }
+        if (above.length) {
+            const minAbove = Math.min(...above.map(baseSkinPrice));
+            possible.push(...above.filter(name => baseSkinPrice(name) === minAbove));
+        }
+    }
+    return {range, inRange, possible, fallback, luckyPick: contractNearestTo(range.lucky, contractShopNames)};
+}
+
+function rollContractReward(total, rng = Math.random) {
+    const outcomes = contractOutcomes(total);
+    const lucky = rng() < CONTRACT_LUCKY_CHANCE;
+    const target = lucky
+        ? Math.round(total * CONTRACT_LUCKY_MULT)
+        : Math.round(total * (CONTRACT_RANGE_MIN + rng() * (CONTRACT_RANGE_MAX - CONTRACT_RANGE_MIN)));
+    const pool = lucky ? contractShopNames : outcomes.possible;
+    const tied = contractNearestTo(target, pool);
+    const skin = tied[randInt(0, tied.length - 1, rng)];
+    const item = makeSkinItem(skin);
+    return {lucky, target, skin, item, total};
+}
+
+function contractSlotHtml(item, index) {
+    if (!item) return `<div class="contract-slot is-empty"><span>Empty</span></div>`;
+    const art = getSkinArt(item.name);
+    const rarity = SKIN_RARITIES[art.rarity];
+    const label = skinItemLabel(item);
+    return `
+        <div class="contract-slot is-filled" style="--rarity:${rarity.color}">
+            <button type="button" class="contract-slot-remove" onclick="removeFromContract(${index})" ${contractRolling ? "disabled" : ""} aria-label="Remove ${label} from contract" title="Remove">✕</button>
+            ${skinArtHtml(item.name, "", item.pattern)}
+            <div class="contract-slot-name">${label}</div>
+            <div class="contract-slot-value">${skinItemValue(item).toLocaleString()} coins</div>
+        </div>
+    `;
+}
+
+function contractOutcomeHtml(name) {
+    const art = getSkinArt(name);
+    const rarity = SKIN_RARITIES[art.rarity];
+    const price = baseSkinPrice(name);
+    return `
+        <div class="contract-outcome" style="--rarity:${rarity.color}">
+            ${skinArtHtml(name, "", null)}
+            <strong>${name}</strong>
+            <span class="contract-outcome-meta">${rarity.label} · ${art.finish}</span>
+            ${isPatternSkin(name) ? `<span class="contract-outcome-meta">Random pattern #001–#1000 rolled on award</span>` : ""}
+            <span class="skin-value">${price.toLocaleString()} coins</span>
+        </div>
+    `;
+}
+
+function contractSummaryHtml(selected) {
+    if (!selected.length) {
+        return `<div class="contract-summary-empty">Select at least <strong>${CONTRACT_MIN_SKINS}</strong> skins (up to ${CONTRACT_MAX_SKINS}) to see the contract value and possible rewards.</div>`;
+    }
+    const total = contractTotalValue(selected);
+    const outcomes = contractOutcomes(total);
+    const {range} = outcomes;
+    const luckyPct = Math.round(CONTRACT_LUCKY_CHANCE * 100);
+    const luckyNames = outcomes.luckyPick.join(" / ");
+    const outcomeCards = outcomes.possible.map(contractOutcomeHtml).join("");
+    const fallbackNote = outcomes.fallback
+        ? `<p class="contract-note">No shop skin fits this range exactly — the closest skins below/above it are shown and will be awarded instead.</p>`
+        : "";
+    const vedeneevNote = outcomes.possible.includes(PATTERN_SKIN)
+        ? `<p class="contract-note"><strong>VedeneevSkin</strong> rolls a random pattern #001–#1000 when awarded, so its final value can vary from the base price.</p>`
+        : "";
+    return `
+        <div class="contract-stats">
+            <div class="contract-stat">
+                <span>Total contract value</span>
+                <strong>${total.toLocaleString()} coins</strong>
+            </div>
+            <div class="contract-stat">
+                <span>Reward range (85%–130%)</span>
+                <strong>${range.low.toLocaleString()} – ${range.high.toLocaleString()} coins</strong>
+            </div>
+            <div class="contract-stat is-lucky">
+                <span>🍀 Lucky 2× roll · ${luckyPct}% chance</span>
+                <strong>≈ ${range.lucky.toLocaleString()} coins → ${luckyNames}</strong>
+            </div>
+        </div>
+        <div class="contract-outcomes-title">Possible reward skins <span>· from shop &amp; cases, fitting the reward range</span></div>
+        <div class="contract-outcomes">${outcomeCards}</div>
+        ${fallbackNote}
+        ${vedeneevNote}
+    `;
+}
+
+function contractPoolHtml() {
+    if (!inventory.length) return `<p class="contract-pool-empty">Your inventory is empty!</p>`;
+    const full = contractSelection.length >= CONTRACT_MAX_SKINS;
+    return inventory.map((item, index) => {
+        const art = getSkinArt(item.name);
+        const rarity = SKIN_RARITIES[art.rarity];
+        const value = skinItemValue(item);
+        const lock = contractLockReason(item);
+        const selected = contractSelection.includes(item);
+        let btnText = "Add";
+        let disabled = "";
+        if (lock) {
+            btnText = "🔒 Locked";
+            disabled = "disabled";
+        } else if (selected) {
+            btnText = "Selected ✓";
+        } else if (full) {
+            btnText = "Full";
+            disabled = "disabled";
+        }
+        if (contractRolling && !selected) disabled = "disabled";
+        const selectedCls = selected ? " is-selected" : "";
+        return `
+            <div class="contract-item${selectedCls}${lock ? " is-locked" : ""}" style="--rarity:${rarity.color}">
+                ${skinArtHtml(item.name, "", item.pattern)}
+                <div class="contract-item-info">
+                    <strong>${item.name}${patternBadgeHtml(item.pattern, item.name)}</strong>
+                    <span class="skin-finish">${rarity.label} · ${art.finish} · ${value.toLocaleString()} coins</span>
+                    ${lock ? `<span class="contract-item-lock">🔒 ${lock}</span>` : ""}
+                </div>
+                <button type="button" class="contract-item-btn${selectedCls}" onclick="toggleContractItem(${index})" ${disabled}>${btnText}</button>
+            </div>
+        `;
+    }).join("");
+}
+
+function renderContracts() {
+    const pool = document.getElementById("contractPool");
+    if (!pool) return;
+    contractReconcile();
+    const slots = document.getElementById("contractSlots");
+    const count = document.getElementById("contractSlotsCount");
+    const summary = document.getElementById("contractSummary");
+    const signBtn = document.getElementById("contractSignBtn");
+    const clearBtn = document.getElementById("contractClearBtn");
+    const result = document.getElementById("contractResult");
+    const selected = contractSelection;
+
+    if (slots) {
+        const slotHtml = [];
+        for (let i = 0; i < CONTRACT_MAX_SKINS; i++) slotHtml.push(contractSlotHtml(selected[i], i));
+        slots.innerHTML = slotHtml.join("");
+    }
+    if (count) {
+        count.textContent = selected.length < CONTRACT_MIN_SKINS
+            ? `${selected.length} / ${CONTRACT_MAX_SKINS} · select at least ${CONTRACT_MIN_SKINS}`
+            : `${selected.length} / ${CONTRACT_MAX_SKINS} · ready to sign`;
+    }
+    if (summary) summary.innerHTML = contractSummaryHtml(selected);
+    if (signBtn) {
+        signBtn.disabled = contractRolling || selected.length < CONTRACT_MIN_SKINS || selected.length > CONTRACT_MAX_SKINS;
+        signBtn.textContent = contractRolling ? "Signing…" : "Sign Contract";
+    }
+    if (clearBtn) clearBtn.disabled = contractRolling || !selected.length;
+    if (result && !contractRolling && result.className === "result") {
+        result.textContent = selected.length >= CONTRACT_MIN_SKINS
+            ? `${selected.length} skins selected (${contractTotalValue(selected).toLocaleString()} coins) — press Sign Contract to trade them for a new skin.`
+            : selected.length
+                ? `${selected.length} of ${CONTRACT_MIN_SKINS} skins selected — add ${CONTRACT_MIN_SKINS - selected.length} more to sign the contract.`
+                : CONTRACT_IDLE_TEXT;
+    }
+    pool.innerHTML = contractPoolHtml();
+}
+
+function toggleContractItem(index) {
+    if (contractRolling) return;
+    contractReconcile();
+    const item = inventory[index];
+    if (!item) return;
+    if (contractLockReason(item)) {
+        toast("This skin is protected and can't be used in a contract.", "red");
+        return;
+    }
+    const pos = contractSelection.indexOf(item);
+    if (pos >= 0) {
+        contractSelection.splice(pos, 1);
+    } else {
+        if (contractSelection.length >= CONTRACT_MAX_SKINS) {
+            toast(`A contract can hold at most ${CONTRACT_MAX_SKINS} skins.`, "red");
+            return;
+        }
+        contractSelection.push(item);
+    }
+    renderContracts();
+}
+
+function removeFromContract(index) {
+    if (contractRolling) return;
+    contractReconcile();
+    if (index < 0 || index >= contractSelection.length) return;
+    contractSelection.splice(index, 1);
+    renderContracts();
+}
+
+function clearContract() {
+    if (contractRolling || !contractSelection.length) return;
+    contractSelection = [];
+    renderContracts();
+}
+
+function contractClearTimers() {
+    if (contractRevealTicker) {
+        clearInterval(contractRevealTicker);
+        contractRevealTicker = 0;
+    }
+    if (contractRevealTimeout) {
+        clearTimeout(contractRevealTimeout);
+        contractRevealTimeout = 0;
+    }
+}
+
+function renderContractReveal(reward) {
+    const reveal = document.getElementById("contractReveal");
+    if (!reveal) return;
+    const item = reward.item;
+    const art = getSkinArt(item.name);
+    const rarity = SKIN_RARITIES[art.rarity];
+    const value = skinItemValue(item);
+    const label = skinItemLabel(item);
+    const rarePattern = isPatternSkin(item.name) && isRarePattern(item.pattern);
+    const patternLine = isPatternSkin(item.name)
+        ? `<div class="contract-reveal-sub">Pattern #${formatPattern(item.pattern)}${rarePattern ? ` · ${RARE_PATTERN_VARIANTS[item.pattern].name} (value ×${PATTERN_RARE_MULTIPLIER})` : ""}</div>`
+        : "";
+    reveal.innerHTML = `
+        <div class="contract-reveal-box" style="--rarity:${rarity.color}">
+            ${skinArtHtml(item.name, "is-large", item.pattern)}
+            <div class="contract-reveal-name">${label}</div>
+            <div class="contract-reveal-sub">${rarity.label} · ${art.finish}</div>
+            ${patternLine}
+            <div class="contract-reveal-value">Worth ${value.toLocaleString()} coins</div>
+            ${reward.lucky ? `<div class="contract-lucky-badge">🍀 LUCKY 2× ROLL</div>` : ""}
+        </div>
+    `;
+}
+
+function signContract() {
+    if (contractRolling) return;
+    contractReconcile();
+    const items = contractSelection.slice();
+    if (items.length < CONTRACT_MIN_SKINS) {
+        toast(`Select at least ${CONTRACT_MIN_SKINS} skins first.`, "red");
+        renderContracts();
+        return;
+    }
+    if (items.length > CONTRACT_MAX_SKINS) {
+        contractSelection = items.slice(0, CONTRACT_MAX_SKINS);
+        renderContracts();
+        return;
+    }
+
+    const total = contractTotalValue(items);
+    let reward;
+    try {
+        reward = rollContractReward(total);
+    } catch (err) {
+        console.error("Contract reward roll failed:", err);
+        return;
+    }
+    const item = reward.item;
+    const art = getSkinArt(item.name);
+    const value = skinItemValue(item);
+    const label = skinItemLabel(item);
+
+    items.forEach(entry => {
+        const index = inventory.indexOf(entry);
+        if (index >= 0) inventory.splice(index, 1);
+    });
+    contractSelection = [];
+    contractRolling = true;
+    inventory.push(item);
+    recordBestDrop(item);
+    updateInventory();
+    updateUpgradeSelect();
+    saveProgress();
+
+    contractRevealToken += 1;
+    const token = contractRevealToken;
+    contractClearTimers();
+
+    const result = document.getElementById("contractResult");
+    if (result) {
+        result.className = "result";
+        result.textContent = `Signing contract… trading ${items.length} skins worth ${total.toLocaleString()} coins.`;
+    }
+    renderContracts();
+
+    const finish = () => {
+        if (token !== contractRevealToken) return;
+        contractClearTimers();
+        contractRolling = false;
+        contractRevealToken += 1;
+        renderContractReveal(reward);
+        renderContracts();
+        const rarePattern = isPatternSkin(item.name) && isRarePattern(item.pattern);
+        const bigWin = reward.lucky || rarePattern || CASE_CONFETTI_RARITIES[art.rarity];
+        if (result) {
+            result.className = `result ${bigWin ? "green" : "gold"}`;
+            result.textContent = `Contract signed! You traded ${items.length} skins (${total.toLocaleString()} coins) and received ${label} — worth ${value.toLocaleString()} coins!${reward.lucky ? " 🍀 Lucky 2× roll!" : ""}`;
+        }
+        const reveal = document.getElementById("contractReveal");
+        const box = reveal ? reveal.querySelector(".contract-reveal-box") : null;
+        if (box) restartAnimation(box, "win-pop");
+        if (reveal && !reduceMotion && bigWin) {
+            confettiBurst(box || reveal, reward.lucky ? 60 : 40, reward.lucky ? ["#facc15", "#fde68a", "#4ade80", "#ffffff"] : undefined);
+        }
+        announceRareSkin(item);
+        toast(`Contract complete! You got ${label}.`, "gold");
+    };
+
+    if (reduceMotion || autoOpenMode) {
+        finish();
+        return;
+    }
+
+    const reveal = document.getElementById("contractReveal");
+    if (reveal) {
+        reveal.innerHTML = `<div class="contract-reveal-box is-rolling" style="--rarity:#facc15">${skinArtHtml(contractShopNames[0], "", null)}<div class="contract-reveal-label">Signing contract…</div></div>`;
+    }
+    let spin = 0;
+    contractRevealTicker = setInterval(() => {
+        if (token !== contractRevealToken) {
+            contractClearTimers();
+            return;
+        }
+        const box = document.getElementById("contractReveal");
+        if (!box) return;
+        spin += 1;
+        const name = contractShopNames[(spin * 7 + 5) % contractShopNames.length];
+        box.innerHTML = `<div class="contract-reveal-box is-rolling" style="--rarity:#facc15">${skinArtHtml(name, "", null)}<div class="contract-reveal-label">Signing contract…</div></div>`;
+    }, CONTRACT_REVEAL_TICK_MS);
+    contractRevealTimeout = setTimeout(finish, CONTRACT_REVEAL_MS);
+}
+
+function resetContracts() {
+    contractRevealToken += 1;
+    contractClearTimers();
+    contractSelection = [];
+    contractRolling = false;
+    const reveal = document.getElementById("contractReveal");
+    if (reveal) reveal.innerHTML = "";
+    const result = document.getElementById("contractResult");
+    if (result) {
+        result.className = "result";
+        result.textContent = CONTRACT_IDLE_TEXT;
+    }
+    renderContracts();
+}
+
 // Progress persistence
 
 const SAVE_KEY = "skinUpgradeSave";
@@ -8088,6 +8788,7 @@ updateInventory();
 updateUpgradeSelect();
 updateRedeemUI();
 if (window.location.hash === "#upgrade") showPage("upgrade");
+if (window.location.hash === "#contracts") showPage("contracts");
 if (window.location.hash === "#case") showPage("case");
 if (window.location.hash === "#battle") showPage("battle");
 if (window.location.hash === "#earn") showPage("earn");
