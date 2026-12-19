@@ -1391,6 +1391,7 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
 .tier-covert { color: #eb4b4b; }
 .tier-mythic { color: #facc15; }
 .tier-gomun { color: #ffd76a; text-shadow: 0 0 14px rgba(255, 200, 80, 0.55); }
+.tier-secret { color: #ff5c00; text-shadow: 0 0 14px rgba(255, 92, 0, 0.55); }
 
 .case-box {
     width: 220px;
@@ -2665,7 +2666,7 @@ body.case-menu-open { overflow: hidden; }
 
         <section class="panel case-panel skin-case" aria-labelledby="skinCaseTitle">
             <h2 id="skinCaseTitle">All-Skins Case</h2>
-            <p>Win <strong>one random skin</strong> from the entire shop for <span class="gold" id="skinCasePrice"></span>.</p>
+            <p>Win <strong>one random skin</strong> from the shop case pool for <span class="gold" id="skinCasePrice"></span>.</p>
 
             <div class="case-odds" id="skinCaseOdds" role="list" aria-label="Skin drop odds"></div>
 
@@ -3167,7 +3168,8 @@ const SKIN_RARITIES = {
     legendary: {label: "Legendary", color: "#d32ce6"},
     covert:    {label: "Covert",    color: "#eb4b4b"},
     mythic:    {label: "Mythic",    color: "#facc15"},
-    unique:    {label: "Unique",    color: "#22d3ee"}
+    unique:    {label: "Unique",    color: "#22d3ee"},
+    secret:    {label: "Secret",    color: "#ff5c00"}
 };
 
 const SKIN_ART = {
@@ -3190,10 +3192,10 @@ const SKIN_ART = {
     "Talon Knife":     {weapon: "karambit",  finish: "Nebula",        rarity: "unique",    colors: ["#fbcfe8", "#818cf8", "#0f172a"], pattern: "dots"},
     "DimaSkin":        {weapon: "blade",     finish: "Prismatic",     rarity: "unique",    colors: ["#f472b6", "#a78bfa", "#22d3ee"], pattern: "prism"},
     "Obsidian Karambit": {weapon: "karambit", finish: "Obsidian Edge", rarity: "unique",   colors: ["#e2e8f0", "#475569", "#0f172a"], pattern: "shine"},
-    "Royal Butterfly": {weapon: "butterfly", finish: "Crown Velvet",  rarity: "unique",    colors: ["#f5d0fe", "#c026d3", "#4a044e"], pattern: "dots"},
-    "Supernova Deagle": {weapon: "deagle",   finish: "Supernova",     rarity: "unique",    colors: ["#fff7ed", "#f97316", "#7c2d12"], pattern: "flames"},
-    "Eclipse AWP":     {weapon: "sniper",    finish: "Eclipse",       rarity: "unique",    colors: ["#e0e7ff", "#6366f1", "#0b1020"], pattern: "waves"},
-    "Ascendant Blade": {weapon: "blade",     finish: "Ascension",     rarity: "unique",    colors: ["#fef3c7", "#f472b6", "#7c3aed"], pattern: "prism"},
+    "Royal Butterfly": {weapon: "butterfly", finish: "Crown Velvet",  rarity: "secret",    colors: ["#f5d0fe", "#c026d3", "#4a044e"], pattern: "dots"},
+    "Supernova Deagle": {weapon: "deagle",   finish: "Supernova",     rarity: "secret",    colors: ["#fff7ed", "#f97316", "#7c2d12"], pattern: "flames"},
+    "Eclipse AWP":     {weapon: "sniper",    finish: "Eclipse",       rarity: "secret",    colors: ["#e0e7ff", "#6366f1", "#0b1020"], pattern: "waves"},
+    "Ascendant Blade": {weapon: "blade",     finish: "Ascension",     rarity: "secret",    colors: ["#fef3c7", "#f472b6", "#7c3aed"], pattern: "prism"},
     "GomunkulSkin":    {weapon: "sniper",    finish: "Cursed Crown",  rarity: "unique",    colors: ["#fff1b8", "#f59e0b", "#7f1d1d"], pattern: "prism"}
 };
 
@@ -4388,7 +4390,7 @@ function upgrade() {
 
 // Case tiers
 
-const CASE_TIER_CLASSES = ["tier-common", "tier-uncommon", "tier-rare", "tier-epic", "tier-legendary", "tier-covert", "tier-mythic", "tier-unique", "tier-gomun"];
+const CASE_TIER_CLASSES = ["tier-common", "tier-uncommon", "tier-rare", "tier-epic", "tier-legendary", "tier-covert", "tier-mythic", "tier-unique", "tier-secret", "tier-gomun"];
 
 function randInt(min, max, rng = Math.random) {
     return Math.floor(rng() * (max - min + 1)) + min;
@@ -4471,7 +4473,7 @@ const SKIN_CASE_PRICE = 7500;
 
 // All-Skins Case: every rarity has its own chance; skins of the same rarity split it evenly
 
-const CASE_CONFETTI_RARITIES = {epic: true, legendary: true, covert: true, mythic: true, unique: true};
+const CASE_CONFETTI_RARITIES = {epic: true, legendary: true, covert: true, mythic: true, unique: true, secret: true};
 
 function makeCaseTiers(weights) {
     return Object.keys(weights).filter(rarity => weights[rarity] > 0).map(rarity => ({
@@ -5138,7 +5140,7 @@ const CASE_MENU_META = {
     },
     skin: {
         title: "All-Skins Case",
-        sub: "One random skin from the entire shop — every item below can drop.",
+        sub: "One random skin from the shop case pool — every item below can drop.",
         price: () => SKIN_CASE_PRICE,
         art: "skin"
     },
@@ -5165,6 +5167,7 @@ const CASE_TIER_COLORS = {
     "tier-unique": "#22d3ee",
     "tier-covert": "#eb4b4b",
     "tier-mythic": "#facc15",
+    "tier-secret": "#ff5c00",
     "tier-gomun": "#ffd76a"
 };
 
