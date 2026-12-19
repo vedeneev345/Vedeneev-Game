@@ -5363,11 +5363,22 @@ function checkGuess() {
 
 // Promo codes
 
-const REDEEM_CODES = new Map([["test", {coins: 100000, onlyFor: "Vedeneev"}]]);
+const REDEEM_CODES = new Map([
+    ["test", {coins: 100000, onlyFor: "Vedeneev"}],
+    ["gomunkulbadag338", {coins: 5000}]
+]);
 let redeemedCodes = [];
 
+function playerRedeemCodes() {
+    const name = lb.name.trim().toLowerCase();
+    return [...REDEEM_CODES.entries()]
+        .filter(([, reward]) => !reward.onlyFor || reward.onlyFor.toLowerCase() === name)
+        .map(([code]) => code);
+}
+
 function updateRedeemUI() {
-    const redeemed = redeemedCodes.includes("test");
+    const codes = playerRedeemCodes();
+    const redeemed = codes.length > 0 && codes.every(code => redeemedCodes.includes(code));
     const input = document.getElementById("redeemInput");
     const btn = document.getElementById("redeemBtn");
     input.disabled = redeemed;
@@ -5456,6 +5467,7 @@ function writePlayerName(name) {
     online.name = name;
     trackLobbyPresence();
     updateDevAccess();
+    updateRedeemUI();
     scheduleProfileSync();
 }
 
