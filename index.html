@@ -284,6 +284,14 @@ h2 {
 .lb-table tr.is-top3 td.rank { color: #f59a23; }
 .lb-table tr.is-me td { background: rgba(167, 139, 250, 0.15); }
 .lb-table td.name { overflow-wrap: anywhere; }
+.lb-table td.presence { white-space: nowrap; }
+.lb-presence { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; }
+.lb-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; background: #6b7280; flex: none; }
+.lb-presence.is-online { color: #4ade80; }
+.lb-presence.is-online .lb-dot { background: #22c55e; box-shadow: 0 0 6px rgba(34, 197, 94, 0.85); }
+.lb-presence.is-offline { color: #8b93a7; }
+.lb-presence.is-offline .lb-dot { background: #6b7280; }
+.lb-presence.is-unknown { color: #8b93a7; }
 .lb-status { color: #aab; text-align: center; padding: 16px; }
 .lb-table td.best-drop { text-align: right; }
 .lb-drop { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
@@ -1516,6 +1524,178 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
     .skin:hover .skin-svg { transform: none; }
 }
 
+/* Case contents menu */
+
+.case-contents-btn {
+    margin-top: 0;
+    padding: 8px 16px;
+    font-size: 13px;
+    background: #2b3349;
+    color: #dbe3f5;
+    border: 2px solid #46506e;
+    box-shadow: 0 4px 0 #161b2a;
+}
+.case-contents-btn:hover { box-shadow: 0 6px 0 #161b2a; }
+.case-contents-btn:active { box-shadow: 0 0 0 #161b2a; }
+
+.case-box.is-clickable { cursor: pointer; }
+.case-box.is-clickable:hover { box-shadow: 0 6px 0 #3a2614, 0 0 22px rgba(250, 204, 21, 0.3); }
+.case-box.is-clickable:focus-visible { outline: 3px solid #fff3b0; outline-offset: 3px; }
+
+body.case-menu-open { overflow: hidden; }
+
+.case-menu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 24px 14px 40px;
+    overflow-y: auto;
+    background: rgba(8, 10, 18, 0.82);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+.case-menu-overlay.hidden { display: none; }
+
+.case-menu {
+    width: min(720px, 100%);
+    margin: auto 0;
+    padding: 16px 18px 22px;
+    background: linear-gradient(180deg, #232a3e 0%, #1a2032 100%);
+    border: 2px solid #3a4460;
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    animation: caseMenuPop 0.18s ease-out;
+}
+
+@keyframes caseMenuPop {
+    from { opacity: 0; transform: translateY(14px) scale(0.97); }
+    to { opacity: 1; transform: none; }
+}
+
+.case-menu-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.case-menu-back {
+    margin: 0;
+    padding: 8px 14px;
+    font-size: 14px;
+    background: #2b3349;
+    color: #e6ebf7;
+    border: 2px solid #46506e;
+    box-shadow: 0 3px 0 #161b2a;
+}
+.case-menu-back:hover { box-shadow: 0 5px 0 #161b2a; }
+.case-menu-back:active { box-shadow: 0 0 0 #161b2a; }
+
+.case-menu-price {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #1c2233;
+    border: 1px solid #3a4460;
+    color: #facc15;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.case-menu-hero {
+    position: relative;
+    margin: 10px 0 14px;
+    padding: 14px 8px 16px;
+    text-align: center;
+    border-radius: 14px;
+    border: 1px solid #3a4460;
+    background:
+        radial-gradient(ellipse at 50% 30%, rgba(167, 139, 250, 0.28), transparent 65%),
+        linear-gradient(180deg, #2a3148, #20263a);
+    overflow: hidden;
+}
+
+.case-menu-art .case-art {
+    width: 132px;
+    margin: 0 auto 2px;
+}
+
+.case-menu-title {
+    margin: 4px 0 4px;
+    font-size: 22px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.case-menu-sub {
+    margin: 0 auto;
+    max-width: 520px;
+    color: #b0b8cc;
+    font-size: 14px;
+}
+
+.case-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.case-menu-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding: 8px;
+    border-radius: 12px;
+    background: #1c2233;
+    border: 1px solid #343c54;
+}
+
+.case-menu-art.skin-art {
+    width: 100%;
+    aspect-ratio: 120 / 56;
+    padding: 4px 5px 7px;
+    border-radius: 8px;
+}
+.case-menu-art.skin-art::after { height: 3px; }
+
+.case-menu-chance {
+    position: absolute;
+    top: 4px;
+    right: 5px;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: rgba(10, 13, 22, 0.78);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.case-menu-name {
+    margin-top: 3px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.case-menu-meta {
+    color: #9fb0d0;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .case-menu { animation: none; }
+}
+
 /* Case battle */
 .battle-setup {
     display: flex;
@@ -1955,7 +2135,7 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
 
             <div class="case-odds" id="skinCaseOdds" role="list" aria-label="Skin drop odds"></div>
 
-            <div class="case-box has-reel" id="skinCaseBox">
+            <div class="case-box has-reel is-clickable" id="skinCaseBox" data-case-menu="skin" role="button" tabindex="0" title="View case contents">
                 <div class="case-reel" aria-hidden="true"><div class="case-reel-track"></div></div>
                 <div class="case-icon" data-case="skin" aria-hidden="true"></div>
                 <div class="case-value" id="skinCaseValue">?</div>
@@ -1963,6 +2143,7 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
             </div>
 
             <button id="openSkinCaseBtn" onclick="openSkinCase()"></button>
+            <button type="button" class="case-contents-btn" onclick="openCaseMenu('skin')">📦 View contents</button>
             <div class="result" id="skinCaseResult" role="status"></div>
         </section>
 
@@ -1975,7 +2156,7 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
                 <span class="tier-unique">DimaSkin · 1%</span>
             </div>
 
-            <div class="case-box has-reel" id="dimaCaseBox">
+            <div class="case-box has-reel is-clickable" id="dimaCaseBox" data-case-menu="dima" role="button" tabindex="0" title="View case contents">
                 <div class="case-reel" aria-hidden="true"><div class="case-reel-track"></div></div>
                 <div class="case-icon" data-case="dima" aria-hidden="true"></div>
                 <div class="case-value" id="dimaCaseValue">?</div>
@@ -1983,6 +2164,7 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
             </div>
 
             <button id="openDimaCaseBtn" onclick="openDimaCase()"></button>
+            <button type="button" class="case-contents-btn" onclick="openCaseMenu('dima')">📦 View contents</button>
             <div class="result" id="dimaCaseResult" role="status"></div>
         </section>
 
@@ -1999,7 +2181,7 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
                 <span class="tier-gomun">GomunkulSkin · 1%</span>
             </div>
 
-            <div class="case-box has-reel" id="gomunCaseBox">
+            <div class="case-box has-reel is-clickable" id="gomunCaseBox" data-case-menu="gomun" role="button" tabindex="0" title="View case contents">
                 <div class="case-reel" aria-hidden="true"><div class="case-reel-track"></div></div>
                 <div class="case-icon" data-case="gomun" aria-hidden="true"></div>
                 <div class="case-value" id="gomunCaseValue">?</div>
@@ -2007,6 +2189,7 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
             </div>
 
             <button id="openGomunCaseBtn" onclick="openGomunCase()"></button>
+            <button type="button" class="case-contents-btn" onclick="openCaseMenu('gomun')">📦 View contents</button>
             <div class="result" id="gomunCaseResult" role="status"></div>
         </section>
     </div>
@@ -2149,10 +2332,10 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
         </div>
         <table class="lb-table">
             <thead>
-                <tr><th>#</th><th>Player</th><th class="num">Coins</th><th class="num">Best drop</th></tr>
+                <tr><th>#</th><th>Player</th><th>Status</th><th class="num">Coins</th><th class="num">Best drop</th></tr>
             </thead>
             <tbody id="lbRows">
-                <tr><td colspan="4" class="lb-status">Loading…</td></tr>
+                <tr><td colspan="5" class="lb-status">Loading…</td></tr>
             </tbody>
         </table>
     </div>
@@ -2323,6 +2506,21 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
         <div id="inventoryItems"></div>
     </div>
 
+</div>
+
+<div class="case-menu-overlay hidden" id="caseMenuOverlay" role="dialog" aria-modal="true" aria-labelledby="caseMenuTitle" onclick="if (event.target === this) closeCaseMenu()">
+    <div class="case-menu">
+        <div class="case-menu-top">
+            <button type="button" class="case-menu-back" onclick="closeCaseMenu()">← Back</button>
+            <span class="case-menu-price" id="caseMenuPrice"></span>
+        </div>
+        <div class="case-menu-hero">
+            <div class="case-menu-art" id="caseMenuArt"></div>
+            <h2 class="case-menu-title" id="caseMenuTitle"></h2>
+            <p class="case-menu-sub" id="caseMenuSub"></p>
+        </div>
+        <div class="case-menu-grid" id="caseMenuGrid"></div>
+    </div>
 </div>
 
 <footer>
@@ -3959,6 +4157,110 @@ async function openGomunCase() {
     });
 }
 
+// Case contents menu
+
+const CASE_MENU_META = {
+    skin: {
+        title: "All-Skins Case",
+        sub: "One random skin from the entire shop — every item below can drop.",
+        price: () => SKIN_CASE_PRICE,
+        art: "skin"
+    },
+    dima: {
+        title: "DimaCase",
+        sub: "Win an M4a1-s — or hit the 1% jackpot for the one-of-a-kind DimaSkin.",
+        price: () => DIMA_CASE_PRICE,
+        art: "dima"
+    },
+    gomun: {
+        title: "Gomunkul Case",
+        sub: "A skin every time — with a 1% chance at the limited GomunkulSkin.",
+        price: () => GOMUN_CASE_PRICE,
+        art: "gomun"
+    }
+};
+
+const CASE_TIER_COLORS = {
+    "tier-common": "#b0b8cc",
+    "tier-uncommon": "#4fb8f5",
+    "tier-rare": "#a78bfa",
+    "tier-epic": "#f472b6",
+    "tier-legendary": "#facc15",
+    "tier-unique": "#22d3ee",
+    "tier-covert": "#eb4b4b",
+    "tier-mythic": "#facc15",
+    "tier-gomun": "#ffd76a"
+};
+
+function caseMenuEntries(kind) {
+    if (kind === "skin") {
+        const total = skinCaseTiers.reduce((sum, tier) => sum + tier.weight, 0);
+        const entries = [];
+        skinCaseTiers.forEach(tier => tier.skins.forEach(skin => entries.push({
+            skin: skin.name,
+            tier: tier.name,
+            cls: tier.cls,
+            chance: 100 * tier.weight / (total * tier.skins.length),
+            note: isPatternSkin(skin.name) ? "Rolls a pattern #001–#1000" : getSkinArt(skin.name).finish
+        })));
+        return entries;
+    }
+    if (kind === "dima") {
+        return [
+            {skin: DIMA_CASE_COMMON_SKIN, tier: "Common", cls: "tier-common", chance: 99, note: getSkinArt(DIMA_CASE_COMMON_SKIN).finish},
+            {skin: "DimaSkin", tier: "Unique", cls: "tier-unique", chance: 1, note: getSkinArt("DimaSkin").finish}
+        ];
+    }
+    return GOMUN_CASE_DROPS.map(drop => ({
+        skin: drop.skin,
+        tier: drop.tier.name,
+        cls: drop.tier.cls,
+        chance: drop.chance,
+        note: isGomunkulSkin(drop.skin)
+            ? `Only ${GOMUNKUL_TOTAL} exist in the whole game`
+            : isPatternSkin(drop.skin) ? "Rolls a pattern #001–#1000" : getSkinArt(drop.skin).finish
+    }));
+}
+
+function renderCaseMenu(kind) {
+    const meta = CASE_MENU_META[kind];
+    if (!meta) return;
+    document.getElementById("caseMenuTitle").textContent = meta.title;
+    document.getElementById("caseMenuSub").textContent = meta.sub;
+    document.getElementById("caseMenuPrice").textContent = `${meta.price().toLocaleString()} coins`;
+    document.getElementById("caseMenuArt").innerHTML = caseArtSvg(meta.art);
+    document.getElementById("caseMenuGrid").innerHTML = caseMenuEntries(kind).map(entry => {
+        const color = CASE_TIER_COLORS[entry.cls] || "#b0b8cc";
+        const chance = `${(Math.round(entry.chance * 100) / 100).toLocaleString(undefined, {maximumFractionDigits: 2})}%`;
+        return `<div class="case-menu-item">
+            <div class="case-menu-art skin-art" style="--rarity:${color}">${skinSvg(entry.skin, null)}<span class="case-menu-chance">${chance}</span></div>
+            <div class="case-menu-name">${escapeHtml(entry.skin)}</div>
+            <div class="case-menu-meta"><span class="${entry.cls}">${escapeHtml(entry.tier)}</span> · ${escapeHtml(entry.note)}</div>
+        </div>`;
+    }).join("");
+}
+
+function openCaseMenu(kind) {
+    if (!CASE_MENU_META[kind]) return;
+    renderCaseMenu(kind);
+    const overlay = document.getElementById("caseMenuOverlay");
+    overlay.classList.remove("hidden");
+    overlay.scrollTop = 0;
+    document.body.classList.add("case-menu-open");
+    const back = overlay.querySelector(".case-menu-back");
+    if (back) back.focus({preventScroll: true});
+}
+
+function closeCaseMenu() {
+    document.getElementById("caseMenuOverlay").classList.add("hidden");
+    document.body.classList.remove("case-menu-open");
+}
+
+document.addEventListener("keydown", event => {
+    const overlay = document.getElementById("caseMenuOverlay");
+    if (event.key === "Escape" && overlay && !overlay.classList.contains("hidden")) closeCaseMenu();
+});
+
 // Case battle
 
 const battleCases = {
@@ -4302,6 +4604,8 @@ const online = {
     rareReady: false,
     dbReady: false,
     hostsOnline: new Set(),
+    playersOnline: new Set(),
+    presenceReady: false,
     rooms: [],
     room: null,
     startedRoomId: null,
@@ -4377,6 +4681,15 @@ function setOnlineStatus(state, text) {
     el.textContent = text;
 }
 
+function trackLobbyPresence() {
+    if (!online.lobby || !online.lobbyReady) return;
+    try {
+        online.lobby.track({name: online.name, room: online.room ? online.room.id : null, player_id: lb.playerId || ""});
+    } catch (err) {
+        console.warn("Lobby presence failed:", err);
+    }
+}
+
 function initOnlineBattle(client) {
     try {
         online.clientId = sessionStorage.getItem("battleClientId") || randomBattleId();
@@ -4395,7 +4708,7 @@ function initOnlineBattle(client) {
         online.name = nameInput.value.trim().slice(0, 16) || "Player-" + online.clientId.slice(0, 4).toUpperCase();
         nameInput.value = online.name;
         try { localStorage.setItem("battleName", online.name); } catch {}
-        if (online.lobbyReady) online.lobby.track({name: online.name, room: online.room ? online.room.id : null});
+        trackLobbyPresence();
     });
 
     renderBattleRooms();
@@ -4413,8 +4726,18 @@ function initOnlineBattle(client) {
     });
     online.lobby
         .on("presence", {event: "sync"}, () => {
-            online.hostsOnline = new Set(Object.keys(online.lobby.presenceState()));
+            const state = online.lobby.presenceState() || {};
+            online.hostsOnline = new Set(Object.keys(state));
+            const ids = new Set();
+            Object.values(state).forEach(metas => {
+                (Array.isArray(metas) ? metas : []).forEach(meta => {
+                    const id = meta && typeof meta.player_id === "string" ? meta.player_id : "";
+                    if (id) ids.add(id);
+                });
+            });
+            online.playersOnline = ids;
             renderBattleRooms();
+            renderLeaderboardPresence();
         })
         .on("broadcast", {event: "rooms"}, ({payload}) => {
             scheduleRoomsRefresh();
@@ -4423,13 +4746,16 @@ function initOnlineBattle(client) {
         .subscribe(status => {
             if (status === "SUBSCRIBED") {
                 online.lobbyReady = true;
-                online.lobby.track({name: online.name, room: online.room ? online.room.id : null});
+                online.presenceReady = true;
+                trackLobbyPresence();
                 setOnlineStatus("online", "Online");
             } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
                 online.lobbyReady = false;
+                online.presenceReady = false;
                 setOnlineStatus("connecting", "Reconnecting…");
             }
             renderBattleRooms();
+            renderLeaderboardPresence();
         });
 
     // Global rare-drop announcements: every player online gets the banner
@@ -4645,7 +4971,7 @@ function enterBattleRoom(room) {
     document.getElementById("battleWaiting").classList.remove("hidden");
     document.getElementById("leaveBattleBtn").disabled = false;
     updateWaitingPanel(room);
-    if (online.lobbyReady) online.lobby.track({name: online.name, room: room.id});
+    trackLobbyPresence();
     clearInterval(online.roomPoll);
     online.roomPoll = setInterval(checkMyRoom, 2500);
 }
@@ -4666,7 +4992,7 @@ function leaveRoomState() {
     online.roomPoll = 0;
     online.room = null;
     document.getElementById("battleWaiting").classList.add("hidden");
-    if (online.lobbyReady) online.lobby.track({name: online.name, room: null});
+    trackLobbyPresence();
     if (!battleRunning) setBattleControls(false);
     renderBattleRooms();
 }
@@ -5095,7 +5421,7 @@ function redeemCode() {
 const LEADERBOARD_TABLE = "leaderboard";
 const LB_COLUMNS_BASE = "player_id, name, coins, best_drop";
 const LB_COLUMNS = LB_COLUMNS_BASE + ", best_skin";
-const lb = {playerId: "", name: "", nameCheck: 0, loading: false, syncing: false, syncAgain: false, syncTimer: 0, hasBestSkin: true};
+const lb = {playerId: "", name: "", nameCheck: 0, loading: false, syncing: false, syncAgain: false, syncTimer: 0, hasBestSkin: true, rows: []};
 
 function escapeHtml(text) {
     return String(text).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
@@ -5128,7 +5454,7 @@ function writePlayerName(name) {
     document.getElementById("lbName").value = name;
     try { localStorage.setItem("battleName", name); } catch {}
     online.name = name;
-    if (online.lobbyReady) online.lobby.track({name, room: online.room ? online.room.id : null});
+    trackLobbyPresence();
     updateDevAccess();
     scheduleProfileSync();
 }
@@ -5215,6 +5541,7 @@ function initLeaderboard() {
     });
 
     ensureUniqueName();
+    trackLobbyPresence();
     scheduleLeaderboardSync();
     scheduleProfileSync();
     claimGifts();
@@ -5300,12 +5627,44 @@ function renderLeaderboardMe(me) {
     el.innerHTML = `You: rank <strong>#${me.rank}</strong> · <strong>${me.coins.toLocaleString()}</strong> coins · best drop ${drop}`;
 }
 
+function leaderboardPresenceHtml(playerId) {
+    if (!online.presenceReady) return `<span class="lb-presence is-unknown" title="Status unavailable">—</span>`;
+    const isOn = online.playersOnline.has(playerId) || (playerId === lb.playerId && online.lobbyReady);
+    return isOn
+        ? `<span class="lb-presence is-online"><span class="lb-dot"></span>Online</span>`
+        : `<span class="lb-presence is-offline"><span class="lb-dot"></span>Offline</span>`;
+}
+
+function renderLeaderboardRows() {
+    const rows = document.getElementById("lbRows");
+    if (!rows) return;
+    const top = lb.rows;
+    rows.innerHTML = top.length
+        ? top.map((row, i) => `
+                <tr class="${i < 3 ? `is-top${i + 1}` : ""} ${row.player_id === lb.playerId ? "is-me" : ""}">
+                    <td class="rank">${i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : i + 1}</td>
+                    <td class="name"><button type="button" class="lb-name-btn" data-id="${escapeHtml(row.player_id)}" onclick="openProfile(this.dataset.id)" title="View profile">${escapeHtml(row.name)}</button></td>
+                    <td class="presence">${leaderboardPresenceHtml(row.player_id)}</td>
+                    <td class="num">${Number(row.coins).toLocaleString()}</td>
+                    <td class="best-drop">${bestDropCellHtml(row.best_skin)}</td>
+                </tr>`).join("")
+        : `<tr><td colspan="5" class="lb-status">No one is on the leaderboard yet. Be the first!</td></tr>`;
+}
+
+function renderLeaderboardPresence() {
+    const panel = document.getElementById("leaderboard");
+    if (!panel || panel.classList.contains("hidden")) return;
+    if (!lb.rows.length) return;
+    renderLeaderboardRows();
+}
+
 async function refreshLeaderboard() {
     if (lb.loading) return;
     const rows = document.getElementById("lbRows");
 
     if (!db) {
-        rows.innerHTML = `<tr><td colspan="4" class="lb-status">Leaderboard is unavailable right now.</td></tr>`;
+        lb.rows = [];
+        rows.innerHTML = `<tr><td colspan="5" class="lb-status">Leaderboard is unavailable right now.</td></tr>`;
         return;
     }
 
@@ -5350,19 +5709,13 @@ async function refreshLeaderboard() {
         }
         renderLeaderboardMe(me);
 
-        rows.innerHTML = top.length
-            ? top.map((row, i) => `
-                <tr class="${i < 3 ? `is-top${i + 1}` : ""} ${row.player_id === lb.playerId ? "is-me" : ""}">
-                    <td class="rank">${i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : i + 1}</td>
-                    <td class="name"><button type="button" class="lb-name-btn" data-id="${escapeHtml(row.player_id)}" onclick="openProfile(this.dataset.id)" title="View profile">${escapeHtml(row.name)}</button></td>
-                    <td class="num">${Number(row.coins).toLocaleString()}</td>
-                    <td class="best-drop">${bestDropCellHtml(row.best_skin)}</td>
-                </tr>`).join("")
-            : `<tr><td colspan="4" class="lb-status">No one is on the leaderboard yet. Be the first!</td></tr>`;
+        lb.rows = top;
+        renderLeaderboardRows();
     } catch (err) {
         console.error("Loading leaderboard failed:", err);
         document.getElementById("lbMe").textContent = "Couldn't load your rank.";
-        rows.innerHTML = `<tr><td colspan="4" class="lb-status">Couldn't load the leaderboard. Retrying soon…</td></tr>`;
+        lb.rows = [];
+        rows.innerHTML = `<tr><td colspan="5" class="lb-status">Couldn't load the leaderboard. Retrying soon…</td></tr>`;
     } finally {
         lb.loading = false;
     }
@@ -6746,6 +7099,18 @@ console.log('База подключена:', Boolean(db));
 loadProgress();
 document.querySelectorAll(".case-icon[data-case]").forEach(el => {
     el.innerHTML = caseArtSvg(el.dataset.case);
+});
+document.querySelectorAll(".case-box.is-clickable").forEach(box => {
+    const open = () => {
+        if (!box.classList.contains("is-opening")) openCaseMenu(box.dataset.caseMenu);
+    };
+    box.addEventListener("click", open);
+    box.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            open();
+        }
+    });
 });
 setupWheel();
 updateBalance();
