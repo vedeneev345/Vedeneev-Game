@@ -4872,6 +4872,7 @@ function updateUpgradeSelect() {
 
 const WHEEL_C = 2 * Math.PI * 76;
 const UPGRADE_JACKPOT_MULTIPLIER = 5;
+const UPGRADE_CASHBACK_RATE = 0.1;
 const chanceRange = document.getElementById("upgradeChanceRange");
 const chanceInput = document.getElementById("upgradeChance");
 const chancePresets = document.querySelectorAll(".chance-btn");
@@ -4979,7 +4980,7 @@ function updateWheelInfo() {
         return;
     }
 
-    info.textContent = `${skinItemLabel(skin)} → win ${getUpgradeReward(skin, wheelChance)} coins · +${getUpgradeXp(wheelChance)} Battle Pass XP if you win`;
+    info.textContent = `${skinItemLabel(skin)} → win ${getUpgradeReward(skin, wheelChance)} coins · +${getUpgradeXp(wheelChance)} Battle Pass XP if you win · ${Math.round(UPGRADE_CASHBACK_RATE * 100)}% cashback if you lose`;
 }
 
 function angleToNumber(angle) {
@@ -5119,11 +5120,25 @@ function upgrade() {
         // Lose
 
         else {
+            const cashback = Math.round(skinItemValue(skin) * UPGRADE_CASHBACK_RATE);
+
+            if (cashback > 0) {
+                balance += cashback;
+                gained += cashback;
+            }
+
             message += `
                 <span class="red lose-drop">
                 💥 You lost your ${skinLabel}!
                 </span>
             `;
+            if (cashback > 0) {
+                message += `
+                    <br><span class="gold">
+                    🛡 ${Math.round(UPGRADE_CASHBACK_RATE * 100)}% cashback: +${cashback.toLocaleString()} coins back!
+                    </span>
+                `;
+            }
 
             document.getElementById("wheelLabel").textContent = "lost";
             restartAnimation(wheel, "is-lose");
