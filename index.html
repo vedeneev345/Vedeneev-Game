@@ -1340,6 +1340,142 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
 .ra-skin.tier-secret { color: #ff7a2f; text-shadow: 0 0 12px rgba(255, 92, 0, 0.65); }
 .ra-skin.tier-gomun { color: #ffd76a; text-shadow: 0 0 10px rgba(255, 200, 80, 0.55); }
 
+/* Secret drop cinematic */
+
+.secret-anim {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 122, 47, 0.3), rgba(8, 10, 18, 0.86) 56%, rgba(3, 4, 9, 0.97));
+    animation: secretIn 0.3s ease-out both;
+}
+
+.secret-anim.is-leaving { animation: secretOut 0.45s ease-in both; }
+
+.secret-flash {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, #fff, rgba(255, 220, 160, 0.6) 40%, transparent 72%);
+    animation: secretFlash 0.7s ease-out forwards;
+}
+
+.secret-rays {
+    position: absolute;
+    width: 165vmax;
+    height: 165vmax;
+    background: repeating-conic-gradient(from 0deg, rgba(255, 170, 60, 0.2) 0deg 8deg, transparent 8deg 22deg);
+    -webkit-mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.65) 34%, transparent 64%);
+    mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.65) 34%, transparent 64%);
+    animation: secretSpin 10s linear infinite;
+}
+
+.secret-ring {
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    border: 4px solid rgba(255, 150, 60, 0.9);
+    box-shadow: 0 0 34px rgba(255, 130, 40, 0.75), inset 0 0 26px rgba(255, 190, 90, 0.5);
+    opacity: 0;
+    animation: secretRing 1.5s cubic-bezier(0.2, 0.7, 0.3, 1) 0.1s forwards;
+}
+
+.secret-ring.r2 { animation-delay: 0.32s; }
+.secret-ring.r3 { animation-delay: 0.54s; }
+
+.secret-core {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 0 18px;
+    text-align: center;
+    animation: secretPop 0.65s cubic-bezier(0.18, 1.45, 0.4, 1) 0.12s both;
+}
+
+.secret-kicker {
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: #ffd088;
+    text-shadow: 0 0 18px rgba(255, 140, 50, 0.95);
+    animation: secretPulse 0.7s ease-in-out infinite alternate;
+}
+
+.secret-art-wrap {
+    filter: drop-shadow(0 0 26px rgba(255, 130, 40, 0.8));
+    animation: secretFloat 1.6s ease-in-out infinite alternate;
+}
+
+.secret-art-wrap .skin-art {
+    width: min(72vw, 400px);
+    padding: 14px 16px 18px;
+    border-radius: 18px;
+    border: 3px solid #ff8a2e;
+    box-shadow: 0 0 0 5px rgba(255, 138, 46, 0.22), 0 0 60px rgba(255, 120, 30, 0.7);
+    background:
+        radial-gradient(ellipse at 50% 55%, rgba(255, 140, 50, 0.5), transparent 70%),
+        linear-gradient(160deg, #2a1708, #120a06);
+}
+
+.secret-art-wrap .skin-art::after {
+    height: 5px;
+    background: linear-gradient(90deg, #ffd76a, #ff5c00, #ffd76a);
+}
+
+.secret-name {
+    font-size: clamp(26px, 5.6vw, 50px);
+    font-weight: 900;
+    line-height: 1.05;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    background: linear-gradient(180deg, #fff8e1, #ffc24d 48%, #ff5c00);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 3px 0 #451a0a) drop-shadow(0 0 18px rgba(255, 120, 30, 0.85));
+    overflow-wrap: anywhere;
+}
+
+.secret-sub {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #ffd9b0;
+    text-shadow: 0 0 12px rgba(255, 130, 40, 0.7);
+}
+
+@keyframes secretIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes secretOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes secretFlash {
+    0% { opacity: 0; }
+    12% { opacity: 1; }
+    100% { opacity: 0; }
+}
+@keyframes secretSpin { to { transform: rotate(360deg); } }
+@keyframes secretRing {
+    0% { transform: scale(0.2); opacity: 0.95; }
+    100% { transform: scale(3.2); opacity: 0; }
+}
+@keyframes secretPop {
+    0% { transform: scale(0.35) rotate(-4deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+@keyframes secretPulse {
+    from { transform: scale(1); opacity: 0.85; }
+    to { transform: scale(1.08); opacity: 1; }
+}
+@keyframes secretFloat {
+    from { transform: translateY(-4px) rotate(-1.2deg); }
+    to { transform: translateY(4px) rotate(1.2deg); }
+}
+
 /* Confetti */
 .confetti {
     position: fixed;
@@ -1353,17 +1489,27 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
 
 .cases:not(.hidden) {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+    align-items: stretch;
+    width: 100%;
 }
 
 .case-panel {
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+    margin: 0;
     min-width: 0;
 }
 
-.case-panel > button { align-self: center; }
+.case-panel > button {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
 
 .case-odds {
     display: flex;
@@ -1435,6 +1581,9 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
 .dima-case .case-value,
 .gomun-case .case-value,
 .secret-case .case-value,
+.qoder-case .case-value,
+.nebula-case .case-value,
+.dragon-case .case-value,
 .hourly-case .case-value {
     min-height: 42px;
     display: grid;
@@ -1447,6 +1596,9 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
 .dima-case .case-icon { color: #22d3ee; }
 .gomun-case .case-icon { color: #fbbf24; }
 .secret-case .case-icon { color: #ff5c00; }
+.qoder-case .case-icon { color: #38bdf8; }
+.nebula-case .case-icon { color: #818cf8; }
+.dragon-case .case-icon { color: #ef4444; }
 
 .case-value {
     font-size: 36px;
@@ -1747,6 +1899,131 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
 }
 .case-contents-btn:hover { box-shadow: 0 6px 0 #161b2a; }
 .case-contents-btn:active { box-shadow: 0 0 0 #161b2a; }
+
+/* Compact case cards */
+
+.case-panel.panel {
+    margin-top: 0;
+    padding: 14px 14px 16px;
+    border-radius: 13px;
+}
+
+.case-panel h2 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.case-panel p {
+    margin: 0 0 8px;
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: #b0b8cc;
+}
+
+.case-panel .case-odds {
+    margin: 4px 0 10px;
+    gap: 4px;
+    font-size: 10.5px;
+    line-height: 1.25;
+}
+
+.case-panel .case-odds span {
+    padding: 2px 6px;
+    border-radius: 6px;
+    border-width: 1.5px;
+}
+
+.skin-case .case-odds {
+    max-height: 58px;
+    overflow-y: auto;
+    padding-right: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: #46506e transparent;
+}
+
+.case-panel .case-box {
+    width: 156px;
+    padding: 10px 12px;
+    margin: 2px auto 10px;
+    border-width: 3px;
+    border-radius: 13px;
+}
+
+.case-panel .case-box.has-reel { min-height: 108px; }
+.case-panel .case-art { width: 62px; margin-bottom: 2px; }
+.case-panel .case-value { min-height: 26px; font-size: 15px; }
+.case-panel .case-icon { font-size: 34px; }
+.case-panel .case-label { font-size: 11px; }
+.case-panel .case-box .skin-art.is-case { width: 118px; padding: 4px 6px 8px; border-radius: 8px; }
+.case-panel .case-box .skin-art.is-case::after { height: 3px; }
+
+.case-panel > button {
+    margin: 3px auto;
+    padding: 8px 14px;
+    font-size: 13px;
+    box-shadow: 0 4px 0 #3a2614;
+}
+
+.case-panel > button:hover { box-shadow: 0 6px 0 #3a2614; }
+.case-panel > button:active { box-shadow: 0 0 0 #3a2614; }
+
+.case-panel > .case-contents-btn {
+    padding: 6px 12px;
+    font-size: 12px;
+    box-shadow: 0 3px 0 #161b2a;
+}
+
+.case-panel > .case-contents-btn:hover { box-shadow: 0 5px 0 #161b2a; }
+.case-panel > .case-contents-btn:active { box-shadow: 0 0 0 #161b2a; }
+
+.case-panel .result {
+    margin: 8px 0 0;
+    font-size: 14px;
+    min-height: 20px;
+}
+
+/* Opening a case expands the card to a big spotlight */
+
+.case-panel:has(.case-box.is-opening) {
+    grid-column: 1 / -1;
+}
+
+.case-panel:has(.case-box.is-opening) > p,
+.case-panel:has(.case-box.is-opening) .case-odds {
+    display: none;
+}
+
+.case-panel .case-box.is-opening {
+    width: min(100%, 620px);
+    padding: 14px;
+    border-color: #facc15;
+    animation: openGlow 0.9s ease-in-out infinite alternate;
+}
+
+.case-panel .case-box.is-opening .case-reel {
+    height: 176px;
+    border-radius: 12px;
+}
+
+.case-panel .case-box.is-opening .reel-item {
+    width: 136px;
+    height: 136px;
+    gap: 6px;
+    padding: 8px 6px;
+    border-radius: 12px;
+}
+
+.case-panel .case-box.is-opening .reel-item svg { width: 100px; }
+.case-panel .case-box.is-opening .reel-value { font-size: 20px; }
+.case-panel .case-box.is-opening .reel-name { font-size: 13px; }
+.case-panel .case-box.is-opening .reel-pattern { font-size: 11px; }
+
+@keyframes openGlow {
+    from { box-shadow: 0 6px 0 #3a2614, 0 0 22px rgba(250, 204, 21, 0.25); }
+    to { box-shadow: 0 6px 0 #3a2614, 0 0 44px rgba(250, 204, 21, 0.55); }
+}
 
 .auto-open-bar {
     grid-column: 1 / -1;
@@ -2379,6 +2656,8 @@ body.case-menu-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
     .contract-reveal-box.is-rolling .skin-art { animation: none; }
     .case-box.is-opening .case-icon { animation: none; }
+    .case-panel .case-box.is-opening { animation: none; }
+    .secret-anim { display: none; }
     .case-art { animation: none; }
     .ripple, .confetti, .float-coins { display: none; }
     .win-pop, .win-glow, .lose-shake, .lose-hit, .lose-drop,
@@ -2596,6 +2875,9 @@ body.case-menu-open { overflow: hidden; }
     top: 0;
     z-index: 50;
     display: block;
+    width: 100%;
+    max-width: 100vw;
+    box-sizing: border-box;
     padding: 0;
     margin: 0;
     background: linear-gradient(180deg, rgba(21, 31, 52, 0.97), rgba(12, 19, 34, 0.96));
@@ -2604,13 +2886,16 @@ body.case-menu-open { overflow: hidden; }
     box-shadow: 0 8px 24px rgba(2, 8, 23, 0.5);
 }
 .topnav-inner {
-    max-width: 1180px;
+    width: 100%;
+    max-width: 100vw;
+    box-sizing: border-box;
     margin: 0 auto;
-    padding: 8px 14px;
+    padding: 10px 16px;
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     align-items: center;
-    gap: 6px;
-    flex-wrap: nowrap;
+    gap: 8px;
 }
 .topnav-inner::-webkit-scrollbar { height: 5px; }
 .topnav-inner::-webkit-scrollbar-thumb { background: #3b4f75; border-radius: 999px; }
@@ -2795,15 +3080,6 @@ body.case-menu-open { overflow: hidden; }
 }
 
 @media (max-width: 1000px) {
-    .topnav-inner {
-        padding: 7px 10px;
-        gap: 5px;
-        overflow-x: auto;
-        overflow-y: hidden;
-        scrollbar-width: thin;
-        scrollbar-color: #3b4f75 transparent;
-        -webkit-overflow-scrolling: touch;
-    }
     .topnav button.nav-link { height: 28px; padding: 0 11px; font-size: 12.5px; }
     .topnav .nav-menu {
         position: fixed;
@@ -3285,15 +3561,15 @@ footer { color: #b9cbe4; }
 
         <section class="panel case-panel gomun-case" aria-labelledby="gomunCaseTitle">
             <h2 id="gomunCaseTitle">👑 Gomunkul Case</h2>
-            <p>Open the Gomunkul Case for <span class="gold" id="gomunCasePrice"></span> and win a skin every time — with a <strong>1%</strong> chance at the limited <strong>GomunkulSkin</strong>! Only <strong>10</strong> GomunkulSkins exist in the whole game: the first one is <span class="gold">1/10</span> (worth <span class="gold">10,000,000 coins</span>), every next one is worth <span class="gold">500,000 coins</span> less.</p>
+            <p>Open the Gomunkul Case for <span class="gold" id="gomunCasePrice"></span> and win a skin every time — with a <strong>0.1%</strong> chance at the limited <strong>GomunkulSkin</strong>! Only <strong>10</strong> GomunkulSkins exist in the whole game: the first one is <span class="gold">1/10</span> (worth <span class="gold">10,000,000 coins</span>), every next one is worth <span class="gold">500,000 coins</span> less.</p>
 
             <div class="case-odds">
-                <span class="tier-epic">AWP · 50%</span>
+                <span class="tier-epic">AWP · 51%</span>
                 <span class="tier-covert">Karambit · 30%</span>
                 <span class="tier-mythic">Golden AWP · 15%</span>
                 <span class="tier-mythic">VedeneevSkin · 2%</span>
-                <span class="tier-unique">DimaSkin · 2%</span>
-                <span class="tier-gomun">GomunkulSkin · 1%</span>
+                <span class="tier-unique">DimaSkin · 1.9%</span>
+                <span class="tier-gomun">GomunkulSkin · 0.1%</span>
             </div>
 
             <div class="case-box has-reel is-clickable" id="gomunCaseBox" data-case-menu="gomun" role="button" tabindex="0" title="View case contents">
@@ -3310,14 +3586,14 @@ footer { color: #b9cbe4; }
 
         <section class="panel case-panel secret-case" aria-labelledby="secretCaseTitle">
             <h2 id="secretCaseTitle">🔥 Secret Case</h2>
-            <p>Open the Secret Case for <span class="gold" id="secretCasePrice"></span> and win a <strong>Secret</strong> skin every time — with a <strong>5%</strong> chance at the limited <strong>GomunkulSkin</strong>! Only Secret skins are inside.</p>
+            <p>Open the Secret Case for <span class="gold" id="secretCasePrice"></span> and win a <strong>Secret</strong> skin every time — with a <strong>1%</strong> chance at the limited <strong>GomunkulSkin</strong>! Only Secret skins are inside.</p>
 
             <div class="case-odds">
                 <span class="tier-secret">Royal Butterfly · 35%</span>
                 <span class="tier-secret">Supernova Deagle · 30%</span>
                 <span class="tier-secret">Eclipse AWP · 20%</span>
-                <span class="tier-secret">Ascendant Blade · 10%</span>
-                <span class="tier-gomun">GomunkulSkin · 5%</span>
+                <span class="tier-secret">Ascendant Blade · 14%</span>
+                <span class="tier-gomun">GomunkulSkin · 1%</span>
             </div>
 
             <div class="case-box has-reel is-clickable" id="secretCaseBox" data-case-menu="secret" role="button" tabindex="0" title="View case contents">
@@ -3330,6 +3606,88 @@ footer { color: #b9cbe4; }
             <button id="openSecretCaseBtn" onclick="openSecretCase()"></button>
             <button type="button" class="case-contents-btn" onclick="openCaseMenu('secret')">📦 View contents</button>
             <div class="result" id="secretCaseResult" role="status"></div>
+        </section>
+
+        <section class="panel case-panel qoder-case" aria-labelledby="qoderCaseTitle">
+            <h2 id="qoderCaseTitle">🤖 Qoder Case</h2>
+            <p>Open the Qoder Case for <span class="gold" id="qoderCasePrice"></span> and win one random skin every time — with a <strong>1%</strong> chance at the Secret <strong>Supernova Deagle</strong>!</p>
+
+            <div class="case-odds">
+                <span class="tier-epic">AWP · 24%</span>
+                <span class="tier-legendary">Desert Eagle · 18%</span>
+                <span class="tier-legendary">Stiletto Knife · 14%</span>
+                <span class="tier-covert">Karambit · 14%</span>
+                <span class="tier-covert">M4A4 · 8%</span>
+                <span class="tier-covert">Butterfly Knife · 8%</span>
+                <span class="tier-mythic">Golden AWP · 6%</span>
+                <span class="tier-mythic">VedeneevSkin · 4%</span>
+                <span class="tier-unique">DimaSkin · 3%</span>
+                <span class="tier-secret">Supernova Deagle · 1%</span>
+            </div>
+
+            <div class="case-box has-reel is-clickable" id="qoderCaseBox" data-case-menu="qoder" role="button" tabindex="0" title="View case contents">
+                <div class="case-reel" aria-hidden="true"><div class="case-reel-track"></div></div>
+                <div class="case-icon" data-case="qoder" aria-hidden="true"></div>
+                <div class="case-value" id="qoderCaseValue">?</div>
+                <div class="case-label" id="qoderCaseLabel">Qoder Case</div>
+            </div>
+
+            <button id="openQoderCaseBtn" onclick="openQoderCase()"></button>
+            <button type="button" class="case-contents-btn" onclick="openCaseMenu('qoder')">📦 View contents</button>
+            <div class="result" id="qoderCaseResult" role="status"></div>
+        </section>
+
+        <section class="panel case-panel nebula-case" aria-labelledby="nebulaCaseTitle">
+            <h2 id="nebulaCaseTitle">🌌 Nebula Case</h2>
+            <p>Open the Nebula Case for <span class="gold" id="nebulaCasePrice"></span> and win one of <strong>7 exclusive space skins</strong> — with a <strong>1%</strong> chance at the Secret <strong>Cosmic Ascendant</strong>!</p>
+
+            <div class="case-odds">
+                <span class="tier-rare">Comet P250 · 30%</span>
+                <span class="tier-epic">Starfall AK-47 · 24%</span>
+                <span class="tier-legendary">Nebula M4A4 · 18%</span>
+                <span class="tier-covert">Orbit Karambit · 14%</span>
+                <span class="tier-covert">Meteor Deagle · 8%</span>
+                <span class="tier-unique">Galaxy Butterfly · 5%</span>
+                <span class="tier-secret">Cosmic Ascendant · 1%</span>
+            </div>
+
+            <div class="case-box has-reel is-clickable" id="nebulaCaseBox" data-case-menu="nebula" role="button" tabindex="0" title="View case contents">
+                <div class="case-reel" aria-hidden="true"><div class="case-reel-track"></div></div>
+                <div class="case-icon" data-case="nebula" aria-hidden="true"></div>
+                <div class="case-value" id="nebulaCaseValue">?</div>
+                <div class="case-label" id="nebulaCaseLabel">Nebula Case</div>
+            </div>
+
+            <button id="openNebulaCaseBtn" onclick="openNebulaCase()"></button>
+            <button type="button" class="case-contents-btn" onclick="openCaseMenu('nebula')">📦 View contents</button>
+            <div class="result" id="nebulaCaseResult" role="status"></div>
+        </section>
+
+        <section class="panel case-panel dragon-case" aria-labelledby="dragonCaseTitle">
+            <h2 id="dragonCaseTitle">🐉 Dragon Case</h2>
+            <p>Open the Dragon Case for <span class="gold" id="dragonCasePrice"></span> and win one of <strong>8 exclusive dragon skins</strong> — with a <strong>1%</strong> chance at the Secret <strong>Celestial Dragon AWP</strong>!</p>
+
+            <div class="case-odds">
+                <span class="tier-epic">Ember USP-S · 26%</span>
+                <span class="tier-epic">Scalefire AK-47 · 22%</span>
+                <span class="tier-covert">Wyvern M4A1-S · 18%</span>
+                <span class="tier-covert">Inferno Deagle · 13%</span>
+                <span class="tier-mythic">Dragonclaw Karambit · 10%</span>
+                <span class="tier-unique">Blaze AWP · 6%</span>
+                <span class="tier-unique">Elder Dragon Blade · 4%</span>
+                <span class="tier-secret">Celestial Dragon AWP · 1%</span>
+            </div>
+
+            <div class="case-box has-reel is-clickable" id="dragonCaseBox" data-case-menu="dragon" role="button" tabindex="0" title="View case contents">
+                <div class="case-reel" aria-hidden="true"><div class="case-reel-track"></div></div>
+                <div class="case-icon" data-case="dragon" aria-hidden="true"></div>
+                <div class="case-value" id="dragonCaseValue">?</div>
+                <div class="case-label" id="dragonCaseLabel">Dragon Case</div>
+            </div>
+
+            <button id="openDragonCaseBtn" onclick="openDragonCase()"></button>
+            <button type="button" class="case-contents-btn" onclick="openCaseMenu('dragon')">📦 View contents</button>
+            <div class="result" id="dragonCaseResult" role="status"></div>
         </section>
     </div>
 
@@ -3782,24 +4140,39 @@ const shop = [
     {name: "P250", price: 200},
     {name: "M4a1-s", price: 300},
     {name: "AK-47", price: 500},
+    {name: "Comet P250", price: 600},
     {name: "USP-S", price: 750},
     {name: "AWP", price: 1000},
+    {name: "Ember USP-S", price: 1200},
     {name: "FAMAS", price: 2500},
+    {name: "Starfall AK-47", price: 3000},
+    {name: "Scalefire AK-47", price: 4000},
     {name: "Desert Eagle", price: 5000},
     {name: "Stiletto Knife", price: 7000},
+    {name: "Nebula M4A4", price: 8000},
     {name: "Karambit", price: 10000},
+    {name: "Wyvern M4A1-S", price: 12000},
     {name: "M4A4", price: 14000},
+    {name: "Orbit Karambit", price: 15000},
     {name: "Butterfly Knife", price: 25000},
+    {name: "Inferno Deagle", price: 25000},
+    {name: "Meteor Deagle", price: 30000},
     {name: "SSG 08", price: 35000},
     {name: "Golden AWP", price: 50000},
     {name: "M249", price: 60000},
+    {name: "Dragonclaw Karambit", price: 60000},
     {name: "VedeneevSkin", price: 75000},
     {name: "Talon Knife", price: 90000},
     {name: "DimaSkin", price: 100000},
+    {name: "Galaxy Butterfly", price: 120000},
+    {name: "Blaze AWP", price: 150000},
     {name: "Obsidian Karambit", price: 250000},
+    {name: "Elder Dragon Blade", price: 400000},
     {name: "Royal Butterfly", price: 500000},
     {name: "Supernova Deagle", price: 1000000},
+    {name: "Cosmic Ascendant", price: 1500000},
     {name: "Eclipse AWP", price: 2500000},
+    {name: "Celestial Dragon AWP", price: 2500000},
     {name: "Ascendant Blade", price: 5000000}
 ];
 
@@ -3873,7 +4246,22 @@ const SKIN_ART = {
     "Supernova Deagle": {weapon: "deagle",   finish: "Supernova",     rarity: "secret",    colors: ["#fff7ed", "#f97316", "#7c2d12"], pattern: "flames"},
     "Eclipse AWP":     {weapon: "sniper",    finish: "Eclipse",       rarity: "secret",    colors: ["#e0e7ff", "#6366f1", "#0b1020"], pattern: "waves"},
     "Ascendant Blade": {weapon: "blade",     finish: "Ascension",     rarity: "secret",    colors: ["#fef3c7", "#f472b6", "#7c3aed"], pattern: "prism"},
-    "GomunkulSkin":    {weapon: "sniper",    finish: "Cursed Crown",  rarity: "unique",    colors: ["#fff1b8", "#f59e0b", "#7f1d1d"], pattern: "prism"}
+    "GomunkulSkin":    {weapon: "sniper",    finish: "Cursed Crown",  rarity: "unique",    colors: ["#fff1b8", "#f59e0b", "#7f1d1d"], pattern: "prism"},
+    "Comet P250":      {weapon: "pistol",    finish: "Comet Trail",   rarity: "rare",      colors: ["#e0f2fe", "#60a5fa", "#1e3a8a"], pattern: "comet"},
+    "Starfall AK-47":  {weapon: "rifle",     finish: "Starfall",      rarity: "epic",      colors: ["#ede9fe", "#8b5cf6", "#1e1b4b"], pattern: "starfall"},
+    "Nebula M4A4":     {weapon: "rifle",     finish: "Nebula Bloom",  rarity: "legendary", colors: ["#f0abfc", "#8b5cf6", "#312e81"], pattern: "nebula"},
+    "Orbit Karambit":  {weapon: "karambit",  finish: "Orbital Ring",  rarity: "covert",    colors: ["#fde68a", "#38bdf8", "#1e1b4b"], pattern: "orbit"},
+    "Meteor Deagle":   {weapon: "deagle",    finish: "Meteor Shower", rarity: "covert",    colors: ["#fed7aa", "#f97316", "#431407"], pattern: "meteor"},
+    "Galaxy Butterfly": {weapon: "butterfly", finish: "Galaxy Core",  rarity: "unique",    colors: ["#f5d0fe", "#818cf8", "#0f172a"], pattern: "galaxy"},
+    "Cosmic Ascendant": {weapon: "blade",    finish: "Cosmic Ascension", rarity: "secret", colors: ["#e0e7ff", "#a78bfa", "#f472b6"], pattern: "cosmic"},
+    "Ember USP-S":     {weapon: "pistol",    finish: "Ember Glow",    rarity: "epic",      colors: ["#fecaca", "#ef4444", "#450a0a"], pattern: "ember"},
+    "Scalefire AK-47": {weapon: "rifle",     finish: "Scalefire",     rarity: "epic",      colors: ["#fda4af", "#dc2626", "#7f1d1d"], pattern: "scalefire"},
+    "Wyvern M4A1-S":   {weapon: "rifle",     finish: "Wyvern Scale",  rarity: "covert",    colors: ["#bbf7d0", "#16a34a", "#14532d"], pattern: "wyvern"},
+    "Inferno Deagle":  {weapon: "deagle",    finish: "Inferno",       rarity: "covert",    colors: ["#fef08a", "#f97316", "#b91c1c"], pattern: "inferno"},
+    "Dragonclaw Karambit": {weapon: "karambit", finish: "Dragonclaw", rarity: "mythic",    colors: ["#fde68a", "#ea580c", "#7f1d1d"], pattern: "dragonclaw"},
+    "Blaze AWP":       {weapon: "sniper",    finish: "Blaze Wing",    rarity: "unique",    colors: ["#fdba74", "#ef4444", "#450a0a"], pattern: "blaze"},
+    "Elder Dragon Blade": {weapon: "blade",  finish: "Elder Dragon",  rarity: "unique",    colors: ["#fef3c7", "#f59e0b", "#991b1b"], pattern: "elderdragon"},
+    "Celestial Dragon AWP": {weapon: "sniper", finish: "Celestial Dragon", rarity: "secret", colors: ["#fff7ed", "#f43f5e", "#7c2d12"], pattern: "celestial"}
 };
 
 const SKIN_PATTERNS = {
@@ -3884,7 +4272,22 @@ const SKIN_PATTERNS = {
     flames: `<path d="M20 40 Q26 26 22 14 Q32 24 34 40 Z M44 40 Q52 22 48 10 Q60 24 58 40 Z M70 40 Q76 28 74 16 Q84 26 84 40 Z" fill="rgba(255,240,120,0.45)"/>`,
     dots: `<g fill="rgba(255,255,255,0.35)"><circle cx="16" cy="20" r="1.5"/><circle cx="28" cy="28" r="1.5"/><circle cx="40" cy="20" r="1.5"/><circle cx="52" cy="28" r="1.5"/><circle cx="70" cy="22" r="1.5"/><circle cx="84" cy="25" r="1.5"/><circle cx="96" cy="23" r="1.5"/><circle cx="108" cy="24" r="1.5"/></g>`,
     shine: `<path d="M30 0 L44 0 L24 48 L10 48 Z M54 0 L60 0 L40 48 L34 48 Z" fill="rgba(255,255,255,0.45)"/>`,
-    prism: `<path d="M0 0 L40 48 M30 0 L70 48 M60 0 L100 48 M90 0 L130 48" stroke="rgba(255,255,255,0.4)" stroke-width="3"/>`
+    prism: `<path d="M0 0 L40 48 M30 0 L70 48 M60 0 L100 48 M90 0 L130 48" stroke="rgba(255,255,255,0.4)" stroke-width="3"/>`,
+    comet: `<g fill="rgba(255,255,255,0.55)"><path d="M4 42 L38 18 L42 21 L12 44 Z"/><circle cx="40" cy="17" r="3.4"/><path d="M46 45 L82 19 L86 22 L54 46 Z"/><circle cx="84" cy="18" r="2.8"/><path d="M88 44 L112 26 L115 29 L94 46 Z"/><circle cx="113" cy="25" r="2"/></g><g fill="rgba(30,58,138,0.45)"><circle cx="20" cy="14" r="1.4"/><circle cx="66" cy="34" r="1.4"/><circle cx="100" cy="12" r="1.4"/></g>`,
+    starfall: `<g fill="rgba(255,255,255,0.65)" stroke="rgba(255,255,255,0.35)" stroke-width="1"><path d="M22 6 l3 6 6 3 -6 3 -3 6 -3 -6 -6 -3 6 -3 z"/><path d="M56 22 l2.6 5 5 2.6 -5 2.6 -2.6 5 -2.6 -5 -5 -2.6 5 -2.6 z"/><path d="M88 8 l2.8 5.6 5.6 2.8 -5.6 2.8 -2.8 5.6 -2.8 -5.6 -5.6 -2.8 5.6 -2.8 z"/><path d="M104 34 l2.2 4.4 4.4 2.2 -4.4 2.2 -2.2 4.4 -2.2 -4.4 -4.4 -2.2 4.4 -2.2 z"/></g><g stroke="rgba(255,255,255,0.4)" stroke-width="1.6" stroke-linecap="round"><path d="M10 44 L20 32 M40 46 L50 34 M70 44 L82 30 M96 46 L106 36"/></g>`,
+    nebula: `<g fill="rgba(244,114,182,0.28)"><ellipse cx="34" cy="22" rx="24" ry="11" transform="rotate(-14 34 22)"/><ellipse cx="88" cy="28" rx="20" ry="9" transform="rotate(12 88 28)"/></g><g fill="rgba(129,140,248,0.35)"><ellipse cx="62" cy="14" rx="16" ry="7" transform="rotate(-6 62 14)"/><ellipse cx="54" cy="36" rx="14" ry="6" transform="rotate(8 54 36)"/></g><g fill="rgba(255,255,255,0.55)"><circle cx="18" cy="12" r="1.3"/><circle cx="48" cy="10" r="1.6"/><circle cx="74" cy="30" r="1.4"/><circle cx="102" cy="16" r="1.7"/><circle cx="34" cy="38" r="1.2"/><circle cx="92" cy="40" r="1.3"/><circle cx="8" cy="28" r="1"/></g>`,
+    orbit: `<g fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.8"><ellipse cx="60" cy="24" rx="38" ry="12" transform="rotate(-14 60 24)"/><ellipse cx="60" cy="24" rx="26" ry="8" transform="rotate(-14 60 24)"/><ellipse cx="60" cy="24" rx="14" ry="4.4" transform="rotate(-14 60 24)"/></g><circle cx="60" cy="24" r="4.2" fill="rgba(255,255,255,0.8)"/><circle cx="94" cy="14" r="2.4" fill="rgba(255,255,255,0.75)"/><circle cx="26" cy="36" r="2" fill="rgba(255,255,255,0.7)"/><circle cx="40" cy="10" r="1.4" fill="rgba(255,255,255,0.6)"/>`,
+    meteor: `<g fill="rgba(255,214,102,0.65)"><circle cx="96" cy="16" r="4"/><circle cx="74" cy="30" r="3"/><circle cx="46" cy="18" r="2.4"/><circle cx="24" cy="34" r="2"/></g><g fill="rgba(249,115,22,0.55)"><path d="M96 12 L84 4 L90 16 Z"/><path d="M74 27 L56 22 L68 33 Z"/><path d="M46 15 L30 10 L40 21 Z"/><path d="M24 31 L8 28 L18 37 Z"/></g><g fill="rgba(67,20,7,0.5)"><circle cx="110" cy="34" r="1.6"/><circle cx="60" cy="40" r="1.4"/><circle cx="10" cy="14" r="1.4"/></g>`,
+    galaxy: `<g fill="none" stroke-linecap="round"><path d="M8 34 Q38 6 66 22 T116 16" stroke="rgba(244,114,182,0.45)" stroke-width="6"/><path d="M10 40 Q42 14 70 28 T118 24" stroke="rgba(255,255,255,0.4)" stroke-width="3"/><path d="M4 26 Q30 4 54 14" stroke="rgba(167,139,250,0.5)" stroke-width="3"/></g><g fill="rgba(255,255,255,0.75)"><circle cx="16" cy="14" r="1.5"/><circle cx="44" cy="38" r="1.3"/><circle cx="62" cy="8" r="1.7"/><circle cx="88" cy="40" r="1.2"/><circle cx="100" cy="10" r="1.5"/><circle cx="30" cy="24" r="1"/><circle cx="76" cy="16" r="1.2"/></g>`,
+    cosmic: `<g stroke="rgba(255,255,255,0.45)" stroke-width="1.2" fill="none"><path d="M10 38 L34 14 L58 30 L84 10 L110 34"/><path d="M34 14 L52 8 M84 10 L98 22"/></g><g fill="rgba(255,255,255,0.8)"><path d="M10 38 l2.4 2.4 -2.4 2.4 -2.4 -2.4 z"/><path d="M34 14 l3 3 -3 3 -3 -3 z"/><path d="M58 30 l2.6 2.6 -2.6 2.6 -2.6 -2.6 z"/><path d="M84 10 l3.2 3.2 -3.2 3.2 -3.2 -3.2 z"/><path d="M110 34 l2.4 2.4 -2.4 2.4 -2.4 -2.4 z"/><circle cx="52" cy="8" r="1.8"/><circle cx="98" cy="22" r="1.8"/></g><path d="M50 44 L118 12 L118 20 L60 46 Z" fill="rgba(244,114,182,0.35)"/>`,
+    ember: `<g fill="rgba(255,120,60,0.4)"><circle cx="30" cy="14" r="4.4"/><circle cx="64" cy="20" r="4.8"/><circle cx="98" cy="14" r="4"/><circle cx="14" cy="30" r="3.6"/><circle cx="82" cy="36" r="3.4"/></g><g fill="rgba(255,224,130,0.75)"><circle cx="14" cy="30" r="1.8"/><circle cx="30" cy="14" r="2.2"/><circle cx="48" cy="34" r="1.5"/><circle cx="64" cy="20" r="2.4"/><circle cx="82" cy="36" r="1.7"/><circle cx="98" cy="14" r="2"/><circle cx="110" cy="30" r="1.4"/></g><path d="M40 6 Q46 12 42 18 Q38 12 40 6 Z M74 38 Q82 42 76 48 Q70 42 74 38 Z" fill="rgba(255,200,90,0.6)"/>`,
+    scalefire: `<g fill="none" stroke="rgba(255,236,170,0.55)" stroke-width="1.8"><path d="M-6 10 Q6 -2 18 10 Q30 -2 42 10 Q54 -2 66 10 Q78 -2 90 10 Q102 -2 114 10 Q124 -2 132 10"/><path d="M-12 22 Q0 10 12 22 Q24 10 36 22 Q48 10 60 22 Q72 10 84 22 Q96 10 108 22 Q120 10 132 22"/><path d="M-6 34 Q6 22 18 34 Q30 22 42 34 Q54 22 66 34 Q78 22 90 34 Q102 22 114 34 Q124 22 132 34"/><path d="M-12 46 Q0 34 12 46 Q24 34 36 46 Q48 34 60 46 Q72 34 84 46 Q96 34 108 46"/></g><g fill="rgba(255,180,80,0.45)"><circle cx="12" cy="16" r="1.6"/><circle cx="54" cy="18" r="1.6"/><circle cx="96" cy="16" r="1.6"/><circle cx="30" cy="38" r="1.6"/><circle cx="78" cy="38" r="1.6"/><circle cx="112" cy="38" r="1.6"/></g>`,
+    wyvern: `<g fill="none" stroke="rgba(220,252,231,0.6)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 38 L20 12 L36 38 M14 30 H26"/><path d="M44 40 L60 14 L76 40 M54 32 H66"/><path d="M84 38 L100 12 L116 38 M94 30 H106"/></g><g fill="none" stroke="rgba(22,163,74,0.5)" stroke-width="1.6"><path d="M0 24 Q30 14 60 24 T120 24"/><path d="M0 32 Q30 22 60 32 T120 32"/><path d="M0 16 Q30 6 60 16 T120 16"/></g>`,
+    inferno: `<g fill="rgba(255,240,130,0.6)"><path d="M10 46 Q20 28 14 12 Q26 26 28 46 Z"/><path d="M40 46 Q52 22 44 4 Q60 22 58 46 Z"/><path d="M70 46 Q80 26 72 10 Q88 26 88 46 Z"/><path d="M98 46 Q108 30 102 14 Q116 30 114 46 Z"/></g><g fill="rgba(255,120,40,0.45)"><path d="M24 46 Q32 32 28 20 Q40 32 40 46 Z"/><path d="M58 46 Q66 34 62 22 Q74 34 74 46 Z"/><path d="M86 46 Q94 34 90 24 Q102 34 102 46 Z"/></g><g fill="rgba(255,255,255,0.55)"><circle cx="22" cy="8" r="1.4"/><circle cx="66" cy="6" r="1.2"/><circle cx="94" cy="10" r="1.4"/></g>`,
+    dragonclaw: `<g fill="rgba(255,214,102,0.7)"><path d="M14 44 L30 6 L36 8 L22 44 Z"/><path d="M34 44 L50 4 L56 6 L42 44 Z"/><path d="M54 44 L70 6 L76 8 L62 44 Z"/></g><g fill="rgba(234,88,12,0.5)"><path d="M24 44 L40 10 L43 11 L29 44 Z"/><path d="M44 44 L60 10 L63 11 L49 44 Z"/><path d="M64 44 L80 10 L83 11 L69 44 Z"/></g><g fill="rgba(255,255,255,0.6)"><circle cx="84" cy="20" r="1.6"/><circle cx="96" cy="34" r="1.4"/><circle cx="104" cy="16" r="1.2"/><circle cx="70" cy="40" r="1.2"/></g>`,
+    blaze: `<g fill="none" stroke-linecap="round"><path d="M0 20 Q15 10 30 20 T60 20 T90 20 T120 20" stroke="rgba(255,224,130,0.55)" stroke-width="3"/><path d="M0 30 Q15 20 30 30 T60 30 T90 30 T120 30" stroke="rgba(255,160,80,0.5)" stroke-width="3"/><path d="M0 40 Q15 30 30 40 T60 40 T90 40 T120 40" stroke="rgba(255,120,60,0.5)" stroke-width="2.6"/></g><g fill="rgba(255,255,255,0.55)"><path d="M18 6 Q26 14 20 22 Q14 14 18 6 Z"/><path d="M56 4 Q64 12 58 20 Q52 12 56 4 Z"/><path d="M92 8 Q100 16 94 24 Q88 16 92 8 Z"/></g>`,
+    elderdragon: `<g fill="none" stroke="rgba(255,236,179,0.65)" stroke-width="1.8"><circle cx="60" cy="24" r="11"/><path d="M60 13 Q52 24 60 35 M60 13 Q68 24 60 35"/></g><ellipse cx="60" cy="24" rx="2.6" ry="7.5" fill="rgba(127,29,29,0.85)"/><g fill="rgba(255,236,179,0.55)"><path d="M14 12 l3 6 6 3 -6 3 -3 6 -3 -6 -6 -3 6 -3 z"/><path d="M104 10 l2.8 5.6 5.6 2.8 -5.6 2.8 -2.8 5.6 -2.8 -5.6 -5.6 -2.8 5.6 -2.8 z"/><path d="M26 36 h8 M30 32 v8 M88 36 h8 M92 32 v8"/></g><g fill="none" stroke="rgba(245,158,11,0.45)" stroke-width="1.6"><path d="M74 40 Q84 34 94 40 Q104 34 114 40"/><path d="M8 42 Q18 36 28 42"/></g>`,
+    celestial: `<g stroke="rgba(255,220,150,0.55)" stroke-width="1.6" stroke-linecap="round"><path d="M60 4 V12 M60 36 V44 M40 24 H48 M72 24 H80 M46 10 L51 15 M69 33 L74 38 M74 10 L69 15 M51 33 L46 38"/></g><circle cx="60" cy="24" r="6.5" fill="none" stroke="rgba(255,236,179,0.8)" stroke-width="2"/><circle cx="60" cy="24" r="2.8" fill="rgba(255,255,255,0.85)"/><g fill="rgba(255,236,179,0.6)"><path d="M20 8 l2.4 4.8 4.8 2.4 -4.8 2.4 -2.4 4.8 -2.4 -4.8 -4.8 -2.4 4.8 -2.4 z"/><path d="M100 28 l2.4 4.8 4.8 2.4 -4.8 2.4 -2.4 4.8 -2.4 -4.8 -4.8 -2.4 4.8 -2.4 z"/><path d="M90 6 l1.8 3.6 3.6 1.8 -3.6 1.8 -1.8 3.6 -1.8 -3.6 -3.6 -1.8 3.6 -1.8 z"/><path d="M30 30 l1.8 3.6 3.6 1.8 -3.6 1.8 -1.8 3.6 -1.8 -3.6 -3.6 -1.8 3.6 -1.8 z"/></g>`
 };
 
 let skinArtId = 0;
@@ -4211,6 +4614,24 @@ const CASE_ART = {
         bodyA: "#f97316", bodyMid: "#dc2626", bodyB: "#2a0a05",
         trim: "#1c0703", band: "#1c0703",
         emblemBg: "#140404", emblemFg: "#ffd76a", emblem: "diamond"
+    },
+    qoder: {
+        lidA: "#a5f3fc", lidB: "#0ea5e9",
+        bodyA: "#22d3ee", bodyMid: "#6366f1", bodyB: "#1e1b4b",
+        trim: "#0b1020", band: "#0b1020",
+        emblemBg: "#0f172a", emblemFg: "#67e8f9", emblem: "code"
+    },
+    nebula: {
+        lidA: "#ddd6fe", lidB: "#6d28d9",
+        bodyA: "#a78bfa", bodyMid: "#6366f1", bodyB: "#1e1b4b",
+        trim: "#0b0a1f", band: "#0b0a1f",
+        emblemBg: "#100c2a", emblemFg: "#e9d5ff", emblem: "planet"
+    },
+    dragon: {
+        lidA: "#fca5a5", lidB: "#b91c1c",
+        bodyA: "#ef4444", bodyMid: "#f97316", bodyB: "#450a0a",
+        trim: "#1c0703", band: "#1c0703",
+        emblemBg: "#1a0505", emblemFg: "#fde68a", emblem: "flame"
     }
 };
 
@@ -4245,6 +4666,16 @@ function caseArtSvg(kind) {
         ? `<circle cx="60" cy="63" r="16" fill="${art.emblemBg}" stroke="#1c0703" stroke-width="3"/>
             <path d="M50 55 H70 L77 63 L60 76 L43 63 Z" fill="${art.emblemFg}" stroke="#1c0703" stroke-width="2" stroke-linejoin="round"/>
             <path d="M50 55 L55 63 L60 55 L65 63 L70 55 M43 63 H77 M55 63 L60 76 L65 63" fill="none" stroke="#b45309" stroke-width="1.5" stroke-linejoin="round"/>`
+        : art.emblem === "code"
+        ? `<circle cx="60" cy="63" r="16" fill="${art.emblemBg}" stroke="#0b1020" stroke-width="3"/>
+            <path d="M54 57 L48 63 L54 69 M66 57 L72 63 L66 69 M63 54 L57 72" fill="none" stroke="${art.emblemFg}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`
+        : art.emblem === "planet"
+        ? `<circle cx="60" cy="63" r="16" fill="${art.emblemBg}" stroke="#0b0a1f" stroke-width="3"/>
+            <circle cx="60" cy="63" r="7.5" fill="${art.emblemFg}"/>
+            <ellipse cx="60" cy="63" rx="15" ry="5" fill="none" stroke="${art.emblemFg}" stroke-width="2.2" transform="rotate(-22 60 63)"/>`
+        : art.emblem === "flame"
+        ? `<circle cx="60" cy="63" r="16" fill="${art.emblemBg}" stroke="#1c0703" stroke-width="3"/>
+            <path d="M60 51 Q70 60 66 68 Q64 73 60 74 Q56 73 54 68 Q51 62 56 57 Q57 62 60 63 Q62 58 60 51 Z" fill="${art.emblemFg}" stroke="#1c0703" stroke-width="1.6" stroke-linejoin="round"/>`
         : `<circle cx="60" cy="63" r="15" fill="${art.emblemBg}" stroke="#231207" stroke-width="3"/>
             <path d="M60 52 l3.3 6.8 7.5 1.1 -5.4 5.3 1.3 7.4 -6.7 -3.5 -6.7 3.5 1.3 -7.4 -5.4 -5.3 7.5 -1.1 z" fill="${art.emblemFg}"/>`;
     const bodyStops = art.bodyMid
@@ -5312,13 +5743,22 @@ const SKIN_CASE_PRICE = 7500;
 
 const CASE_CONFETTI_RARITIES = {epic: true, legendary: true, covert: true, mythic: true, unique: true, secret: true};
 
+// Case-exclusive skins: these only drop from their own case, never from the
+// All-Skins Case, the Hourly Case or Trade-Up Contracts.
+const CASE_EXCLUSIVE_SKINS = new Set([
+    "Comet P250", "Starfall AK-47", "Nebula M4A4", "Orbit Karambit",
+    "Meteor Deagle", "Galaxy Butterfly", "Cosmic Ascendant",
+    "Ember USP-S", "Scalefire AK-47", "Wyvern M4A1-S", "Inferno Deagle",
+    "Dragonclaw Karambit", "Blaze AWP", "Elder Dragon Blade", "Celestial Dragon AWP"
+]);
+
 function makeCaseTiers(weights) {
     return Object.keys(weights).filter(rarity => weights[rarity] > 0).map(rarity => ({
         name: SKIN_RARITIES[rarity].label,
         cls: "tier-" + rarity,
         weight: weights[rarity],
         confetti: !!CASE_CONFETTI_RARITIES[rarity],
-        skins: shop.filter(({name}) => getSkinArt(name).rarity === rarity)
+        skins: shop.filter(({name}) => getSkinArt(name).rarity === rarity && !CASE_EXCLUSIVE_SKINS.has(name))
     })).filter(tier => tier.skins.length > 0);
 }
 
@@ -5679,12 +6119,12 @@ const GOMUN_TIERS = {
 };
 
 const GOMUN_CASE_DROPS = [
-    {skin: "AWP", chance: 50, tier: GOMUN_TIERS.epic},
+    {skin: "AWP", chance: 51, tier: GOMUN_TIERS.epic},
     {skin: "Karambit", chance: 30, tier: GOMUN_TIERS.covert},
     {skin: "Golden AWP", chance: 15, tier: GOMUN_TIERS.mythic},
     {skin: "VedeneevSkin", chance: 2, tier: GOMUN_TIERS.mythic},
-    {skin: "DimaSkin", chance: 2, tier: GOMUN_TIERS.unique},
-    {skin: GOMUNKUL_SKIN, chance: 1, tier: GOMUN_TIERS.limited}
+    {skin: "DimaSkin", chance: 1.9, tier: GOMUN_TIERS.unique},
+    {skin: GOMUNKUL_SKIN, chance: 0.1, tier: GOMUN_TIERS.limited}
 ];
 
 function rollGomunCaseDrop(rng = Math.random, allowGomun = true) {
@@ -5806,7 +6246,7 @@ async function openGomunCase() {
     });
 }
 
-// Secret Case: only Secret skins plus a 5% chance at the limited GomunkulSkin
+// Secret Case: only Secret skins plus a 1% chance at the limited GomunkulSkin
 
 const SECRET_CASE_PRICE = 2000000;
 
@@ -5819,8 +6259,8 @@ const SECRET_CASE_DROPS = [
     {skin: "Royal Butterfly", chance: 35, tier: SECRET_TIERS.secret},
     {skin: "Supernova Deagle", chance: 30, tier: SECRET_TIERS.secret},
     {skin: "Eclipse AWP", chance: 20, tier: SECRET_TIERS.secret},
-    {skin: "Ascendant Blade", chance: 10, tier: SECRET_TIERS.secret},
-    {skin: GOMUNKUL_SKIN, chance: 5, tier: SECRET_TIERS.limited}
+    {skin: "Ascendant Blade", chance: 14, tier: SECRET_TIERS.secret},
+    {skin: GOMUNKUL_SKIN, chance: 1, tier: SECRET_TIERS.limited}
 ];
 
 function rollSecretCaseDrop(rng = Math.random) {
@@ -5936,6 +6376,297 @@ async function openSecretCase() {
         renderItem: skinReelItem,
         winner: drop,
         finish
+    });
+}
+
+// Qoder Case: a 25,000-coin mix with a 1% Secret Supernova Deagle chase
+
+const QODER_CASE_PRICE = 25000;
+
+const QODER_TIERS = {
+    epic: {name: "Epic", cls: "tier-epic"},
+    legendary: {name: "Legendary", cls: "tier-legendary"},
+    covert: {name: "Covert", cls: "tier-covert"},
+    mythic: {name: "Mythic", cls: "tier-mythic"},
+    unique: {name: "Unique", cls: "tier-unique"},
+    secret: {name: "Secret", cls: "tier-secret"}
+};
+
+const QODER_CASE_DROPS = [
+    {skin: "AWP", chance: 24, tier: QODER_TIERS.epic},
+    {skin: "Desert Eagle", chance: 18, tier: QODER_TIERS.legendary},
+    {skin: "Stiletto Knife", chance: 14, tier: QODER_TIERS.legendary},
+    {skin: "Karambit", chance: 14, tier: QODER_TIERS.covert},
+    {skin: "M4A4", chance: 8, tier: QODER_TIERS.covert},
+    {skin: "Butterfly Knife", chance: 8, tier: QODER_TIERS.covert},
+    {skin: "Golden AWP", chance: 6, tier: QODER_TIERS.mythic},
+    {skin: "VedeneevSkin", chance: 4, tier: QODER_TIERS.mythic},
+    {skin: "DimaSkin", chance: 3, tier: QODER_TIERS.unique},
+    {skin: "Supernova Deagle", chance: 1, tier: QODER_TIERS.secret}
+];
+
+function rollQoderCaseDrop(rng = Math.random) {
+    const total = QODER_CASE_DROPS.reduce((sum, drop) => sum + drop.chance, 0);
+    let roll = rng() * total;
+    for (const entry of QODER_CASE_DROPS) {
+        if (roll < entry.chance) return entry;
+        roll -= entry.chance;
+    }
+    return QODER_CASE_DROPS[0];
+}
+
+function qoderReelDrop() {
+    const entry = rollQoderCaseDrop();
+    const pattern = isPatternSkin(entry.skin) ? rollPattern() : null;
+    return {tier: entry.tier, skin: entry.skin, pattern, value: patternValue(entry.skin, pattern)};
+}
+
+function setupQoderCase() {
+    const price = `${QODER_CASE_PRICE.toLocaleString()} coins`;
+    document.getElementById("qoderCasePrice").textContent = price;
+    document.getElementById("openQoderCaseBtn").textContent = `Open Qoder Case (${price})`;
+}
+
+let qoderOpening = false;
+
+function openQoderCase() {
+    const button = document.getElementById("openQoderCaseBtn");
+    if (button.disabled || qoderOpening) return;
+
+    const result = document.getElementById("qoderCaseResult");
+    const box = document.getElementById("qoderCaseBox");
+    const value = document.getElementById("qoderCaseValue");
+    const label = document.getElementById("qoderCaseLabel");
+
+    if (balance < QODER_CASE_PRICE) {
+        result.className = "result red";
+        result.textContent = `Not enough coins! You need ${QODER_CASE_PRICE.toLocaleString()} coins.`;
+        return;
+    }
+
+    qoderOpening = true;
+    button.disabled = true;
+    balance -= QODER_CASE_PRICE;
+    updateBalance();
+
+    const entry = rollQoderCaseDrop();
+    const item = makeSkinItem(entry.skin);
+    const rare = isPatternSkin(item.name) ? RARE_PATTERN_VARIANTS[item.pattern] || null : null;
+    const drop = {tier: entry.tier, skin: item.name, pattern: item.pattern, value: skinItemValue(item)};
+
+    const finish = () => {
+        value.innerHTML = `${skinArtHtml(item.name, "is-case", item.pattern)}<span>${skinItemLabel(item)}</span>`;
+        label.textContent = rare ? `Rare · ${rare.name}` : `${entry.tier.name} · ${getSkinArt(item.name).finish}`;
+        setCaseTier(box, entry.tier);
+        box.classList.remove("is-opening");
+        restartAnimation(box, "is-done");
+
+        inventory.push(item);
+        recordBestDrop(item);
+        updateInventory();
+        updateUpgradeSelect();
+        announceRareSkin(item);
+        addQuestProgress("cases");
+
+        result.className = "result green";
+        result.innerHTML = entry.tier.cls === "tier-secret"
+            ? `<strong class="tier-secret">SECRET!</strong> You got <span class="gold">${skinItemLabel(item)}</span> — worth <span class="gold">${drop.value.toLocaleString()} coins</span>!`
+            : `You got <span class="gold">${skinItemLabel(item)}</span> — worth <span class="gold">${drop.value.toLocaleString()} coins</span>!`;
+        if (entry.tier.cls === "tier-secret") confettiBurst(box, 120);
+        else if (entry.chance <= 3 || rare) confettiBurst(box);
+        qoderOpening = false;
+        button.disabled = false;
+    };
+
+    if (autoOpenMode) {
+        finish();
+        return;
+    }
+
+    box.classList.remove("is-done");
+    box.classList.add("is-opening");
+    label.textContent = "Opening…";
+    result.className = "result gold";
+    result.textContent = "Opening Qoder Case…";
+
+    spinCaseReel({
+        box,
+        roll: qoderReelDrop,
+        renderItem: skinReelItem,
+        winner: drop,
+        finish
+    });
+}
+
+// Nebula Case: 7 exclusive cosmic skins, 1% Secret Cosmic Ascendant
+
+const NEBULA_CASE_PRICE = 30000;
+
+const NEBULA_TIERS = {
+    rare: {name: "Rare", cls: "tier-rare"},
+    epic: {name: "Epic", cls: "tier-epic"},
+    legendary: {name: "Legendary", cls: "tier-legendary"},
+    covert: {name: "Covert", cls: "tier-covert"},
+    unique: {name: "Unique", cls: "tier-unique"},
+    secret: {name: "Secret", cls: "tier-secret"}
+};
+
+const NEBULA_CASE_DROPS = [
+    {skin: "Comet P250", chance: 30, tier: NEBULA_TIERS.rare},
+    {skin: "Starfall AK-47", chance: 24, tier: NEBULA_TIERS.epic},
+    {skin: "Nebula M4A4", chance: 18, tier: NEBULA_TIERS.legendary},
+    {skin: "Orbit Karambit", chance: 14, tier: NEBULA_TIERS.covert},
+    {skin: "Meteor Deagle", chance: 8, tier: NEBULA_TIERS.covert},
+    {skin: "Galaxy Butterfly", chance: 5, tier: NEBULA_TIERS.unique},
+    {skin: "Cosmic Ascendant", chance: 1, tier: NEBULA_TIERS.secret}
+];
+
+// Dragon Case: 8 exclusive dragon skins, 1% Secret Celestial Dragon AWP
+
+const DRAGON_CASE_PRICE = 70000;
+
+const DRAGON_TIERS = {
+    epic: {name: "Epic", cls: "tier-epic"},
+    covert: {name: "Covert", cls: "tier-covert"},
+    mythic: {name: "Mythic", cls: "tier-mythic"},
+    unique: {name: "Unique", cls: "tier-unique"},
+    secret: {name: "Secret", cls: "tier-secret"}
+};
+
+const DRAGON_CASE_DROPS = [
+    {skin: "Ember USP-S", chance: 26, tier: DRAGON_TIERS.epic},
+    {skin: "Scalefire AK-47", chance: 22, tier: DRAGON_TIERS.epic},
+    {skin: "Wyvern M4A1-S", chance: 18, tier: DRAGON_TIERS.covert},
+    {skin: "Inferno Deagle", chance: 13, tier: DRAGON_TIERS.covert},
+    {skin: "Dragonclaw Karambit", chance: 10, tier: DRAGON_TIERS.mythic},
+    {skin: "Blaze AWP", chance: 6, tier: DRAGON_TIERS.unique},
+    {skin: "Elder Dragon Blade", chance: 4, tier: DRAGON_TIERS.unique},
+    {skin: "Celestial Dragon AWP", chance: 1, tier: DRAGON_TIERS.secret}
+];
+
+function rollDropCaseEntry(drops, rng = Math.random) {
+    const total = drops.reduce((sum, drop) => sum + drop.chance, 0);
+    let roll = rng() * total;
+    for (const entry of drops) {
+        if (roll < entry.chance) return entry;
+        roll -= entry.chance;
+    }
+    return drops[0];
+}
+
+function nebulaReelDrop() {
+    const entry = rollDropCaseEntry(NEBULA_CASE_DROPS);
+    const pattern = isPatternSkin(entry.skin) ? rollPattern() : null;
+    return {tier: entry.tier, skin: entry.skin, pattern, value: patternValue(entry.skin, pattern)};
+}
+
+function dragonReelDrop() {
+    const entry = rollDropCaseEntry(DRAGON_CASE_DROPS);
+    const pattern = isPatternSkin(entry.skin) ? rollPattern() : null;
+    return {tier: entry.tier, skin: entry.skin, pattern, value: patternValue(entry.skin, pattern)};
+}
+
+function setupNebulaCase() {
+    const price = `${NEBULA_CASE_PRICE.toLocaleString()} coins`;
+    document.getElementById("nebulaCasePrice").textContent = price;
+    document.getElementById("openNebulaCaseBtn").textContent = `Open Nebula Case (${price})`;
+}
+
+function setupDragonCase() {
+    const price = `${DRAGON_CASE_PRICE.toLocaleString()} coins`;
+    document.getElementById("dragonCasePrice").textContent = price;
+    document.getElementById("openDragonCaseBtn").textContent = `Open Dragon Case (${price})`;
+}
+
+const dropCaseOpening = {};
+
+function openDropCase({kind, price, drops, rollEntry, rollReel}) {
+    const key = kind.toLowerCase();
+    const button = document.getElementById(`open${kind}CaseBtn`);
+    if (button.disabled || dropCaseOpening[key]) return;
+
+    const result = document.getElementById(`${key}CaseResult`);
+    const box = document.getElementById(`${key}CaseBox`);
+    const value = document.getElementById(`${key}CaseValue`);
+    const label = document.getElementById(`${key}CaseLabel`);
+
+    if (balance < price) {
+        result.className = "result red";
+        result.textContent = `Not enough coins! You need ${price.toLocaleString()} coins.`;
+        return;
+    }
+
+    dropCaseOpening[key] = true;
+    button.disabled = true;
+    balance -= price;
+    updateBalance();
+
+    const entry = rollEntry();
+    const item = makeSkinItem(entry.skin);
+    const rare = isPatternSkin(item.name) ? RARE_PATTERN_VARIANTS[item.pattern] || null : null;
+    const drop = {tier: entry.tier, skin: item.name, pattern: item.pattern, value: skinItemValue(item)};
+
+    const finish = () => {
+        value.innerHTML = `${skinArtHtml(item.name, "is-case", item.pattern)}<span>${skinItemLabel(item)}</span>`;
+        label.textContent = rare ? `Rare · ${rare.name}` : `${entry.tier.name} · ${getSkinArt(item.name).finish}`;
+        setCaseTier(box, entry.tier);
+        box.classList.remove("is-opening");
+        restartAnimation(box, "is-done");
+
+        inventory.push(item);
+        recordBestDrop(item);
+        updateInventory();
+        updateUpgradeSelect();
+        announceRareSkin(item);
+        addQuestProgress("cases");
+
+        result.className = "result green";
+        result.innerHTML = entry.tier.cls === "tier-secret"
+            ? `<strong class="tier-secret">SECRET!</strong> You got <span class="gold">${skinItemLabel(item)}</span> — worth <span class="gold">${drop.value.toLocaleString()} coins</span>!`
+            : `You got <span class="gold">${skinItemLabel(item)}</span> — worth <span class="gold">${drop.value.toLocaleString()} coins</span>!`;
+        if (entry.tier.cls === "tier-secret") confettiBurst(box, 120);
+        else if (entry.chance <= 4 || rare) confettiBurst(box);
+        dropCaseOpening[key] = false;
+        button.disabled = false;
+    };
+
+    if (autoOpenMode) {
+        finish();
+        return;
+    }
+
+    box.classList.remove("is-done");
+    box.classList.add("is-opening");
+    label.textContent = "Opening…";
+    result.className = "result gold";
+    result.textContent = `Opening ${kind} Case…`;
+
+    spinCaseReel({
+        box,
+        roll: rollReel,
+        renderItem: skinReelItem,
+        winner: drop,
+        finish
+    });
+}
+
+function openNebulaCase() {
+    openDropCase({
+        kind: "Nebula",
+        price: NEBULA_CASE_PRICE,
+        drops: NEBULA_CASE_DROPS,
+        rollEntry: () => rollDropCaseEntry(NEBULA_CASE_DROPS),
+        rollReel: nebulaReelDrop
+    });
+}
+
+function openDragonCase() {
+    openDropCase({
+        kind: "Dragon",
+        price: DRAGON_CASE_PRICE,
+        drops: DRAGON_CASE_DROPS,
+        rollEntry: () => rollDropCaseEntry(DRAGON_CASE_DROPS),
+        rollReel: dragonReelDrop
     });
 }
 
@@ -6122,15 +6853,33 @@ const CASE_MENU_META = {
     },
     gomun: {
         title: "Gomunkul Case",
-        sub: "A skin every time — with a 1% chance at the limited GomunkulSkin.",
+        sub: "A skin every time — with a 0.1% chance at the limited GomunkulSkin.",
         price: () => GOMUN_CASE_PRICE,
         art: "gomun"
     },
     secret: {
         title: "Secret Case",
-        sub: "Only Secret skins — every open drops one, with a 5% chance at the limited GomunkulSkin.",
+        sub: "Only Secret skins — every open drops one, with a 1% chance at the limited GomunkulSkin.",
         price: () => SECRET_CASE_PRICE,
         art: "secret"
+    },
+    qoder: {
+        title: "Qoder Case",
+        sub: "A Qoder-designed mix of 10 skins — with a 1% chance at the Secret Supernova Deagle.",
+        price: () => QODER_CASE_PRICE,
+        art: "qoder"
+    },
+    nebula: {
+        title: "Nebula Case",
+        sub: "7 exclusive cosmic skins — with a 1% chance at the Secret Cosmic Ascendant.",
+        price: () => NEBULA_CASE_PRICE,
+        art: "nebula"
+    },
+    dragon: {
+        title: "Dragon Case",
+        sub: "8 exclusive dragon skins — with a 1% chance at the Secret Celestial Dragon AWP.",
+        price: () => DRAGON_CASE_PRICE,
+        art: "dragon"
     }
 };
 
@@ -6193,6 +6942,33 @@ function caseMenuEntries(kind) {
             note: isGomunkulSkin(drop.skin)
                 ? `Only ${GOMUNKUL_TOTAL} exist in the whole game`
                 : getSkinArt(drop.skin).finish
+        }));
+    }
+    if (kind === "qoder") {
+        return QODER_CASE_DROPS.map(drop => ({
+            skin: drop.skin,
+            tier: drop.tier.name,
+            cls: drop.tier.cls,
+            chance: drop.chance,
+            note: isPatternSkin(drop.skin) ? "Rolls a pattern #001–#1000" : getSkinArt(drop.skin).finish
+        }));
+    }
+    if (kind === "nebula") {
+        return NEBULA_CASE_DROPS.map(drop => ({
+            skin: drop.skin,
+            tier: drop.tier.name,
+            cls: drop.tier.cls,
+            chance: drop.chance,
+            note: getSkinArt(drop.skin).finish
+        }));
+    }
+    if (kind === "dragon") {
+        return DRAGON_CASE_DROPS.map(drop => ({
+            skin: drop.skin,
+            tier: drop.tier.name,
+            cls: drop.tier.cls,
+            chance: drop.chance,
+            note: getSkinArt(drop.skin).finish
         }));
     }
     return GOMUN_CASE_DROPS.map(drop => ({
@@ -6799,7 +7575,7 @@ function notifyBattleRooms(id) {
 
 // Global rare-drop announcements (Supabase Realtime broadcast)
 
-const RARE_ANNOUNCE_TIERS = {GomunkulSkin: "tier-gomun", "Royal Butterfly": "tier-secret", "Supernova Deagle": "tier-secret", "Eclipse AWP": "tier-secret", "Ascendant Blade": "tier-secret"};
+const RARE_ANNOUNCE_TIERS = {GomunkulSkin: "tier-gomun", "Royal Butterfly": "tier-secret", "Supernova Deagle": "tier-secret", "Eclipse AWP": "tier-secret", "Ascendant Blade": "tier-secret", "Cosmic Ascendant": "tier-secret", "Celestial Dragon AWP": "tier-secret"};
 const seenRareAnnouncements = new Set();
 let rareBannerEl = null;
 let rareBannerQueue = [];
@@ -6809,9 +7585,42 @@ function isRareAnnounceSkin(name) {
     return Object.prototype.hasOwnProperty.call(RARE_ANNOUNCE_TIERS, name);
 }
 
+// Full-screen secret drop cinematic played on the client that got a rare/secret skin.
+function playSecretDrop(skin, pattern) {
+    if (reduceMotion) return;
+    const old = document.getElementById("secretAnim");
+    if (old) old.remove();
+
+    const tier = RARE_ANNOUNCE_TIERS[skin] || "tier-secret";
+    const label = skinItemLabel({name: skin, pattern});
+    const el = document.createElement("div");
+    el.id = "secretAnim";
+    el.className = "secret-anim";
+    el.setAttribute("aria-hidden", "true");
+    el.innerHTML = `<div class="secret-flash"></div>
+        <div class="secret-rays"></div>
+        <div class="secret-ring"></div>
+        <div class="secret-ring r2"></div>
+        <div class="secret-ring r3"></div>
+        <div class="secret-core">
+            <div class="secret-kicker">${tier === "tier-gomun" ? "👑 GomunkulSkin drop!" : "🔥 Secret drop!"}</div>
+            <div class="secret-art-wrap">${skinArtHtml(skin, "is-secret", pattern)}</div>
+            <div class="secret-name">${escapeHtml(label)}</div>
+            <div class="secret-sub">CONGRATULATIONS — YOU GOT A SECRET SKIN!</div>
+        </div>`;
+    document.body.appendChild(el);
+    confettiBurst(el.querySelector(".secret-art-wrap"), 70, ["#ff5c00", "#ffd76a", "#ffc34d", "#ffffff", "#f97316", "#fde68a"]);
+
+    setTimeout(() => {
+        el.classList.add("is-leaving");
+        setTimeout(() => el.remove(), 480);
+    }, 2600);
+}
+
 // Called on the client that obtained the skin: shows the banner here and broadcasts it to everyone online.
 function announceRareSkin(item) {
     if (!item || !isRareAnnounceSkin(item.name)) return;
+    playSecretDrop(item.name, item.pattern ?? null);
     const payload = {
         id: randomBattleId() + Date.now().toString(36),
         name: getPlayerName(),
@@ -10658,7 +11467,7 @@ const CONTRACT_LUCKY_MULT = 2;
 const CONTRACT_REVEAL_MS = 1900;
 const CONTRACT_REVEAL_TICK_MS = 85;
 const CONTRACT_IDLE_TEXT = "Select 3–10 skins from your inventory to sign a contract.";
-const contractShopNames = shop.map(entry => entry.name);
+const contractShopNames = shop.map(entry => entry.name).filter(name => !CASE_EXCLUSIVE_SKINS.has(name));
 
 let contractSelection = [];
 let contractRolling = false;
@@ -11263,6 +12072,9 @@ setupSkinCase();
 setupDimaCase();
 setupGomunCase();
 setupSecretCase();
+setupQoderCase();
+setupNebulaCase();
+setupDragonCase();
 setupHourlyCase();
 renderAutoOpenUI();
 setupMines();
