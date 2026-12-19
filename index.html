@@ -1322,6 +1322,9 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
     text-transform: uppercase;
 }
 
+.ra-banner.tier-secret .ra-kicker { color: #ff7a2f; }
+.ra-banner.tier-gomun .ra-kicker { color: #ffd76a; }
+
 .ra-line {
     font-weight: 800;
     font-size: 15px;
@@ -1431,6 +1434,7 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
 .skin-case .case-value,
 .dima-case .case-value,
 .gomun-case .case-value,
+.secret-case .case-value,
 .hourly-case .case-value {
     min-height: 42px;
     display: grid;
@@ -1442,6 +1446,7 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
 .hourly-case .case-icon { color: #2dd4bf; }
 .dima-case .case-icon { color: #22d3ee; }
 .gomun-case .case-icon { color: #fbbf24; }
+.secret-case .case-icon { color: #ff5c00; }
 
 .case-value {
     font-size: 36px;
@@ -3302,6 +3307,30 @@ footer { color: #b9cbe4; }
             <button type="button" class="case-contents-btn" onclick="openCaseMenu('gomun')">📦 View contents</button>
             <div class="result" id="gomunCaseResult" role="status"></div>
         </section>
+
+        <section class="panel case-panel secret-case" aria-labelledby="secretCaseTitle">
+            <h2 id="secretCaseTitle">🔥 Secret Case</h2>
+            <p>Open the Secret Case for <span class="gold" id="secretCasePrice"></span> and win a <strong>Secret</strong> skin every time — with a <strong>5%</strong> chance at the limited <strong>GomunkulSkin</strong>! Only Secret skins are inside.</p>
+
+            <div class="case-odds">
+                <span class="tier-secret">Royal Butterfly · 35%</span>
+                <span class="tier-secret">Supernova Deagle · 30%</span>
+                <span class="tier-secret">Eclipse AWP · 20%</span>
+                <span class="tier-secret">Ascendant Blade · 10%</span>
+                <span class="tier-gomun">GomunkulSkin · 5%</span>
+            </div>
+
+            <div class="case-box has-reel is-clickable" id="secretCaseBox" data-case-menu="secret" role="button" tabindex="0" title="View case contents">
+                <div class="case-reel" aria-hidden="true"><div class="case-reel-track"></div></div>
+                <div class="case-icon" data-case="secret" aria-hidden="true"></div>
+                <div class="case-value" id="secretCaseValue">?</div>
+                <div class="case-label" id="secretCaseLabel">Secret Case</div>
+            </div>
+
+            <button id="openSecretCaseBtn" onclick="openSecretCase()"></button>
+            <button type="button" class="case-contents-btn" onclick="openCaseMenu('secret')">📦 View contents</button>
+            <div class="result" id="secretCaseResult" role="status"></div>
+        </section>
     </div>
 
     <div id="battle" class="panel hidden">
@@ -4176,6 +4205,12 @@ const CASE_ART = {
         bodyA: "#2dd4bf", bodyMid: "#0ea5e9", bodyB: "#1e3a8a",
         trim: "#083344", band: "#083344",
         emblemBg: "#082f49", emblemFg: "#fef08a", emblem: "clock"
+    },
+    secret: {
+        lidA: "#fdba74", lidB: "#ea580c",
+        bodyA: "#f97316", bodyMid: "#dc2626", bodyB: "#2a0a05",
+        trim: "#1c0703", band: "#1c0703",
+        emblemBg: "#140404", emblemFg: "#ffd76a", emblem: "diamond"
     }
 };
 
@@ -4206,6 +4241,10 @@ function caseArtSvg(kind) {
             <circle cx="60" cy="63" r="10" fill="none" stroke="${art.emblemFg}" stroke-width="2.4"/>
             <path d="M60 56 L60 63 L65.5 66" fill="none" stroke="${art.emblemFg}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
             <circle cx="60" cy="63" r="1.8" fill="${art.emblemFg}"/>`
+        : art.emblem === "diamond"
+        ? `<circle cx="60" cy="63" r="16" fill="${art.emblemBg}" stroke="#1c0703" stroke-width="3"/>
+            <path d="M50 55 H70 L77 63 L60 76 L43 63 Z" fill="${art.emblemFg}" stroke="#1c0703" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M50 55 L55 63 L60 55 L65 63 L70 55 M43 63 H77 M55 63 L60 76 L65 63" fill="none" stroke="#b45309" stroke-width="1.5" stroke-linejoin="round"/>`
         : `<circle cx="60" cy="63" r="15" fill="${art.emblemBg}" stroke="#231207" stroke-width="3"/>
             <path d="M60 52 l3.3 6.8 7.5 1.1 -5.4 5.3 1.3 7.4 -6.7 -3.5 -6.7 3.5 1.3 -7.4 -5.4 -5.3 7.5 -1.1 z" fill="${art.emblemFg}"/>`;
     const bodyStops = art.bodyMid
@@ -4872,7 +4911,24 @@ function updateUpgradeSelect() {
 
 const WHEEL_C = 2 * Math.PI * 76;
 const UPGRADE_JACKPOT_MULTIPLIER = 5;
-const UPGRADE_CASHBACK_RATE = 0.1;
+// Cashback tiers on a lost upgrade: 60% -> 0%, 30% -> 5%, 10% -> 10%
+const UPGRADE_CASHBACK_TIERS = [
+    { weight: 60, rate: 0 },
+    { weight: 30, rate: 0.05 },
+    { weight: 10, rate: 0.1 },
+];
+
+function rollUpgradeCashback(rng = Math.random) {
+    const roll = rng() * 100;
+    let acc = 0;
+
+    for (const tier of UPGRADE_CASHBACK_TIERS) {
+        acc += tier.weight;
+        if (roll < acc) return tier.rate;
+    }
+
+    return 0;
+}
 const chanceRange = document.getElementById("upgradeChanceRange");
 const chanceInput = document.getElementById("upgradeChance");
 const chancePresets = document.querySelectorAll(".chance-btn");
@@ -4980,7 +5036,7 @@ function updateWheelInfo() {
         return;
     }
 
-    info.textContent = `${skinItemLabel(skin)} → win ${getUpgradeReward(skin, wheelChance)} coins · +${getUpgradeXp(wheelChance)} Battle Pass XP if you win · ${Math.round(UPGRADE_CASHBACK_RATE * 100)}% cashback if you lose`;
+    info.textContent = `${skinItemLabel(skin)} → win ${getUpgradeReward(skin, wheelChance)} coins · +${getUpgradeXp(wheelChance)} Battle Pass XP if you win · on a loss: 60% no cashback, 30% 5% back, 10% 10% back`;
 }
 
 function angleToNumber(angle) {
@@ -5120,7 +5176,8 @@ function upgrade() {
         // Lose
 
         else {
-            const cashback = Math.round(skinItemValue(skin) * UPGRADE_CASHBACK_RATE);
+            const cashbackRate = rollUpgradeCashback();
+            const cashback = Math.round(skinItemValue(skin) * cashbackRate);
 
             if (cashback > 0) {
                 balance += cashback;
@@ -5135,8 +5192,12 @@ function upgrade() {
             if (cashback > 0) {
                 message += `
                     <br><span class="gold">
-                    🛡 ${Math.round(UPGRADE_CASHBACK_RATE * 100)}% cashback: +${cashback.toLocaleString()} coins back!
+                    🛡 ${Math.round(cashbackRate * 100)}% cashback: +${cashback.toLocaleString()} coins back!
                     </span>
+                `;
+            } else {
+                message += `
+                    <br><span style="color:#94a3b8">No cashback this time.</span>
                 `;
             }
 
@@ -5745,6 +5806,139 @@ async function openGomunCase() {
     });
 }
 
+// Secret Case: only Secret skins plus a 5% chance at the limited GomunkulSkin
+
+const SECRET_CASE_PRICE = 2000000;
+
+const SECRET_TIERS = {
+    secret: {name: "Secret", cls: "tier-secret"},
+    limited: {name: "Limited", cls: "tier-gomun"}
+};
+
+const SECRET_CASE_DROPS = [
+    {skin: "Royal Butterfly", chance: 35, tier: SECRET_TIERS.secret},
+    {skin: "Supernova Deagle", chance: 30, tier: SECRET_TIERS.secret},
+    {skin: "Eclipse AWP", chance: 20, tier: SECRET_TIERS.secret},
+    {skin: "Ascendant Blade", chance: 10, tier: SECRET_TIERS.secret},
+    {skin: GOMUNKUL_SKIN, chance: 5, tier: SECRET_TIERS.limited}
+];
+
+function rollSecretCaseDrop(rng = Math.random) {
+    const total = SECRET_CASE_DROPS.reduce((sum, drop) => sum + drop.chance, 0);
+    let roll = rng() * total;
+    for (const entry of SECRET_CASE_DROPS) {
+        if (roll < entry.chance) return entry;
+        roll -= entry.chance;
+    }
+    return SECRET_CASE_DROPS[0];
+}
+
+function secretReelDrop() {
+    const entry = rollSecretCaseDrop();
+    const pattern = isGomunkulSkin(entry.skin) ? randInt(1, GOMUNKUL_TOTAL) : null;
+    return {tier: entry.tier, skin: entry.skin, pattern, value: patternValue(entry.skin, pattern)};
+}
+
+function setupSecretCase() {
+    const price = `${SECRET_CASE_PRICE.toLocaleString()} coins`;
+    document.getElementById("secretCasePrice").textContent = price;
+    document.getElementById("openSecretCaseBtn").textContent = `Open Secret Case (${price})`;
+}
+
+let secretOpening = false;
+
+async function openSecretCase() {
+    const button = document.getElementById("openSecretCaseBtn");
+    if (button.disabled || secretOpening) return;
+
+    const result = document.getElementById("secretCaseResult");
+    const box = document.getElementById("secretCaseBox");
+    const value = document.getElementById("secretCaseValue");
+    const label = document.getElementById("secretCaseLabel");
+
+    if (balance < SECRET_CASE_PRICE) {
+        result.className = "result red";
+        result.textContent = `Not enough coins! You need ${SECRET_CASE_PRICE.toLocaleString()} coins.`;
+        return;
+    }
+
+    secretOpening = true;
+    button.disabled = true;
+    balance -= SECRET_CASE_PRICE;
+    updateBalance();
+
+    const entry = rollSecretCaseDrop();
+    let item;
+    if (isGomunkulSkin(entry.skin)) {
+        let serial = null;
+        try {
+            serial = await claimGomunkulSerial();
+        } catch (err) {
+            console.warn("GomunkulSkin claim failed:", err);
+        }
+        if (serial == null) {
+            balance += SECRET_CASE_PRICE;
+            secretOpening = false;
+            button.disabled = false;
+            updateBalance();
+            result.className = "result red";
+            result.textContent = `All ${GOMUNKUL_TOTAL} GomunkulSkins already exist! Your ${SECRET_CASE_PRICE.toLocaleString()} coins were refunded.`;
+            return;
+        }
+        item = makeSkinItem(entry.skin, serial);
+    } else {
+        item = makeSkinItem(entry.skin);
+    }
+
+    const drop = {tier: entry.tier, skin: item.name, pattern: item.pattern, value: skinItemValue(item)};
+    const gomun = isGomunkulSkin(item.name);
+
+    const finish = () => {
+        value.innerHTML = `${skinArtHtml(item.name, "is-case", item.pattern)}<span>${skinItemLabel(item)}</span>`;
+        label.textContent = gomun
+            ? `Limited ${item.pattern}/${GOMUNKUL_TOTAL} · GomunkulSkin`
+            : `${entry.tier.name} · ${getSkinArt(item.name).finish}`;
+        setCaseTier(box, entry.tier);
+        box.classList.remove("is-opening");
+        restartAnimation(box, "is-done");
+
+        inventory.push(item);
+        recordBestDrop(item);
+        updateInventory();
+        updateUpgradeSelect();
+        announceRareSkin(item);
+        addQuestProgress("cases");
+
+        result.className = "result green";
+        result.innerHTML = gomun
+            ? `<strong class="tier-gomun">GOMUNKULSKIN ${item.pattern}/${GOMUNKUL_TOTAL}!</strong> You got <span class="gold">${skinItemLabel(item)}</span> — serial ${item.pattern} of ${GOMUNKUL_TOTAL}, worth <span class="gold">${drop.value.toLocaleString()} coins</span>!`
+            : `<strong class="tier-secret">SECRET!</strong> You got <span class="gold">${skinItemLabel(item)}</span> — worth <span class="gold">${drop.value.toLocaleString()} coins</span>!`;
+        if (gomun) confettiBurst(box, 140, ["#fde68a", "#f59e0b", "#dc2626", "#ffffff", "#facc15"]);
+        else confettiBurst(box);
+        secretOpening = false;
+        button.disabled = false;
+    };
+
+    if (autoOpenMode) {
+        finish();
+        return;
+    }
+
+    box.classList.remove("is-done");
+    box.classList.add("is-opening");
+    label.textContent = "Opening…";
+    result.className = "result gold";
+    result.textContent = "Opening Secret Case…";
+
+    spinCaseReel({
+        box,
+        roll: secretReelDrop,
+        renderItem: skinReelItem,
+        winner: drop,
+        finish
+    });
+}
+
 // Hourly Case: free once every hour; fixed rarity chances, one random skin per open
 
 const HOURLY_CASE_COOLDOWN = 60 * 60 * 1000;
@@ -5931,6 +6125,12 @@ const CASE_MENU_META = {
         sub: "A skin every time — with a 1% chance at the limited GomunkulSkin.",
         price: () => GOMUN_CASE_PRICE,
         art: "gomun"
+    },
+    secret: {
+        title: "Secret Case",
+        sub: "Only Secret skins — every open drops one, with a 5% chance at the limited GomunkulSkin.",
+        price: () => SECRET_CASE_PRICE,
+        art: "secret"
     }
 };
 
@@ -5983,6 +6183,17 @@ function caseMenuEntries(kind) {
             {skin: DIMA_CASE_COMMON_SKIN, tier: "Common", cls: "tier-common", chance: 99, note: getSkinArt(DIMA_CASE_COMMON_SKIN).finish},
             {skin: "DimaSkin", tier: "Unique", cls: "tier-unique", chance: 1, note: getSkinArt("DimaSkin").finish}
         ];
+    }
+    if (kind === "secret") {
+        return SECRET_CASE_DROPS.map(drop => ({
+            skin: drop.skin,
+            tier: drop.tier.name,
+            cls: drop.tier.cls,
+            chance: drop.chance,
+            note: isGomunkulSkin(drop.skin)
+                ? `Only ${GOMUNKUL_TOTAL} exist in the whole game`
+                : getSkinArt(drop.skin).finish
+        }));
     }
     return GOMUN_CASE_DROPS.map(drop => ({
         skin: drop.skin,
@@ -6649,7 +6860,7 @@ function pumpRareBanner() {
     }
     const a = rareBannerQueue.shift();
     const tier = RARE_ANNOUNCE_TIERS[a.skin];
-    const kicker = tier === "tier-secret" ? "🔥 Secret drop!" : "🎉 Rare drop!";
+    const kicker = tier === "tier-secret" ? "🔥 Secret drop!" : tier === "tier-gomun" ? "👑 GomunkulSkin drop!" : "🎉 Rare drop!";
     const label = skinItemLabel({name: a.skin, pattern: a.pattern});
     rareBannerEl.innerHTML = `<div class="ra-banner ${tier}">
         ${skinArtHtml(a.skin, "is-ra", a.pattern)}
@@ -11051,6 +11262,7 @@ updateShop();
 setupSkinCase();
 setupDimaCase();
 setupGomunCase();
+setupSecretCase();
 setupHourlyCase();
 renderAutoOpenUI();
 setupMines();
