@@ -586,6 +586,351 @@ button.signal-pad {
     .bg-map .clouds-layer { animation: none; }
 }
 
+/* Earn Cash mini-games: Cash Miner & Crash */
+
+.earn-game {
+    padding: clamp(16px, 4vw, 24px);
+    margin-bottom: 28px;
+    border: 1px solid #3d4a6b;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #1e2740, #161b2b 75%);
+}
+
+.earn-game h3 {
+    margin: 6px 0 4px;
+    color: #eef2ff;
+    font: 800 clamp(1.5rem, 4.5vw, 2.1rem)/1.05 "Trebuchet MS", sans-serif;
+    letter-spacing: -0.03em;
+}
+
+.earn-tag {
+    color: #9db4ff;
+    font: 600 0.75rem/1 ui-monospace, Consolas, monospace;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.earn-sub {
+    margin: 0 0 14px;
+    color: #a9b4cf;
+    font-size: 0.92rem;
+    line-height: 1.45;
+}
+
+.cash-miner {
+    --miner-accent: #ffb648;
+    border-color: #6b5330;
+    background: repeating-linear-gradient(0deg, #ffb64808 0 1px, transparent 1px 9px),
+        linear-gradient(125deg, #3a2f1f, #171e2c 72%);
+}
+
+.cash-miner .earn-tag { color: var(--miner-accent); }
+
+.miner-body {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 16px;
+    align-items: stretch;
+}
+
+.miner-mine-wrap {
+    position: relative;
+    display: grid;
+    gap: 8px;
+    align-content: start;
+}
+
+button.mine-btn {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    width: 100%;
+    min-height: 140px;
+    margin: 0;
+    padding: 16px 12px;
+    color: #2a1a05;
+    background: linear-gradient(180deg, #ffd166, #f59a23);
+    border: 3px solid #3a2614;
+    box-shadow: 0 6px 0 #3a2614;
+    font-family: "Trebuchet MS", sans-serif;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+button.mine-btn:hover { box-shadow: 0 8px 0 #3a2614; }
+button.mine-btn:active { transform: translateY(5px); box-shadow: 0 1px 0 #3a2614; }
+
+.mine-btn-icon { font-size: 2rem; line-height: 1; }
+
+.mine-btn-label {
+    font-size: clamp(1.2rem, 4.5vw, 1.6rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.mine-btn-value {
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #3a2614;
+    color: #ffd166;
+    font: 700 0.9rem/1.4 ui-monospace, Consolas, monospace;
+}
+
+.miner-stats {
+    margin: 0;
+    color: #d7c9a7;
+    font-size: 0.88rem;
+    text-align: center;
+}
+
+.miner-stats strong { color: #ffd166; font-family: ui-monospace, Consolas, monospace; }
+
+.miner-upgrades {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+}
+
+button.miner-upg {
+    display: grid;
+    gap: 6px;
+    justify-items: start;
+    width: 100%;
+    margin: 0;
+    padding: 12px 14px;
+    text-align: left;
+    background: #1b2234;
+    color: #eef2ff;
+    border: 2px solid #46527a;
+    box-shadow: 0 5px 0 #0d1220;
+    font-size: 0.95rem;
+}
+
+button.miner-upg:hover { border-color: #f59a23; box-shadow: 0 7px 0 #0d1220; }
+button.miner-upg:active { box-shadow: 0 0 0 #0d1220; }
+button.miner-upg.is-locked { filter: saturate(0.5) brightness(0.82); }
+
+.miner-upg-title { font-weight: 800; line-height: 1.3; }
+
+.miner-upg-meta {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    color: #9fb0d6;
+    font: 600 0.82rem/1 ui-monospace, Consolas, monospace;
+}
+
+.miner-upg-price { color: #ffd166; font-size: 0.95rem; }
+
+.mine-float {
+    position: absolute;
+    z-index: 5;
+    pointer-events: none;
+    white-space: nowrap;
+    color: #ffe066;
+    font: 900 1.25rem/1 "Trebuchet MS", sans-serif;
+    text-shadow: 0 2px 0 #000;
+    animation: mineFloat 0.85s ease-out forwards;
+}
+
+@keyframes mineFloat {
+    from { transform: translate(-50%, -50%) scale(0.9); opacity: 1; }
+    30% { transform: translate(-50%, -85%) scale(1.12); opacity: 1; }
+    to { transform: translate(-50%, -190%) scale(1); opacity: 0; }
+}
+
+.crash-game {
+    --crash-accent: #8ab4ff;
+    border-color: #364b78;
+    background: repeating-linear-gradient(0deg, #8ab4ff08 0 1px, transparent 1px 9px),
+        linear-gradient(125deg, #1c2742, #141a29 72%);
+    transition: border-color 0.2s ease;
+}
+
+.crash-game .earn-tag { color: var(--crash-accent); }
+.crash-game[data-state="flying"] { border-color: #4ade80; }
+.crash-game[data-state="crashed"] { border-color: #f87171; }
+
+.crash-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 10px 16px;
+    margin-bottom: 12px;
+}
+
+.crash-head .earn-sub { margin-bottom: 0; }
+
+.crash-history {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+    min-height: 24px;
+    max-width: 100%;
+}
+
+.crash-pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font: 800 0.78rem/1.25 ui-monospace, Consolas, monospace;
+    letter-spacing: 0.01em;
+}
+
+.crash-pill.is-low { background: #3b1a20; color: #ff9b9b; border-color: #7f2d38; }
+.crash-pill.is-high { background: #143626; color: #6ee7a0; border-color: #256b47; }
+.crash-history-empty { color: #7f8bab; font-size: 0.8rem; }
+
+.crash-stage {
+    position: relative;
+    height: 172px;
+    margin-bottom: 14px;
+    border: 1px solid #2f3c60;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #0d1322, #101a2e);
+    overflow: hidden;
+}
+
+.crash-curve {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.crash-curve-grid { fill: none; stroke: #1f2a45; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.crash-curve-track { fill: none; stroke: #2b3b60; stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+
+.crash-curve-line {
+    fill: none;
+    stroke: #4ade80;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+}
+
+.crash-game[data-state="crashed"] .crash-curve-line { stroke: #f87171; }
+
+.crash-mult {
+    position: absolute;
+    left: 12px;
+    top: 8px;
+    z-index: 2;
+    color: #e8f0ff;
+    font: 900 clamp(2rem, 7vw, 2.8rem)/1 "Trebuchet MS", sans-serif;
+    letter-spacing: -0.03em;
+    text-shadow: 0 3px 0 #00000090;
+    pointer-events: none;
+}
+
+.crash-game[data-state="flying"] .crash-mult { color: #4ade80; }
+.crash-game[data-state="crashed"] .crash-mult { color: #f87171; }
+
+.crash-rocket {
+    position: absolute;
+    left: 4%;
+    top: 92%;
+    z-index: 1;
+    font-size: 1.7rem;
+    line-height: 1;
+    transform: translate(-50%, -50%) rotate(-12deg);
+    filter: drop-shadow(0 0 8px #4ade8080);
+    opacity: 0;
+    transition: opacity 0.15s ease, filter 0.15s ease;
+    pointer-events: none;
+    will-change: left, top;
+}
+
+.crash-game[data-state="flying"] .crash-rocket { opacity: 1; }
+
+.crash-game[data-state="crashed"] .crash-rocket {
+    opacity: 1;
+    filter: grayscale(1) drop-shadow(0 0 8px #f8717180);
+    transform: translate(-50%, -50%) rotate(70deg);
+}
+
+.crash-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.crash-bet-label {
+    color: #a9b4cf;
+    font: 600 0.78rem/1 ui-monospace, Consolas, monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.crash-controls input {
+    flex: 1 1 110px;
+    min-width: 0;
+    max-width: 170px;
+    margin: 0;
+    font-family: ui-monospace, Consolas, monospace;
+    font-weight: 700;
+}
+
+.crash-controls input:disabled { opacity: 0.55; cursor: not-allowed; }
+
+button.crash-launch {
+    flex: 1 1 180px;
+    margin: 0;
+    padding: 13px 20px;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    color: #082116;
+    background: linear-gradient(180deg, #6ee7a0, #22c55e);
+    border-color: #0c2e1e;
+    box-shadow: 0 5px 0 #0c2e1e;
+}
+
+button.crash-launch:hover { box-shadow: 0 7px 0 #0c2e1e; }
+button.crash-launch:active { box-shadow: 0 4px 0 #0c2e1e; }
+
+.crash-game[data-state="flying"] button.crash-launch {
+    color: #3a2614;
+    background: linear-gradient(180deg, #ffc34d, #f59a23);
+    border-color: #3a2614;
+    box-shadow: 0 5px 0 #3a2614;
+    animation: crashPulse 0.9s ease-in-out infinite;
+}
+
+.crash-game[data-state="flying"] button.crash-launch:hover { box-shadow: 0 7px 0 #3a2614; }
+.crash-game[data-state="flying"] button.crash-launch:active { transform: translateY(5px); box-shadow: 0 0 0 #3a2614; }
+
+@keyframes crashPulse {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.15); }
+}
+
+.crash-status {
+    min-height: 1.4em;
+    margin: 12px 0 0;
+    color: #a9b4cf;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.crash-status.green { color: #6ee7a0; }
+.crash-status.red { color: #ff9b9b; }
+
+@media (prefers-reduced-motion: reduce) {
+    button.mine-btn, button.mine-btn:hover, button.mine-btn:active { transform: none; }
+    .crash-game[data-state="flying"] button.crash-launch { animation: none; }
+    .crash-rocket { transition: none; }
+}
+
 /* Mines mini game */
 .mines-game {
     padding: clamp(14px, 3vw, 24px);
@@ -4350,6 +4695,58 @@ footer { color: #b9cbe4; }
 
         <div class="result" id="earnResult"></div>
 
+        <section class="earn-game cash-miner" id="cashMiner" aria-labelledby="cashMinerTitle">
+            <span class="earn-tag">Clicker / Passive income</span>
+            <h3 id="cashMinerTitle">⛏️ Cash Miner</h3>
+            <p class="earn-sub">Tap the rig to mine cash, then spend it on upgrades. Upgrades save automatically.</p>
+            <div class="miner-body">
+                <div class="miner-mine-wrap" id="minerMineWrap">
+                    <button class="mine-btn" id="mineBtn" type="button" onclick="mineCash(event)">
+                        <span class="mine-btn-icon" aria-hidden="true">⛏️</span>
+                        <span class="mine-btn-label">Mine Cash</span>
+                        <span class="mine-btn-value" id="mineClickValue">+$0.25</span>
+                    </button>
+                    <p class="miner-stats">Auto-Miner: <strong id="minerRate">$0.00/sec</strong></p>
+                </div>
+                <div class="miner-upgrades">
+                    <button class="miner-upg" id="minerGpuBtn" type="button" onclick="buyMinerUpgrade('gpu')">
+                        <span class="miner-upg-title">⚡ Better GPU (+$0.25/click)</span>
+                        <span class="miner-upg-meta"><span id="minerGpuLevel">Lv 0</span><span class="miner-upg-price" id="minerGpuCost">$10.00</span></span>
+                    </button>
+                    <button class="miner-upg" id="minerAutoBtn" type="button" onclick="buyMinerUpgrade('auto')">
+                        <span class="miner-upg-title">🤖 Auto-Miner (+$1.00/sec passive)</span>
+                        <span class="miner-upg-meta"><span id="minerAutoLevel">Lv 0</span><span class="miner-upg-price" id="minerAutoCost">$50.00</span></span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="earn-game crash-game" id="crashGame" data-state="idle" aria-labelledby="crashTitle">
+            <div class="crash-head">
+                <div>
+                    <span class="earn-tag">Multiplier rocket</span>
+                    <h3 id="crashTitle">🚀 Crash</h3>
+                    <p class="earn-sub">Bet some cash, launch the rocket and cash out before it crashes. Crash first and the bet is gone.</p>
+                </div>
+                <div class="crash-history" id="crashHistory" aria-label="Recent crash multipliers"></div>
+            </div>
+            <div class="crash-stage">
+                <svg class="crash-curve" viewBox="0 0 300 150" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                    <path class="crash-curve-grid" d="M 0 30 H 300 M 0 60 H 300 M 0 90 H 300 M 0 120 H 300 M 60 0 V 150 M 120 0 V 150 M 180 0 V 150 M 240 0 V 150"/>
+                    <path class="crash-curve-track" d="M 12 138 Q 172 138 288 14"/>
+                    <path class="crash-curve-line" id="crashCurveLine" pathLength="1" d="M 12 138 Q 172 138 288 14"/>
+                </svg>
+                <div class="crash-mult" id="crashMult">×1.00</div>
+                <div class="crash-rocket" id="crashRocket" aria-hidden="true">🚀</div>
+            </div>
+            <div class="crash-controls">
+                <label class="crash-bet-label" for="crashBet">Bet $</label>
+                <input id="crashBet" type="text" inputmode="decimal" value="5.00" autocomplete="off" spellcheck="false" onkeydown="if (event.key === 'Enter') crashAction()">
+                <button class="crash-launch" id="crashAction" type="button" onclick="crashAction()">Launch Rocket</button>
+            </div>
+            <p class="crash-status" id="crashStatus" role="status">Enter a bet and launch the rocket.</p>
+        </section>
+
         <h3>Redeem Code</h3>
         <p>Got a code? Redeem it for cash!</p>
         <div class="redeem-row">
@@ -5527,6 +5924,7 @@ function updateBalance(gained) {
         floatCoins(gained);
     }
 
+    updateMinerUI();
     saveProgress();
 }
 
@@ -9902,6 +10300,272 @@ document.getElementById("signalPad").addEventListener("keydown", event => {
     if (event.repeat && (event.key === "Enter" || event.key === " ")) event.preventDefault();
 });
 
+// Earn Cash mini-games: Cash Miner & Crash
+
+const CASH_MINER_CLICK_BASE = 25;
+const CASH_MINER_GPU_BASE_COST = 1000;
+const CASH_MINER_GPU_COST_MULT = 1.5;
+const CASH_MINER_AUTO_BASE_COST = 5000;
+const CASH_MINER_AUTO_COST_MULT = 1.6;
+const CASH_MINER_AUTO_RATE = 100;
+const CASH_MINER_MAX_LEVEL = 200;
+
+let minerGpuLevel = 0;
+let minerAutoLevel = 0;
+let minerPassiveTimer = 0;
+
+function cashMinerClickValue() {
+    return CASH_MINER_CLICK_BASE + CASH_MINER_CLICK_BASE * minerGpuLevel;
+}
+
+function cashMinerGpuCost() {
+    return Math.round(CASH_MINER_GPU_BASE_COST * Math.pow(CASH_MINER_GPU_COST_MULT, minerGpuLevel));
+}
+
+function cashMinerAutoCost() {
+    return Math.round(CASH_MINER_AUTO_BASE_COST * Math.pow(CASH_MINER_AUTO_COST_MULT, minerAutoLevel));
+}
+
+function updateMinerUI() {
+    const gpuCost = cashMinerGpuCost();
+    const autoCost = cashMinerAutoCost();
+    document.getElementById("mineClickValue").textContent = "+" + formatMoney(cashMinerClickValue());
+    document.getElementById("minerGpuLevel").textContent = "Lv " + minerGpuLevel;
+    document.getElementById("minerGpuCost").textContent = formatMoney(gpuCost);
+    document.getElementById("minerAutoLevel").textContent = "Lv " + minerAutoLevel;
+    document.getElementById("minerAutoCost").textContent = formatMoney(autoCost);
+    document.getElementById("minerRate").textContent = formatMoney(CASH_MINER_AUTO_RATE * minerAutoLevel) + "/sec";
+    document.getElementById("minerGpuBtn").classList.toggle("is-locked", balance < gpuCost);
+    document.getElementById("minerAutoBtn").classList.toggle("is-locked", balance < autoCost);
+}
+
+function spawnMineFloat(value, event) {
+    if (reduceMotion) return;
+    const wrap = document.getElementById("minerMineWrap");
+    const rect = wrap.getBoundingClientRect();
+    let x = rect.width / 2;
+    let y = rect.height * 0.38;
+    if (event && Number.isFinite(event.clientX) && Number.isFinite(event.clientY) && rect.width > 0 && rect.height > 0) {
+        x = Math.min(Math.max(event.clientX - rect.left, 26), rect.width - 26);
+        y = Math.min(Math.max(event.clientY - rect.top, 20), rect.height - 20);
+    }
+    const tag = document.createElement("span");
+    tag.className = "mine-float";
+    tag.textContent = "+ " + formatMoney(value);
+    tag.style.left = x + "px";
+    tag.style.top = y + "px";
+    wrap.appendChild(tag);
+    tag.addEventListener("animationend", () => tag.remove());
+    setTimeout(() => tag.remove(), 1200);
+}
+
+function mineCash(event) {
+    const value = cashMinerClickValue();
+    balance += value;
+    updateBalance(value);
+    spawnMineFloat(value, event);
+}
+
+function buyMinerUpgrade(kind) {
+    const isGpu = kind === "gpu";
+    const level = isGpu ? minerGpuLevel : minerAutoLevel;
+    const cost = isGpu ? cashMinerGpuCost() : cashMinerAutoCost();
+    if (level >= CASH_MINER_MAX_LEVEL) {
+        toast(isGpu ? "Better GPU is maxed out!" : "Auto-Miner is maxed out!", "green");
+        return;
+    }
+    if (balance < cost) {
+        toast(`Not enough cash — you need ${formatMoney(cost)}.`, "red");
+        return;
+    }
+    balance -= cost;
+    if (isGpu) minerGpuLevel += 1;
+    else minerAutoLevel += 1;
+    updateBalance();
+    updateMinerUI();
+    toast(isGpu
+        ? `⚡ Better GPU Lv ${minerGpuLevel} — now ${formatMoney(cashMinerClickValue())} per click.`
+        : `🤖 Auto-Miner Lv ${minerAutoLevel} — now ${formatMoney(CASH_MINER_AUTO_RATE * minerAutoLevel)}/sec.`, "green");
+}
+
+function minerPassiveTick() {
+    if (minerAutoLevel <= 0) return;
+    const gain = CASH_MINER_AUTO_RATE * minerAutoLevel;
+    balance += gain;
+    updateBalance(gain);
+}
+
+function setupCashMiner() {
+    updateMinerUI();
+    if (!minerPassiveTimer) minerPassiveTimer = setInterval(minerPassiveTick, 1000);
+}
+
+const CRASH_GROWTH = 0.45;
+const CRASH_MIN_BET = 10;
+const CRASH_INSTANT_CHANCE = 0.05;
+const CRASH_MIN_MULT = 1.05;
+const CRASH_MAX_MULT = 100;
+const CRASH_CURVE_MAX = 10;
+const CRASH_HISTORY_LEN = 8;
+const CRASH_HIGH_MULT = 2;
+
+const crashGame = {state: "idle", bet: 0, crashAt: 0, mult: 1, startedAt: 0, raf: 0};
+let crashHistory = [];
+
+// Fair crash curve: 5% instant crash at x1.00; otherwise P(crash at or above m) = 1/m.
+function rollCrashPoint(rng = Math.random) {
+    const r = rng();
+    if (r < CRASH_INSTANT_CHANCE) return 1;
+    const u = (r - CRASH_INSTANT_CHANCE) / (1 - CRASH_INSTANT_CHANCE);
+    const raw = 1 / (u * (1 - CRASH_INSTANT_CHANCE));
+    return Math.round(Math.min(CRASH_MAX_MULT, Math.max(CRASH_MIN_MULT, raw)) * 100) / 100;
+}
+
+function crashCurvePoint(t) {
+    const u = 1 - t;
+    return {
+        x: u * u * 12 + 2 * u * t * 172 + t * t * 288,
+        y: u * u * 138 + 2 * u * t * 138 + t * t * 14
+    };
+}
+
+function renderCrashFrame(mult) {
+    const t = Math.min(1, Math.log(Math.max(1, mult)) / Math.log(CRASH_CURVE_MAX));
+    document.getElementById("crashCurveLine").style.strokeDashoffset = String(1 - t);
+    const pt = crashCurvePoint(t);
+    const rocket = document.getElementById("crashRocket");
+    rocket.style.left = (pt.x / 300 * 100).toFixed(2) + "%";
+    rocket.style.top = (pt.y / 150 * 100).toFixed(2) + "%";
+    document.getElementById("crashMult").textContent = "×" + mult.toFixed(2);
+}
+
+function renderCrashHistory() {
+    const box = document.getElementById("crashHistory");
+    if (!crashHistory.length) {
+        box.innerHTML = '<span class="crash-history-empty">No crashes yet</span>';
+        return;
+    }
+    box.innerHTML = crashHistory.map(m =>
+        `<span class="crash-pill ${m < CRASH_HIGH_MULT ? "is-low" : "is-high"}">×${Number(m).toFixed(2)}</span>`).join("");
+}
+
+function setCrashState(state) {
+    crashGame.state = state;
+    document.getElementById("crashGame").dataset.state = state;
+    document.getElementById("crashAction").textContent = state === "flying" ? "Cash Out" : "Launch Rocket";
+    document.getElementById("crashBet").disabled = state === "flying";
+}
+
+function setCrashStatus(text, tone = "") {
+    const el = document.getElementById("crashStatus");
+    el.textContent = text;
+    el.className = "crash-status" + (tone ? " " + tone : "");
+}
+
+function stopCrashLoop() {
+    if (crashGame.raf) cancelAnimationFrame(crashGame.raf);
+    crashGame.raf = 0;
+}
+
+function crashAction() {
+    if (crashGame.state === "flying") crashCashOut();
+    else crashLaunch();
+}
+
+function crashLaunch() {
+    if (crashGame.state === "flying") return;
+    const bet = parseDollarInput(document.getElementById("crashBet").value);
+    if (!Number.isFinite(bet) || bet < CRASH_MIN_BET) {
+        setCrashStatus(`Enter a bet of at least ${formatMoney(CRASH_MIN_BET)}.`, "red");
+        return;
+    }
+    if (bet > balance) {
+        setCrashStatus(`Not enough cash — your balance is ${formatMoney(balance)}.`, "red");
+        return;
+    }
+
+    crashGame.bet = bet;
+    crashGame.crashAt = rollCrashPoint();
+    crashGame.mult = 1;
+    balance -= bet;
+    updateBalance();
+    crashGame.startedAt = performance.now();
+    setCrashState("flying");
+    renderCrashFrame(1);
+
+    if (crashGame.crashAt <= 1) {
+        crashFinish();
+        return;
+    }
+
+    setCrashStatus(`Rocket launched with ${formatMoney(bet)} — cash out before it crashes!`, "");
+    crashGame.raf = requestAnimationFrame(crashTick);
+}
+
+function crashTick(now) {
+    if (crashGame.state !== "flying") return;
+    const elapsed = Math.max(0, (now - crashGame.startedAt) / 1000);
+    const mult = Math.exp(CRASH_GROWTH * elapsed);
+    if (mult >= crashGame.crashAt) {
+        crashFinish();
+        return;
+    }
+    crashGame.mult = mult;
+    renderCrashFrame(mult);
+    crashGame.raf = requestAnimationFrame(crashTick);
+}
+
+function crashCashOut() {
+    if (crashGame.state !== "flying") return;
+    stopCrashLoop();
+    const bet = crashGame.bet;
+    const mult = Math.max(1, Math.floor(crashGame.mult * 100) / 100);
+    const payout = Math.round(bet * mult);
+    crashGame.mult = mult;
+    renderCrashFrame(mult);
+    setCrashState("idle");
+    balance += payout;
+    updateBalance(payout);
+    setCrashStatus(`Cashed out at ×${mult.toFixed(2)} — +${formatMoney(payout)} (+${formatMoney(payout - bet)} profit).`, "green");
+}
+
+function crashFinish() {
+    if (crashGame.state !== "flying") return;
+    stopCrashLoop();
+    const crashAt = crashGame.crashAt;
+    const bet = crashGame.bet;
+    crashGame.mult = crashAt;
+    setCrashState("crashed");
+    renderCrashFrame(crashAt);
+    crashHistory = [crashAt, ...crashHistory].slice(0, CRASH_HISTORY_LEN);
+    renderCrashHistory();
+    saveProgress();
+    setCrashStatus(crashAt <= 1
+        ? `Instant crash at ×1.00 — lost ${formatMoney(bet)}.`
+        : `Crashed at ×${crashAt.toFixed(2)} — lost ${formatMoney(bet)}.`, "red");
+}
+
+function setupCrash() {
+    renderCrashHistory();
+    renderCrashFrame(1);
+    setCrashState("idle");
+}
+
+function resetEarnGames() {
+    minerGpuLevel = 0;
+    minerAutoLevel = 0;
+    crashHistory = [];
+    stopCrashLoop();
+    crashGame.bet = 0;
+    crashGame.crashAt = 0;
+    crashGame.mult = 1;
+    setCrashState("idle");
+    renderCrashFrame(1);
+    renderCrashHistory();
+    setCrashStatus("Enter a bet and launch the rocket.", "");
+    updateMinerUI();
+}
+
 // Jackpot (Supabase realtime)
 
 const JACKPOT_TABLE = "jackpot_rounds";
@@ -12497,6 +13161,7 @@ function resetLocalProgress(opts = {}) {
     bestSkin = null;
     signalRush.best = Infinity;
     document.getElementById("signalBest").textContent = "—";
+    resetEarnGames();
     minesRound = null;
     minesLast = null;
     renderMines();
@@ -13903,6 +14568,9 @@ function saveProgress() {
             bestDrop,
             bestSkin,
             signalBest: Number.isFinite(signalRush.best) ? signalRush.best : null,
+            minerGpu: minerGpuLevel,
+            minerAuto: minerAutoLevel,
+            crashHistory,
             redeemedCodes,
             devDisabled,
             tradeEscrow,
@@ -13970,6 +14638,20 @@ function loadProgress() {
     if (typeof data.signalBest === "number" && Number.isFinite(data.signalBest) && data.signalBest > 0) {
         signalRush.best = data.signalBest;
         document.getElementById("signalBest").textContent = `${data.signalBest} ms`;
+    }
+
+    if (typeof data.minerGpu === "number" && Number.isFinite(data.minerGpu) && data.minerGpu >= 0) {
+        minerGpuLevel = Math.min(CASH_MINER_MAX_LEVEL, Math.floor(data.minerGpu));
+    }
+
+    if (typeof data.minerAuto === "number" && Number.isFinite(data.minerAuto) && data.minerAuto >= 0) {
+        minerAutoLevel = Math.min(CASH_MINER_MAX_LEVEL, Math.floor(data.minerAuto));
+    }
+
+    if (Array.isArray(data.crashHistory)) {
+        crashHistory = data.crashHistory
+            .filter(m => typeof m === "number" && Number.isFinite(m) && m >= 1)
+            .slice(0, CRASH_HISTORY_LEN);
     }
 
     if (Array.isArray(data.redeemedCodes)) {
@@ -14078,6 +14760,8 @@ document.querySelectorAll(".case-box.is-clickable").forEach(box => {
 setupWheel();
 updateBalance();
 updateShop();
+setupCashMiner();
+setupCrash();
 setupSkinCase();
 setupDimaCase();
 setupGomunCase();
