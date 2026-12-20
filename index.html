@@ -3399,6 +3399,115 @@ footer { color: #b9cbe4; }
 @media (prefers-reduced-motion: reduce) {
     .snowflake { animation: none; display: none; }
 }
+
+/* Live Drop Feed */
+.live-feed-bar {
+    width: 100%;
+    box-sizing: border-box;
+    background: linear-gradient(180deg, rgba(16, 24, 42, 0.97), rgba(10, 15, 28, 0.95));
+    border-bottom: 1px solid #2c4166;
+    box-shadow: 0 6px 18px rgba(2, 8, 23, 0.45);
+}
+.live-feed-bar.is-hidden { display: none; }
+.live-feed {
+    width: 100%;
+    box-sizing: border-box;
+    height: 56px;
+    overflow: hidden;
+    display: flex;
+    gap: 8px;
+    padding: 6px 12px;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+.live-feed-empty { display: inline-flex; align-items: center; gap: 6px; color: #8a97b3; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.live-feed-empty.is-hidden { display: none; }
+.live-feed-card {
+    position: relative;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 44px;
+    padding: 0 9px 0 10px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    border: 1px solid color-mix(in srgb, var(--feed-color, #b0c3d9) 62%, #2c3350);
+    background: linear-gradient(180deg, #1e2537, #141a2b);
+    color: #e6ebf7;
+    white-space: nowrap;
+    overflow: hidden;
+}
+.live-feed-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--feed-color, #b0c3d9);
+    opacity: 0.9;
+}
+.live-feed-card.feed-r-common { --feed-color: #b0c3d9; }
+.live-feed-card.feed-r-uncommon { --feed-color: #5e98d9; }
+.live-feed-card.feed-r-rare { --feed-color: #4b69ff; }
+.live-feed-card.feed-r-epic { --feed-color: #8847ff; }
+.live-feed-card.feed-r-legendary { --feed-color: #d32ce6; }
+.live-feed-card.feed-r-covert { --feed-color: #eb4b4b; }
+.live-feed-card.feed-r-mythic { --feed-color: #facc15; }
+.live-feed-card.feed-r-unique { --feed-color: #22d3ee; }
+.live-feed-card.feed-r-secret { --feed-color: #ff5c00; }
+.live-feed-card.feed-r-gomun { --feed-color: #ffd76a; }
+.live-feed .feed-art { width: 46px; padding: 2px 3px 4px; border-radius: 6px; }
+.live-feed .feed-art::after { height: 2px; }
+.live-feed-text { display: flex; flex-direction: column; gap: 2px; line-height: 1.1; min-width: 0; }
+.feed-name { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; color: #ffffff; }
+.feed-pat {
+    font-style: normal;
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--feed-color, #b0c3d9);
+    background: color-mix(in srgb, var(--feed-color, #b0c3d9) 16%, transparent);
+    border: 1px solid color-mix(in srgb, var(--feed-color, #b0c3d9) 45%, transparent);
+    border-radius: 999px;
+    padding: 0 5px;
+    letter-spacing: 0.02em;
+}
+.feed-meta { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #9aa6c0; }
+.feed-player { color: #cdd6ea; font-weight: 700; max-width: 96px; overflow: hidden; text-overflow: ellipsis; }
+.feed-sep { color: #5b6784; }
+.feed-value { color: #facc15; font-weight: 800; font-variant-numeric: tabular-nums; }
+.feed-src {
+    font-size: 9.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #bfdbfe;
+    background: rgba(59, 130, 246, 0.18);
+    border: 1px solid rgba(96, 165, 250, 0.4);
+    border-radius: 999px;
+    padding: 1px 5px;
+}
+.live-feed-card.is-glow {
+    border-color: var(--feed-color, #facc15);
+    animation: feedGlowPulse 1.8s ease-in-out infinite;
+}
+.live-feed-card.is-glow::before { width: 4px; box-shadow: 0 0 8px var(--feed-color, #facc15); }
+.live-feed-card.is-new { animation: feedSlideIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.live-feed-card.is-new.is-glow {
+    animation: feedSlideIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both, feedGlowPulse 1.8s ease-in-out 0.45s infinite;
+}
+@keyframes feedSlideIn {
+    from { opacity: 0; transform: translateX(-110%) scale(0.94); }
+    to { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes feedGlowPulse {
+    0%, 100% { box-shadow: 0 0 6px color-mix(in srgb, var(--feed-color, #facc15) 55%, transparent), inset 0 0 6px color-mix(in srgb, var(--feed-color, #facc15) 22%, transparent); }
+    50% { box-shadow: 0 0 16px color-mix(in srgb, var(--feed-color, #facc15) 90%, transparent), inset 0 0 12px color-mix(in srgb, var(--feed-color, #facc15) 38%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .live-feed-card.is-new, .live-feed-card.is-glow, .live-feed-card.is-new.is-glow { animation: none; }
+}
 </style>
 </head>
 
@@ -3616,6 +3725,12 @@ footer { color: #b9cbe4; }
         </div>
     </div>
 </nav>
+
+<div class="live-feed-bar" id="liveFeedBar" aria-label="Live drop feed">
+    <div class="live-feed" id="liveFeed">
+        <div class="live-feed-empty" id="liveFeedEmpty">📡 No live drops yet — unbox something big to start the feed!</div>
+    </div>
+</div>
 
 <div class="container">
 
@@ -4528,6 +4643,13 @@ footer { color: #b9cbe4; }
                         <input id="setAutoSellThreshold" type="number" min="0" step="0.01" placeholder="5.00" inputmode="decimal" oninput="updateAutoSellThreshold(this.value)">
                     </label>
                 </div>
+            </div>
+            <div class="settings-row" id="settingsLiveFeedRow">
+                <div class="settings-info">
+                    <strong>📡 Show Live Drop Feed</strong>
+                    <span>Shows the Live Drop Feed bar at the top with the latest drops from all players in real time. Turn it off to hide the bar.</span>
+                </div>
+                <button type="button" class="settings-toggle" id="setLiveFeed" onclick="toggleSetting('liveFeed')" aria-pressed="true">ON</button>
             </div>
         </div>
         <p class="settings-foot">Saved automatically in this browser.</p>
@@ -6297,6 +6419,8 @@ function upgrade() {
             balance += win;
             gained += win;
 
+            recordLiveDrop(skin, "Upgrade", {value: win});
+
             message += `
                 <span class="green">
                 GG! You won ${formatMoney(win)}!
@@ -6576,7 +6700,7 @@ function autoOpenAction() {
 // Settings (saved separately from game progress in localStorage)
 
 const SETTINGS_KEY = "skinUpgradeSettings";
-const gameSettings = {skipSecret: false, skipGomun: false, autoSell: false, autoSellThreshold: 500};
+const gameSettings = {skipSecret: false, skipGomun: false, autoSell: false, autoSellThreshold: 500, liveFeed: true};
 
 function loadSettings() {
     try {
@@ -6585,6 +6709,7 @@ function loadSettings() {
         gameSettings.skipSecret = data.skipSecret === true;
         gameSettings.skipGomun = data.skipGomun === true;
         gameSettings.autoSell = data.autoSell === true;
+        gameSettings.liveFeed = data.liveFeed !== false;
         if (typeof data.autoSellThreshold === "number" && Number.isFinite(data.autoSellThreshold) && data.autoSellThreshold >= 0) {
             gameSettings.autoSellThreshold = Math.round(data.autoSellThreshold);
         }
@@ -6598,7 +6723,7 @@ function saveSettings() {
 }
 
 function renderSettingsUI() {
-    const map = {skipSecret: "setSkipSecret", skipGomun: "setSkipGomun", autoSell: "setAutoSell"};
+    const map = {skipSecret: "setSkipSecret", skipGomun: "setSkipGomun", autoSell: "setAutoSell", liveFeed: "setLiveFeed"};
     Object.keys(map).forEach(key => {
         const btn = document.getElementById(map[key]);
         if (!btn) return;
@@ -6606,12 +6731,13 @@ function renderSettingsUI() {
         btn.setAttribute("aria-pressed", String(gameSettings[key]));
         btn.textContent = gameSettings[key] ? "ON" : "OFF";
     });
-    const rows = {settingsSkipSecretRow: gameSettings.skipSecret, settingsSkipGomunRow: gameSettings.skipGomun, settingsAutoSellRow: gameSettings.autoSell};
+    const rows = {settingsSkipSecretRow: gameSettings.skipSecret, settingsSkipGomunRow: gameSettings.skipGomun, settingsAutoSellRow: gameSettings.autoSell, settingsLiveFeedRow: gameSettings.liveFeed};
     Object.keys(rows).forEach(id => {
         const row = document.getElementById(id);
         if (row) row.classList.toggle("is-on", rows[id]);
     });
     renderAutoOpenUI();
+    applyLiveFeedVisibility();
 }
 
 function openSettings() {
@@ -6646,6 +6772,8 @@ function toggleSetting(key) {
         toast(gameSettings.skipSecret ? "🔥 Skip Secret Animation ON." : "Skip Secret Animation OFF.");
     } else if (key === "skipGomun") {
         toast(gameSettings.skipGomun ? "👑 Skip GomunkulSkin Animation ON." : "Skip GomunkulSkin Animation OFF.");
+    } else if (key === "liveFeed") {
+        toast(gameSettings.liveFeed ? "📡 Live Drop Feed ON." : "📡 Live Drop Feed hidden.");
     }
 }
 
@@ -6690,9 +6818,10 @@ function autoSellEligible(item) {
 }
 
 // Adds a newly unboxed/won skin to the inventory, or auto-sells it for cash. Returns the sale value (0 when kept).
-function addDroppedSkin(item) {
+function addDroppedSkin(item, source) {
     if (!item) return 0;
     recordBestDrop(item);
+    if (source) recordLiveDrop(item, source);
     if (autoSellEligible(item)) {
         const sale = skinItemValue(item);
         balance += sale;
@@ -6701,6 +6830,195 @@ function addDroppedSkin(item) {
     }
     inventory.push(item);
     return 0;
+}
+
+// Live Drop Feed (Supabase table live_drops + Realtime INSERT)
+
+const LIVE_DROPS_TABLE = "live_drops";
+const LIVE_DROPS_LIMIT = 20;
+const LIVE_DROP_MIN_VALUE = 500;
+const liveFeed = {ids: new Set(), localSeq: 0, channel: null};
+
+function liveDropExtra(item) {
+    if (item.pattern == null) return null;
+    if (isLimitedSkin(item.name)) return `serial ${item.pattern}/${limitedSkinTotal(item.name)}`;
+    if (isPatternSkin(item.name)) return `#${formatPattern(item.pattern)}`;
+    return String(item.pattern);
+}
+
+function liveDropPattern(row) {
+    const extra = row && row.extra_info != null ? String(row.extra_info) : "";
+    const name = row ? String(row.skin_name || "") : "";
+    if (!extra || !(isLimitedSkin(name) || isPatternSkin(name))) return null;
+    const match = extra.match(/\d+/);
+    if (!match) return null;
+    const p = Math.round(Number(match[0]));
+    if (!Number.isInteger(p)) return null;
+    if (isLimitedSkin(name)) return p >= 1 && p <= limitedSkinTotal(name) ? p : null;
+    return p >= 1 && p <= PATTERN_COUNT ? p : null;
+}
+
+function liveDropRarityKey(row) {
+    const name = row ? String(row.skin_name || "") : "";
+    if (isLimitedSkin(name)) return "gomun";
+    const raw = row && row.rarity ? String(row.rarity) : "";
+    if (SKIN_RARITIES[raw]) return raw;
+    return getSkinArt(name).rarity || "common";
+}
+
+function liveDropGlow(row, rarityKey) {
+    const name = row ? String(row.skin_name || "") : "";
+    return rarityKey === "secret" || rarityKey === "mythic" || rarityKey === "gomun" || isSecretSkinName(name);
+}
+
+function liveDropCardHtml(row, isNew) {
+    const name = String(row.skin_name || "Unknown skin");
+    const rarityKey = liveDropRarityKey(row);
+    const pattern = liveDropPattern(row);
+    const artHtml = skinArtHtml(name, "is-feed", pattern == null ? undefined : pattern);
+    const badge = pattern == null
+        ? ""
+        : `<em class="feed-pat">${escapeHtml(isLimitedSkin(name) ? `serial ${formatSkinPattern(name, pattern)}` : `#${formatSkinPattern(name, pattern)}`)}</em>`;
+    const player = String(row.player_name || "Player");
+    const value = Math.round(Number(row.value) || 0);
+    const source = String(row.source || "Drop");
+    const cls = `live-feed-card feed-r-${rarityKey}${liveDropGlow(row, rarityKey) ? " is-glow" : ""}${isNew ? " is-new" : ""}`;
+    return `<div class="${cls}" data-id="${escapeHtml(String(row.id ?? ""))}">
+        <span class="feed-art">${artHtml}</span>
+        <span class="live-feed-text">
+            <span class="feed-name">${escapeHtml(name)}${badge}</span>
+            <span class="feed-meta"><span class="feed-player">${escapeHtml(player)}</span><span class="feed-sep">·</span><span class="feed-value">${formatMoney(value)}</span><span class="feed-src">${escapeHtml(source)}</span></span>
+        </span>
+    </div>`;
+}
+
+function liveFeedEl() {
+    return document.getElementById("liveFeed");
+}
+
+function findLiveFeedCard(id) {
+    const el = liveFeedEl();
+    if (!el) return null;
+    const cards = el.querySelectorAll(".live-feed-card");
+    for (let i = 0; i < cards.length; i++) {
+        if (cards[i].dataset && String(cards[i].dataset.id) === String(id)) return cards[i];
+    }
+    return null;
+}
+
+function liveFeedTrim() {
+    const el = liveFeedEl();
+    if (!el) return;
+    const cards = el.querySelectorAll(".live-feed-card");
+    for (let i = cards.length - 1; i >= LIVE_DROPS_LIMIT; i--) {
+        if (cards[i].parentNode) cards[i].parentNode.removeChild(cards[i]);
+    }
+    const empty = document.getElementById("liveFeedEmpty");
+    if (empty) empty.classList.toggle("is-hidden", cards.length > 0);
+}
+
+function addLiveDropRow(row, animate) {
+    if (!row || !row.skin_name) return;
+    const idKey = row.id != null ? String(row.id) : "";
+    if (idKey && liveFeed.ids.has(idKey)) return;
+    if (idKey) liveFeed.ids.add(idKey);
+    const el = liveFeedEl();
+    if (!el) return;
+    const holder = document.createElement("div");
+    holder.innerHTML = liveDropCardHtml(row, animate === true);
+    const card = holder.firstElementChild;
+    if (!card) return;
+    el.insertBefore(card, el.firstChild || null);
+    liveFeedTrim();
+}
+
+function adoptLiveDropRow(tempId, saved) {
+    if (!saved || saved.id == null) return;
+    const realId = String(saved.id);
+    const card = findLiveFeedCard(tempId);
+    if (liveFeed.ids.has(realId)) {
+        if (card && card.parentNode) card.parentNode.removeChild(card);
+        liveFeedTrim();
+        return;
+    }
+    liveFeed.ids.add(realId);
+    if (card && card.dataset) {
+        card.dataset.id = realId;
+        card.classList.remove("is-new");
+    }
+}
+
+function recordLiveDrop(item, source, opts = {}) {
+    try {
+        if (!item || !item.name) return;
+        const value = Math.round(Number(opts.value != null ? opts.value : skinItemValue(item)) || 0);
+        const rare = isLimitedSkin(item.name) || isSecretSkinName(item.name);
+        if (!rare && value < LIVE_DROP_MIN_VALUE) return;
+        let player = "Player";
+        try { player = getPlayerName(); } catch {}
+        const row = {
+            player_name: String(player || "Player").slice(0, 32),
+            skin_name: item.name,
+            rarity: getSkinArt(item.name).rarity || "common",
+            value,
+            source: source || "Case",
+            extra_info: liveDropExtra(item)
+        };
+        const tempId = "local-" + (++liveFeed.localSeq);
+        addLiveDropRow(Object.assign({id: tempId}, row), true);
+        if (!db || typeof db.from !== "function") return;
+        (async () => {
+            try {
+                const res = await db.from(LIVE_DROPS_TABLE).insert(row).select().single();
+                if (res && res.error) throw res.error;
+                if (res && res.data) adoptLiveDropRow(tempId, res.data);
+            } catch (err) {
+                console.warn("Live drop insert failed:", err && err.message ? err.message : err);
+            }
+        })();
+    } catch (err) {
+        console.warn("Live drop skipped:", err);
+    }
+}
+
+async function loadLiveDrops() {
+    if (!db || typeof db.from !== "function") return;
+    try {
+        const {data, error} = await db.from(LIVE_DROPS_TABLE)
+            .select("id, created_at, player_name, skin_name, rarity, value, source, extra_info")
+            .order("created_at", {ascending: false})
+            .order("id", {ascending: false})
+            .limit(LIVE_DROPS_LIMIT);
+        if (error) throw error;
+        const rows = Array.isArray(data) ? data.slice().reverse() : [];
+        rows.forEach(row => addLiveDropRow(row, false));
+    } catch (err) {
+        console.warn("Live drops load failed:", err && err.message ? err.message : err);
+    }
+}
+
+function subscribeLiveDrops() {
+    if (!db || typeof db.channel !== "function" || liveFeed.channel) return;
+    try {
+        liveFeed.channel = db.channel("live-drops-feed")
+            .on("postgres_changes", {event: "INSERT", schema: "public", table: LIVE_DROPS_TABLE}, payload => {
+                if (payload && payload.new) addLiveDropRow(payload.new, true);
+            })
+            .subscribe();
+    } catch (err) {
+        console.warn("Live drops realtime failed:", err);
+    }
+}
+
+function applyLiveFeedVisibility() {
+    const bar = document.getElementById("liveFeedBar");
+    if (bar) bar.classList.toggle("is-hidden", gameSettings.liveFeed === false);
+}
+
+function initLiveDrops() {
+    applyLiveFeedVisibility();
+    subscribeLiveDrops();
+    loadLiveDrops();
 }
 
 function openSkinCase() {
@@ -6734,7 +7052,7 @@ function openSkinCase() {
         box.classList.remove("is-opening");
         restartAnimation(box, "is-done");
 
-        const autoSold = addDroppedSkin(item);
+        const autoSold = addDroppedSkin(item, "All-Skins Case");
         updateInventory();
         updateUpgradeSelect();
         announceRareSkin(item);
@@ -6823,7 +7141,7 @@ function openDimaCase() {
         const jackpot = drop.skin === "DimaSkin";
         value.innerHTML = `${skinArtHtml(drop.skin, "is-case")}<span>${drop.skin}</span>`;
         label.textContent = jackpot ? "Unique · DimaSkin" : "Common · M4a1-s";
-        const autoSold = addDroppedSkin(item);
+        const autoSold = addDroppedSkin(item, "DimaCase");
         updateInventory();
         updateUpgradeSelect();
         announceRareSkin(item);
@@ -7115,7 +7433,7 @@ async function openGomunCase() {
         box.classList.remove("is-opening");
         restartAnimation(box, "is-done");
 
-        const autoSold = addDroppedSkin(item);
+        const autoSold = addDroppedSkin(item, "Gomunkul Case");
         updateInventory();
         updateUpgradeSelect();
         announceRareSkin(item);
@@ -7253,6 +7571,7 @@ async function openSecretCase() {
 
         inventory.push(item);
         recordBestDrop(item);
+        recordLiveDrop(item, "Secret Case");
         updateInventory();
         updateUpgradeSelect();
         announceRareSkin(item);
@@ -7372,7 +7691,7 @@ function openQoderCase() {
         box.classList.remove("is-opening");
         restartAnimation(box, "is-done");
 
-        const autoSold = addDroppedSkin(item);
+        const autoSold = addDroppedSkin(item, "Qoder Case");
         updateInventory();
         updateUpgradeSelect();
         announceRareSkin(item);
@@ -7527,7 +7846,7 @@ function openDropCase({kind, price, drops, rollEntry, rollReel}) {
         box.classList.remove("is-opening");
         restartAnimation(box, "is-done");
 
-        const autoSold = addDroppedSkin(item);
+        const autoSold = addDroppedSkin(item, BATTLE_CASE_NAMES[kind] || kind);
         updateInventory();
         updateUpgradeSelect();
         announceRareSkin(item);
@@ -7721,7 +8040,7 @@ async function openToporikCase() {
         box.classList.remove("is-opening");
         restartAnimation(box, "is-done");
 
-        const autoSold = addDroppedSkin(item);
+        const autoSold = addDroppedSkin(item, "ToporikCase");
         updateInventory();
         updateUpgradeSelect();
         announceRareSkin(item);
@@ -8011,7 +8330,7 @@ async function openHourlyCase() {
         box.classList.remove("is-opening");
         restartAnimation(box, "is-done");
 
-        const autoSold = addDroppedSkin(item);
+        const autoSold = addDroppedSkin(item, "Hourly Case");
         updateInventory();
         updateUpgradeSelect();
         announceRareSkin(item);
@@ -8721,6 +9040,7 @@ function finishBattle(players, type, cost, rng = Math.random, onFinish) {
         if (skins.length) {
             for (const skin of skins) {
                 const entry = normalizeSkinEntry(skin.name, skin.pattern) || skin;
+                recordLiveDrop(entry, "Battle");
                 if (autoSellEligible(entry)) {
                     soldTotal += skinItemValue(entry);
                     soldCount += 1;
@@ -13311,7 +13631,7 @@ function signContract() {
     });
     contractSelection = [];
     contractRolling = true;
-    const autoSold = addDroppedSkin(item);
+    const autoSold = addDroppedSkin(item, "Contract");
     updateInventory();
     updateUpgradeSelect();
     saveProgress();
@@ -13604,6 +13924,7 @@ setupMines();
 setupBattle();
 initOnlineBattle(db);
 initLeaderboard();
+initLiveDrops();
 initJackpot(db);
 initMinesPvp(db);
 updateInventory();
