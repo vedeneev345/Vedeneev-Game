@@ -13518,6 +13518,7 @@ async function claimRemovals() {
         let coinsLost = 0;
         const lostSkins = [];
         let wipedByAdmin = false;
+        let clearedSkins = 0;
         for (const removal of data) {
             const {data: claimed, error: claimError} = await db.from(REMOVALS_TABLE)
                 .update({claimed: true})
@@ -13536,6 +13537,15 @@ async function claimRemovals() {
                     balance -= take;
                     coinsLost += take;
                 }
+            } else if (removal.type === "skin" && removal.skin == null) {
+                // type "skin" with no skin name clears the whole inventory without paying cash and frees the serials of removed limited skins.
+                const removed = inventory.splice(0, inventory.length);
+                for (const item of removed) {
+                    lostSkins.push(item);
+                    if (isGomunkulSkin(item.name) && item.pattern != null) await rollbackLimitedSerial(GOMUNKUL_TABLE, GOMUNKUL_TOTAL, item.pattern);
+                    else if (isToporikSkin(item.name) && item.pattern != null) await rollbackLimitedSerial(TOPORIK_TABLE, TOPORIK_TOTAL, item.pattern);
+                }
+                clearedSkins += removed.length;
             } else if (removal.type === "skin" && isKnownSkin(removal.skin)) {
                 const wantPattern = removal.pattern == null ? null : Math.round(Number(removal.pattern));
                 const idx = inventory.findIndex(item =>
@@ -13563,7 +13573,8 @@ async function claimRemovals() {
         else saveProgress();
         const parts = [];
         if (coinsLost > 0) parts.push(`${formatMoney(coinsLost)}`);
-        lostSkins.forEach(item => parts.push(skinItemLabel(item)));
+        if (clearedSkins > 0) parts.push(clearedSkins === 1 ? "1 skin (inventory cleared)" : `${clearedSkins} skins (inventory cleared)`);
+        else lostSkins.forEach(item => parts.push(skinItemLabel(item)));
         toast(`⚠️ Removed by admin: ${parts.join(", ")}`, "red");
     } catch (err) {
         if (!removalCheckWarned) {
