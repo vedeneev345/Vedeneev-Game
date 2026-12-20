@@ -4704,13 +4704,13 @@ footer { color: #b9cbe4; }
                     <button class="mine-btn" id="mineBtn" type="button" onclick="mineCash(event)">
                         <span class="mine-btn-icon" aria-hidden="true">⛏️</span>
                         <span class="mine-btn-label">Mine Cash</span>
-                        <span class="mine-btn-value" id="mineClickValue">+$0.25</span>
+                        <span class="mine-btn-value" id="mineClickValue">+$0.05</span>
                     </button>
                     <p class="miner-stats">Auto-Miner: <strong id="minerRate">$0.00/sec</strong></p>
                 </div>
                 <div class="miner-upgrades">
                     <button class="miner-upg" id="minerGpuBtn" type="button" onclick="buyMinerUpgrade('gpu')">
-                        <span class="miner-upg-title">⚡ Better GPU (+$0.25/click)</span>
+                        <span class="miner-upg-title">⚡ Better GPU (+$0.05/click)</span>
                         <span class="miner-upg-meta"><span id="minerGpuLevel">Lv 0</span><span class="miner-upg-price" id="minerGpuCost">$10.00</span></span>
                     </button>
                     <button class="miner-upg" id="minerAutoBtn" type="button" onclick="buyMinerUpgrade('auto')">
@@ -10302,7 +10302,7 @@ document.getElementById("signalPad").addEventListener("keydown", event => {
 
 // Earn Cash mini-games: Cash Miner & Crash
 
-const CASH_MINER_CLICK_BASE = 25;
+const CASH_MINER_CLICK_BASE = 5;
 const CASH_MINER_GPU_BASE_COST = 1000;
 const CASH_MINER_GPU_COST_MULT = 1.5;
 const CASH_MINER_AUTO_BASE_COST = 5000;
