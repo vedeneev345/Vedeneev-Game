@@ -3404,49 +3404,53 @@ footer { color: #b9cbe4; }
 .live-feed-bar {
     width: 100%;
     box-sizing: border-box;
-    background: linear-gradient(180deg, rgba(16, 24, 42, 0.97), rgba(10, 15, 28, 0.95));
-    border-bottom: 1px solid #2c4166;
-    box-shadow: 0 6px 18px rgba(2, 8, 23, 0.45);
 }
 .live-feed-bar.is-hidden { display: none; }
 .live-feed {
     width: 100%;
-    box-sizing: border-box;
-    height: 56px;
-    overflow: hidden;
+    height: 74px;
     display: flex;
-    gap: 8px;
-    padding: 6px 12px;
     align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    overflow: hidden;
+    background: rgba(10, 14, 23, 0.9);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-sizing: border-box;
     flex-wrap: nowrap;
 }
-.live-feed-empty { display: inline-flex; align-items: center; gap: 6px; color: #8a97b3; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.live-feed-empty { display: inline-flex; align-items: center; gap: 6px; color: #8a97b3; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
 .live-feed-empty.is-hidden { display: none; }
 .live-feed-card {
     position: relative;
     flex: 0 0 auto;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 7px;
-    height: 44px;
-    padding: 0 9px 0 10px;
+    justify-content: flex-start;
+    width: 115px;
+    min-width: 115px;
+    max-width: 115px;
+    height: 64px;
+    flex-shrink: 0;
+    padding: 3px 6px 6px;
     box-sizing: border-box;
-    border-radius: 10px;
-    border: 1px solid color-mix(in srgb, var(--feed-color, #b0c3d9) 62%, #2c3350);
-    background: linear-gradient(180deg, #1e2537, #141a2b);
+    border-radius: 6px;
+    background: rgba(15, 20, 32, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.06);
     color: #e6ebf7;
     white-space: nowrap;
     overflow: hidden;
+    --feed-color: #b0c3d9;
 }
-.live-feed-card::before {
+.live-feed-card::after {
     content: "";
     position: absolute;
     left: 0;
-    top: 0;
+    right: 0;
     bottom: 0;
-    width: 3px;
+    height: 2px;
     background: var(--feed-color, #b0c3d9);
-    opacity: 0.9;
 }
 .live-feed-card.feed-r-common { --feed-color: #b0c3d9; }
 .live-feed-card.feed-r-uncommon { --feed-color: #5e98d9; }
@@ -3458,52 +3462,82 @@ footer { color: #b9cbe4; }
 .live-feed-card.feed-r-unique { --feed-color: #22d3ee; }
 .live-feed-card.feed-r-secret { --feed-color: #ff5c00; }
 .live-feed-card.feed-r-gomun { --feed-color: #ffd76a; }
-.live-feed .feed-art { width: 46px; padding: 2px 3px 4px; border-radius: 6px; }
-.live-feed .feed-art::after { height: 2px; }
-.live-feed-text { display: flex; flex-direction: column; gap: 2px; line-height: 1.1; min-width: 0; }
-.feed-name { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; color: #ffffff; }
-.feed-pat {
-    font-style: normal;
-    font-size: 10px;
-    font-weight: 800;
-    color: var(--feed-color, #b0c3d9);
-    background: color-mix(in srgb, var(--feed-color, #b0c3d9) 16%, transparent);
-    border: 1px solid color-mix(in srgb, var(--feed-color, #b0c3d9) 45%, transparent);
-    border-radius: 999px;
-    padding: 0 5px;
-    letter-spacing: 0.02em;
+.live-feed .feed-art {
+    height: 26px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
 }
-.feed-meta { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #9aa6c0; }
-.feed-player { color: #cdd6ea; font-weight: 700; max-width: 96px; overflow: hidden; text-overflow: ellipsis; }
-.feed-sep { color: #5b6784; }
-.feed-value { color: #facc15; font-weight: 800; font-variant-numeric: tabular-nums; }
-.feed-src {
-    font-size: 9.5px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: #bfdbfe;
-    background: rgba(59, 130, 246, 0.18);
-    border: 1px solid rgba(96, 165, 250, 0.4);
-    border-radius: 999px;
-    padding: 1px 5px;
+.live-feed .feed-art .skin-svg {
+    height: 26px;
+    width: auto;
+    display: block;
+    filter: none;
+}
+.live-feed .feed-art .skin-svg.is-rare {
+    filter: drop-shadow(0 0 4px var(--feed-color, #facc15));
+}
+.feed-name {
+    display: block;
+    width: 100%;
+    margin-top: 2px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #ffffff;
+}
+.feed-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    width: 100%;
+    margin-top: auto;
+    font-size: 10px;
+    line-height: 12px;
+    opacity: 0.85;
+}
+.feed-player {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #cdd6ea;
+    font-weight: 600;
+}
+.feed-value {
+    flex: none;
+    text-align: right;
+    color: #facc15;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
 }
 .live-feed-card.is-glow {
-    border-color: var(--feed-color, #facc15);
+    border-color: color-mix(in srgb, var(--feed-color, #facc15) 65%, transparent);
     animation: feedGlowPulse 1.8s ease-in-out infinite;
 }
-.live-feed-card.is-glow::before { width: 4px; box-shadow: 0 0 8px var(--feed-color, #facc15); }
-.live-feed-card.is-new { animation: feedSlideIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.live-feed-card.is-glow::after {
+    box-shadow: 0 0 8px var(--feed-color, #facc15), 0 0 14px color-mix(in srgb, var(--feed-color, #facc15) 70%, transparent);
+}
+.live-feed-card.is-new { animation: feedSlideIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .live-feed-card.is-new.is-glow {
-    animation: feedSlideIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both, feedGlowPulse 1.8s ease-in-out 0.45s infinite;
+    animation: feedSlideIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both, feedGlowPulse 1.8s ease-in-out 0.4s infinite;
 }
 @keyframes feedSlideIn {
-    from { opacity: 0; transform: translateX(-110%) scale(0.94); }
+    from { opacity: 0; transform: translateX(-24px) scale(0.94); }
     to { opacity: 1; transform: translateX(0) scale(1); }
 }
 @keyframes feedGlowPulse {
-    0%, 100% { box-shadow: 0 0 6px color-mix(in srgb, var(--feed-color, #facc15) 55%, transparent), inset 0 0 6px color-mix(in srgb, var(--feed-color, #facc15) 22%, transparent); }
-    50% { box-shadow: 0 0 16px color-mix(in srgb, var(--feed-color, #facc15) 90%, transparent), inset 0 0 12px color-mix(in srgb, var(--feed-color, #facc15) 38%, transparent); }
+    0%, 100% { box-shadow: 0 0 5px color-mix(in srgb, var(--feed-color, #facc15) 40%, transparent), inset 0 0 4px color-mix(in srgb, var(--feed-color, #facc15) 14%, transparent); }
+    50% { box-shadow: 0 0 12px color-mix(in srgb, var(--feed-color, #facc15) 80%, transparent), inset 0 0 8px color-mix(in srgb, var(--feed-color, #facc15) 28%, transparent); }
 }
 @media (prefers-reduced-motion: reduce) {
     .live-feed-card.is-new, .live-feed-card.is-glow, .live-feed-card.is-new.is-glow { animation: none; }
@@ -6875,20 +6909,20 @@ function liveDropCardHtml(row, isNew) {
     const name = String(row.skin_name || "Unknown skin");
     const rarityKey = liveDropRarityKey(row);
     const pattern = liveDropPattern(row);
-    const artHtml = skinArtHtml(name, "is-feed", pattern == null ? undefined : pattern);
-    const badge = pattern == null
-        ? ""
-        : `<em class="feed-pat">${escapeHtml(isLimitedSkin(name) ? `serial ${formatSkinPattern(name, pattern)}` : `#${formatSkinPattern(name, pattern)}`)}</em>`;
+    const label = pattern == null
+        ? name
+        : isLimitedSkin(name)
+            ? `${name} ${formatSkinPattern(name, pattern)}`
+            : `${name} #${formatSkinPattern(name, pattern)}`;
     const player = String(row.player_name || "Player");
     const value = Math.round(Number(row.value) || 0);
     const source = String(row.source || "Drop");
     const cls = `live-feed-card feed-r-${rarityKey}${liveDropGlow(row, rarityKey) ? " is-glow" : ""}${isNew ? " is-new" : ""}`;
-    return `<div class="${cls}" data-id="${escapeHtml(String(row.id ?? ""))}">
-        <span class="feed-art">${artHtml}</span>
-        <span class="live-feed-text">
-            <span class="feed-name">${escapeHtml(name)}${badge}</span>
-            <span class="feed-meta"><span class="feed-player">${escapeHtml(player)}</span><span class="feed-sep">·</span><span class="feed-value">${formatMoney(value)}</span><span class="feed-src">${escapeHtml(source)}</span></span>
-        </span>
+    const tip = `${label} · ${formatMoney(value)} · ${player} · ${source}`;
+    return `<div class="${cls}" data-id="${escapeHtml(String(row.id ?? ""))}" title="${escapeHtml(tip)}">
+        <span class="feed-art">${skinSvg(name, pattern == null ? undefined : pattern)}</span>
+        <span class="feed-name">${escapeHtml(label)}</span>
+        <span class="feed-bottom"><span class="feed-player">${escapeHtml(player)}</span><span class="feed-value">${formatMoney(value)}</span></span>
     </div>`;
 }
 
@@ -11812,6 +11846,7 @@ function scheduleLeaderboardSync() {
 
 async function syncLeaderboard() {
     if (!db) return;
+    if (syncAdminResetFromOtherTab()) return;
     if (lb.syncing) {
         lb.syncAgain = true;
         return;
@@ -12380,7 +12415,46 @@ function armDevConfirm(btn, label, run) {
     run();
 }
 
-function resetLocalProgress() {
+// Admin reset notices: every client of the same player wipes itself once per reset row
+// (not just the first one to claim it), and same-browser tabs sync through localStorage.
+const ADMIN_RESET_KEY = "skinUpgradeAdminReset";
+let adminResetHandled = "";
+try { adminResetHandled = localStorage.getItem(ADMIN_RESET_KEY) || ""; } catch {}
+
+function hadSavedProgress() {
+    if (Number(balance) > 0 || Number(bestDrop) > 0 || !!bestSkin || Number(bpXp) > 0 || bpPremium === true || autoOpenUnlocked === true || (Array.isArray(inventory) && inventory.length > 1)) return true;
+    try {
+        const data = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
+        if (!data || data.v !== SAVE_VERSION) return false;
+        return Number(data.balance) > 0
+            || (Array.isArray(data.inventory) && data.inventory.length > 1)
+            || Number(data.bpXp) > 0
+            || data.bpPremium === true
+            || Number(data.bestDrop) > 0
+            || !!data.bestSkin
+            || data.autoOpenUnlocked === true;
+    } catch { return false; }
+}
+
+function markAdminResetHandled(marker) {
+    adminResetHandled = String(marker || "");
+    try { localStorage.setItem(ADMIN_RESET_KEY, adminResetHandled); } catch {}
+}
+
+function syncAdminResetFromOtherTab() {
+    let marker = "";
+    try { marker = localStorage.getItem(ADMIN_RESET_KEY) || ""; } catch { return false; }
+    if (!marker || marker === adminResetHandled) return false;
+    markAdminResetHandled(marker);
+    resetLocalProgress({keepAdminReset: true});
+    return true;
+}
+
+window.addEventListener("storage", event => {
+    if (event.key === ADMIN_RESET_KEY) syncAdminResetFromOtherTab();
+});
+
+function resetLocalProgress(opts = {}) {
     balance = 0;
     inventory = [{name: "Glock", pattern: null}];
     bpXp = 0;
@@ -12411,6 +12485,9 @@ function resetLocalProgress() {
     updateBattlePass();
     updateRedeemUI();
     renderAutoOpenUI();
+    if (!opts.keepAdminReset) {
+        markAdminResetHandled(`local-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`);
+    }
     saveProgress();
 }
 
@@ -12604,10 +12681,46 @@ const REMOVALS_TABLE = "removals";
 let claimingRemovals = false;
 let removalCheckWarned = false;
 
+async function checkAdminResetNotice() {
+    let data = null;
+    try {
+        const res = await db.from(REMOVALS_TABLE)
+            .select("id")
+            .eq("to_player", lb.playerId)
+            .eq("type", "reset")
+            .order("created_at", {ascending: false})
+            .limit(1);
+        if (res.error) return false;
+        data = res.data;
+    } catch { return false; }
+    if (!data || !data.length) return false;
+    const id = String(data[0].id || "");
+    if (!id || id === adminResetHandled) return false;
+    const had = hadSavedProgress();
+    markAdminResetHandled(id);
+    try {
+        await db.from(REMOVALS_TABLE)
+            .update({claimed: true})
+            .eq("id", data[0].id)
+            .eq("claimed", false);
+        await db.from(REMOVALS_TABLE)
+            .update({claimed: true})
+            .eq("to_player", lb.playerId)
+            .eq("claimed", false);
+    } catch {}
+    if (!had) return false;
+    resetLocalProgress({keepAdminReset: true});
+    return true;
+}
+
 async function claimRemovals() {
     if (!db || claimingRemovals || !lb.playerId) return;
     claimingRemovals = true;
     try {
+        if (await checkAdminResetNotice()) {
+            toast("⚠️ Your progress was reset by admin.", "red");
+            return;
+        }
         const {data, error} = await db.from(REMOVALS_TABLE)
             .select("id, type, amount, skin, pattern")
             .eq("to_player", lb.playerId)
@@ -12627,7 +12740,8 @@ async function claimRemovals() {
                 .select("id");
             if (claimError || !claimed || !claimed.length) continue;
             if (removal.type === "reset") {
-                resetLocalProgress();
+                markAdminResetHandled(String(removal.id));
+                resetLocalProgress({keepAdminReset: true});
                 wipedByAdmin = true;
             } else if (removal.type === "coins") {
                 const amount = Math.max(0, Math.round(Number(removal.amount) || 0));
@@ -12706,6 +12820,7 @@ function scheduleProfileSync() {
 
 async function syncProfile() {
     if (!db || !lb.playerId) return;
+    if (syncAdminResetFromOtherTab()) return;
     if (profileSyncing) {
         profileSyncAgain = true;
         return;
@@ -13742,6 +13857,7 @@ const SAVE_VERSION = 1;
 const BP_CURVE_VERSION = 2;
 
 function saveProgress() {
+    if (syncAdminResetFromOtherTab()) return;
     try {
         localStorage.setItem(SAVE_KEY, JSON.stringify({
             v: SAVE_VERSION,
