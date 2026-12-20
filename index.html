@@ -1780,6 +1780,59 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
     white-space: nowrap;
 }
 
+.skin.is-pinned {
+    border-left-color: #facc15;
+    box-shadow: inset 0 0 0 1px rgba(250, 204, 21, 0.35);
+}
+
+.skin-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.skin .pin-btn {
+    margin: 0;
+    padding: 4px 10px;
+    font-size: 16px;
+    line-height: 1.1;
+    background: linear-gradient(to bottom, #3a4a66, #2a3348);
+    color: #dbe3f5;
+    border: 2px solid #1c2233;
+    border-radius: 10px;
+    box-shadow: 0 3px 0 #1c2233;
+}
+
+.skin .pin-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 0 #1c2233; }
+.skin .pin-btn:active { transform: translateY(2px); box-shadow: 0 0 0 #1c2233; }
+
+.skin .pin-btn.is-pinned {
+    background: linear-gradient(to bottom, #ffe08a, #f5a623);
+    border-color: #7a4a12;
+    color: #3a2614;
+    box-shadow: 0 3px 0 #7a4a12;
+}
+
+.skin .sell-btn:disabled {
+    opacity: 0.9;
+    white-space: nowrap;
+}
+
+.pin-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: linear-gradient(to bottom, #ffe08a, #f5a623);
+    border: 1px solid #7a4a12;
+    color: #3a2614;
+    font-size: 12px;
+    font-weight: 800;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
 .inventory-bar {
     display: flex;
     flex-wrap: wrap;
@@ -2095,6 +2148,154 @@ body.case-menu-open { overflow: hidden; }
     from { opacity: 0; transform: translateY(14px) scale(0.97); }
     to { opacity: 1; transform: none; }
 }
+
+/* Inventory / picker filters */
+.inv-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0 6px;
+    padding: 10px 12px;
+    background: #232838;
+    border: 2px solid #343c54;
+    border-radius: 12px;
+}
+.inv-filter input,
+.inv-filter select {
+    margin: 0;
+    padding: 8px 10px;
+    font-size: 13.5px;
+    border-width: 2px;
+    border-color: #3a4a66;
+    border-radius: 8px;
+    min-width: 0;
+    max-width: 100%;
+}
+.inv-filter input { border-color: #f59a23; flex: 1 1 150px; }
+.inv-filter select { flex: 0 1 auto; }
+.inv-filter-pin {
+    margin: 0;
+    padding: 8px 12px;
+    font-size: 13px;
+    background: #2b3349;
+    color: #e6ebf7;
+    border: 2px solid #46506e;
+    box-shadow: 0 3px 0 #161b2a;
+    white-space: nowrap;
+}
+.inv-filter-pin:hover { box-shadow: 0 5px 0 #161b2a; }
+.inv-filter-pin:active { box-shadow: 0 0 0 #161b2a; }
+.inv-filter-pin.is-active {
+    background: linear-gradient(180deg, #ffd166, #f59a23);
+    color: #2b1c0e;
+    border-color: #ffd166;
+    box-shadow: 0 3px 0 #a16207;
+}
+
+.inventory-bulk { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.inventory-cheaper { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.inventory-cheaper input {
+    margin: 0;
+    width: 104px;
+    padding: 9px 10px;
+    font-size: 14px;
+    border-color: #3a4a66;
+}
+.inventory-sell-cheaper { white-space: nowrap; }
+.inv-filter-reset {
+    margin: 0 0 0 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    background: #2b3349;
+    color: #e6ebf7;
+    border: 2px solid #46506e;
+    box-shadow: 0 2px 0 #161b2a;
+}
+
+/* Settings modal */
+body.settings-open { overflow: hidden; }
+.settings-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 24px 14px 40px;
+    overflow-y: auto;
+    background: rgba(8, 10, 18, 0.82);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+.settings-overlay.hidden { display: none; }
+.settings-modal {
+    width: min(620px, 100%);
+    margin: auto 0;
+    padding: 16px 18px 18px;
+    background: linear-gradient(180deg, #232a3e 0%, #1a2032 100%);
+    border: 2px solid #3a4460;
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    animation: caseMenuPop 0.18s ease-out;
+}
+.settings-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.settings-head h2 { margin: 0; font-size: 21px; letter-spacing: 1px; }
+.settings-close {
+    margin: 0;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    font-size: 16px;
+    line-height: 1;
+    background: #2b3349;
+    color: #e6ebf7;
+    border: 2px solid #46506e;
+    box-shadow: 0 3px 0 #161b2a;
+    border-radius: 10px;
+}
+.settings-close:hover { box-shadow: 0 5px 0 #161b2a; }
+.settings-close:active { box-shadow: 0 0 0 #161b2a; }
+.settings-list { display: flex; flex-direction: column; gap: 10px; }
+.settings-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    padding: 12px 14px;
+    background: #232838;
+    border: 2px solid #343c54;
+    border-radius: 12px;
+}
+.settings-row.is-on { border-color: #facc15; box-shadow: 0 0 18px rgba(250, 204, 21, 0.16); }
+.settings-info { display: flex; flex-direction: column; gap: 3px; flex: 1 1 240px; min-width: 0; }
+.settings-info strong { color: #fff3b0; font-size: 15px; }
+.settings-info span { color: #b0b8cc; font-size: 12.5px; line-height: 1.4; }
+.settings-row .auto-open-btn { margin: 0; padding: 9px 14px; font-size: 13.5px; flex: 0 0 auto; }
+.settings-toggle {
+    margin: 0;
+    min-width: 68px;
+    padding: 9px 14px;
+    font-size: 13.5px;
+    flex: 0 0 auto;
+    background: #2b3349;
+    color: #e6ebf7;
+    border: 2px solid #46506e;
+    box-shadow: 0 3px 0 #161b2a;
+}
+.settings-toggle:hover { box-shadow: 0 5px 0 #161b2a; }
+.settings-toggle:active { box-shadow: 0 0 0 #161b2a; }
+.settings-toggle.is-on {
+    background: linear-gradient(to bottom, #fde68a, #facc15);
+    color: #2b1c0e;
+    border-color: #a16207;
+    box-shadow: 0 3px 0 #a16207;
+}
+.settings-autosell-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.settings-threshold { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; color: #dbe3f5; font-weight: 700; white-space: nowrap; }
+.settings-threshold input { margin: 0; width: 96px; padding: 8px 10px; font-size: 14px; border-color: #3a4a66; }
+.settings-foot { margin: 12px 2px 2px; font-size: 12px; color: #8a97b3; text-align: center; }
 
 .case-menu-top {
     display: flex;
@@ -2498,6 +2699,9 @@ body.case-menu-open { overflow: hidden; }
 .contract-stat.is-lucky { border-color: #a16207; background: linear-gradient(135deg, #2c2616, #232838); }
 .contract-stat.is-lucky span { color: #fde68a; }
 .contract-stat.is-lucky strong { color: #4ade80; }
+.contract-stat.is-jackpot { border-color: #c2410c; background: linear-gradient(135deg, #2f1d12, #232838); }
+.contract-stat.is-jackpot span { color: #fdba74; }
+.contract-stat.is-jackpot strong { color: #fb923c; }
 
 .contract-outcomes-title { margin: 14px 0 8px; font-weight: 800; font-size: 15px; }
 .contract-outcomes-title span { color: #b0b8cc; font-size: 12px; font-weight: 600; }
@@ -2584,6 +2788,12 @@ body.case-menu-open { overflow: hidden; }
     font-size: 13px;
     font-weight: 800;
     letter-spacing: 0.5px;
+}
+.contract-lucky-badge.is-jackpot {
+    background: linear-gradient(to bottom, #fdba74, #ea580c);
+    border-color: #7c2d12;
+    color: #2b0f04;
+    box-shadow: 0 0 14px rgba(251, 146, 60, 0.55);
 }
 
 .contracts-sub { margin: 22px 0 4px; font-size: 18px; }
@@ -3339,11 +3549,11 @@ footer { color: #b9cbe4; }
 
 <header>
     <h1>SKIN UPGRADE</h1>
-    <p>Upgrade your skins and earn coins!</p>
+    <p>Upgrade your skins and earn cash!</p>
 </header>
 
 <div class="balance">
-    💰 Balance: <span id="balance">100000</span> coins
+    💰 Balance: <span id="balance">$1,000.00</span>
 </div>
 
 <nav class="topnav" id="topnav" aria-label="Main navigation">
@@ -3367,7 +3577,7 @@ footer { color: #b9cbe4; }
                 <button type="button" class="nav-option" role="menuitem" data-nav-keys="upgrade" onclick="navGo('upgrade')"><span class="nav-ico">⬆</span> Skin Upgrade</button>
                 <button type="button" class="nav-option" role="menuitem" data-nav-keys="contracts" onclick="navGo('contracts')"><span class="nav-ico">📜</span> Contracts</button>
                 <button type="button" class="nav-option" role="menuitem" data-nav-keys="mines:solo" onclick="navGo('mines', 'solo')"><span class="nav-ico">💣</span> Solo Mines</button>
-                <button type="button" class="nav-option" role="menuitem" data-nav-keys="earn" onclick="navGo('earn')"><span class="nav-ico">🎮</span> Earn Coins</button>
+                <button type="button" class="nav-option" role="menuitem" data-nav-keys="earn" onclick="navGo('earn')"><span class="nav-ico">🎮</span> Earn Cash</button>
             </div>
         </div>
 
@@ -3390,6 +3600,10 @@ footer { color: #b9cbe4; }
         </div>
 
         <button type="button" id="navDev" class="nav-link nav-dev hidden" onclick="navGo('dev')">🛠️ Dev Panel</button>
+
+        <div class="nav-item">
+            <button type="button" id="navSettings" class="nav-link" onclick="openSettings()">⚙️ Settings</button>
+        </div>
     </div>
 </nav>
 
@@ -3404,6 +3618,7 @@ footer { color: #b9cbe4; }
         <h2>⬆ Skin Upgrade</h2>
 
         <p>Your inventory:</p>
+        <div class="inv-filter" id="upgradeFilter"></div>
         <select id="upgradeSkin" onchange="updateWheelInfo()"></select>
         <div class="upgrade-skin-preview" id="upgradeSkinPreview"></div>
 
@@ -3459,7 +3674,7 @@ footer { color: #b9cbe4; }
     <div id="contracts" class="panel hidden">
         <h2>📜 Trade-Up Contracts</h2>
 
-        <p>Put <strong>3 to 10 skins</strong> from your inventory into a contract and sign it to trade them for <strong>one new skin</strong>. The total value of <strong>all</strong> skins in the slots sets the reward: it rolls a target worth <strong>85%–130%</strong> of that total — with a small chance for a <strong>2× lucky roll</strong> — and awards the shop skin whose base value is closest to the target. If no shop skin costs exactly the target, the awarded skin's value is set to the exact target value.</p>
+        <p>Put <strong>3 to 10 skins</strong> from your inventory into a contract and sign it to trade them for <strong>one new skin</strong>. The total value of <strong>all</strong> skins in the slots sets the reward through a weighted risk/reward roll: <strong>50% Standard roll</strong> worth <strong>50%–85%</strong> of that total (loss), <strong>40% Lucky roll</strong> worth <strong>105%–140%</strong> (profit), or <strong>10% Jackpot roll</strong> worth <strong>160%–200%</strong> (big win). The contract awards the shop skin whose base value is closest to the rolled target; if no shop skin costs exactly the target, the awarded skin's value is set to the exact target value.</p>
 
         <p class="contracts-hint">🔒 <strong>Safety locks:</strong> GomunkulSkin (serials 1/10–10/10) and VedeneevSkin with rare patterns (#001–#005, #111, #222, #333, #444, #555, #666, #777, #888, #999) can never be put into a contract. GomunkulSkin can never be crafted — it only comes from cases.</p>
 
@@ -3481,17 +3696,11 @@ footer { color: #b9cbe4; }
 
         <h3 class="contracts-sub">Your inventory</h3>
         <p class="contracts-hint">Pick 3 to 10 skins to add them to the contract. Protected skins are marked 🔒 and can't be selected.</p>
+        <div class="inv-filter" id="contractFilter"></div>
         <div class="contract-pool" id="contractPool"></div>
     </div>
 
     <div id="case" class="cases hidden">
-        <div class="auto-open-bar" id="autoOpenBar">
-            <div class="auto-open-info">
-                <strong>⚡ Skip case animation</strong>
-                <span id="autoOpenText"></span>
-            </div>
-            <button type="button" class="auto-open-btn" id="autoOpenBtn" onclick="autoOpenAction()"></button>
-        </div>
         <section class="panel case-panel hourly-case" aria-labelledby="hourlyCaseTitle">
             <h2 id="hourlyCaseTitle">⏰ Hourly Case</h2>
             <p>Open the Hourly Case <strong>free once every hour</strong> and win one random skin — with a <strong>0.05%</strong> chance at the limited <strong>GomunkulSkin</strong>!</p>
@@ -3561,7 +3770,7 @@ footer { color: #b9cbe4; }
 
         <section class="panel case-panel gomun-case" aria-labelledby="gomunCaseTitle">
             <h2 id="gomunCaseTitle">👑 Gomunkul Case</h2>
-            <p>Open the Gomunkul Case for <span class="gold" id="gomunCasePrice"></span> and win a skin every time — with a <strong>0.1%</strong> chance at the limited <strong>GomunkulSkin</strong>! Only <strong>10</strong> GomunkulSkins exist in the whole game: the first one is <span class="gold">1/10</span> (worth <span class="gold">10,000,000 coins</span>), every next one is worth <span class="gold">500,000 coins</span> less.</p>
+            <p>Open the Gomunkul Case for <span class="gold" id="gomunCasePrice"></span> and win a skin every time — with a <strong>0.1%</strong> chance at the limited <strong>GomunkulSkin</strong>! Only <strong>10</strong> GomunkulSkins exist in the whole game: the first one is <span class="gold">1/10</span> (worth <span class="gold">$100,000.00</span>), every next one is worth <span class="gold">$5,000.00</span> less.</p>
 
             <div class="case-odds">
                 <span class="tier-epic">AWP · 51%</span>
@@ -3704,6 +3913,10 @@ footer { color: #b9cbe4; }
                     <option value="skin">All-Skins Case</option>
                     <option value="dima">DimaCase</option>
                     <option value="gomun">Gomunkul Case</option>
+                    <option value="secret">Secret Case</option>
+                    <option value="qoder">Qoder Case</option>
+                    <option value="nebula">Nebula Case</option>
+                    <option value="dragon">Dragon Case</option>
                 </select>
             </label>
             <label>Rounds
@@ -3762,7 +3975,7 @@ footer { color: #b9cbe4; }
                 </div>
                 <div class="jp-info">
                     <div class="jp-timer" id="jackpotTimer" role="status">Loading…</div>
-                    <div class="jp-pot-meta">Pot value: <strong class="gold" id="jackpotPotValue">0 coins</strong> · <span id="jackpotEntriesCount">0 entries</span></div>
+                    <div class="jp-pot-meta">Pot value: <strong class="gold" id="jackpotPotValue">$0.00</strong> · <span id="jackpotEntriesCount">0 entries</span></div>
                     <div class="jp-bar" id="jackpotBar" role="img" aria-label="Pot share by player"></div>
                     <ul class="jp-players" id="jackpotPlayers"></ul>
                 </div>
@@ -3783,13 +3996,13 @@ footer { color: #b9cbe4; }
     </div>
 
     <div id="earn" class="panel hidden">
-        <h2>🎮 Earn Coins</h2>
+        <h2>🎮 Earn Cash</h2>
 
         <section class="signal-rush" id="signalRush" data-state="idle" aria-labelledby="signalTitle">
             <div>
                 <span class="signal-tag">Arcade / Reaction test</span>
                 <h3 id="signalTitle">Signal Rush</h3>
-                <p id="signalRules">Start a round, wait for <strong>GO</strong>, then hit the pad. Faster reactions earn more, up to <strong class="gold">50 coins</strong>.</p>
+                <p id="signalRules">Start a round, wait for <strong>GO</strong>, then hit the pad. Faster reactions earn more, up to <strong class="gold">$0.50</strong>.</p>
                 <p class="signal-best">Session best: <strong id="signalBest">—</strong></p>
             </div>
             <div>
@@ -3801,11 +4014,11 @@ footer { color: #b9cbe4; }
         </section>
 
         <h3>Guess the Number</h3>
-        <p>Guess the secret number and win coins!</p>
+        <p>Guess the secret number and win cash!</p>
 
-        <p>Easy: 1-100 (100-200 coins)</p>
-        <p>Medium: 1-1000 (300-500 coins)</p>
-        <p>Hard: 1-10000 (800-1000 coins)</p>
+        <p>Easy: 1-100 ($1.00–$2.00)</p>
+        <p>Medium: 1-1000 ($3.00–$5.00)</p>
+        <p>Hard: 1-10000 ($8.00–$10.00)</p>
 
         <select id="difficulty">
             <option value="1">Easy</option>
@@ -3828,7 +4041,7 @@ footer { color: #b9cbe4; }
         <div class="result" id="earnResult"></div>
 
         <h3>Redeem Code</h3>
-        <p>Got a code? Redeem it for coins!</p>
+        <p>Got a code? Redeem it for cash!</p>
         <div class="redeem-row">
             <input id="redeemInput" type="text" placeholder="Enter code" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Code" onkeydown="if (event.key === 'Enter') redeemCode()">
             <button id="redeemBtn" type="button" onclick="redeemCode()">Redeem</button>
@@ -3843,28 +4056,28 @@ footer { color: #b9cbe4; }
             <button type="button" class="mines-mode-btn" id="minesModePvp" role="tab" aria-selected="false" onclick="setMinesMode('pvp')">⚔️ Mines PvP (1v1)</button>
         </div>
         <div id="minesSolo">
-            <p>Bet coins, then flip tiles one by one. <strong>3 of the 25 tiles hide a mine</strong> — every safe tile raises your multiplier. Cash out whenever you like; hit a mine and you lose your bet. Find all 22 gems and the round cashes out automatically.</p>
+            <p>Bet dollars, then flip tiles one by one. <strong>3 of the 25 tiles hide a mine</strong> — every safe tile raises your multiplier. Cash out whenever you like; hit a mine and you lose your bet. Find all 22 gems and the round cashes out automatically.</p>
             <section class="mines-game" id="minesGame" data-state="idle" aria-label="Mines mini game">
                 <div class="mines-controls">
-                    <label for="minesBet">Bet (coins)
-                        <input id="minesBet" type="number" min="10" step="10" value="100" inputmode="numeric">
+                    <label for="minesBet">Bet ($)
+                        <input id="minesBet" type="number" min="0.10" step="0.10" value="1" inputmode="decimal">
                     </label>
                     <button type="button" id="minesStartBtn" onclick="minesStart()">Start round</button>
                     <button type="button" id="minesCashBtn" class="mines-cash" onclick="minesCashOut()" disabled>Cash out</button>
                 </div>
                 <div class="mines-stats">
                     <span>Multiplier: <strong id="minesMult">×1.10</strong></span>
-                    <span>Payout: <strong id="minesPayout">110 coins</strong></span>
+                    <span>Payout: <strong id="minesPayout">$1.10</strong></span>
                 </div>
                 <div class="mines-grid" id="minesGrid" role="group" aria-label="Mines board"></div>
                 <div class="result" id="minesResult" role="status">Enter a bet and start a round.</div>
             </section>
         </div>
         <div id="minesPvp" class="mines-pvp hidden">
-            <p>Challenge another player to a <strong>1v1 Mines duel</strong>. Create a room with a coin bet or join an open room below. <strong>5 of the 25 tiles hide mines</strong> — players take turns revealing tiles: a safe tile passes the turn, and whoever hits a mine loses immediately, so the other player wins <strong>bet × 2 coins</strong>.</p>
+            <p>Challenge another player to a <strong>1v1 Mines duel</strong>. Create a room with a dollar bet or join an open room below. <strong>5 of the 25 tiles hide mines</strong> — players take turns revealing tiles: a safe tile passes the turn, and whoever hits a mine loses immediately, so the other player wins <strong>bet × 2 in cash</strong>.</p>
             <section class="mines-pvp-setup">
-                <label for="minesPvpBet">Bet (coins)
-                    <input id="minesPvpBet" type="number" min="10" step="10" value="100" inputmode="numeric">
+                <label for="minesPvpBet">Bet ($)
+                    <input id="minesPvpBet" type="number" min="0.10" step="0.10" value="1" inputmode="decimal">
                 </label>
                 <button type="button" id="minesPvpCreateBtn" onclick="minesPvpCreate()">Create room</button>
                 <span class="battle-online-status" id="minesPvpStatus" data-state="connecting">Connecting…</span>
@@ -3904,9 +4117,9 @@ footer { color: #b9cbe4; }
         <div class="bp-premium" id="bpPremium">
             <div>
                 <strong>⭐ Premium Battle Pass</strong>
-                <p>One-time unlock for <span class="gold">100,000 coins</span>. Adds a premium reward on every level — including Karambit, Golden AWP, VedeneevSkin and DimaSkin — and pays out for levels you've already reached.</p>
+                <p>One-time unlock for <span class="gold">$1,000.00</span>. Adds a premium reward on every level — including Karambit, Golden AWP, VedeneevSkin and DimaSkin — and pays out for levels you've already reached.</p>
             </div>
-            <button type="button" id="bpPremiumBtn" onclick="buyPremiumPass()">Buy Premium · 100,000 coins</button>
+            <button type="button" id="bpPremiumBtn" onclick="buyPremiumPass()">Buy Premium · $1,000.00</button>
         </div>
         <div class="bp-quests-head">
             <h3>📜 Daily Quests</h3>
@@ -3918,7 +4131,7 @@ footer { color: #b9cbe4; }
 
     <div id="leaderboard" class="panel hidden">
         <h2>🏆 Leaderboard</h2>
-        <p>Every player is ranked by their <strong>coin balance</strong>. <strong>Best drop</strong> is the most valuable <strong>skin</strong> a player has ever won — from the All-Skins Case, the Hourly Case, the DimaCase jackpot, or Case Battle skin drops. Coins don't count.</p>
+        <p>Every player is ranked by their <strong>cash balance</strong>. <strong>Best drop</strong> is the most valuable <strong>skin</strong> a player has ever won — from the All-Skins Case, the Hourly Case, the DimaCase jackpot, or Case Battle skin drops. Cash doesn't count.</p>
         <div class="lb-head">
             <label>Your name
                 <input id="lbName" type="text" maxlength="16" autocomplete="nickname">
@@ -3927,7 +4140,7 @@ footer { color: #b9cbe4; }
         </div>
         <table class="lb-table">
             <thead>
-                <tr><th>#</th><th>Player</th><th>Status</th><th class="num">Coins</th><th class="num">Best drop</th></tr>
+                <tr><th>#</th><th>Player</th><th>Status</th><th class="num">Balance</th><th class="num">Best drop</th></tr>
             </thead>
             <tbody id="lbRows">
                 <tr><td colspan="5" class="lb-status">Loading…</td></tr>
@@ -3937,7 +4150,7 @@ footer { color: #b9cbe4; }
 
     <div id="profile" class="panel hidden">
         <h2>👤 Profile</h2>
-        <p>Your <strong>public profile</strong> shows your coins, Battle Pass level, best drop and skins to other players. Click any player's name on the leaderboard to open their profile — or pick someone below.</p>
+        <p>Your <strong>public profile</strong> shows your cash balance, Battle Pass level, best drop and skins to other players. Click any player's name on the leaderboard to open their profile — or pick someone below.</p>
         <div class="pf-view-row">
             <label>View player
                 <select id="pfSelect"></select>
@@ -3950,7 +4163,7 @@ footer { color: #b9cbe4; }
 
     <div id="trades" class="panel hidden">
         <h2>🤝 Trades</h2>
-        <p>Trade skins and coins with other players. What you offer (a skin and/or coins) is held while the offer is pending and returned if it's declined or cancelled. The other player sees your offer within ~20 seconds while online, or on their next visit.</p>
+        <p>Trade skins and cash with other players. What you offer (a skin and/or cash) is held while the offer is pending and returned if it's declined or cancelled. The other player sees your offer within ~20 seconds while online, or on their next visit.</p>
         <section class="tr-card">
             <h3>➕ New trade offer</h3>
             <div class="tr-form">
@@ -3961,14 +4174,14 @@ footer { color: #b9cbe4; }
                 <label>You give — skin (optional)
                     <select id="tradeGiveSkin"></select>
                 </label>
-                <label>You give — coins (optional)
-                    <input id="tradeGiveCoins" type="number" min="0" placeholder="0">
+                <label>You give — $ (optional)
+                    <input id="tradeGiveCoins" type="number" min="0" step="0.01" placeholder="0.00">
                 </label>
                 <label>You want — skin (optional)
                     <select id="tradeWantSkin"></select>
                 </label>
-                <label>You want — coins (optional)
-                    <input id="tradeWantCoins" type="number" min="0" placeholder="0">
+                <label>You want — $ (optional)
+                    <input id="tradeWantCoins" type="number" min="0" step="0.01" placeholder="0.00">
                 </label>
                 <button type="button" onclick="sendTradeOffer()">Send trade offer</button>
             </div>
@@ -3992,12 +4205,12 @@ footer { color: #b9cbe4; }
         <section class="dev-card">
             <h3>💰 Your account</h3>
             <div class="dev-grid">
-                <label>Add coins (negative removes)
-                    <input id="devCoinDelta" type="number" placeholder="e.g. 100000 or -500">
+                <label>Add cash in $ (negative removes)
+                    <input id="devCoinDelta" type="number" step="0.01" placeholder="e.g. 1000 or -5">
                 </label>
-                <button type="button" onclick="devAddCoins()">Add coins</button>
-                <label>Set exact balance
-                    <input id="devSetBalance" type="number" min="0" placeholder="0">
+                <button type="button" onclick="devAddCoins()">Add cash</button>
+                <label>Set exact balance ($)
+                    <input id="devSetBalance" type="number" min="0" step="0.01" placeholder="0.00">
                 </label>
                 <button type="button" onclick="devSetBalanceValue()">Set balance</button>
                 <label>Best drop skin
@@ -4033,16 +4246,16 @@ footer { color: #b9cbe4; }
 
         <section class="dev-card">
             <h3>🎁 Gift another player</h3>
-            <p>Coins and skins are delivered as gifts — the player receives them the next time their game checks (within ~20 seconds while online, or on their next visit). For GomunkulSkin, type a serial 1–10; numbers that already exist are rejected.</p>
+            <p>Cash and skins are delivered as gifts — the player receives them the next time their game checks (within ~20 seconds while online, or on their next visit). For GomunkulSkin, type a serial 1–10; numbers that already exist are rejected.</p>
             <div class="dev-grid">
                 <label>Player
                     <select id="devTarget"></select>
                 </label>
                 <button type="button" onclick="devLoadPlayers()">Refresh players</button>
-                <label>Coins
-                    <input id="devGiftCoins" type="number" min="1" placeholder="e.g. 10000">
+                <label>Cash ($)
+                    <input id="devGiftCoins" type="number" min="0.01" step="0.01" placeholder="e.g. 100">
                 </label>
-                <button type="button" onclick="devGiftCoins()">Send coins</button>
+                <button type="button" onclick="devGiftCoins()">Send cash</button>
                 <label>Skin
                     <select id="devGiftSkinSelect" onchange="devLoadGomunSerials()"></select>
                 </label>
@@ -4057,16 +4270,16 @@ footer { color: #b9cbe4; }
 
         <section class="dev-card">
             <h3>🚫 Remove from another player</h3>
-            <p>Takes coins or skins away from a player. It is applied the next time their game checks (within ~20 seconds while online, or on their next visit). Selling, upgrading or removing a GomunkulSkin retires its serial forever — that number can never be obtained again.</p>
+            <p>Takes cash or skins away from a player. It is applied the next time their game checks (within ~20 seconds while online, or on their next visit). Selling, upgrading or removing a GomunkulSkin retires its serial forever — that number can never be obtained again.</p>
             <div class="dev-grid">
                 <label>Player
                     <select id="devRemoveTarget" onchange="devLoadRemoveSkins()"></select>
                 </label>
                 <button type="button" onclick="devLoadPlayers()">Refresh players</button>
-                <label>Coins
-                    <input id="devRemoveCoins" type="number" min="1" placeholder="e.g. 5000">
+                <label>Cash ($)
+                    <input id="devRemoveCoins" type="number" min="0.01" step="0.01" placeholder="e.g. 50">
                 </label>
-                <button type="button" onclick="devRemoveCoins()">Remove coins</button>
+                <button type="button" onclick="devRemoveCoins()">Remove cash</button>
                 <label>Skin (from their public profile)
                     <select id="devRemoveSkinSelect"></select>
                 </label>
@@ -4077,7 +4290,7 @@ footer { color: #b9cbe4; }
 
         <section class="dev-card">
             <h3>🧹 Reset EVERYONE's progress</h3>
-            <p>Wipes the whole progress of every player on the leaderboard: coins, skins (back to only Glock), Battle Pass XP and Premium, best drop, redeemed codes, pending trades, and any gifts/removals still waiting to be delivered. Leaderboard and profiles are zeroed immediately, and every player's game resets itself the next time it checks (within ~20 seconds while online, or on their next visit). Every GomunkulSkin is reset too: all 10 serials (1/10–10/10) are freed and can be dropped again. This cannot be undone.</p>
+            <p>Wipes the whole progress of every player on the leaderboard: cash, skins (back to only Glock), Battle Pass XP and Premium, best drop, redeemed codes, pending trades, and any gifts/removals still waiting to be delivered. Leaderboard and profiles are zeroed immediately, and every player's game resets itself the next time it checks (within ~20 seconds while online, or on their next visit). Every GomunkulSkin is reset too: all 10 serials (1/10–10/10) are freed and can be dropped again. This cannot be undone.</p>
             <div class="dev-grid">
                 <button type="button" class="dev-danger" id="devResetAllBtn" onclick="devResetEveryone(this)">Reset everyone's progress</button>
             </div>
@@ -4096,12 +4309,20 @@ footer { color: #b9cbe4; }
 
     <div id="inventory" class="panel hidden">
         <h2>🎒 Your Inventory</h2>
-        <p><strong>VedeneevSkin</strong> rolls a <strong>pattern</strong> from <strong>#001</strong> to <strong>#1000</strong> every time you get one — every number is equally likely. Normal patterns are worth <strong>50–90%</strong> of its 75,000 base price; rare patterns (#001–#005, #111, #222, #333, #444, #555, #666, #777, #888, #999) are worth <strong>5×</strong>. The pattern also changes the skin's look, and its value is used for selling and upgrades.</p>
-        <p><strong>GomunkulSkin</strong> is limited: only <strong>10</strong> exist in the whole game and each one has its own serial from <strong>1/10</strong> to <strong>10/10</strong>. The first one is worth <strong>10,000,000 coins</strong>, and every next one is worth <strong>500,000 coins</strong> less. Once a serial has been owned it is retired forever — if you sell, upgrade or lose it, that number can never be obtained again.</p>
+        <p><strong>VedeneevSkin</strong> rolls a <strong>pattern</strong> from <strong>#001</strong> to <strong>#1000</strong> every time you get one — every number is equally likely. Normal patterns are worth <strong>50–90%</strong> of its $750.00 base price; rare patterns (#001–#005, #111, #222, #333, #444, #555, #666, #777, #888, #999) are worth <strong>5×</strong>. The pattern also changes the skin's look, and its value is used for selling and upgrades.</p>
+        <p><strong>GomunkulSkin</strong> is limited: only <strong>10</strong> exist in the whole game and each one has its own serial from <strong>1/10</strong> to <strong>10/10</strong>. The first one is worth <strong>$100,000.00</strong>, and every next one is worth <strong>$5,000.00</strong> less. Once a serial has been owned it is retired forever — if you sell, upgrade or lose it, that number can never be obtained again.</p>
+        <p>📌 Press the <strong>pin button</strong> on any skin to lock it. Pinned skins can't be sold (individually, with "Sell all", or with "Sell cheaper than…"), can't be added to Trade-Up Contracts, and can't be used in Skin Upgrade or the Jackpot until you unpin them.</p>
         <div class="inventory-bar hidden" id="inventoryBar">
             <span class="inventory-summary" id="inventorySummary"></span>
-            <button type="button" class="inventory-sell-all" id="sellAllBtn" onclick="sellAllSkins(this)">Sell all</button>
+            <div class="inventory-bulk">
+                <button type="button" class="inventory-sell-all" id="sellAllBtn" onclick="sellAllSkins(this)">Sell all</button>
+                <span class="inventory-cheaper">
+                    <input id="sellCheaperPrice" type="number" min="0.01" step="0.01" placeholder="Price $" inputmode="decimal" aria-label="Sell skins cheaper than this dollar price">
+                    <button type="button" class="inventory-sell-all inventory-sell-cheaper" id="sellCheaperBtn" onclick="sellCheaperSkins(this)">Sell cheaper than $…</button>
+                </span>
+            </div>
         </div>
+        <div class="inv-filter" id="inventoryFilter"></div>
         <div id="inventoryItems"></div>
     </div>
 
@@ -4119,6 +4340,51 @@ footer { color: #b9cbe4; }
             <p class="case-menu-sub" id="caseMenuSub"></p>
         </div>
         <div class="case-menu-grid" id="caseMenuGrid"></div>
+    </div>
+</div>
+
+<div class="settings-overlay hidden" id="settingsOverlay" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" onclick="if (event.target === this) closeSettings()">
+    <div class="settings-modal">
+        <div class="settings-head">
+            <h2 id="settingsTitle">⚙️ Settings</h2>
+            <button type="button" class="settings-close" onclick="closeSettings()" aria-label="Close settings">✕</button>
+        </div>
+        <div class="settings-list">
+            <div class="settings-row" id="autoOpenBar">
+                <div class="auto-open-info">
+                    <strong>⚡ Skip Case Animation</strong>
+                    <span id="autoOpenText"></span>
+                </div>
+                <button type="button" class="auto-open-btn" id="autoOpenBtn" onclick="autoOpenAction()"></button>
+            </div>
+            <div class="settings-row" id="settingsSkipSecretRow">
+                <div class="settings-info">
+                    <strong>🔥 Skip Secret Animation</strong>
+                    <span>Secret skins (Royal Butterfly, Supernova Deagle, Eclipse AWP, Ascendant Blade, Cosmic Ascendant, Celestial Dragon AWP) skip the dramatic celebration and are added straight to your inventory.</span>
+                </div>
+                <button type="button" class="settings-toggle" id="setSkipSecret" onclick="toggleSetting('skipSecret')" aria-pressed="false">OFF</button>
+            </div>
+            <div class="settings-row" id="settingsSkipGomunRow">
+                <div class="settings-info">
+                    <strong>👑 Skip GomunkulSkin Animation</strong>
+                    <span>GomunkulSkin (serial 1/10–10/10) drops skip the ultra-rare celebration and serial reveal, and are added straight to your inventory.</span>
+                </div>
+                <button type="button" class="settings-toggle" id="setSkipGomun" onclick="toggleSetting('skipGomun')" aria-pressed="false">OFF</button>
+            </div>
+            <div class="settings-row" id="settingsAutoSellRow">
+                <div class="settings-info">
+                    <strong>💰 Auto-Sell Drops</strong>
+                    <span>Newly unboxed or won skins worth less than the threshold are sold for cash immediately. Safety lock: GomunkulSkin, rare-pattern VedeneevSkin (#001–#005, #111–#999) and Secret skins are never auto-sold.</span>
+                </div>
+                <div class="settings-autosell-controls">
+                    <button type="button" class="settings-toggle" id="setAutoSell" onclick="toggleSetting('autoSell')" aria-pressed="false">OFF</button>
+                    <label class="settings-threshold" for="setAutoSellThreshold">Sell below $
+                        <input id="setAutoSellThreshold" type="number" min="0" step="0.01" placeholder="5.00" inputmode="decimal" oninput="updateAutoSellThreshold(this.value)">
+                    </label>
+                </div>
+            </div>
+        </div>
+        <p class="settings-foot">Saved automatically in this browser.</p>
     </div>
 </div>
 
@@ -4410,6 +4676,20 @@ function itemCustomValue(value) {
     return Math.round(value);
 }
 
+function formatMoney(coins) {
+    const n = Math.round(Number(coins) || 0);
+    const text = (Math.abs(n) / 100).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    return (n < 0 ? "-$" : "$") + text;
+}
+
+// Parses a dollar amount typed by the player (e.g. "1.50" or "$1.50") into integer coins.
+function parseDollarInput(raw) {
+    const text = String(raw ?? "").trim().replace(/^\$/, "");
+    if (text === "") return NaN;
+    const value = Number(text);
+    return Number.isFinite(value) ? Math.round(value * 100) : NaN;
+}
+
 function withItemValue(item, value) {
     if (!item) return item;
     const custom = itemCustomValue(value);
@@ -4425,6 +4705,19 @@ function withItemContractTag(item, flag) {
 
 function contractTagHtml(item) {
     return item && item.contract === true ? `<span class="contract-skin-tag" title="Obtained from a Trade-Up Contract">ContractSkin</span>` : "";
+}
+
+function isItemPinned(item) {
+    return Boolean(item && item.pinned === true);
+}
+
+function withItemPinned(item, flag) {
+    if (item && flag === true) item.pinned = true;
+    return item;
+}
+
+function pinBadgeHtml(item) {
+    return isItemPinned(item) ? `<span class="pin-badge" title="Pinned — protected from selling, Trade-Up Contracts, Skin Upgrade and Jackpot">📌 Pinned</span>` : "";
 }
 
 function itemSnapshot(item) {
@@ -4468,7 +4761,7 @@ function parseBestSkin(raw) {
 function patternBadgeHtml(pattern, name) {
     if (pattern == null) return "";
     if (isGomunkulSkin(name)) {
-        return `<span class="pattern-badge is-rare" title="Limited serial #${pattern} of ${GOMUNKUL_TOTAL} · worth ${gomunkulValue(pattern).toLocaleString()} coins">#${pattern}/${GOMUNKUL_TOTAL}</span>`;
+        return `<span class="pattern-badge is-rare" title="Limited serial #${pattern} of ${GOMUNKUL_TOTAL} · worth ${formatMoney(gomunkulValue(pattern))}">#${pattern}/${GOMUNKUL_TOTAL}</span>`;
     }
     const variant = RARE_PATTERN_VARIANTS[pattern];
     if (variant) {
@@ -4790,7 +5083,7 @@ function floatCoins(amount) {
     const tag = document.createElement("div");
 
     tag.className = "float-coins";
-    tag.textContent = "+" + amount;
+    tag.textContent = "+" + formatMoney(amount);
     tag.style.left = (rect.left + rect.width / 2) + "px";
     tag.style.top = (rect.top - 6) + "px";
 
@@ -4823,7 +5116,7 @@ function toast(text, cls = "") {
 
 function updateBalance(gained) {
     const el = document.getElementById("balance");
-    el.textContent = balance;
+    el.textContent = formatMoney(balance);
 
     if (gained > 0) {
         restartAnimation(el, "balance-bump");
@@ -4998,7 +5291,7 @@ function grantBpRewards(rewards) {
 }
 
 function bpRewardNames(rewards) {
-    return rewards.map(r => r.skin || `${r.coins.toLocaleString()} coins`).join(", ");
+    return rewards.map(r => r.skin || `${formatMoney(r.coins)}`).join(", ");
 }
 
 // Adds XP and grants every newly reached level's reward. Returns the free rewards granted.
@@ -5027,7 +5320,7 @@ function addBattlePassXp(amount) {
 function buyPremiumPass() {
     if (bpPremium) return;
     if (balance < BP_PREMIUM_PRICE) {
-        toast(`Not enough coins! You need ${BP_PREMIUM_PRICE.toLocaleString()} coins.`, "red");
+        toast(`Not enough cash! You need ${formatMoney(BP_PREMIUM_PRICE)}.`, "red");
         return;
     }
     balance -= BP_PREMIUM_PRICE;
@@ -5049,7 +5342,7 @@ function bpRewardHtml(reward) {
     if (reward.skin) {
         return `<div class="bp-reward-skin">${skinArtHtml(reward.skin)}<span class="bp-reward-name">${reward.skin}</span></div>`;
     }
-    return `<div class="bp-reward-coins"><span class="bp-coin" aria-hidden="true">💰</span><span class="bp-reward-name gold">${reward.coins.toLocaleString()}</span></div>`;
+    return `<div class="bp-reward-coins"><span class="bp-coin" aria-hidden="true">💰</span><span class="bp-reward-name gold">${formatMoney(reward.coins)}</span></div>`;
 }
 
 function updateBattlePass() {
@@ -5071,7 +5364,7 @@ function updateBattlePass() {
     const premiumBtn = document.getElementById("bpPremiumBtn");
     premiumBox.classList.toggle("is-owned", bpPremium);
     premiumBtn.disabled = bpPremium;
-    premiumBtn.textContent = bpPremium ? "✔ Premium active" : `Buy Premium · ${BP_PREMIUM_PRICE.toLocaleString()} coins`;
+    premiumBtn.textContent = bpPremium ? "✔ Premium active" : `Buy Premium · ${formatMoney(BP_PREMIUM_PRICE)}`;
 
     document.getElementById("bpTiers").innerHTML = BP_REWARDS.map((reward, i) => {
         const tierLevel = reward.level;
@@ -5198,7 +5491,7 @@ function updateShop() {
                 <div class="skin-meta">
                     <strong>${skin.name}</strong>
                     ${skinInfoHtml(skin.name)}
-                    <span class="gold">${skin.price.toLocaleString()} coins</span>
+                    <span class="gold">${formatMoney(skin.price)}</span>
                     ${isPatternSkin(skin.name) ? `<span class="skin-finish">Rolls a random pattern #001–#1000 (50–90% or 5× value)</span>` : ""}
                 </div>
                 <button onclick="buySkin('${skin.name}')">
@@ -5212,7 +5505,7 @@ function buySkin(name) {
     const skin = shop.find(s => s.name === name);
 
     if (balance < skin.price) {
-        toast("Not enough coins!", "red");
+        toast("Not enough cash!", "red");
         return;
     }
 
@@ -5230,41 +5523,162 @@ function buySkin(name) {
 
 // Inventory
 
+const INV_FILTER_DEFAULTS = {search: "", rarity: "all", sort: "newest", pinned: false};
+const inventoryFilter = {...INV_FILTER_DEFAULTS};
+const contractFilter = {...INV_FILTER_DEFAULTS};
+const upgradeFilter = {...INV_FILTER_DEFAULTS};
+const INV_RARE_RARITIES = new Set(["epic", "legendary", "covert", "mythic", "unique", "secret"]);
+
+function isRareInventoryItem(item) {
+    if (isGomunkulSkin(item.name)) return true;
+    if (isPatternSkin(item.name) && isRarePattern(item.pattern)) return true;
+    return INV_RARE_RARITIES.has(getSkinArt(item.name).rarity);
+}
+
+function itemMatchesInvFilter(item, state) {
+    const query = state.search.trim().toLowerCase();
+    if (query) {
+        const label = isPatternSkin(item.name) && item.pattern != null
+            ? `${item.name} #${formatPattern(item.pattern)}`
+            : item.name;
+        if (!label.toLowerCase().includes(query)) return false;
+    }
+    if (state.rarity !== "all" && getSkinArt(item.name).rarity !== state.rarity) return false;
+    if (state.pinned && !(isItemPinned(item) || isRareInventoryItem(item))) return false;
+    return true;
+}
+
+function filterInventoryEntries(entries, state) {
+    const filtered = entries.filter(entry => itemMatchesInvFilter(entry.item, state));
+    if (state.sort === "price-desc") filtered.sort((a, b) => skinItemValue(b.item) - skinItemValue(a.item) || a.index - b.index);
+    else if (state.sort === "price-asc") filtered.sort((a, b) => skinItemValue(a.item) - skinItemValue(b.item) || a.index - b.index);
+    else filtered.sort((a, b) => b.index - a.index);
+    return filtered;
+}
+
+function invFilterState(scope) {
+    return scope === "contracts" ? contractFilter : scope === "upgrade" ? upgradeFilter : inventoryFilter;
+}
+
+function invFilterBarHtml(scope, state) {
+    const options = Object.keys(SKIN_RARITIES).map(key =>
+        `<option value="${key}"${state.rarity === key ? " selected" : ""}>${SKIN_RARITIES[key].label}</option>`).join("");
+    return `
+        <input type="search" class="inv-filter-search" placeholder="Search by name…" value="${escapeHtml(state.search)}" aria-label="Search skins by name" oninput="setInvFilter('${scope}', 'search', this.value)">
+        <select class="inv-filter-rarity" aria-label="Filter by rarity" onchange="setInvFilter('${scope}', 'rarity', this.value)">
+            <option value="all"${state.rarity === "all" ? " selected" : ""}>All rarities</option>${options}
+        </select>
+        <select class="inv-filter-sort" aria-label="Sort skins" onchange="setInvFilter('${scope}', 'sort', this.value)">
+            <option value="newest"${state.sort === "newest" ? " selected" : ""}>Newest</option>
+            <option value="price-desc"${state.sort === "price-desc" ? " selected" : ""}>Price: High → Low</option>
+            <option value="price-asc"${state.sort === "price-asc" ? " selected" : ""}>Price: Low → High</option>
+        </select>
+        <button type="button" class="inv-filter-pin${state.pinned ? " is-active" : ""}" aria-pressed="${state.pinned}" onclick="toggleInvPinFilter('${scope}')">📌 Pinned / Rare Only</button>
+    `;
+}
+
+function renderInvFilterBar(scope, containerId) {
+    const box = document.getElementById(containerId);
+    if (!box) return;
+    box.innerHTML = invFilterBarHtml(scope, invFilterState(scope));
+}
+
+function resetInvFilters(scope) {
+    Object.assign(invFilterState(scope), INV_FILTER_DEFAULTS);
+    if (scope === "contracts") renderContracts();
+    else if (scope === "upgrade") updateUpgradeSelect();
+    else updateInventory();
+}
+
+function setInvFilter(scope, key, value) {
+    invFilterState(scope)[key] = value;
+    if (scope === "contracts") {
+        if (key === "search") renderContractPool();
+        else renderContracts();
+    } else if (scope === "upgrade") {
+        updateUpgradeSelect();
+    } else if (key === "search") {
+        renderInventoryGrid();
+    } else {
+        updateInventory();
+    }
+}
+
+function toggleInvPinFilter(scope) {
+    invFilterState(scope).pinned = !invFilterState(scope).pinned;
+    if (scope === "contracts") renderContracts();
+    else if (scope === "upgrade") updateUpgradeSelect();
+    else updateInventory();
+}
+
 function updateInventory() {
     updateNavInventoryCount();
     refreshTradeGiveSelect();
     updateInventoryBar();
     renderContracts();
     renderJackpotDeposit();
+    renderInvFilterBar("inventory", "inventoryFilter");
+    renderInventoryGrid();
+    saveProgress();
+}
+
+function renderInventoryGrid() {
     const container = document.getElementById("inventoryItems");
+    if (!container) return;
 
     if (inventory.length === 0) {
         container.innerHTML = "<p>Your inventory is empty!</p>";
-        saveProgress();
         return;
     }
 
-    container.innerHTML = inventory.map((item, index) => {
+    const entries = filterInventoryEntries(inventory.map((item, index) => ({item, index})), inventoryFilter);
+    if (!entries.length) {
+        container.innerHTML = `<p>No skins match your filters. <button type="button" class="inv-filter-reset" onclick="resetInvFilters('inventory')">Clear filters</button></p>`;
+        return;
+    }
+
+    container.innerHTML = entries.map(({item, index}) => {
         const value = skinItemValue(item);
+        const pinned = isItemPinned(item);
+        const label = escapeHtml(skinItemLabel(item));
         return `
-            <div class="skin" style="--rarity:${SKIN_RARITIES[getSkinArt(item.name).rarity].color}">
+            <div class="skin${pinned ? " is-pinned" : ""}" style="--rarity:${SKIN_RARITIES[getSkinArt(item.name).rarity].color}">
                 ${skinArtHtml(item.name, "", item.pattern)}
                 <div class="skin-meta">
-                    <strong>${item.name}${patternBadgeHtml(item.pattern, item.name)}${contractTagHtml(item)}</strong>
+                    <strong>${item.name}${patternBadgeHtml(item.pattern, item.name)}${pinBadgeHtml(item)}${contractTagHtml(item)}</strong>
                     ${skinInfoHtml(item.name)}
-                    <span class="skin-value">Value: ${value.toLocaleString()} coins</span>
+                    <span class="skin-value">Value: ${formatMoney(value)}</span>
                 </div>
-                <button type="button" class="sell-btn" onclick="sellSkin(${index})">Sell · ${value.toLocaleString()} coins</button>
+                <div class="skin-actions">
+                    <button type="button" class="pin-btn${pinned ? " is-pinned" : ""}" onclick="togglePinSkin(${index})" aria-pressed="${pinned}" aria-label="${pinned ? "Unpin" : "Pin"} ${label}" title="${pinned ? "Unpin this skin" : "Pin this skin — protects it from selling, Trade-Up Contracts, Skin Upgrade and Jackpot"}">${pinned ? "🔒" : "📌"}</button>
+                    <button type="button" class="sell-btn" onclick="sellSkin(${index})" ${pinned ? "disabled" : ""}>${pinned ? "🔒 Pinned" : `Sell · ${formatMoney(value)}`}</button>
+                </div>
             </div>
         `;
     }).join("");
+}
 
-    saveProgress();
+function togglePinSkin(index) {
+    const item = inventory[index];
+    if (!item) return;
+    if (isItemPinned(item)) {
+        delete item.pinned;
+        toast(`Unpinned ${skinItemLabel(item)}.`, "gold");
+    } else {
+        item.pinned = true;
+        toast(`📌 Pinned ${skinItemLabel(item)} — protected from selling, Trade-Up Contracts, Skin Upgrade and Jackpot.`, "green");
+    }
+    updateInventory();
+    updateUpgradeSelect();
 }
 
 function sellSkin(index) {
     const item = inventory[index];
     if (!item) return;
+    if (isItemPinned(item)) {
+        toast("This skin is pinned. Unpin it first to sell it.", "red");
+        return;
+    }
 
     const value = skinItemValue(item);
     const gomun = isGomunkulSkin(item.name);
@@ -5273,7 +5687,7 @@ function sellSkin(index) {
     updateBalance(value);
     updateInventory();
     updateUpgradeSelect();
-    toast(`Sold ${skinItemLabel(item)} for ${value.toLocaleString()} coins!${gomun ? ` Serial ${item.pattern}/${GOMUNKUL_TOTAL} is retired forever.` : ""}`, "gold");
+    toast(`Sold ${skinItemLabel(item)} for ${formatMoney(value)}!${gomun ? ` Serial ${item.pattern}/${GOMUNKUL_TOTAL} is retired forever.` : ""}`, "gold");
     addQuestProgress("sells");
 }
 
@@ -5287,29 +5701,77 @@ function updateInventoryBar() {
         btn.textContent = "Sell all";
         return;
     }
-    const total = inventory.reduce((sum, item) => sum + skinItemValue(item), 0);
+    const sellable = inventory.filter(item => !isItemPinned(item));
+    const pinnedCount = inventory.length - sellable.length;
+    const total = sellable.reduce((sum, item) => sum + skinItemValue(item), 0);
     bar.classList.remove("hidden");
-    summary.innerHTML = `${inventory.length} skin${inventory.length === 1 ? "" : "s"} · Total value: <span class="gold">${total.toLocaleString()} coins</span>`;
-    if (btn.dataset.armed === "1") {
-        btn.dataset.armed = "0";
-        btn.textContent = "Sell all";
-    }
+    summary.innerHTML = `${inventory.length} skin${inventory.length === 1 ? "" : "s"}${pinnedCount ? ` (${pinnedCount} pinned)` : ""} · Sellable value: <span class="gold">${formatMoney(total)}</span>`;
+    const label = pinnedCount ? (sellable.length ? "Sell all unpinned" : "All pinned") : "Sell all";
+    if (btn.dataset.armed === "1") btn.dataset.armed = "0";
+    btn.textContent = label;
 }
 
 function sellAllSkins(btn) {
     if (inventory.length === 0) return;
-    const count = inventory.length;
-    armDevConfirm(btn, `Click again to sell all ${count} skin${count === 1 ? "" : "s"}`, () => {
-        const items = inventory.slice();
+    const sellable = inventory.filter(item => !isItemPinned(item));
+    if (!sellable.length) {
+        toast("All your skins are pinned. Unpin a skin first to sell it.", "red");
+        return;
+    }
+    const skipped = inventory.length - sellable.length;
+    const count = sellable.length;
+    armDevConfirm(btn, `Click again to sell ${count} skin${count === 1 ? "" : "s"}${skipped ? ` (${skipped} pinned skipped)` : ""}`, () => {
+        const items = inventory.filter(item => !isItemPinned(item));
+        if (!items.length) return;
         const total = items.reduce((sum, item) => sum + skinItemValue(item), 0);
         const gomun = items.some(item => isGomunkulSkin(item.name));
-        inventory = [];
+        inventory = inventory.filter(item => isItemPinned(item));
         balance += total;
         updateBalance(total);
         updateInventory();
         updateUpgradeSelect();
-        toast(`Sold ${items.length} skin${items.length === 1 ? "" : "s"} for ${total.toLocaleString()} coins!${gomun ? " GomunkulSkin serials are retired forever." : ""}`, "gold");
+        toast(`Sold ${items.length} skin${items.length === 1 ? "" : "s"} for ${formatMoney(total)}!${gomun ? " GomunkulSkin serials are retired forever." : ""}`, "gold");
         addQuestProgress("sells", items.length);
+    });
+}
+
+function isBulkSellProtected(item) {
+    if (isItemPinned(item)) return true;
+    if (isGomunkulSkin(item.name)) return true;
+    if (isPatternSkin(item.name) && isRarePattern(item.pattern)) return true;
+    return false;
+}
+
+function sellCheaperSkins(btn) {
+    if (inventory.length === 0) return;
+    const input = document.getElementById("sellCheaperPrice");
+    const threshold = parseDollarInput(input ? input.value : "");
+    if (!Number.isFinite(threshold) || threshold <= 0) {
+        toast("Enter a price above $0.00 first.", "red");
+        if (btn.dataset.armed === "1") {
+            btn.dataset.armed = "0";
+            btn.textContent = btn.dataset.label || "Sell cheaper than $…";
+        }
+        return;
+    }
+    const targets = inventory.filter(item => !isBulkSellProtected(item) && skinItemValue(item) < threshold);
+    if (!targets.length) {
+        toast(`No unlocked, unpinned skins are worth less than ${formatMoney(threshold)}.`, "red");
+        return;
+    }
+    const skipped = inventory.filter(item => isBulkSellProtected(item) && skinItemValue(item) < threshold).length;
+    const count = targets.length;
+    armDevConfirm(btn, `Click again to sell ${count} skin${count === 1 ? "" : "s"} under ${formatMoney(threshold)}${skipped ? ` (${skipped} protected skipped)` : ""}`, () => {
+        const sellItems = inventory.filter(item => !isBulkSellProtected(item) && skinItemValue(item) < threshold);
+        if (!sellItems.length) return;
+        const total = sellItems.reduce((sum, item) => sum + skinItemValue(item), 0);
+        inventory = inventory.filter(item => !sellItems.includes(item));
+        balance += total;
+        updateBalance(total);
+        updateInventory();
+        updateUpgradeSelect();
+        toast(`Sold ${sellItems.length} skin${sellItems.length === 1 ? "" : "s"} for ${formatMoney(total)}!`, "gold");
+        addQuestProgress("sells", sellItems.length);
     });
 }
 
@@ -5317,22 +5779,36 @@ function sellAllSkins(btn) {
 
 function updateUpgradeSelect() {
     const select = document.getElementById("upgradeSkin");
+    renderInvFilterBar("upgrade", "upgradeFilter");
 
     const oldValue = select.value;
+    const available = filterInventoryEntries(
+        inventory.map((item, index) => ({item, index})).filter(entry => !isItemPinned(entry.item)),
+        upgradeFilter
+    );
 
     select.innerHTML = "";
+    if (!available.length) {
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = inventory.some(item => !isItemPinned(item))
+            ? "No skins match your filters"
+            : "No skins available";
+        select.appendChild(placeholder);
+    }
 
-    inventory.forEach((item, index) => {
+    available.forEach(({item, index}) => {
         const option = document.createElement("option");
         option.value = index;
-        option.textContent = `${skinItemLabel(item)} · ${skinItemValue(item).toLocaleString()} coins`;
+        option.textContent = `${skinItemLabel(item)} · ${formatMoney(skinItemValue(item))}`;
         select.appendChild(option);
     });
 
-    if (inventory.length > 0) {
-        select.value = oldValue !== "" &&
-            Number(oldValue) < inventory.length
-            ? oldValue : "0";
+    if (available.length > 0) {
+        const stillValid = oldValue !== "" && available.some(entry => entry.index === Number(oldValue));
+        select.value = stillValid ? oldValue : String(available[0].index);
+    } else {
+        select.value = "";
     }
 
     updateWheelInfo();
@@ -5455,19 +5931,26 @@ function updateWheelInfo() {
 
     const info = document.getElementById("wheelReward");
     const select = document.getElementById("upgradeSkin");
-    const skin = inventory[Number(select.value)];
+    const raw = select.value;
+    let skin = raw === "" ? null : inventory[Number(raw)] || null;
+    if (skin && isItemPinned(skin)) skin = null;
     upgradeButton.disabled = !skin || !chanceInput.validity.valid;
 
     const preview = document.getElementById("upgradeSkinPreview");
     preview.innerHTML = skin
-        ? `${skinArtHtml(skin.name, "is-large", skin.pattern)}<div class="skin-meta"><strong>${skin.name}${patternBadgeHtml(skin.pattern, skin.name)}</strong>${skinInfoHtml(skin.name)}<span class="skin-value">Value: ${skinItemValue(skin).toLocaleString()} coins</span></div>`
+        ? `${skinArtHtml(skin.name, "is-large", skin.pattern)}<div class="skin-meta"><strong>${skin.name}${patternBadgeHtml(skin.pattern, skin.name)}</strong>${skinInfoHtml(skin.name)}<span class="skin-value">Value: ${formatMoney(skinItemValue(skin))}</span></div>`
         : "";
     if (!skin) {
-        info.textContent = "Buy a skin in the shop to upgrade!";
+        const anyUnpinned = inventory.some(item => !isItemPinned(item));
+        info.textContent = inventory.length && !anyUnpinned
+            ? "All your skins are pinned — unpin a skin in your inventory to use it in Skin Upgrade!"
+            : anyUnpinned
+                ? "No skins match your filters — clear or change the filters above."
+                : "Buy a skin in the shop to upgrade!";
         return;
     }
 
-    info.textContent = `${skinItemLabel(skin)} → win ${getUpgradeReward(skin, wheelChance)} coins · +${getUpgradeXp(wheelChance)} Battle Pass XP if you win · on a loss: 60% no cashback, 30% 5% back, 10% 10% back`;
+    info.textContent = `${skinItemLabel(skin)} → win ${formatMoney(getUpgradeReward(skin, wheelChance))} · +${getUpgradeXp(wheelChance)} Battle Pass XP if you win · on a loss: 60% no cashback, 30% 5% back, 10% 10% back`;
 }
 
 function angleToNumber(angle) {
@@ -5531,11 +6014,17 @@ function upgrade() {
         return;
     }
 
-    const index = Number(
-        document.getElementById("upgradeSkin").value
-    );
-
+    const raw = document.getElementById("upgradeSkin").value;
+    const index = raw === "" ? -1 : Number(raw);
     const skin = inventory[index];
+    if (!skin) {
+        toast("Select a skin to upgrade!", "red");
+        return;
+    }
+    if (isItemPinned(skin)) {
+        toast("This skin is pinned. Unpin it first to use it in Skin Upgrade.", "red");
+        return;
+    }
     const chance = wheelChance;
     const roll = Math.floor(Math.random() * 100) + 1;
     const win = getUpgradeReward(skin, chance);
@@ -5559,7 +6048,7 @@ function upgrade() {
     const skinLabel = skinItemLabel(skin);
 
     document.getElementById("wheelReward").textContent =
-        `${skinLabel} → win ${win} coins`;
+        `${skinLabel} → win ${formatMoney(win)}`;
     result.innerHTML = `<span class="gold">Upgrading ${skinLabel}…</span>`;
 
     spinWheel(roll, () => {
@@ -5575,7 +6064,7 @@ function upgrade() {
 
             message += `
                 <span class="green">
-                GG! You won ${win} coins!
+                GG! You won ${formatMoney(win)}!
                 </span>
             `;
 
@@ -5589,9 +6078,9 @@ function upgrade() {
 
                 message += `
                     <br><span class="gold jackpot">
-                    JACKPOT! x${UPGRADE_JACKPOT_MULTIPLIER} COINS!
+                    JACKPOT! x${UPGRADE_JACKPOT_MULTIPLIER} CASH!
                     </span>
-                    <br><span class="gold">Bonus: ${bonus} coins!</span>
+                    <br><span class="gold">Bonus: ${formatMoney(bonus)}!</span>
                 `;
             }
 
@@ -5623,7 +6112,7 @@ function upgrade() {
             if (cashback > 0) {
                 message += `
                     <br><span class="gold">
-                    🛡 ${Math.round(cashbackRate * 100)}% cashback: +${cashback.toLocaleString()} coins back!
+                    🛡 ${Math.round(cashbackRate * 100)}% cashback: +${formatMoney(cashback)} back!
                     </span>
                 `;
             } else {
@@ -5768,7 +6257,7 @@ const skinCaseTiers = makeCaseTiers({
 });
 
 function setupSkinCase() {
-    const price = `${SKIN_CASE_PRICE.toLocaleString()} coins`;
+    const price = `${formatMoney(SKIN_CASE_PRICE)}`;
     document.getElementById("skinCasePrice").textContent = price;
     document.getElementById("openSkinCaseBtn").textContent = `Open Skin Case (${price})`;
 
@@ -5800,8 +6289,8 @@ function renderAutoOpenUI() {
     const btn = document.getElementById("autoOpenBtn");
     bar.classList.toggle("is-on", autoOpenUnlocked && autoOpenMode);
     if (!autoOpenUnlocked) {
-        text.textContent = `Unlock once for ${AUTO_OPEN_PRICE.toLocaleString()} coins — cases then open instantly with no reel animation. Every open still costs its normal price.`;
-        btn.textContent = `Unlock for ${AUTO_OPEN_PRICE.toLocaleString()} coins`;
+        text.textContent = `Unlock once for ${formatMoney(AUTO_OPEN_PRICE)} — cases then open instantly with no reel animation. Every open still costs its normal price.`;
+        btn.textContent = `Unlock for ${formatMoney(AUTO_OPEN_PRICE)}`;
         btn.classList.remove("is-active");
         btn.setAttribute("aria-pressed", "false");
         return;
@@ -5817,7 +6306,7 @@ function renderAutoOpenUI() {
 function autoOpenAction() {
     if (!autoOpenUnlocked) {
         if (balance < AUTO_OPEN_PRICE) {
-            toast(`Not enough coins! You need ${AUTO_OPEN_PRICE.toLocaleString()} coins.`, "red");
+            toast(`Not enough cash! You need ${formatMoney(AUTO_OPEN_PRICE)}.`, "red");
             return;
         }
         balance -= AUTO_OPEN_PRICE;
@@ -5834,6 +6323,136 @@ function autoOpenAction() {
     toast(autoOpenMode ? "⚡ Skip case animation ON." : "Skip case animation OFF.");
 }
 
+// Settings (saved separately from game progress in localStorage)
+
+const SETTINGS_KEY = "skinUpgradeSettings";
+const gameSettings = {skipSecret: false, skipGomun: false, autoSell: false, autoSellThreshold: 500};
+
+function loadSettings() {
+    try {
+        const data = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "null");
+        if (!data || typeof data !== "object") return;
+        gameSettings.skipSecret = data.skipSecret === true;
+        gameSettings.skipGomun = data.skipGomun === true;
+        gameSettings.autoSell = data.autoSell === true;
+        if (typeof data.autoSellThreshold === "number" && Number.isFinite(data.autoSellThreshold) && data.autoSellThreshold >= 0) {
+            gameSettings.autoSellThreshold = Math.round(data.autoSellThreshold);
+        }
+    } catch {}
+}
+
+function saveSettings() {
+    try {
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(gameSettings));
+    } catch {}
+}
+
+function renderSettingsUI() {
+    const map = {skipSecret: "setSkipSecret", skipGomun: "setSkipGomun", autoSell: "setAutoSell"};
+    Object.keys(map).forEach(key => {
+        const btn = document.getElementById(map[key]);
+        if (!btn) return;
+        btn.classList.toggle("is-on", gameSettings[key]);
+        btn.setAttribute("aria-pressed", String(gameSettings[key]));
+        btn.textContent = gameSettings[key] ? "ON" : "OFF";
+    });
+    const rows = {settingsSkipSecretRow: gameSettings.skipSecret, settingsSkipGomunRow: gameSettings.skipGomun, settingsAutoSellRow: gameSettings.autoSell};
+    Object.keys(rows).forEach(id => {
+        const row = document.getElementById(id);
+        if (row) row.classList.toggle("is-on", rows[id]);
+    });
+    renderAutoOpenUI();
+}
+
+function openSettings() {
+    const overlay = document.getElementById("settingsOverlay");
+    if (!overlay) return;
+    renderSettingsUI();
+    const input = document.getElementById("setAutoSellThreshold");
+    if (input && document.activeElement !== input) input.value = (gameSettings.autoSellThreshold / 100).toFixed(2);
+    overlay.classList.remove("hidden");
+    document.body.classList.add("settings-open");
+}
+
+function closeSettings() {
+    const overlay = document.getElementById("settingsOverlay");
+    if (!overlay) return;
+    overlay.classList.add("hidden");
+    document.body.classList.remove("settings-open");
+}
+
+function toggleSetting(key) {
+    if (!(key in gameSettings)) return;
+    gameSettings[key] = !gameSettings[key];
+    saveSettings();
+    renderSettingsUI();
+    if (key === "autoSell") {
+        if (gameSettings.autoSell && gameSettings.autoSellThreshold <= 0) {
+            toast("💰 Auto-Sell ON — enter a price threshold to start selling.", "gold");
+        } else {
+            toast(gameSettings.autoSell ? `💰 Auto-Sell ON — drops under ${formatMoney(gameSettings.autoSellThreshold)} sell instantly.` : "💰 Auto-Sell OFF.");
+        }
+    } else if (key === "skipSecret") {
+        toast(gameSettings.skipSecret ? "🔥 Skip Secret Animation ON." : "Skip Secret Animation OFF.");
+    } else if (key === "skipGomun") {
+        toast(gameSettings.skipGomun ? "👑 Skip GomunkulSkin Animation ON." : "Skip GomunkulSkin Animation OFF.");
+    }
+}
+
+function updateAutoSellThreshold(raw) {
+    const cents = parseDollarInput(raw);
+    gameSettings.autoSellThreshold = Number.isFinite(cents) && cents > 0 ? cents : 0;
+    saveSettings();
+}
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeSettings();
+});
+
+const SECRET_SKIN_NAMES = new Set(["Royal Butterfly", "Supernova Deagle", "Eclipse AWP", "Ascendant Blade", "Cosmic Ascendant", "Celestial Dragon AWP"]);
+
+function isSecretSkinName(name) {
+    return SECRET_SKIN_NAMES.has(name) || getSkinArt(name).rarity === "secret";
+}
+
+function skipDropReel(item) {
+    if (autoOpenMode) return true;
+    if (!item) return false;
+    if (isGomunkulSkin(item.name)) return gameSettings.skipGomun;
+    if (isSecretSkinName(item.name)) return gameSettings.skipSecret;
+    return false;
+}
+
+function skipDropCelebration(item) {
+    if (!item) return false;
+    if (isGomunkulSkin(item.name)) return gameSettings.skipGomun;
+    if (isSecretSkinName(item.name)) return gameSettings.skipSecret;
+    return false;
+}
+
+function autoSellEligible(item) {
+    if (!gameSettings.autoSell || gameSettings.autoSellThreshold <= 0) return false;
+    if (!item) return false;
+    if (isGomunkulSkin(item.name)) return false;
+    if (isPatternSkin(item.name) && isRarePattern(item.pattern)) return false;
+    if (isSecretSkinName(item.name)) return false;
+    return skinItemValue(item) < gameSettings.autoSellThreshold;
+}
+
+// Adds a newly unboxed/won skin to the inventory, or auto-sells it for cash. Returns the sale value (0 when kept).
+function addDroppedSkin(item) {
+    if (!item) return 0;
+    recordBestDrop(item);
+    if (autoSellEligible(item)) {
+        const sale = skinItemValue(item);
+        balance += sale;
+        updateBalance(sale);
+        return sale;
+    }
+    inventory.push(item);
+    return 0;
+}
+
 function openSkinCase() {
     const button = document.getElementById("openSkinCaseBtn");
     if (button.disabled) return;
@@ -5841,7 +6460,7 @@ function openSkinCase() {
     const result = document.getElementById("skinCaseResult");
     if (balance < SKIN_CASE_PRICE) {
         result.className = "result red";
-        result.textContent = `Not enough coins! You need ${SKIN_CASE_PRICE.toLocaleString()} coins.`;
+        result.textContent = `Not enough cash! You need ${formatMoney(SKIN_CASE_PRICE)}.`;
         return;
     }
 
@@ -5865,22 +6484,23 @@ function openSkinCase() {
         box.classList.remove("is-opening");
         restartAnimation(box, "is-done");
 
-        inventory.push(item);
-        recordBestDrop(item);
+        const autoSold = addDroppedSkin(item);
         updateInventory();
         updateUpgradeSelect();
         announceRareSkin(item);
         addQuestProgress("cases");
 
         result.className = "result green";
-        result.textContent = item.pattern == null
-            ? `${skin.name} added to your inventory!`
-            : `${skinItemLabel(item)} added to your inventory! Worth ${dropValue.toLocaleString()} coins`;
-        if (tier.confetti || rare) confettiBurst(box);
+        result.textContent = autoSold
+            ? `Auto-sold ${skinItemLabel(item)} for ${formatMoney(autoSold)}!`
+            : item.pattern == null
+                ? `${skin.name} added to your inventory!`
+                : `${skinItemLabel(item)} added to your inventory! Worth ${formatMoney(dropValue)}`;
+        if (!skipDropCelebration(item) && (tier.confetti || rare)) confettiBurst(box);
         button.disabled = false;
     };
 
-    if (autoOpenMode) {
+    if (skipDropReel(item)) {
         finish();
         return;
     }
@@ -5922,7 +6542,7 @@ function rollDimaCaseDrop(rng = Math.random) {
 }
 
 function setupDimaCase() {
-    const price = `${DIMA_CASE_PRICE.toLocaleString()} coins`;
+    const price = `${formatMoney(DIMA_CASE_PRICE)}`;
     document.getElementById("dimaCasePrice").textContent = price;
     document.getElementById("openDimaCaseBtn").textContent = `Open DimaCase (${price})`;
 }
@@ -5938,7 +6558,7 @@ function openDimaCase() {
 
     if (balance < DIMA_CASE_PRICE) {
         result.className = "result red";
-        result.textContent = `Not enough coins! You need ${DIMA_CASE_PRICE.toLocaleString()} coins.`;
+        result.textContent = `Not enough cash! You need ${formatMoney(DIMA_CASE_PRICE)}.`;
         return;
     }
 
@@ -5947,14 +6567,13 @@ function openDimaCase() {
     updateBalance();
 
     const drop = rollDimaCaseDrop();
+    const item = makeSkinItem(drop.skin);
 
     const finish = () => {
         const jackpot = drop.skin === "DimaSkin";
         value.innerHTML = `${skinArtHtml(drop.skin, "is-case")}<span>${drop.skin}</span>`;
         label.textContent = jackpot ? "Unique · DimaSkin" : "Common · M4a1-s";
-        const item = makeSkinItem(drop.skin);
-        inventory.push(item);
-        recordBestDrop(item);
+        const autoSold = addDroppedSkin(item);
         updateInventory();
         updateUpgradeSelect();
         announceRareSkin(item);
@@ -5964,19 +6583,22 @@ function openDimaCase() {
         box.classList.remove("is-opening");
         restartAnimation(box, "is-done");
 
-        if (jackpot) {
+        if (autoSold) {
+            result.className = "result green";
+            result.innerHTML = `Auto-sold <span class="gold">${drop.skin}</span> for <span class="gold">${formatMoney(autoSold)}</span>!`;
+        } else if (jackpot) {
             confettiBurst(box, 120, ["#22d3ee", "#a78bfa", "#f472b6", "#ffffff", "#facc15"]);
             result.className = "result green";
-            result.innerHTML = `<strong class="tier-unique">JACKPOT!</strong> You got <span class="gold">${drop.skin}</span> — worth <span class="gold">${drop.value.toLocaleString()} coins</span>!`;
+            result.innerHTML = `<strong class="tier-unique">JACKPOT!</strong> You got <span class="gold">${drop.skin}</span> — worth <span class="gold">${formatMoney(drop.value)}</span>!`;
         } else {
             result.className = "result red";
-            result.innerHTML = `<strong>Common!</strong> You got <span class="gold">${drop.skin}</span> — worth <span class="gold">${drop.value.toLocaleString()} coins</span>. Loss: ${(DIMA_CASE_PRICE - drop.value).toLocaleString()} coins`;
+            result.innerHTML = `<strong>Common!</strong> You got <span class="gold">${drop.skin}</span> — worth <span class="gold">${formatMoney(drop.value)}</span>. Loss: ${formatMoney((DIMA_CASE_PRICE - drop.value))}`;
         }
 
         button.disabled = false;
     };
 
-    if (autoOpenMode) {
+    if (skipDropReel(item)) {
         finish();
         return;
     }
@@ -6147,7 +6769,7 @@ function gomunReelDrop() {
 }
 
 function setupGomunCase() {
-    const price = `${GOMUN_CASE_PRICE.toLocaleString()} coins`;
+    const price = `${formatMoney(GOMUN_CASE_PRICE)}`;
     document.getElementById("gomunCasePrice").textContent = price;
     document.getElementById("openGomunCaseBtn").textContent = `Open Gomunkul Case (${price})`;
 }
@@ -6165,7 +6787,7 @@ async function openGomunCase() {
 
     if (balance < GOMUN_CASE_PRICE) {
         result.className = "result red";
-        result.textContent = `Not enough coins! You need ${GOMUN_CASE_PRICE.toLocaleString()} coins.`;
+        result.textContent = `Not enough cash! You need ${formatMoney(GOMUN_CASE_PRICE)}.`;
         return;
     }
 
@@ -6189,7 +6811,7 @@ async function openGomunCase() {
             button.disabled = false;
             updateBalance();
             result.className = "result red";
-            result.textContent = `All ${GOMUNKUL_TOTAL} GomunkulSkins already exist! Your ${GOMUN_CASE_PRICE.toLocaleString()} coins were refunded.`;
+            result.textContent = `All ${GOMUNKUL_TOTAL} GomunkulSkins already exist! Your ${formatMoney(GOMUN_CASE_PRICE)} was refunded.`;
             return;
         }
         item = makeSkinItem(entry.skin, serial);
@@ -6209,24 +6831,27 @@ async function openGomunCase() {
         box.classList.remove("is-opening");
         restartAnimation(box, "is-done");
 
-        inventory.push(item);
-        recordBestDrop(item);
+        const autoSold = addDroppedSkin(item);
         updateInventory();
         updateUpgradeSelect();
         announceRareSkin(item);
         addQuestProgress("cases");
 
         result.className = "result green";
-        result.innerHTML = isGomunkulSkin(item.name)
-            ? `<strong class="tier-gomun">GOMUNKULSKIN ${item.pattern}/${GOMUNKUL_TOTAL}!</strong> You got <span class="gold">${skinItemLabel(item)}</span> — serial ${item.pattern} of ${GOMUNKUL_TOTAL}, worth <span class="gold">${drop.value.toLocaleString()} coins</span>!`
-            : `You got <span class="gold">${skinItemLabel(item)}</span> — worth <span class="gold">${drop.value.toLocaleString()} coins</span>!`;
-        if (isGomunkulSkin(item.name)) confettiBurst(box, 140, ["#fde68a", "#f59e0b", "#dc2626", "#ffffff", "#facc15"]);
-        else if (entry.chance <= 4) confettiBurst(box);
+        result.innerHTML = autoSold
+            ? `Auto-sold <span class="gold">${skinItemLabel(item)}</span> for <span class="gold">${formatMoney(autoSold)}</span>!`
+            : isGomunkulSkin(item.name)
+                ? `<strong class="tier-gomun">GOMUNKULSKIN ${item.pattern}/${GOMUNKUL_TOTAL}!</strong> You got <span class="gold">${skinItemLabel(item)}</span> — serial ${item.pattern} of ${GOMUNKUL_TOTAL}, worth <span class="gold">${formatMoney(drop.value)}</span>!`
+                : `You got <span class="gold">${skinItemLabel(item)}</span> — worth <span class="gold">${formatMoney(drop.value)}</span>!`;
+        if (!skipDropCelebration(item)) {
+            if (isGomunkulSkin(item.name)) confettiBurst(box, 140, ["#fde68a", "#f59e0b", "#dc2626", "#ffffff", "#facc15"]);
+            else if (entry.chance <= 4) confettiBurst(box);
+        }
         gomunOpening = false;
         button.disabled = false;
     };
 
-    if (autoOpenMode) {
+    if (skipDropReel(item)) {
         finish();
         return;
     }
@@ -6280,7 +6905,7 @@ function secretReelDrop() {
 }
 
 function setupSecretCase() {
-    const price = `${SECRET_CASE_PRICE.toLocaleString()} coins`;
+    const price = `${formatMoney(SECRET_CASE_PRICE)}`;
     document.getElementById("secretCasePrice").textContent = price;
     document.getElementById("openSecretCaseBtn").textContent = `Open Secret Case (${price})`;
 }
@@ -6298,7 +6923,7 @@ async function openSecretCase() {
 
     if (balance < SECRET_CASE_PRICE) {
         result.className = "result red";
-        result.textContent = `Not enough coins! You need ${SECRET_CASE_PRICE.toLocaleString()} coins.`;
+        result.textContent = `Not enough cash! You need ${formatMoney(SECRET_CASE_PRICE)}.`;
         return;
     }
 
@@ -6322,7 +6947,7 @@ async function openSecretCase() {
             button.disabled = false;
             updateBalance();
             result.className = "result red";
-            result.textContent = `All ${GOMUNKUL_TOTAL} GomunkulSkins already exist! Your ${SECRET_CASE_PRICE.toLocaleString()} coins were refunded.`;
+            result.textContent = `All ${GOMUNKUL_TOTAL} GomunkulSkins already exist! Your ${formatMoney(SECRET_CASE_PRICE)} was refunded.`;
             return;
         }
         item = makeSkinItem(entry.skin, serial);
@@ -6351,15 +6976,17 @@ async function openSecretCase() {
 
         result.className = "result green";
         result.innerHTML = gomun
-            ? `<strong class="tier-gomun">GOMUNKULSKIN ${item.pattern}/${GOMUNKUL_TOTAL}!</strong> You got <span class="gold">${skinItemLabel(item)}</span> — serial ${item.pattern} of ${GOMUNKUL_TOTAL}, worth <span class="gold">${drop.value.toLocaleString()} coins</span>!`
-            : `<strong class="tier-secret">SECRET!</strong> You got <span class="gold">${skinItemLabel(item)}</span> — worth <span class="gold">${drop.value.toLocaleString()} coins</span>!`;
-        if (gomun) confettiBurst(box, 140, ["#fde68a", "#f59e0b", "#dc2626", "#ffffff", "#facc15"]);
-        else confettiBurst(box);
+            ? `<strong class="tier-gomun">GOMUNKULSKIN ${item.pattern}/${GOMUNKUL_TOTAL}!</strong> You got <span class="gold">${skinItemLabel(item)}</span> — serial ${item.pattern} of ${GOMUNKUL_TOTAL}, worth <span class="gold">${formatMoney(drop.value)}</span>!`
+            : `<strong class="tier-secret">SECRET!</strong> You got <span class="gold">${skinItemLabel(item)}</span> — worth <span class="gold">${formatMoney(drop.value)}</span>!`;
+        if (!skipDropCelebration(item)) {
+            if (gomun) confettiBurst(box, 140, ["#fde68a", "#f59e0b", "#dc2626", "#ffffff", "#facc15"]);
+            else confettiBurst(box);
+        }
         secretOpening = false;
         button.disabled = false;
     };
 
-    if (autoOpenMode) {
+    if (skipDropReel(item)) {
         finish();
         return;
     }
@@ -6422,7 +7049,7 @@ function qoderReelDrop() {
 }
 
 function setupQoderCase() {
-    const price = `${QODER_CASE_PRICE.toLocaleString()} coins`;
+    const price = `${formatMoney(QODER_CASE_PRICE)}`;
     document.getElementById("qoderCasePrice").textContent = price;
     document.getElementById("openQoderCaseBtn").textContent = `Open Qoder Case (${price})`;
 }
@@ -6440,7 +7067,7 @@ function openQoderCase() {
 
     if (balance < QODER_CASE_PRICE) {
         result.className = "result red";
-        result.textContent = `Not enough coins! You need ${QODER_CASE_PRICE.toLocaleString()} coins.`;
+        result.textContent = `Not enough cash! You need ${formatMoney(QODER_CASE_PRICE)}.`;
         return;
     }
 
@@ -6461,24 +7088,27 @@ function openQoderCase() {
         box.classList.remove("is-opening");
         restartAnimation(box, "is-done");
 
-        inventory.push(item);
-        recordBestDrop(item);
+        const autoSold = addDroppedSkin(item);
         updateInventory();
         updateUpgradeSelect();
         announceRareSkin(item);
         addQuestProgress("cases");
 
         result.className = "result green";
-        result.innerHTML = entry.tier.cls === "tier-secret"
-            ? `<strong class="tier-secret">SECRET!</strong> You got <span class="gold">${skinItemLabel(item)}</span> — worth <span class="gold">${drop.value.toLocaleString()} coins</span>!`
-            : `You got <span class="gold">${skinItemLabel(item)}</span> — worth <span class="gold">${drop.value.toLocaleString()} coins</span>!`;
-        if (entry.tier.cls === "tier-secret") confettiBurst(box, 120);
-        else if (entry.chance <= 3 || rare) confettiBurst(box);
+        result.innerHTML = autoSold
+            ? `Auto-sold <span class="gold">${skinItemLabel(item)}</span> for <span class="gold">${formatMoney(autoSold)}</span>!`
+            : entry.tier.cls === "tier-secret"
+                ? `<strong class="tier-secret">SECRET!</strong> You got <span class="gold">${skinItemLabel(item)}</span> — worth <span class="gold">${formatMoney(drop.value)}</span>!`
+                : `You got <span class="gold">${skinItemLabel(item)}</span> — worth <span class="gold">${formatMoney(drop.value)}</span>!`;
+        if (!skipDropCelebration(item)) {
+            if (entry.tier.cls === "tier-secret") confettiBurst(box, 120);
+            else if (entry.chance <= 3 || rare) confettiBurst(box);
+        }
         qoderOpening = false;
         button.disabled = false;
     };
 
-    if (autoOpenMode) {
+    if (skipDropReel(item)) {
         finish();
         return;
     }
@@ -6567,13 +7197,13 @@ function dragonReelDrop() {
 }
 
 function setupNebulaCase() {
-    const price = `${NEBULA_CASE_PRICE.toLocaleString()} coins`;
+    const price = `${formatMoney(NEBULA_CASE_PRICE)}`;
     document.getElementById("nebulaCasePrice").textContent = price;
     document.getElementById("openNebulaCaseBtn").textContent = `Open Nebula Case (${price})`;
 }
 
 function setupDragonCase() {
-    const price = `${DRAGON_CASE_PRICE.toLocaleString()} coins`;
+    const price = `${formatMoney(DRAGON_CASE_PRICE)}`;
     document.getElementById("dragonCasePrice").textContent = price;
     document.getElementById("openDragonCaseBtn").textContent = `Open Dragon Case (${price})`;
 }
@@ -6592,7 +7222,7 @@ function openDropCase({kind, price, drops, rollEntry, rollReel}) {
 
     if (balance < price) {
         result.className = "result red";
-        result.textContent = `Not enough coins! You need ${price.toLocaleString()} coins.`;
+        result.textContent = `Not enough cash! You need ${formatMoney(price)}.`;
         return;
     }
 
@@ -6613,24 +7243,27 @@ function openDropCase({kind, price, drops, rollEntry, rollReel}) {
         box.classList.remove("is-opening");
         restartAnimation(box, "is-done");
 
-        inventory.push(item);
-        recordBestDrop(item);
+        const autoSold = addDroppedSkin(item);
         updateInventory();
         updateUpgradeSelect();
         announceRareSkin(item);
         addQuestProgress("cases");
 
         result.className = "result green";
-        result.innerHTML = entry.tier.cls === "tier-secret"
-            ? `<strong class="tier-secret">SECRET!</strong> You got <span class="gold">${skinItemLabel(item)}</span> — worth <span class="gold">${drop.value.toLocaleString()} coins</span>!`
-            : `You got <span class="gold">${skinItemLabel(item)}</span> — worth <span class="gold">${drop.value.toLocaleString()} coins</span>!`;
-        if (entry.tier.cls === "tier-secret") confettiBurst(box, 120);
-        else if (entry.chance <= 4 || rare) confettiBurst(box);
+        result.innerHTML = autoSold
+            ? `Auto-sold <span class="gold">${skinItemLabel(item)}</span> for <span class="gold">${formatMoney(autoSold)}</span>!`
+            : entry.tier.cls === "tier-secret"
+                ? `<strong class="tier-secret">SECRET!</strong> You got <span class="gold">${skinItemLabel(item)}</span> — worth <span class="gold">${formatMoney(drop.value)}</span>!`
+                : `You got <span class="gold">${skinItemLabel(item)}</span> — worth <span class="gold">${formatMoney(drop.value)}</span>!`;
+        if (!skipDropCelebration(item)) {
+            if (entry.tier.cls === "tier-secret") confettiBurst(box, 120);
+            else if (entry.chance <= 4 || rare) confettiBurst(box);
+        }
         dropCaseOpening[key] = false;
         button.disabled = false;
     };
 
-    if (autoOpenMode) {
+    if (skipDropReel(item)) {
         finish();
         return;
     }
@@ -6792,8 +7425,7 @@ async function openHourlyCase() {
         box.classList.remove("is-opening");
         restartAnimation(box, "is-done");
 
-        inventory.push(item);
-        recordBestDrop(item);
+        const autoSold = addDroppedSkin(item);
         updateInventory();
         updateUpgradeSelect();
         announceRareSkin(item);
@@ -6801,16 +7433,20 @@ async function openHourlyCase() {
 
         result.className = "result green";
         const fallbackNote = fallback ? ` All ${GOMUNKUL_TOTAL} GomunkulSkins already exist, so the case rolled a regular drop.` : "";
-        result.innerHTML = isGomunkulSkin(item.name)
-            ? `<strong class="tier-gomun">GOMUNKULSKIN ${item.pattern}/${GOMUNKUL_TOTAL}!</strong> You got <span class="gold">${skinItemLabel(item)}</span> — serial ${item.pattern} of ${GOMUNKUL_TOTAL}, worth <span class="gold">${drop.value.toLocaleString()} coins</span>!`
-            : `You got <span class="gold">${skinItemLabel(item)}</span> — worth <span class="gold">${drop.value.toLocaleString()} coins</span>!${fallbackNote}`;
-        if (isGomunkulSkin(item.name)) confettiBurst(box, 140, ["#fde68a", "#f59e0b", "#dc2626", "#ffffff", "#facc15"]);
-        else if (entry.tier.confetti) confettiBurst(box);
+        result.innerHTML = autoSold
+            ? `Auto-sold <span class="gold">${skinItemLabel(item)}</span> for <span class="gold">${formatMoney(autoSold)}</span>!`
+            : isGomunkulSkin(item.name)
+                ? `<strong class="tier-gomun">GOMUNKULSKIN ${item.pattern}/${GOMUNKUL_TOTAL}!</strong> You got <span class="gold">${skinItemLabel(item)}</span> — serial ${item.pattern} of ${GOMUNKUL_TOTAL}, worth <span class="gold">${formatMoney(drop.value)}</span>!`
+                : `You got <span class="gold">${skinItemLabel(item)}</span> — worth <span class="gold">${formatMoney(drop.value)}</span>!${fallbackNote}`;
+        if (!skipDropCelebration(item)) {
+            if (isGomunkulSkin(item.name)) confettiBurst(box, 140, ["#fde68a", "#f59e0b", "#dc2626", "#ffffff", "#facc15"]);
+            else if (entry.tier.confetti) confettiBurst(box);
+        }
         hourlyOpening = false;
         renderHourlyCase();
     };
 
-    if (autoOpenMode) {
+    if (skipDropReel(item)) {
         finish();
         return;
     }
@@ -6988,7 +7624,7 @@ function renderCaseMenu(kind) {
     document.getElementById("caseMenuTitle").textContent = meta.title;
     document.getElementById("caseMenuSub").textContent = meta.sub;
     document.getElementById("caseMenuPrice").textContent = typeof meta.price === "function"
-        ? `${meta.price().toLocaleString()} coins`
+        ? `${formatMoney(meta.price())}`
         : meta.price;
     document.getElementById("caseMenuArt").innerHTML = caseArtSvg(meta.art);
     document.getElementById("caseMenuGrid").innerHTML = caseMenuEntries(kind).map(entry => {
@@ -7067,6 +7703,56 @@ const battleCases = {
                 label: gomun ? entry.skin : skinItemLabel({name: entry.skin, pattern})
             };
         }
+    },
+    secret: {
+        price: SECRET_CASE_PRICE,
+        art: "secret",
+        reelRoll: secretReelDrop,
+        renderItem: skinReelItem,
+        roll(rng = Math.random) {
+            const entry = rollSecretCaseDrop(rng);
+            const gomun = isGomunkulSkin(entry.skin);
+            return {
+                tier: entry.tier,
+                skin: entry.skin,
+                pattern: null,
+                value: gomun ? 0 : patternValue(entry.skin, null),
+                label: entry.skin
+            };
+        }
+    },
+    qoder: {
+        price: QODER_CASE_PRICE,
+        art: "qoder",
+        reelRoll: qoderReelDrop,
+        renderItem: skinReelItem,
+        roll(rng = Math.random) {
+            const entry = rollQoderCaseDrop(rng);
+            const pattern = isPatternSkin(entry.skin) ? rollPattern(rng) : null;
+            return {tier: entry.tier, skin: entry.skin, pattern, value: patternValue(entry.skin, pattern), label: skinItemLabel({name: entry.skin, pattern})};
+        }
+    },
+    nebula: {
+        price: NEBULA_CASE_PRICE,
+        art: "nebula",
+        reelRoll: nebulaReelDrop,
+        renderItem: skinReelItem,
+        roll(rng = Math.random) {
+            const entry = rollDropCaseEntry(NEBULA_CASE_DROPS, rng);
+            const pattern = isPatternSkin(entry.skin) ? rollPattern(rng) : null;
+            return {tier: entry.tier, skin: entry.skin, pattern, value: patternValue(entry.skin, pattern), label: skinItemLabel({name: entry.skin, pattern})};
+        }
+    },
+    dragon: {
+        price: DRAGON_CASE_PRICE,
+        art: "dragon",
+        reelRoll: dragonReelDrop,
+        renderItem: skinReelItem,
+        roll(rng = Math.random) {
+            const entry = rollDropCaseEntry(DRAGON_CASE_DROPS, rng);
+            const pattern = isPatternSkin(entry.skin) ? rollPattern(rng) : null;
+            return {tier: entry.tier, skin: entry.skin, pattern, value: patternValue(entry.skin, pattern), label: skinItemLabel({name: entry.skin, pattern})};
+        }
     }
 };
 
@@ -7081,10 +7767,17 @@ function getBattleSettings() {
 
 function updateBattleCost() {
     const {cost} = getBattleSettings();
-    document.getElementById("battleCost").textContent = `${cost.toLocaleString()} coins`;
+    document.getElementById("battleCost").textContent = `${formatMoney(cost)}`;
 }
 
 function setupBattle() {
+    const caseSel = document.getElementById("battleCase");
+    if (caseSel) {
+        const current = caseSel.value;
+        caseSel.innerHTML = Object.keys(battleCases).map(key =>
+            `<option value="${key}">${escapeHtml(BATTLE_CASE_NAMES[key] || key)}</option>`).join("");
+        if (current && battleCases[current]) caseSel.value = current;
+    }
     document.querySelectorAll("[data-opponents]").forEach(button => {
         button.addEventListener("click", () => {
             if (battleRunning || online.room) return;
@@ -7117,7 +7810,7 @@ async function startBattle() {
     }
 
     if (balance < cost) {
-        result.innerHTML = `<span class="red">Not enough coins! You need ${cost.toLocaleString()} coins.</span>`;
+        result.innerHTML = `<span class="red">Not enough cash! You need ${formatMoney(cost)}.</span>`;
         return;
     }
 
@@ -7155,7 +7848,7 @@ async function startBattle() {
 
 // Resolves GomunkulSkin drops to real serial numbers in a battle. Every client of the
 // same battle runs this with the same marker, so the serials (and values) always match.
-async function resolveGomunBattleSerials(roundDrops, rng, marker) {
+async function resolveGomunBattleSerials(roundDrops, rng, marker, caseType) {
     let index = 0;
     for (const drops of roundDrops) {
         for (const drop of drops) {
@@ -7171,14 +7864,25 @@ async function resolveGomunBattleSerials(roundDrops, rng, marker) {
                 }
             }
             if (serial == null) {
-                // Every serial already exists: re-roll as a regular Gomunkul Case drop.
-                const entry = rollGomunCaseDrop(rng, false);
-                const pattern = isPatternSkin(entry.skin) ? rollPattern(rng) : null;
-                drop.tier = entry.tier;
-                drop.skin = entry.skin;
-                drop.pattern = pattern;
-                drop.value = patternValue(entry.skin, pattern);
-                drop.label = skinItemLabel({name: entry.skin, pattern});
+                // Every serial already exists: re-roll as a regular drop from the same case.
+                if (caseType === "secret") {
+                    let entry = rollSecretCaseDrop(rng);
+                    for (let guard = 0; guard < 20 && isGomunkulSkin(entry.skin); guard++) entry = rollSecretCaseDrop(rng);
+                    if (isGomunkulSkin(entry.skin)) entry = SECRET_CASE_DROPS.find(d => !isGomunkulSkin(d.skin)) || SECRET_CASE_DROPS[0];
+                    drop.tier = entry.tier;
+                    drop.skin = entry.skin;
+                    drop.pattern = null;
+                    drop.value = patternValue(entry.skin, null);
+                    drop.label = entry.skin;
+                } else {
+                    const entry = rollGomunCaseDrop(rng, false);
+                    const pattern = isPatternSkin(entry.skin) ? rollPattern(rng) : null;
+                    drop.tier = entry.tier;
+                    drop.skin = entry.skin;
+                    drop.pattern = pattern;
+                    drop.value = patternValue(entry.skin, pattern);
+                    drop.label = skinItemLabel({name: entry.skin, pattern});
+                }
                 drop.reservedMarker = null;
             } else {
                 drop.pattern = serial;
@@ -7205,7 +7909,7 @@ async function runBattle({type, rounds, cost, players: roster, rng, onFinish, ba
         col.className = "battle-player" + (player.you ? " is-you" : "");
         col.innerHTML = `
             <div class="battle-name"></div>
-            <div class="battle-total">0</div>
+            <div class="battle-total">$0.00</div>
             <div class="case-box has-reel">
                 <div class="case-reel" aria-hidden="true"><div class="case-reel-track"></div></div>
                 <div class="case-icon" aria-hidden="true">${caseArtSvg(battleCase.art)}</div>
@@ -7232,10 +7936,10 @@ async function runBattle({type, rounds, cost, players: roster, rng, onFinish, ba
     for (let r = 0; r < rounds; r++) {
         planned.push(players.map(() => battleCase.roll(rng)));
     }
-    if (type === "gomun") {
+    if (type === "gomun" || type === "secret" || planned.some(drops => drops.some(drop => isGomunkulSkin(drop.skin)))) {
         const marker = String(battleId || `local-${Math.floor(Math.random() * 1e9)}`);
         try {
-            await resolveGomunBattleSerials(planned, rng, marker);
+            await resolveGomunBattleSerials(planned, rng, marker, type);
         } catch (err) {
             console.warn("GomunkulSkin serial setup failed:", err);
         }
@@ -7258,18 +7962,18 @@ async function runBattle({type, rounds, cost, players: roster, rng, onFinish, ba
                 if (player.you) recordBestDrop({name: drop.skin, pattern: drop.pattern ?? null});
 
                 player.valueEl.textContent = drop.label;
-                player.labelEl.textContent = `${drop.tier.name} · ${drop.value.toLocaleString()}`;
+                player.labelEl.textContent = `${drop.tier.name} · ${formatMoney(drop.value)}`;
                 setCaseTier(player.box, drop.tier);
                 player.box.classList.remove("is-opening");
                 restartAnimation(player.box, "is-done");
-                player.totalEl.textContent = player.total.toLocaleString();
+                player.totalEl.textContent = formatMoney(player.total);
 
                 const item = document.createElement("li");
                 item.className = drop.tier.cls;
                 const name = document.createElement("span");
                 name.textContent = drop.label;
                 const val = document.createElement("span");
-                val.textContent = drop.value.toLocaleString();
+                val.textContent = formatMoney(drop.value);
                 item.append(name, val);
                 player.listEl.appendChild(item);
             });
@@ -7314,9 +8018,27 @@ function finishBattle(players, type, cost, rng = Math.random, onFinish) {
     if (winner.you) {
         const allDrops = players.flatMap(p => p.drops);
         const skins = allDrops.map(d => ({name: d.skin, pattern: d.pattern ?? null}));
+        const kept = [];
+        let keptValue = 0;
+        let soldTotal = 0;
+        let soldCount = 0;
 
         if (skins.length) {
-            inventory.push(...skins);
+            for (const skin of skins) {
+                const entry = normalizeSkinEntry(skin.name, skin.pattern) || skin;
+                if (autoSellEligible(entry)) {
+                    soldTotal += skinItemValue(entry);
+                    soldCount += 1;
+                } else {
+                    kept.push(entry);
+                    inventory.push(entry);
+                    keptValue += skinItemValue(entry);
+                }
+            }
+            if (soldTotal > 0) {
+                balance += soldTotal;
+                updateBalance(soldTotal);
+            }
             updateInventory();
             updateUpgradeSelect();
             for (const drop of allDrops) {
@@ -7324,10 +8046,11 @@ function finishBattle(players, type, cost, rng = Math.random, onFinish) {
                     updateGomunkulOwner(drop.pattern, lb.playerId || online.clientId || "player");
                 }
             }
-            for (const skin of skins) announceRareSkin(skin);
+            for (const skin of kept) announceRareSkin(skin);
         }
 
-        const prize = `<span class="gold">${skins.length} ${skins.length === 1 ? "skin" : "skins"}</span> worth ${potValue.toLocaleString()} coins`;
+        const soldNote = soldCount ? ` <span class="gold">(+ ${formatMoney(soldTotal)} auto-sold from ${soldCount} ${soldCount === 1 ? "drop" : "drops"})</span>` : "";
+        const prize = `<span class="gold">${kept.length} ${kept.length === 1 ? "skin" : "skins"}</span> worth ${formatMoney(keptValue)}${soldNote}`;
 
         const profit = potValue - cost;
         result.innerHTML = `
@@ -7335,14 +8058,14 @@ function finishBattle(players, type, cost, rng = Math.random, onFinish) {
                 <strong class="green">You won the battle${tieNote}!</strong><br>
                 You took ${prize}
                 <br>
-                <span class="${profit >= 0 ? "green" : "red"}">${profit >= 0 ? "Profit: +" : "Loss: "}${profit.toLocaleString()} coins</span>
+                <span class="${profit >= 0 ? "green" : "red"}">${profit >= 0 ? `Profit: +${formatMoney(profit)}` : `Loss: ${formatMoney(-profit)}`}</span>
             </div>`;
         confettiBurst(winner.el, 90);
         addQuestProgress("battles");
     } else {
         result.innerHTML = `
             <span class="red"><strong></strong> won the battle${tieNote}.</span><br>
-            <span class="red">You lost your ${cost.toLocaleString()} coin entry.</span>`;
+            <span class="red">You lost your ${formatMoney(cost)} entry.</span>`;
         result.querySelector("strong").textContent = winner.name;
         restartAnimation(document.getElementById("battle"), "lose-shake");
     }
@@ -7357,7 +8080,7 @@ function finishBattle(players, type, cost, rng = Math.random, onFinish) {
 
 const BATTLE_TABLE = "battle";
 const BATTLE_ROOM_MAX_AGE = 30 * 60 * 1000;
-const BATTLE_CASE_NAMES = {skin: "All-Skins Case", dima: "DimaCase", gomun: "Gomunkul Case"};
+const BATTLE_CASE_NAMES = {skin: "All-Skins Case", dima: "DimaCase", gomun: "Gomunkul Case", secret: "Secret Case", qoder: "Qoder Case", nebula: "Nebula Case", dragon: "Dragon Case"};
 
 const online = {
     db: null,
@@ -7620,14 +8343,16 @@ function playSecretDrop(skin, pattern) {
 // Called on the client that obtained the skin: shows the banner here and broadcasts it to everyone online.
 function announceRareSkin(item) {
     if (!item || !isRareAnnounceSkin(item.name)) return;
-    playSecretDrop(item.name, item.pattern ?? null);
     const payload = {
         id: randomBattleId() + Date.now().toString(36),
         name: getPlayerName(),
         skin: item.name,
         pattern: item.pattern ?? null
     };
-    showRareAnnouncement(payload);
+    if (!skipDropCelebration(item)) {
+        playSecretDrop(item.name, item.pattern ?? null);
+        showRareAnnouncement(payload);
+    }
     if (online.rareChannel && online.rareReady) {
         try {
             online.rareChannel.send({type: "broadcast", event: "rare", payload});
@@ -7743,7 +8468,7 @@ function renderBattleRooms() {
         meta.textContent = `${BATTLE_CASE_NAMES[room.case_type]} · ${room.rounds} round${Number(room.rounds) === 1 ? "" : "s"} · ${players.length}/${max} players`;
         const bet = document.createElement("span");
         bet.className = "gold";
-        bet.textContent = `Entry: ${Number(room.bet).toLocaleString()} coins`;
+        bet.textContent = `Entry: ${formatMoney(Number(room.bet))}`;
         info.append(host, meta, bet);
         li.appendChild(info);
 
@@ -7801,7 +8526,7 @@ function refundRoom(room, message) {
     leaveRoomState();
     document.getElementById("battleResult").innerHTML = `<span class="red"></span>`;
     document.getElementById("battleResult").querySelector("span").textContent =
-        `${message} Your ${bet.toLocaleString()} coin entry was refunded.`;
+        `${message} Your ${formatMoney(bet)} entry was refunded.`;
 }
 
 async function checkMyRoom() {
@@ -7860,7 +8585,7 @@ async function joinBattleRoom(id) {
         const bet = Number(room.bet) || 0;
         if (!paid) {
             if (balance < bet) {
-                failure = `Not enough coins! You need ${bet.toLocaleString()} coins.`;
+                failure = `Not enough cash! You need ${formatMoney(bet)}.`;
                 break;
             }
             balance -= bet;
@@ -8054,7 +8779,7 @@ function playSignalRush() {
 
         balance += coins;
         updateBalance(coins);
-        setSignalState("win", "Play again", `${reaction} ms · +${coins} coins${isBest ? " · New best!" : ""}`);
+        setSignalState("win", "Play again", `${reaction} ms · +${formatMoney(coins)}${isBest ? " · New best!" : ""}`);
         return;
     }
 
@@ -8391,32 +9116,46 @@ function jackpotOnFinished(row) {
     const iWon = Boolean(winnerName) && winnerName === me;
     let awarded = 0;
     let awardedValue = 0;
+    let soldCount = 0;
+    let soldValue = 0;
     if (iWon && !jackpotWasCredited(id)) {
         jackpotMarkCredited(id);
         entries.forEach(entry => {
             const item = withItemContractTag(withItemValue(normalizeSkinEntry(entry.skin.name, entry.skin.pattern), entry.skin.value), entry.skin.contract === true);
             if (!item) return;
             const value = skinItemValue(item);
+            if (autoSellEligible(item)) {
+                soldCount += 1;
+                soldValue += value;
+                return;
+            }
             inventory.push(item);
             recordBestDrop(item);
             awarded += 1;
             awardedValue += value;
         });
-        if (awarded > 0) {
+        if (soldValue > 0) {
+            balance += soldValue;
+            updateBalance(soldValue);
+        }
+        if (awarded > 0 || soldCount > 0) {
             updateInventory();
             updateUpgradeSelect();
             saveProgress();
-            toast(`🎰 Jackpot won! ${awarded} skin${awarded === 1 ? "" : "s"} worth ${awardedValue.toLocaleString()} coins added to your inventory.`, "gold");
+            const soldNote = soldCount ? ` ${soldCount} auto-sold for ${formatMoney(soldValue)}.` : "";
+            toast(`🎰 Jackpot won! ${awarded} skin${awarded === 1 ? "" : "s"} worth ${formatMoney(awardedValue)} added to your inventory.${soldNote}`, "gold");
         }
     }
     const skinCount = entries.length;
     let text;
     let cls;
-    if (iWon && awarded > 0) {
-        text = `🏆 You won the Jackpot! ${skinCount} skin${skinCount === 1 ? "" : "s"} worth ${total.toLocaleString()} coins were added to your inventory.`;
+    if (iWon && (awarded > 0 || soldCount > 0)) {
+        text = soldCount
+            ? `🏆 You won the Jackpot! ${awarded} skin${awarded === 1 ? "" : "s"} worth ${formatMoney(awardedValue)} went to your inventory, and ${soldCount} auto-sold for ${formatMoney(soldValue)}.`
+            : `🏆 You won the Jackpot! ${skinCount} skin${skinCount === 1 ? "" : "s"} worth ${formatMoney(total)} were added to your inventory.`;
         cls = "green";
     } else {
-        text = `🏆 ${winnerName || "Nobody"} won the pot of ${skinCount} skin${skinCount === 1 ? "" : "s"} worth ${total.toLocaleString()} coins!`;
+        text = `🏆 ${winnerName || "Nobody"} won the pot of ${skinCount} skin${skinCount === 1 ? "" : "s"} worth ${formatMoney(total)}!`;
         cls = "gold";
     }
     jackpotShowResult(text, cls);
@@ -8446,6 +9185,10 @@ async function jackpotDeposit() {
     const item = (select && select.value !== "" && Number.isInteger(index) && index >= 0) ? inventory[index] : null;
     if (!item) {
         jackpotShowResult("Select a skin from your inventory first.", "red");
+        return;
+    }
+    if (isItemPinned(item)) {
+        jackpotShowResult("This skin is pinned. Unpin it in your inventory first.", "red");
         return;
     }
     jackpot.depositing = true;
@@ -8515,7 +9258,7 @@ async function jackpotDeposit() {
     saveProgress();
     jackpotHandleActive(placed);
     renderJackpot();
-    toast(`🎰 Deposited ${skinItemLabel(item)} (${entry.value.toLocaleString()} coins) into the Jackpot!`, "gold");
+    toast(`🎰 Deposited ${skinItemLabel(item)} (${formatMoney(entry.value)}) into the Jackpot!`, "gold");
     const uniqueNow = new Set(jackpotEntries(placed).map(e => e.playerName)).size;
     if (placed.status === "countdown") {
         jackpotShowResult(`Skin deposited! Countdown started — ${uniqueNow} players in the pot. Winner takes everything!`, "green");
@@ -8546,6 +9289,9 @@ function renderJackpotDeposit() {
     if (!select || !btn) return;
     const prev = select.value;
     select.innerHTML = "";
+    const available = inventory
+        .map((item, index) => ({item, index}))
+        .filter(entry => !isItemPinned(entry.item));
     if (!inventory.length) {
         const opt = document.createElement("option");
         opt.value = "";
@@ -8556,14 +9302,24 @@ function renderJackpotDeposit() {
         btn.textContent = "Deposit skin";
         return;
     }
+    if (!available.length) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "All your skins are pinned — unpin one to deposit";
+        select.appendChild(opt);
+        select.disabled = true;
+        btn.disabled = true;
+        btn.textContent = "Deposit skin";
+        return;
+    }
     select.disabled = false;
-    inventory.forEach((item, index) => {
+    available.forEach(({item, index}) => {
         const opt = document.createElement("option");
         opt.value = String(index);
-        opt.textContent = `${skinItemLabel(item)} — ${skinItemValue(item).toLocaleString()} coins`;
+        opt.textContent = `${skinItemLabel(item)} — ${formatMoney(skinItemValue(item))}`;
         select.appendChild(opt);
     });
-    if (prev !== "" && Number(prev) < inventory.length) select.value = prev;
+    if (prev !== "" && available.some(entry => entry.index === Number(prev))) select.value = prev;
     const spinning = Boolean(jackpot.anim);
     btn.disabled = !jackpot.db || spinning || jackpot.depositing;
     btn.textContent = jackpot.depositing ? "Depositing…" : spinning ? "Spinning…" : "Deposit skin";
@@ -8612,7 +9368,7 @@ function renderJackpot() {
     const potEl = document.getElementById("jackpotPotValue");
     const countEl = document.getElementById("jackpotEntriesCount");
 
-    if (potEl) potEl.textContent = `${total.toLocaleString()} coins`;
+    if (potEl) potEl.textContent = `${formatMoney(total)}`;
     if (countEl) countEl.textContent = `${entries.length} entr${entries.length === 1 ? "y" : "ies"}`;
 
     if (wheelDisc) {
@@ -8657,7 +9413,7 @@ function renderJackpot() {
                 return `
                     <li class="jp-player${isMe ? " is-me" : ""}">
                         <span class="jp-player-name"><span class="jp-swatch" style="background:${share.color}"></span>${escapeHtml(share.name)}${isMe ? " (You)" : ""}</span>
-                        <span class="jp-player-share">${jackpotPercentText(share.percent)} · ${share.value.toLocaleString()} coins</span>
+                        <span class="jp-player-share">${jackpotPercentText(share.percent)} · ${formatMoney(share.value)}</span>
                         <span class="jp-player-skins">${escapeHtml(skins)}</span>
                     </li>
                 `;
@@ -8753,13 +9509,13 @@ function minesUpdateStats() {
     if (minesRound) {
         const picks = minesRound.picks.length;
         multEl.textContent = "×" + minesMultiplier(picks).toFixed(2);
-        payEl.textContent = picks ? `${minesPayoutFor(minesRound.bet, picks).toLocaleString()} coins` : "—";
+        payEl.textContent = picks ? `${formatMoney(minesPayoutFor(minesRound.bet, picks))}` : "—";
         return;
     }
-    const raw = Math.floor(Number(document.getElementById("minesBet").value));
+    const raw = parseDollarInput(document.getElementById("minesBet").value);
     const bet = Number.isFinite(raw) && raw >= MINES_MIN_BET ? raw : MINES_MIN_BET;
     multEl.textContent = "×" + minesMultiplier(1).toFixed(2);
-    payEl.textContent = `${minesPayoutFor(bet, 1).toLocaleString()} coins`;
+    payEl.textContent = `${formatMoney(minesPayoutFor(bet, 1))}`;
 }
 
 function renderMines() {
@@ -8814,22 +9570,22 @@ function setupMines() {
         if (!minesRound) minesUpdateStats();
     });
     renderMines();
-    if (minesRound) minesSetResult(`Round resumed — bet ${minesRound.bet.toLocaleString()} coins. Pick a tile or cash out.`);
+    if (minesRound) minesSetResult(`Round resumed — bet ${formatMoney(minesRound.bet)}. Pick a tile or cash out.`);
 }
 
 function minesStart() {
     if (minesRound) return;
     const input = document.getElementById("minesBet");
-    const bet = Number(input.value);
-    if (!Number.isInteger(bet) || bet < MINES_MIN_BET) {
-        minesSetResult(`Enter a whole-number bet of at least ${MINES_MIN_BET} coins.`, "red");
+    const bet = parseDollarInput(input.value);
+    if (!Number.isFinite(bet) || bet < MINES_MIN_BET) {
+        minesSetResult(`Enter a dollar bet of at least ${formatMoney(MINES_MIN_BET)}.`, "red");
         return;
     }
     if (bet > balance) {
-        minesSetResult(`Not enough coins! You have ${balance.toLocaleString()} coins.`, "red");
+        minesSetResult(`Not enough cash! You have ${formatMoney(balance)}.`, "red");
         return;
     }
-    input.value = String(bet);
+    input.value = (bet / 100).toFixed(2);
     const pool = Array.from({length: MINES_TILES}, (_, i) => i);
     const mines = [];
     for (let i = 0; i < MINES_COUNT; i++) {
@@ -8840,7 +9596,7 @@ function minesStart() {
     balance -= bet;
     updateBalance();
     renderMines();
-    minesSetResult(`Bet ${bet.toLocaleString()} coins placed. Pick a tile — 3 of 25 hide mines.`);
+    minesSetResult(`Bet ${formatMoney(bet)} placed. Pick a tile — 3 of 25 hide mines.`);
 }
 
 function minesPick(index) {
@@ -8852,8 +9608,8 @@ function minesPick(index) {
         minesRound = null;
         saveProgress();
         renderMines();
-        minesSetResult(`💥 Boom! You hit a mine and lost ${bet.toLocaleString()} coins.`, "red");
-        toast(`💥 Mine! Lost ${bet.toLocaleString()} coins.`, "red");
+        minesSetResult(`💥 Boom! You hit a mine and lost ${formatMoney(bet)}.`, "red");
+        toast(`💥 Mine! Lost ${formatMoney(bet)}.`, "red");
         return;
     }
     minesRound.picks.push(index);
@@ -8878,8 +9634,8 @@ function minesCashOut() {
     balance += payout;
     updateBalance(payout);
     renderMines();
-    minesSetResult(`💰 Cashed out ${payout.toLocaleString()} coins (${profit >= 0 ? "+" : ""}${profit.toLocaleString()} profit) at ×${mult.toFixed(2)}.`, "green");
-    toast(`💰 Cashed out ${payout.toLocaleString()} coins!`, "gold");
+    minesSetResult(`💰 Cashed out ${formatMoney(payout)} (${profit >= 0 ? "+" : ""}${profit.toLocaleString()} profit) at ×${mult.toFixed(2)}.`, "green");
+    toast(`💰 Cashed out ${formatMoney(payout)}!`, "gold");
 }
 
 // Mines PvP (1v1, Supabase realtime)
@@ -9052,7 +9808,7 @@ function renderMinesPvpRooms() {
         meta.textContent = "Mines PvP · 1v1 · 5 mines";
         const bet = document.createElement("span");
         bet.className = "battle-room-meta gold";
-        bet.textContent = `Bet ${room.bet.toLocaleString()} coins · Winner takes ${(room.bet * 2).toLocaleString()}`;
+        bet.textContent = `Bet ${formatMoney(room.bet)} · Winner takes ${(room.bet * 2).toLocaleString()}`;
         info.append(host, meta, bet);
         li.appendChild(info);
         if (!own) {
@@ -9125,15 +9881,15 @@ function minesPvpHandleFinished(room) {
             balance += prize;
             updateBalance(prize);
             saveProgress();
-            toast(`🏆 Mines PvP win! +${prize.toLocaleString()} coins.`, "gold");
+            toast(`🏆 Mines PvP win! +${formatMoney(prize)}.`, "gold");
         }
-        minesPvp.note = {roomId: room.id, text: `🏆 You win! Your opponent hit a mine — ${prize.toLocaleString()} coins (bet × 2) added to your balance.`, cls: "green"};
+        minesPvp.note = {roomId: room.id, text: `🏆 You win! Your opponent hit a mine — ${formatMoney(prize)} (bet × 2) added to your balance.`, cls: "green"};
         if (!reduceMotion) {
             const grid = document.getElementById("minesPvpGrid");
             if (grid) confettiBurst(grid, 50);
         }
     } else {
-        minesPvp.note = {roomId: room.id, text: `💥 Boom! ${winnerName} wins ${prize.toLocaleString()} coins (bet × 2).`, cls: "red"};
+        minesPvp.note = {roomId: room.id, text: `💥 Boom! ${winnerName} wins ${formatMoney(prize)} (bet × 2).`, cls: "red"};
     }
     renderMinesPvp();
 }
@@ -9153,7 +9909,7 @@ async function minesPvpRefreshRoom() {
                 balance += prev.bet;
                 updateBalance(prev.bet);
                 saveProgress();
-                toast(`Room closed — ${prev.bet.toLocaleString()} coin bet refunded.`, "gold");
+                toast(`Room closed — ${formatMoney(prev.bet)} bet refunded.`, "gold");
             }
             minesPvpClearRoom();
             return;
@@ -9197,16 +9953,16 @@ async function minesPvpCreate() {
         return;
     }
     const input = document.getElementById("minesPvpBet");
-    const bet = Number(input && input.value);
-    if (!Number.isInteger(bet) || bet < MINES_MIN_BET) {
-        toast(`Enter a whole-number bet of at least ${MINES_MIN_BET} coins.`, "red");
+    const bet = parseDollarInput(input ? input.value : "");
+    if (!Number.isFinite(bet) || bet < MINES_MIN_BET) {
+        toast(`Enter a dollar bet of at least ${formatMoney(MINES_MIN_BET)}.`, "red");
         return;
     }
     if (bet > balance) {
-        toast(`Not enough coins! You have ${balance.toLocaleString()} coins.`, "red");
+        toast(`Not enough cash! You have ${formatMoney(balance)}.`, "red");
         return;
     }
-    input.value = String(bet);
+    input.value = (bet / 100).toFixed(2);
     minesPvp.busy = true;
     renderMinesPvp();
     balance -= bet;
@@ -9243,7 +9999,7 @@ async function minesPvpCreate() {
     minesPvp.room = minesPvpRow(data);
     minesPvp.note = null;
     minesPvp.hitTile = null;
-    toast(`Room created — ${bet.toLocaleString()} coin bet is held until an opponent joins.`, "gold");
+    toast(`Room created — ${formatMoney(bet)} bet is held until an opponent joins.`, "gold");
     renderMinesPvp();
     minesPvpRefreshRooms();
 }
@@ -9282,7 +10038,7 @@ async function minesPvpJoin(roomId) {
         }
         if (!paid) {
             if (balance < room.bet) {
-                failure = `Not enough coins! You need ${room.bet.toLocaleString()} coins.`;
+                failure = `Not enough cash! You need ${formatMoney(room.bet)}.`;
                 break;
             }
             balance -= room.bet;
@@ -9383,7 +10139,7 @@ async function minesPvpPick(index) {
         minesPvp.hitTile = {roomId: next.id, index};
         minesPvpHandleFinished(next);
         if (next.winner !== myId) {
-            minesPvp.note = {roomId: next.id, text: `💥 Boom! You hit a mine — ${otherName} wins ${(next.bet * 2).toLocaleString()} coins (bet × 2).`, cls: "red"};
+            minesPvp.note = {roomId: next.id, text: `💥 Boom! You hit a mine — ${otherName} wins ${formatMoney((next.bet * 2))} (bet × 2).`, cls: "red"};
         }
         renderMinesPvp();
         return;
@@ -9427,7 +10183,7 @@ async function minesPvpLeave() {
         balance += room.bet;
         updateBalance(room.bet);
         saveProgress();
-        toast(`Room cancelled — ${room.bet.toLocaleString()} coin bet refunded.`, "gold");
+        toast(`Room cancelled — ${formatMoney(room.bet)} bet refunded.`, "gold");
         minesPvpClearRoom();
         return;
     }
@@ -9469,7 +10225,7 @@ async function minesPvpSettlePast() {
         });
         if (collected > 0) {
             saveProgress();
-            toast(`🏆 Mines PvP winnings collected: +${collected.toLocaleString()} coins.`, "gold");
+            toast(`🏆 Mines PvP winnings collected: +${formatMoney(collected)}.`, "gold");
             renderMinesPvp();
         }
     } catch (err) {
@@ -9502,7 +10258,7 @@ async function minesPvpResumeRoom() {
                     balance += mine.bet;
                     updateBalance(mine.bet);
                     saveProgress();
-                    toast(`Old room closed — ${mine.bet.toLocaleString()} coin bet refunded.`, "gold");
+                    toast(`Old room closed — ${formatMoney(mine.bet)} bet refunded.`, "gold");
                 }
                 return;
             }
@@ -9557,8 +10313,8 @@ function renderMinesPvpArena() {
         p2El.innerHTML = sideHtml(p2, Boolean(p2) && room.status === "playing" && room.turn === p2.id);
     }
     if (potEl) {
-        if (room.player2) potEl.textContent = `Pot: ${(room.bet * 2).toLocaleString()} coins (bet ${room.bet.toLocaleString()} each)`;
-        else potEl.textContent = `Bet: ${room.bet.toLocaleString()} coins · Winner takes ${(room.bet * 2).toLocaleString()}`;
+        if (room.player2) potEl.textContent = `Pot: ${formatMoney((room.bet * 2))} (bet ${room.bet.toLocaleString()} each)`;
+        else potEl.textContent = `Bet: ${formatMoney(room.bet)} · Winner takes ${(room.bet * 2).toLocaleString()}`;
     }
     if (turnEl) {
         if (room.status === "waiting") turnEl.textContent = "Waiting for an opponent to join…";
@@ -9572,9 +10328,9 @@ function renderMinesPvpArena() {
             text = minesPvp.note.text;
             cls = minesPvp.note.cls || "";
         } else if (room.status === "waiting") {
-            text = `Waiting for an opponent — your ${room.bet.toLocaleString()} coin bet is held in escrow until someone joins.`;
+            text = `Waiting for an opponent — your ${formatMoney(room.bet)} bet is held in escrow until someone joins.`;
         } else if (room.status === "playing") {
-            text = `Both bets (${room.bet.toLocaleString()} each) are in the pot — the winner takes ${(room.bet * 2).toLocaleString()} coins.`;
+            text = `Both bets (${room.bet.toLocaleString()} each) are in the pot — the winner takes ${formatMoney((room.bet * 2))}.`;
         }
         resultEl.className = "result" + (cls ? " " + cls : "");
         resultEl.textContent = text;
@@ -9792,7 +10548,7 @@ function checkGuess() {
 
         earnResult.innerHTML =
             `<div class="win-pop green">
-            🎉 GG! You got ${win} coins! 🎉
+            🎉 GG! You got ${formatMoney(win)}! 🎉
             </div>`;
 
         restartAnimation(document.getElementById("earn"), "win-glow");
@@ -9865,8 +10621,8 @@ function redeemCode() {
     updateBalance(reward.coins);
     updateRedeemUI();
     result.className = "result green";
-    result.innerHTML = `<div class="win-pop">🎉 Code redeemed! +${reward.coins.toLocaleString()} coins 🎉</div>`;
-    toast(`Code redeemed! +${reward.coins.toLocaleString()} coins`, "green");
+    result.innerHTML = `<div class="win-pop">🎉 Code redeemed! +${formatMoney(reward.coins)} 🎉</div>`;
+    toast(`Code redeemed! +${formatMoney(reward.coins)}`, "green");
     confettiBurst(result, 60);
 }
 
@@ -10064,7 +10820,7 @@ function bestDropCellHtml(rawSkin) {
         ${skinArtHtml(item.name, "is-lb", item.pattern)}
         <div class="lb-drop-text">
             <span class="lb-drop-name">${escapeHtml(skinItemLabel(item))}</span>
-            <span class="lb-drop-value">${skinItemValue(item).toLocaleString()} coins</span>
+            <span class="lb-drop-value">${formatMoney(skinItemValue(item))}</span>
         </div>
     </div>`;
 }
@@ -10077,9 +10833,9 @@ function renderLeaderboardMe(me) {
     }
     const item = parseBestSkin(me.bestSkin);
     const drop = item
-        ? `<strong>${escapeHtml(skinItemLabel(item))}</strong> (${skinItemValue(item).toLocaleString()})`
+        ? `<strong>${escapeHtml(skinItemLabel(item))}</strong> (${formatMoney(skinItemValue(item))})`
         : "—";
-    el.innerHTML = `You: rank <strong>#${me.rank}</strong> · <strong>${me.coins.toLocaleString()}</strong> coins · best drop ${drop}`;
+    el.innerHTML = `You: rank <strong>#${me.rank}</strong> · <strong>${formatMoney(me.coins)}</strong> · best drop ${drop}`;
 }
 
 function leaderboardPresenceHtml(playerId) {
@@ -10100,7 +10856,7 @@ function renderLeaderboardRows() {
                     <td class="rank">${i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : i + 1}</td>
                     <td class="name"><button type="button" class="lb-name-btn" data-id="${escapeHtml(row.player_id)}" onclick="openProfile(this.dataset.id)" title="View profile">${escapeHtml(row.name)}</button></td>
                     <td class="presence">${leaderboardPresenceHtml(row.player_id)}</td>
-                    <td class="num">${Number(row.coins).toLocaleString()}</td>
+                    <td class="num">${formatMoney(row.coins)}</td>
                     <td class="best-drop">${bestDropCellHtml(row.best_skin)}</td>
                 </tr>`).join("")
         : `<tr><td colspan="5" class="lb-status">No one is on the leaderboard yet. Be the first!</td></tr>`;
@@ -10197,7 +10953,7 @@ function updateDevAccess() {
 }
 
 function devRefresh() {
-    const skinOptions = shop.map(skin => `<option value="${skin.name}">${skin.name} · ${skin.price.toLocaleString()} coins</option>`).join("");
+    const skinOptions = shop.map(skin => `<option value="${skin.name}">${skin.name} · ${formatMoney(skin.price)}</option>`).join("");
     const giveOptions = skinOptions + `<option value="${GOMUNKUL_SKIN}">${GOMUNKUL_SKIN} · limited (serial 1–${GOMUNKUL_TOTAL} required)</option>`;
     const selfSelect = document.getElementById("devSkinSelect");
     const giftSelect = document.getElementById("devGiftSkinSelect");
@@ -10261,7 +11017,7 @@ async function devLoadPlayers() {
         if (error) throw error;
         const others = (data || []).filter(row => row.player_id !== lb.playerId);
         const optionsHtml = others.length
-            ? others.map(row => `<option value="${escapeHtml(row.player_id)}">${escapeHtml(row.name)} · ${Number(row.coins).toLocaleString()} coins</option>`).join("")
+            ? others.map(row => `<option value="${escapeHtml(row.player_id)}">${escapeHtml(row.name)} · ${formatMoney(Number(row.coins))}</option>`).join("")
             : `<option value="">No other players yet</option>`;
         select.innerHTML = optionsHtml;
         removeSelect.innerHTML = optionsHtml;
@@ -10299,7 +11055,7 @@ async function devLoadRemoveSkins() {
         if (document.getElementById("devRemoveTarget").value !== target) return;
         devRemoveTargetInv = data ? profileItems(data.inventory) : [];
         select.innerHTML = devRemoveTargetInv.length
-            ? devRemoveTargetInv.map((item, i) => `<option value="${i}">${escapeHtml(skinItemLabel(item))} · ${skinItemValue(item).toLocaleString()} coins</option>`).join("")
+            ? devRemoveTargetInv.map((item, i) => `<option value="${i}">${escapeHtml(skinItemLabel(item))} · ${formatMoney(skinItemValue(item))}</option>`).join("")
             : `<option value="">${data ? "No skins in their profile" : "They haven't published a profile"}</option>`;
     } catch (err) {
         console.error("Dev: couldn't load player skins:", err);
@@ -10328,14 +11084,14 @@ async function devRemoveCoins() {
     if (!isDeveloper()) return;
     const target = devRemoveTargetInfo();
     const input = document.getElementById("devRemoveCoins");
-    const amount = Math.round(Number(input.value));
+    const amount = parseDollarInput(input.value);
     if (!target.id) return toast("Pick a player first.", "red");
-    if (!input.value.trim() || !Number.isFinite(amount) || amount <= 0) return toast("Enter coins above 0.", "red");
+    if (!input.value.trim() || !Number.isFinite(amount) || amount <= 0) return toast("Enter a dollar amount above $0.", "red");
     if (await devSendRemoval({to_player: target.id, type: "coins", amount, skin: null, pattern: null})) {
         input.value = "";
         const status = document.getElementById("devRemoveStatus");
         status.className = "result green";
-        status.textContent = `Will remove ${amount.toLocaleString()} coins from ${target.name} when their game checks.`;
+        status.textContent = `Will remove ${formatMoney(amount)} from ${target.name} when their game checks.`;
         toast(`Removal sent for ${target.name}.`, "green");
     }
 }
@@ -10365,25 +11121,25 @@ function devTargetInfo() {
 function devAddCoins() {
     if (!isDeveloper()) return;
     const input = document.getElementById("devCoinDelta");
-    const delta = Math.round(Number(input.value));
+    const delta = parseDollarInput(input.value);
     if (!input.value.trim() || !Number.isFinite(delta) || delta === 0) return toast("Enter a non-zero amount.", "red");
     const before = balance;
     balance = Math.max(0, Math.round(balance + delta));
     input.value = "";
     updateBalance(balance > before ? balance - before : 0);
-    toast(`Balance: ${before.toLocaleString()} → ${balance.toLocaleString()} coins`, "green");
+    toast(`Balance: ${formatMoney(before)} → ${formatMoney(balance)}`, "green");
 }
 
 function devSetBalanceValue() {
     if (!isDeveloper()) return;
     const input = document.getElementById("devSetBalance");
-    const value = Math.round(Number(input.value));
+    const value = parseDollarInput(input.value);
     if (!input.value.trim() || !Number.isFinite(value) || value < 0) return toast("Enter a balance of 0 or more.", "red");
     const before = balance;
     balance = value;
     input.value = "";
     updateBalance(value > before ? value - before : 0);
-    toast(`Balance set to ${value.toLocaleString()} coins.`, "green");
+    toast(`Balance set to ${formatMoney(value)}.`, "green");
 }
 
 function devSetBestDropSkin() {
@@ -10397,7 +11153,7 @@ function devSetBestDropSkin() {
     patternInput.value = "";
     setBestDrop(item);
     saveProgress();
-    toast(`Best drop set to ${skinItemLabel(item)} (${skinItemValue(item).toLocaleString()} coins).`, "green");
+    toast(`Best drop set to ${skinItemLabel(item)} (${formatMoney(skinItemValue(item))}).`, "green");
 }
 
 function devParsePattern(input) {
@@ -10500,14 +11256,14 @@ async function devGiftCoins() {
     if (!isDeveloper()) return;
     const target = devTargetInfo();
     const input = document.getElementById("devGiftCoins");
-    const amount = Math.round(Number(input.value));
+    const amount = parseDollarInput(input.value);
     if (!target.id) return toast("Pick a player first.", "red");
-    if (!input.value.trim() || !Number.isFinite(amount) || amount <= 0) return toast("Enter coins above 0.", "red");
+    if (!input.value.trim() || !Number.isFinite(amount) || amount <= 0) return toast("Enter a dollar amount above $0.", "red");
     if (await devSendGift({to_player: target.id, type: "coins", amount})) {
         input.value = "";
         const status = document.getElementById("devGiftStatus");
         status.className = "result green";
-        status.textContent = `Sent ${amount.toLocaleString()} coins to ${target.name}.`;
+        status.textContent = `Sent ${formatMoney(amount)} to ${target.name}.`;
         toast(`Gift sent to ${target.name}!`, "green");
     }
 }
@@ -10776,7 +11532,7 @@ async function claimGifts() {
         if (coinsGained > 0) updateBalance(coinsGained);
         else saveProgress();
         const parts = [];
-        if (coinsGained > 0) parts.push(`${coinsGained.toLocaleString()} coins`);
+        if (coinsGained > 0) parts.push(`${formatMoney(coinsGained)}`);
         gotSkins.forEach(item => parts.push(skinItemLabel(item)));
         toast(`🎁 Gift received: ${parts.join(", ")}!`, "gold");
     } catch (err) {
@@ -10851,7 +11607,7 @@ async function claimRemovals() {
         if (coinsLost > 0) updateBalance();
         else saveProgress();
         const parts = [];
-        if (coinsLost > 0) parts.push(`${coinsLost.toLocaleString()} coins`);
+        if (coinsLost > 0) parts.push(`${formatMoney(coinsLost)}`);
         lostSkins.forEach(item => parts.push(skinItemLabel(item)));
         toast(`⚠️ Removed by admin: ${parts.join(", ")}`, "red");
     } catch (err) {
@@ -10946,7 +11702,7 @@ function profileBestHtml(rawSkin) {
         ${skinArtHtml(item.name, "", item.pattern)}
         <div class="pf-best-text">
             <strong>${escapeHtml(skinItemLabel(item))}${contractTagHtml(item)}</strong>
-            <span class="lb-drop-value">${skinItemValue(item).toLocaleString()} coins</span>
+            <span class="lb-drop-value">${formatMoney(skinItemValue(item))}</span>
         </div>
     </div>`;
 }
@@ -10962,9 +11718,9 @@ function profileHtml(p, isSelf) {
                 <strong>${escapeHtml(skinItemLabel(item))}</strong>
                 ${patternBadgeHtml(item.pattern, item.name)}
                 ${contractTagHtml(item)}
-                <span class="pf-skin-value">${skinItemValue(item).toLocaleString()} coins</span>
+                <span class="pf-skin-value">${formatMoney(skinItemValue(item))}</span>
             </div>`).join("")}</div>
-            <p class="pf-total">Inventory value: <strong>${total.toLocaleString()} coins</strong></p>`
+            <p class="pf-total">Inventory value: <strong>${formatMoney(total)}</strong></p>`
         : `<p class="tr-empty">No skins in inventory.</p>`;
     return `<div class="pf-card">
         <div class="pf-head">
@@ -10972,7 +11728,7 @@ function profileHtml(p, isSelf) {
             <h3 class="pf-name">${escapeHtml(p.name || "Unknown")}${isSelf ? ` <span class="pf-you">you</span>` : ""}</h3>
         </div>
         <div class="pf-stats">
-            <div class="pf-stat"><span>Coins</span><strong>${Number(p.coins || 0).toLocaleString()}</strong></div>
+            <div class="pf-stat"><span>Balance</span><strong>${formatMoney(p.coins)}</strong></div>
             <div class="pf-stat"><span>Battle Pass</span><strong>Lv ${bpLevel}${p.bp_premium ? " ★" : ""}</strong></div>
             <div class="pf-stat"><span>Skins</span><strong>${items.length}</strong></div>
             <div class="pf-stat pf-stat-best"><span>Best drop</span>${profileBestHtml(p.best_skin)}</div>
@@ -11060,7 +11816,7 @@ function tradeOfferText(skin, pattern, coins) {
     const parts = [];
     if (skin) parts.push(pattern == null ? String(skin) : `${skin} #${formatSkinPattern(skin, pattern)}`);
     const c = Math.round(Number(coins) || 0);
-    if (c > 0) parts.push(`${c.toLocaleString()} coins`);
+    if (c > 0) parts.push(`${formatMoney(c)}`);
     return parts.length ? parts.join(" + ") : "nothing";
 }
 
@@ -11076,7 +11832,7 @@ function refreshTradeGiveSelect() {
     if (!select) return;
     const prev = select.value;
     select.innerHTML = `<option value="">— none —</option>` + inventory.map((item, i) =>
-        `<option value="${i}">${escapeHtml(skinItemLabel(item))} · ${skinItemValue(item).toLocaleString()} coins</option>`).join("");
+        `<option value="${i}">${escapeHtml(skinItemLabel(item))} · ${formatMoney(skinItemValue(item))}</option>`).join("");
     if (prev !== "" && Number(prev) < inventory.length) select.value = prev;
 }
 
@@ -11095,7 +11851,7 @@ async function loadTradeTargets() {
         if (error) throw error;
         const others = (data || []).filter(row => row.player_id !== lb.playerId);
         select.innerHTML = others.length
-            ? others.map(row => `<option value="${escapeHtml(row.player_id)}" data-name="${escapeHtml(row.name)}">${escapeHtml(row.name)} · ${Number(row.coins).toLocaleString()} coins</option>`).join("")
+            ? others.map(row => `<option value="${escapeHtml(row.player_id)}" data-name="${escapeHtml(row.name)}">${escapeHtml(row.name)} · ${formatMoney(Number(row.coins))}</option>`).join("")
             : `<option value="">No other players yet</option>`;
         if (prev && others.some(row => row.player_id === prev)) select.value = prev;
     } catch (err) {
@@ -11123,12 +11879,12 @@ async function loadTradeTargetInventory() {
         if (document.getElementById("tradeTarget").value !== target) return;
         tradeTargetInv = data ? profileItems(data.inventory) : [];
         select.innerHTML = `<option value="">— none —</option>` + tradeTargetInv.map((item, i) =>
-            `<option value="${i}">${escapeHtml(skinItemLabel(item))} · ${skinItemValue(item).toLocaleString()} coins</option>`).join("");
-        if (!data && hint) hint.textContent = "This player hasn't published a profile yet — you can only ask for coins.";
-        else if (!tradeTargetInv.length && hint) hint.textContent = "This player has no skins in their public profile — you can only ask for coins.";
+            `<option value="${i}">${escapeHtml(skinItemLabel(item))} · ${formatMoney(skinItemValue(item))}</option>`).join("");
+        if (!data && hint) hint.textContent = "This player hasn't published a profile yet — you can only ask for cash.";
+        else if (!tradeTargetInv.length && hint) hint.textContent = "This player has no skins in their public profile — you can only ask for cash.";
     } catch (err) {
         console.warn("Trades: couldn't load player inventory:", err);
-        if (hint) hint.textContent = "Couldn't load this player's skins — you can only ask for coins.";
+        if (hint) hint.textContent = "Couldn't load this player's skins — you can only ask for cash.";
     }
 }
 
@@ -11160,19 +11916,19 @@ async function sendTradeOffer() {
         return setTradeStatus("That skin is no longer in your inventory.", "red");
     }
     const giveRaw = document.getElementById("tradeGiveCoins").value.trim();
-    const giveCoins = giveRaw === "" ? 0 : Math.round(Number(giveRaw));
-    if (!Number.isFinite(giveCoins) || giveCoins < 0) return setTradeStatus("Enter a valid coin amount.", "red");
+    const giveCoins = giveRaw === "" ? 0 : parseDollarInput(giveRaw);
+    if (!Number.isFinite(giveCoins) || giveCoins < 0) return setTradeStatus("Enter a valid dollar amount.", "red");
 
     const wantSel = document.getElementById("tradeWantSkin");
     const wantIdx = wantSel.value === "" ? -1 : Number(wantSel.value);
     const wantSkin = wantIdx >= 0 && wantIdx < tradeTargetInv.length ? tradeTargetInv[wantIdx] : null;
     const wantRaw = document.getElementById("tradeWantCoins").value.trim();
-    const wantCoins = wantRaw === "" ? 0 : Math.round(Number(wantRaw));
-    if (!Number.isFinite(wantCoins) || wantCoins < 0) return setTradeStatus("Enter a valid coin amount.", "red");
+    const wantCoins = wantRaw === "" ? 0 : parseDollarInput(wantRaw);
+    if (!Number.isFinite(wantCoins) || wantCoins < 0) return setTradeStatus("Enter a valid dollar amount.", "red");
 
-    if (!giveSkin && giveCoins <= 0) return setTradeStatus("Offer at least one skin or some coins.", "red");
-    if (!wantSkin && wantCoins <= 0) return setTradeStatus("Ask for at least one skin or some coins.", "red");
-    if (giveCoins > balance) return setTradeStatus("You don't have that many coins.", "red");
+    if (!giveSkin && giveCoins <= 0) return setTradeStatus("Offer at least one skin or some cash.", "red");
+    if (!wantSkin && wantCoins <= 0) return setTradeStatus("Ask for at least one skin or some cash.", "red");
+    if (giveCoins > balance) return setTradeStatus("You don't have that much cash.", "red");
 
     const row = {
         from_player: lb.playerId,
@@ -11218,7 +11974,7 @@ async function acceptTrade(id) {
         if (!has) return toast("You no longer have the requested skin.", "red");
     }
     const reqCoins = Math.round(Number(t.request_coins) || 0);
-    if (balance < reqCoins) return toast("You don't have enough coins for this trade.", "red");
+    if (balance < reqCoins) return toast("You don't have enough cash for this trade.", "red");
     const {data: flipped, error} = await db.from(TRADES_TABLE)
         .update({status: "accepted", resolved_at: new Date().toISOString()})
         .eq("id", id)
@@ -11252,7 +12008,7 @@ async function acceptTrade(id) {
     if (offerCoins > 0) {
         balance += offerCoins;
         gained += offerCoins;
-        parts.push(`${offerCoins.toLocaleString()} coins`);
+        parts.push(`${formatMoney(offerCoins)}`);
     }
     updateBalance(Math.max(0, gained - reqCoins));
     updateInventory();
@@ -11394,7 +12150,7 @@ async function processTrades() {
                 const rc = Math.round(Number(t.request_coins) || 0);
                 if (rc > 0) {
                     coinsDelta += rc;
-                    got.push(`${rc.toLocaleString()} coins`);
+                    got.push(`${formatMoney(rc)}`);
                 }
                 gainedParts.push(`${t.to_name}: ${got.join(" + ") || "nothing"}`);
             } else if (escIdx !== -1) {
@@ -11407,7 +12163,7 @@ async function processTrades() {
                 const cc = Math.round(Number(esc.coins) || 0);
                 if (cc > 0) {
                     coinsDelta += cc;
-                    got.push(`${cc.toLocaleString()} coins`);
+                    got.push(`${formatMoney(cc)}`);
                 }
                 refundParts.push(`${t.to_name}: ${got.join(" + ") || "offer"}`);
             }
@@ -11456,14 +12212,17 @@ async function processTrades() {
     }
 }
 
-// Trade-Up Contracts: trade 3–10 inventory skins for 1 new skin worth ~85%–130% of the input value
+// Trade-Up Contracts: trade 3–10 inventory skins for 1 new skin.
+// Weighted risk/reward roll on totalInputValue:
+// 50% Standard (50%–85%, loss), 40% Lucky (105%–140%, profit), 10% Jackpot (160%–200%, big win).
 
 const CONTRACT_MIN_SKINS = 3;
 const CONTRACT_MAX_SKINS = 10;
-const CONTRACT_RANGE_MIN = 0.85;
-const CONTRACT_RANGE_MAX = 1.30;
-const CONTRACT_LUCKY_CHANCE = 0.05;
-const CONTRACT_LUCKY_MULT = 2;
+const CONTRACT_TIERS = [
+    {key: "standard", label: "Standard", weight: 50, min: 0.50, max: 0.85},
+    {key: "lucky", label: "Lucky", weight: 40, min: 1.05, max: 1.40},
+    {key: "jackpot", label: "Jackpot", weight: 10, min: 1.60, max: 2.00}
+];
 const CONTRACT_REVEAL_MS = 1900;
 const CONTRACT_REVEAL_TICK_MS = 85;
 const CONTRACT_IDLE_TEXT = "Select 3–10 skins from your inventory to sign a contract.";
@@ -11476,13 +12235,14 @@ let contractRevealTimeout = 0;
 let contractRevealToken = 0;
 
 function contractLockReason(item) {
+    if (isItemPinned(item)) return "Pinned — unpin it in your inventory to use it";
     if (isGomunkulSkin(item.name)) return "GomunkulSkin is a limited serial (1/10–10/10) — protected";
     if (isPatternSkin(item.name) && isRarePattern(item.pattern)) return `Rare pattern #${formatPattern(item.pattern)} — protected`;
     return "";
 }
 
 function contractReconcile() {
-    contractSelection = contractSelection.filter(item => inventory.includes(item));
+    contractSelection = contractSelection.filter(item => inventory.includes(item) && !isItemPinned(item));
     if (contractSelection.length > CONTRACT_MAX_SKINS) contractSelection.length = CONTRACT_MAX_SKINS;
 }
 
@@ -11491,11 +12251,14 @@ function contractTotalValue(items) {
 }
 
 function contractRange(total) {
-    return {
-        low: Math.round(total * CONTRACT_RANGE_MIN),
-        high: Math.round(total * CONTRACT_RANGE_MAX),
-        lucky: Math.round(total * CONTRACT_LUCKY_MULT)
-    };
+    const ranges = {};
+    for (const tier of CONTRACT_TIERS) {
+        ranges[tier.key] = {
+            low: Math.round(total * tier.min),
+            high: Math.round(total * tier.max)
+        };
+    }
+    return ranges;
 }
 
 function contractNearestTo(value, names) {
@@ -11514,29 +12277,41 @@ function contractNearestTo(value, names) {
 }
 
 function contractOutcomes(total) {
-    const range = contractRange(total);
+    const ranges = contractRange(total);
     const prices = contractShopNames.map(name => ({name, price: baseSkinPrice(name)}));
-    const inRange = prices.filter(entry => entry.price >= range.low && entry.price <= range.high).map(entry => entry.name);
-    const possibleSet = new Set(inRange);
-    const below = prices.filter(entry => entry.price < range.low);
-    const above = prices.filter(entry => entry.price > range.high);
-    if (below.length) {
-        const maxBelow = Math.max(...below.map(entry => entry.price));
-        below.filter(entry => entry.price === maxBelow).forEach(entry => possibleSet.add(entry.name));
-    }
-    if (above.length) {
-        const minAbove = Math.min(...above.map(entry => entry.price));
-        above.filter(entry => entry.price === minAbove).forEach(entry => possibleSet.add(entry.name));
+    const possibleSet = new Set();
+    for (const tier of CONTRACT_TIERS) {
+        const range = ranges[tier.key];
+        const inRange = prices.filter(entry => entry.price >= range.low && entry.price <= range.high).map(entry => entry.name);
+        inRange.forEach(name => possibleSet.add(name));
+        const below = prices.filter(entry => entry.price < range.low);
+        const above = prices.filter(entry => entry.price > range.high);
+        if (below.length) {
+            const maxBelow = Math.max(...below.map(entry => entry.price));
+            below.filter(entry => entry.price === maxBelow).forEach(entry => possibleSet.add(entry.name));
+        }
+        if (above.length) {
+            const minAbove = Math.min(...above.map(entry => entry.price));
+            above.filter(entry => entry.price === minAbove).forEach(entry => possibleSet.add(entry.name));
+        }
     }
     const possible = contractShopNames.filter(name => possibleSet.has(name));
-    return {range, inRange, possible, fallback: !inRange.length, luckyPick: contractNearestTo(range.lucky, contractShopNames)};
+    return {ranges, possible};
+}
+
+function rollContractTier(rng = Math.random) {
+    const roll = rng() * 100;
+    let acc = 0;
+    for (const tier of CONTRACT_TIERS) {
+        acc += tier.weight;
+        if (roll < acc) return tier;
+    }
+    return CONTRACT_TIERS[CONTRACT_TIERS.length - 1];
 }
 
 function rollContractReward(total, rng = Math.random) {
-    const lucky = rng() < CONTRACT_LUCKY_CHANCE;
-    const target = lucky
-        ? Math.round(total * CONTRACT_LUCKY_MULT)
-        : Math.round(total * (CONTRACT_RANGE_MIN + rng() * (CONTRACT_RANGE_MAX - CONTRACT_RANGE_MIN)));
+    const tier = rollContractTier(rng);
+    const target = Math.round(total * (tier.min + rng() * (tier.max - tier.min)));
     const exact = contractShopNames.filter(name => baseSkinPrice(name) === target);
     const pool = exact.length ? exact : contractNearestTo(target, contractShopNames);
     const skin = pool[randInt(0, pool.length - 1, rng)];
@@ -11544,7 +12319,17 @@ function rollContractReward(total, rng = Math.random) {
     const natural = skinItemValue(item);
     if (natural !== target) item.value = target;
     item.contract = true;
-    return {lucky, target, skin, item, total, exactMatch: natural === target};
+    return {
+        tier: tier.key,
+        tierLabel: tier.label,
+        lucky: tier.key === "lucky",
+        jackpot: tier.key === "jackpot",
+        target,
+        skin,
+        item,
+        total,
+        exactMatch: natural === target
+    };
 }
 
 function contractSlotHtml(item, index) {
@@ -11557,7 +12342,7 @@ function contractSlotHtml(item, index) {
             <button type="button" class="contract-slot-remove" onclick="removeFromContract(${index})" ${contractRolling ? "disabled" : ""} aria-label="Remove ${label} from contract" title="Remove">✕</button>
             ${skinArtHtml(item.name, "", item.pattern)}
             <div class="contract-slot-name">${label}${contractTagHtml(item)}</div>
-            <div class="contract-slot-value">${skinItemValue(item).toLocaleString()} coins</div>
+            <div class="contract-slot-value">${formatMoney(skinItemValue(item))}</div>
         </div>
     `;
 }
@@ -11572,9 +12357,22 @@ function contractOutcomeHtml(name) {
             <strong>${name}</strong>
             <span class="contract-outcome-meta">${rarity.label} · ${art.finish}</span>
             ${isPatternSkin(name) ? `<span class="contract-outcome-meta">Random pattern #001–#1000 rolled on award</span>` : ""}
-            <span class="skin-value">${price.toLocaleString()} coins</span>
+            <span class="skin-value">${formatMoney(price)}</span>
         </div>
     `;
+}
+
+function contractTierStatHtml(tier, ranges) {
+    const range = ranges[tier.key];
+    const cls = tier.key === "standard" ? "" : ` is-${tier.key}`;
+    const icon = tier.key === "standard" ? "📉" : tier.key === "lucky" ? "🍀" : "💎";
+    const note = tier.key === "standard" ? "loss" : tier.key === "lucky" ? "profit" : "big win";
+    const rangePct = `${Math.round(tier.min * 100)}%–${Math.round(tier.max * 100)}%`;
+    return `
+            <div class="contract-stat${cls}">
+                <span>${icon} ${tier.label} roll · ${tier.weight}% chance · ${note}</span>
+                <strong>${formatMoney(range.low)} – ${formatMoney(range.high)} <small>(${rangePct})</small></strong>
+            </div>`;
 }
 
 function contractSummaryHtml(selected) {
@@ -11583,9 +12381,7 @@ function contractSummaryHtml(selected) {
     }
     const total = contractTotalValue(selected);
     const outcomes = contractOutcomes(total);
-    const {range} = outcomes;
-    const luckyPct = Math.round(CONTRACT_LUCKY_CHANCE * 100);
-    const luckyNames = outcomes.luckyPick.join(" / ");
+    const tierStats = CONTRACT_TIERS.map(tier => contractTierStatHtml(tier, outcomes.ranges)).join("");
     const outcomeCards = outcomes.possible.map(contractOutcomeHtml).join("");
     const matchNote = `<p class="contract-note">The reward is the shop skin whose base value is closest to the rolled target. If no shop skin costs exactly the target value, the awarded skin's value is set to the exact target value.</p>`;
     const vedeneevNote = outcomes.possible.includes(PATTERN_SKIN)
@@ -11595,28 +12391,28 @@ function contractSummaryHtml(selected) {
         <div class="contract-stats">
             <div class="contract-stat">
                 <span>Total contract value</span>
-                <strong>${total.toLocaleString()} coins</strong>
-            </div>
-            <div class="contract-stat">
-                <span>Reward range (85%–130%)</span>
-                <strong>${range.low.toLocaleString()} – ${range.high.toLocaleString()} coins</strong>
-            </div>
-            <div class="contract-stat is-lucky">
-                <span>🍀 Lucky 2× roll · ${luckyPct}% chance</span>
-                <strong>≈ ${range.lucky.toLocaleString()} coins → ${luckyNames}</strong>
-            </div>
+                <strong>${formatMoney(total)}</strong>
+            </div>${tierStats}
         </div>
-        <div class="contract-outcomes-title">Possible reward skins <span>· shop skins closest to the rolled target</span></div>
+        <div class="contract-outcomes-title">Possible reward skins <span>· shop skins closest to the rolled target across all three rolls</span></div>
         <div class="contract-outcomes">${outcomeCards}</div>
         ${matchNote}
         ${vedeneevNote}
     `;
 }
 
+function renderContractPool() {
+    const pool = document.getElementById("contractPool");
+    if (!pool) return;
+    pool.innerHTML = contractPoolHtml();
+}
+
 function contractPoolHtml() {
     if (!inventory.length) return `<p class="contract-pool-empty">Your inventory is empty!</p>`;
+    const entries = filterInventoryEntries(inventory.map((item, index) => ({item, index})), contractFilter);
+    if (!entries.length) return `<p class="contract-pool-empty">No skins match your filters.</p>`;
     const full = contractSelection.length >= CONTRACT_MAX_SKINS;
-    return inventory.map((item, index) => {
+    return entries.map(({item, index}) => {
         const art = getSkinArt(item.name);
         const rarity = SKIN_RARITIES[art.rarity];
         const value = skinItemValue(item);
@@ -11625,7 +12421,7 @@ function contractPoolHtml() {
         let btnText = "Add";
         let disabled = "";
         if (lock) {
-            btnText = "🔒 Locked";
+            btnText = isItemPinned(item) ? "🔒 Pinned" : "🔒 Locked";
             disabled = "disabled";
         } else if (selected) {
             btnText = "Selected ✓";
@@ -11640,7 +12436,7 @@ function contractPoolHtml() {
                 ${skinArtHtml(item.name, "", item.pattern)}
                 <div class="contract-item-info">
                     <strong>${item.name}${patternBadgeHtml(item.pattern, item.name)}${contractTagHtml(item)}</strong>
-                    <span class="skin-finish">${rarity.label} · ${art.finish} · ${value.toLocaleString()} coins</span>
+                    <span class="skin-finish">${rarity.label} · ${art.finish} · ${formatMoney(value)}</span>
                     ${lock ? `<span class="contract-item-lock">🔒 ${lock}</span>` : ""}
                 </div>
                 <button type="button" class="contract-item-btn${selectedCls}" onclick="toggleContractItem(${index})" ${disabled}>${btnText}</button>
@@ -11679,12 +12475,13 @@ function renderContracts() {
     if (clearBtn) clearBtn.disabled = contractRolling || !selected.length;
     if (result && !contractRolling && result.className === "result") {
         result.textContent = selected.length >= CONTRACT_MIN_SKINS
-            ? `${selected.length} skins selected (${contractTotalValue(selected).toLocaleString()} coins) — press Sign Contract to trade them for a new skin.`
+            ? `${selected.length} skins selected (${formatMoney(contractTotalValue(selected))}) — press Sign Contract to trade them for a new skin.`
             : selected.length
                 ? `${selected.length} of ${CONTRACT_MIN_SKINS} skins selected — add ${CONTRACT_MIN_SKINS - selected.length} more to sign the contract.`
                 : CONTRACT_IDLE_TEXT;
     }
-    pool.innerHTML = contractPoolHtml();
+    renderInvFilterBar("contracts", "contractFilter");
+    renderContractPool();
 }
 
 function toggleContractItem(index) {
@@ -11692,6 +12489,10 @@ function toggleContractItem(index) {
     contractReconcile();
     const item = inventory[index];
     if (!item) return;
+    if (isItemPinned(item)) {
+        toast("This skin is pinned. Unpin it in your inventory to use it in a contract.", "red");
+        return;
+    }
     if (contractLockReason(item)) {
         toast("This skin is protected and can't be used in a contract.", "red");
         return;
@@ -11748,7 +12549,7 @@ function renderContractReveal(reward) {
         ? `<div class="contract-reveal-sub">Pattern #${formatPattern(item.pattern)}${rarePattern ? ` · ${RARE_PATTERN_VARIANTS[item.pattern].name}${overridden ? "" : ` (value ×${PATTERN_RARE_MULTIPLIER})`}` : ""}</div>`
         : "";
     const valueNote = overridden
-        ? `<div class="contract-reveal-sub">Value set to the exact contract target${baseSkinPrice(item.name) !== value ? ` (shop price ${baseSkinPrice(item.name).toLocaleString()} coins)` : ""}</div>`
+        ? `<div class="contract-reveal-sub">Value set to the exact contract target${baseSkinPrice(item.name) !== value ? ` (shop price ${formatMoney(baseSkinPrice(item.name))})` : ""}</div>`
         : "";
     reveal.innerHTML = `
         <div class="contract-reveal-box" style="--rarity:${rarity.color}">
@@ -11756,9 +12557,9 @@ function renderContractReveal(reward) {
             <div class="contract-reveal-name">${label}${contractTagHtml(item)}</div>
             <div class="contract-reveal-sub">${rarity.label} · ${art.finish}</div>
             ${patternLine}
-            <div class="contract-reveal-value">Worth ${value.toLocaleString()} coins</div>
+            <div class="contract-reveal-value">Worth ${formatMoney(value)}</div>
             ${valueNote}
-            ${reward.lucky ? `<div class="contract-lucky-badge">🍀 LUCKY 2× ROLL</div>` : ""}
+            ${reward.jackpot ? `<div class="contract-lucky-badge is-jackpot">💎 JACKPOT ROLL</div>` : reward.lucky ? `<div class="contract-lucky-badge">🍀 LUCKY ROLL</div>` : ""}
         </div>
     `;
 }
@@ -11797,8 +12598,7 @@ function signContract() {
     });
     contractSelection = [];
     contractRolling = true;
-    inventory.push(item);
-    recordBestDrop(item);
+    const autoSold = addDroppedSkin(item);
     updateInventory();
     updateUpgradeSelect();
     saveProgress();
@@ -11810,7 +12610,7 @@ function signContract() {
     const result = document.getElementById("contractResult");
     if (result) {
         result.className = "result";
-        result.textContent = `Signing contract… trading ${items.length} skins worth ${totalInputValue.toLocaleString()} coins.`;
+        result.textContent = `Signing contract… trading ${items.length} skins worth ${formatMoney(totalInputValue)}.`;
     }
     renderContracts();
 
@@ -11822,18 +12622,22 @@ function signContract() {
         renderContractReveal(reward);
         renderContracts();
         const rarePattern = isPatternSkin(item.name) && isRarePattern(item.pattern);
-        const bigWin = reward.lucky || rarePattern || CASE_CONFETTI_RARITIES[art.rarity];
+        const bigWin = !autoSold && (reward.lucky || reward.jackpot || rarePattern || CASE_CONFETTI_RARITIES[art.rarity]);
         if (result) {
-            result.className = `result ${bigWin ? "green" : "gold"}`;
-            result.textContent = `Contract signed! You traded ${items.length} skins (${totalInputValue.toLocaleString()} coins) and received ${label} — worth ${value.toLocaleString()} coins!${reward.lucky ? " 🍀 Lucky 2× roll!" : ""}`;
+            result.className = `result ${autoSold || bigWin ? "green" : "gold"}`;
+            const rollNote = reward.jackpot ? " 💎 Jackpot roll!" : reward.lucky ? " 🍀 Lucky roll!" : "";
+            result.textContent = autoSold
+                ? `Contract signed! You traded ${items.length} skins (${formatMoney(totalInputValue)}) and received ${label} — auto-sold for ${formatMoney(autoSold)}!${rollNote}`
+                : `Contract signed! You traded ${items.length} skins (${formatMoney(totalInputValue)}) and received ${label} — worth ${formatMoney(value)}!${rollNote}`;
         }
         const reveal = document.getElementById("contractReveal");
         const box = reveal ? reveal.querySelector(".contract-reveal-box") : null;
         if (box) restartAnimation(box, "win-pop");
         if (reveal && !reduceMotion && bigWin) {
-            confettiBurst(box || reveal, reward.lucky ? 60 : 40, reward.lucky ? ["#facc15", "#fde68a", "#4ade80", "#ffffff"] : undefined);
+            const colors = reward.jackpot ? ["#fdba74", "#fb923c", "#facc15", "#fff7ed"] : reward.lucky ? ["#facc15", "#fde68a", "#4ade80", "#ffffff"] : undefined;
+            confettiBurst(box || reveal, reward.jackpot ? 70 : reward.lucky ? 60 : 40, colors);
         }
-        toast(`Contract complete! You got ${label}.`, "gold");
+        toast(autoSold ? `Contract complete! Auto-sold ${label} for ${formatMoney(autoSold)}.` : `Contract complete! You got ${label}.`, "gold");
     };
 
     if (reduceMotion || autoOpenMode) {
@@ -11933,9 +12737,9 @@ function loadProgress() {
                 return known.has(entry) ? makeSkinItem(entry) : null;
             }
             if (!entry || typeof entry !== "object") return null;
-            if (isGomunkulSkin(entry.name)) return withItemContractTag(withItemValue(normalizeSkinEntry(entry.name, entry.pattern), entry.value), entry.contract === true);
+            if (isGomunkulSkin(entry.name)) return withItemPinned(withItemContractTag(withItemValue(normalizeSkinEntry(entry.name, entry.pattern), entry.value), entry.contract === true), entry.pinned === true);
             if (!known.has(entry.name)) return null;
-            return withItemContractTag(withItemValue(makeSkinItem(entry.name, entry.pattern ?? undefined), entry.value), entry.contract === true);
+            return withItemPinned(withItemContractTag(withItemValue(makeSkinItem(entry.name, entry.pattern ?? undefined), entry.value), entry.contract === true), entry.pinned === true);
         }).filter(Boolean);
     }
 
@@ -12049,6 +12853,7 @@ const db = window.supabase ? window.supabase.createClient(supabaseUrl, supabaseK
 console.log('База подключена:', Boolean(db));
 
 loadProgress();
+loadSettings();
 ensureQuestDay();
 document.querySelectorAll(".case-icon[data-case]").forEach(el => {
     el.innerHTML = caseArtSvg(el.dataset.case);
@@ -12076,7 +12881,7 @@ setupQoderCase();
 setupNebulaCase();
 setupDragonCase();
 setupHourlyCase();
-renderAutoOpenUI();
+renderSettingsUI();
 setupMines();
 setupBattle();
 initOnlineBattle(db);
