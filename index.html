@@ -4047,7 +4047,7 @@ footer { color: #b9cbe4; }
 
         <section class="panel case-panel toporik-case" aria-labelledby="toporikCaseTitle">
             <h2 id="toporikCaseTitle">🪓 ToporikCase</h2>
-            <p>Open ToporikCase for <span class="gold" id="toporikCasePrice"></span> and win one of <strong>10 skins</strong> — with a <strong>1%</strong> chance at <strong>ToporikSkin</strong>, the one-of-one limited axe skin! Only <strong>1</strong> ToporikSkin exists in the whole game — worth <span class="gold">$2,500.00</span>.</p>
+            <p>Open ToporikCase for <span class="gold" id="toporikCasePrice"></span> and win one of <strong>10 skins</strong> — with a <strong>1%</strong> chance at <strong>ToporikSkin</strong>, the one-of-one limited axe skin! Only <strong>1</strong> ToporikSkin exists in the whole game — worth <span class="gold">$250,000.00</span>.</p>
 
             <div class="case-odds">
                 <span class="tier-unique">DimaSkin · 16.66%</span>
@@ -4869,7 +4869,7 @@ const GOMUNKUL_BASE_VALUE = 10000000;
 const GOMUNKUL_STEP = 500000;
 const TOPORIK_SKIN = "ToporikSkin";
 const TOPORIK_TOTAL = 1;
-const TOPORIK_VALUE = 250000;
+const TOPORIK_VALUE = 25000000;
 
 function isPatternSkin(name) {
     return name === PATTERN_SKIN;
@@ -8563,6 +8563,29 @@ function caseMenuEntries(kind) {
             ? `Only ${GOMUNKUL_TOTAL} exist in the whole game`
             : isPatternSkin(drop.skin) ? "Rolls a pattern #001–#1000" : getSkinArt(drop.skin).finish
     }));
+}
+
+// Cases page panels are shown cheapest first (Hourly Case is free, so it leads).
+function casePanelPrice(kind) {
+    if (kind === "hourly") return 0;
+    const meta = CASE_MENU_META[kind];
+    if (!meta) return Infinity;
+    const price = typeof meta.price === "function" ? meta.price() : NaN;
+    return Number.isFinite(price) ? price : Infinity;
+}
+
+function sortCasePanels() {
+    const wrap = document.getElementById("case");
+    if (!wrap) return;
+    const panels = Array.from(wrap.children).filter(el => el.classList.contains("case-panel"));
+    panels
+        .map((el, index) => {
+            const box = el.querySelector(".case-box[data-case-menu]");
+            const kind = box && box.dataset ? box.dataset.caseMenu : "";
+            return {el, index, price: casePanelPrice(kind)};
+        })
+        .sort((a, b) => (a.price - b.price) || (a.index - b.index))
+        .forEach(item => wrap.appendChild(item.el));
 }
 
 function renderCaseMenu(kind) {
@@ -13888,6 +13911,7 @@ console.log('База подключена:', Boolean(db));
 loadProgress();
 loadSettings();
 ensureQuestDay();
+sortCasePanels();
 document.querySelectorAll(".case-icon[data-case]").forEach(el => {
     el.innerHTML = caseArtSvg(el.dataset.case);
 });
