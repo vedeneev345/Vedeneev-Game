@@ -1584,6 +1584,11 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
 .qoder-case .case-value,
 .nebula-case .case-value,
 .dragon-case .case-value,
+.eternal-case .case-value,
+.toporik-case .case-value,
+.rookie-case .case-value,
+.lucky-case .case-value,
+.prime-case .case-value,
 .hourly-case .case-value {
     min-height: 42px;
     display: grid;
@@ -1599,6 +1604,11 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
 .qoder-case .case-icon { color: #38bdf8; }
 .nebula-case .case-icon { color: #818cf8; }
 .dragon-case .case-icon { color: #ef4444; }
+.eternal-case .case-icon { color: #f43f5e; }
+.toporik-case .case-icon { color: #f59e0b; }
+.rookie-case .case-icon { color: #22c55e; }
+.lucky-case .case-icon { color: #facc15; }
+.prime-case .case-icon { color: #3b82f6; }
 
 .case-value {
     font-size: 36px;
@@ -3676,7 +3686,7 @@ footer { color: #b9cbe4; }
 
         <p>Put <strong>3 to 10 skins</strong> from your inventory into a contract and sign it to trade them for <strong>one new skin</strong>. The total value of <strong>all</strong> skins in the slots sets the reward through a weighted risk/reward roll: <strong>50% Standard roll</strong> worth <strong>50%–85%</strong> of that total (loss), <strong>40% Lucky roll</strong> worth <strong>105%–140%</strong> (profit), or <strong>10% Jackpot roll</strong> worth <strong>160%–200%</strong> (big win). The contract awards the shop skin whose base value is closest to the rolled target; if no shop skin costs exactly the target, the awarded skin's value is set to the exact target value.</p>
 
-        <p class="contracts-hint">🔒 <strong>Safety locks:</strong> GomunkulSkin (serials 1/10–10/10) and VedeneevSkin with rare patterns (#001–#005, #111, #222, #333, #444, #555, #666, #777, #888, #999) can never be put into a contract. GomunkulSkin can never be crafted — it only comes from cases.</p>
+        <p class="contracts-hint">🔒 <strong>Safety locks:</strong> GomunkulSkin (serials 1/10–10/10), ToporikSkin (1/1) and VedeneevSkin with rare patterns (#001–#005, #111, #222, #333, #444, #555, #666, #777, #888, #999) can never be put into a contract. Limited skins can never be crafted — they only come from cases.</p>
 
         <div class="contract-slots-head">
             <strong>Contract slots</strong>
@@ -3898,6 +3908,137 @@ footer { color: #b9cbe4; }
             <button type="button" class="case-contents-btn" onclick="openCaseMenu('dragon')">📦 View contents</button>
             <div class="result" id="dragonCaseResult" role="status"></div>
         </section>
+
+        <section class="panel case-panel eternal-case" aria-labelledby="eternalCaseTitle">
+            <h2 id="eternalCaseTitle">🐲 Eternal Dragon Karambit Case</h2>
+            <p>Open the Eternal Dragon Karambit Case for <span class="gold" id="eternalCasePrice"></span> — every open drops either <strong>DimaSkin</strong> (93%) or the Secret <strong>Eternal Dragon Karambit</strong> (7%)!</p>
+
+            <div class="case-odds">
+                <span class="tier-unique">DimaSkin · 93%</span>
+                <span class="tier-secret">Eternal Dragon Karambit · 7%</span>
+            </div>
+
+            <div class="case-box has-reel is-clickable" id="eternalCaseBox" data-case-menu="eternal" role="button" tabindex="0" title="View case contents">
+                <div class="case-reel" aria-hidden="true"><div class="case-reel-track"></div></div>
+                <div class="case-icon" data-case="eternal" aria-hidden="true"></div>
+                <div class="case-value" id="eternalCaseValue">?</div>
+                <div class="case-label" id="eternalCaseLabel">Eternal Dragon Karambit Case</div>
+            </div>
+
+            <button id="openEternalCaseBtn" onclick="openEternalCase()"></button>
+            <button type="button" class="case-contents-btn" onclick="openCaseMenu('eternal')">📦 View contents</button>
+            <div class="result" id="eternalCaseResult" role="status"></div>
+        </section>
+
+        <section class="panel case-panel toporik-case" aria-labelledby="toporikCaseTitle">
+            <h2 id="toporikCaseTitle">🪓 ToporikCase</h2>
+            <p>Open ToporikCase for <span class="gold" id="toporikCasePrice"></span> and win one of <strong>10 skins</strong> — with a <strong>1%</strong> chance at <strong>ToporikSkin</strong>, the one-of-one limited axe skin! Only <strong>1</strong> ToporikSkin exists in the whole game — worth <span class="gold">$2,500.00</span>.</p>
+
+            <div class="case-odds">
+                <span class="tier-unique">DimaSkin · 16.66%</span>
+                <span class="tier-unique">Galaxy Butterfly · 16.66%</span>
+                <span class="tier-unique">Blaze AWP · 16.66%</span>
+                <span class="tier-secret">Royal Butterfly · 10%</span>
+                <span class="tier-secret">Neon Fang · 10%</span>
+                <span class="tier-secret">Crimson Ronin · 10%</span>
+                <span class="tier-secret">Cosmic Ascendant · 5%</span>
+                <span class="tier-secret">Phantom M4A4 · 5%</span>
+                <span class="tier-secret">Venom Coil AK · 5%</span>
+                <span class="tier-secret">Ascendant Blade · 4%</span>
+                <span class="tier-gomun">ToporikSkin · 1%</span>
+            </div>
+
+            <div class="case-box has-reel is-clickable" id="toporikCaseBox" data-case-menu="toporik" role="button" tabindex="0" title="View case contents">
+                <div class="case-reel" aria-hidden="true"><div class="case-reel-track"></div></div>
+                <div class="case-icon" data-case="toporik" aria-hidden="true"></div>
+                <div class="case-value" id="toporikCaseValue">?</div>
+                <div class="case-label" id="toporikCaseLabel">ToporikCase</div>
+            </div>
+
+            <button id="openToporikCaseBtn" onclick="openToporikCase()"></button>
+            <button type="button" class="case-contents-btn" onclick="openCaseMenu('toporik')">📦 View contents</button>
+            <div class="result" id="toporikCaseResult" role="status"></div>
+        </section>
+
+        <section class="panel case-panel rookie-case" aria-labelledby="rookieCaseTitle">
+            <h2 id="rookieCaseTitle">🎒 Rookie Case</h2>
+            <p>Open the Rookie Case for <span class="gold" id="rookieCasePrice"></span> and win one random skin — with a <strong>0.5%</strong> chance at the <strong>Desert Eagle</strong>!</p>
+
+            <div class="case-odds">
+                <span class="tier-common">Glock · 30%</span>
+                <span class="tier-common">P250 · 25%</span>
+                <span class="tier-uncommon">M4a1-s · 25%</span>
+                <span class="tier-rare">AK-47 · 12%</span>
+                <span class="tier-rare">USP-S · 5%</span>
+                <span class="tier-epic">AWP · 2.5%</span>
+                <span class="tier-legendary">Desert Eagle · 0.5%</span>
+            </div>
+
+            <div class="case-box has-reel is-clickable" id="rookieCaseBox" data-case-menu="rookie" role="button" tabindex="0" title="View case contents">
+                <div class="case-reel" aria-hidden="true"><div class="case-reel-track"></div></div>
+                <div class="case-icon" data-case="rookie" aria-hidden="true"></div>
+                <div class="case-value" id="rookieCaseValue">?</div>
+                <div class="case-label" id="rookieCaseLabel">Rookie Case</div>
+            </div>
+
+            <button id="openRookieCaseBtn" onclick="openRookieCase()"></button>
+            <button type="button" class="case-contents-btn" onclick="openCaseMenu('rookie')">📦 View contents</button>
+            <div class="result" id="rookieCaseResult" role="status"></div>
+        </section>
+
+        <section class="panel case-panel lucky-case" aria-labelledby="luckyCaseTitle">
+            <h2 id="luckyCaseTitle">🍀 Lucky Case</h2>
+            <p>Open the Lucky Case for <span class="gold" id="luckyCasePrice"></span> and win one random skin — with a small chance at the <strong>Karambit</strong> and <strong>M4A4</strong>!</p>
+
+            <div class="case-odds">
+                <span class="tier-rare">AK-47 · 27%</span>
+                <span class="tier-rare">USP-S · 20%</span>
+                <span class="tier-epic">AWP · 26%</span>
+                <span class="tier-legendary">Desert Eagle · 17%</span>
+                <span class="tier-legendary">Stiletto Knife · 7%</span>
+                <span class="tier-covert">Karambit · 2.5%</span>
+                <span class="tier-covert">M4A4 · 0.5%</span>
+            </div>
+
+            <div class="case-box has-reel is-clickable" id="luckyCaseBox" data-case-menu="lucky" role="button" tabindex="0" title="View case contents">
+                <div class="case-reel" aria-hidden="true"><div class="case-reel-track"></div></div>
+                <div class="case-icon" data-case="lucky" aria-hidden="true"></div>
+                <div class="case-value" id="luckyCaseValue">?</div>
+                <div class="case-label" id="luckyCaseLabel">Lucky Case</div>
+            </div>
+
+            <button id="openLuckyCaseBtn" onclick="openLuckyCase()"></button>
+            <button type="button" class="case-contents-btn" onclick="openCaseMenu('lucky')">📦 View contents</button>
+            <div class="result" id="luckyCaseResult" role="status"></div>
+        </section>
+
+        <section class="panel case-panel prime-case" aria-labelledby="primeCaseTitle">
+            <h2 id="primeCaseTitle">💠 Prime Case</h2>
+            <p>Open the Prime Case for <span class="gold" id="primeCasePrice"></span> and win one random skin — with rare chances at the <strong>Butterfly Knife</strong> and the Mythic <strong>Golden AWP</strong>!</p>
+
+            <div class="case-odds">
+                <span class="tier-rare">AK-47 · 10%</span>
+                <span class="tier-epic">AWP · 19%</span>
+                <span class="tier-epic">FAMAS · 22%</span>
+                <span class="tier-legendary">Desert Eagle · 24%</span>
+                <span class="tier-legendary">Stiletto Knife · 17%</span>
+                <span class="tier-covert">Karambit · 6%</span>
+                <span class="tier-covert">M4A4 · 1.7%</span>
+                <span class="tier-covert">Butterfly Knife · 0.25%</span>
+                <span class="tier-mythic">Golden AWP · 0.05%</span>
+            </div>
+
+            <div class="case-box has-reel is-clickable" id="primeCaseBox" data-case-menu="prime" role="button" tabindex="0" title="View case contents">
+                <div class="case-reel" aria-hidden="true"><div class="case-reel-track"></div></div>
+                <div class="case-icon" data-case="prime" aria-hidden="true"></div>
+                <div class="case-value" id="primeCaseValue">?</div>
+                <div class="case-label" id="primeCaseLabel">Prime Case</div>
+            </div>
+
+            <button id="openPrimeCaseBtn" onclick="openPrimeCase()"></button>
+            <button type="button" class="case-contents-btn" onclick="openCaseMenu('prime')">📦 View contents</button>
+            <div class="result" id="primeCaseResult" role="status"></div>
+        </section>
     </div>
 
     <div id="battle" class="panel hidden">
@@ -3917,6 +4058,11 @@ footer { color: #b9cbe4; }
                     <option value="qoder">Qoder Case</option>
                     <option value="nebula">Nebula Case</option>
                     <option value="dragon">Dragon Case</option>
+                    <option value="eternal">Eternal Dragon Karambit Case</option>
+                    <option value="toporik">ToporikCase</option>
+                    <option value="rookie">Rookie Case</option>
+                    <option value="lucky">Lucky Case</option>
+                    <option value="prime">Prime Case</option>
                 </select>
             </label>
             <label>Rounds
@@ -4374,7 +4520,7 @@ footer { color: #b9cbe4; }
             <div class="settings-row" id="settingsAutoSellRow">
                 <div class="settings-info">
                     <strong>💰 Auto-Sell Drops</strong>
-                    <span>Newly unboxed or won skins worth less than the threshold are sold for cash immediately. Safety lock: GomunkulSkin, rare-pattern VedeneevSkin (#001–#005, #111–#999) and Secret skins are never auto-sold.</span>
+                    <span>Newly unboxed or won skins worth less than the threshold are sold for cash immediately. Safety lock: GomunkulSkin, ToporikSkin, rare-pattern VedeneevSkin (#001–#005, #111–#999) and Secret skins are never auto-sold.</span>
                 </div>
                 <div class="settings-autosell-controls">
                     <button type="button" class="settings-toggle" id="setAutoSell" onclick="toggleSetting('autoSell')" aria-pressed="false">OFF</button>
@@ -4439,8 +4585,20 @@ const shop = [
     {name: "Cosmic Ascendant", price: 1500000},
     {name: "Eclipse AWP", price: 2500000},
     {name: "Celestial Dragon AWP", price: 2500000},
-    {name: "Ascendant Blade", price: 5000000}
+    {name: "Ascendant Blade", price: 5000000},
+    {name: "Neon Fang", price: 550000},
+    {name: "Crimson Ronin", price: 750000},
+    {name: "Frostbite Deagle", price: 900000},
+    {name: "Thunderstrike AWP", price: 1250000},
+    {name: "Phantom M4A4", price: 1750000},
+    {name: "Venom Coil AK", price: 2250000},
+    {name: "Magma Monarch", price: 3250000},
+    {name: "Tempest Blade", price: 4250000},
+    {name: "Sovereign AWP", price: 6250000},
+    {name: "Eternal Dragon Karambit", price: 8750000}
 ];
+
+shop.sort((a, b) => a.price - b.price);
 
 // Skin artwork: each skin gets a weapon silhouette, a finish and a rarity
 
@@ -4473,6 +4631,10 @@ const WEAPON_SHAPES = {
     blade: {
         body: "M4 21 H38 V27 H4 Z M38 15 H44 V33 H38 Z M44 21 H104 Q116 22 119 24 Q114 27 104 27 H44 Z",
         detail: "M48 24 H108 M10 24 H34"
+    },
+    axe: {
+        body: "M34 6 Q22 12 14 24 Q22 36 34 42 Q42 38 42 24 Q42 10 34 6 Z M30 20 H112 Q116 21 116 24 Q116 27 112 28 H30 Z",
+        detail: "M34 15 Q30 24 34 33 M46 24 H106"
     }
 };
 
@@ -4527,7 +4689,18 @@ const SKIN_ART = {
     "Dragonclaw Karambit": {weapon: "karambit", finish: "Dragonclaw", rarity: "mythic",    colors: ["#fde68a", "#ea580c", "#7f1d1d"], pattern: "dragonclaw"},
     "Blaze AWP":       {weapon: "sniper",    finish: "Blaze Wing",    rarity: "unique",    colors: ["#fdba74", "#ef4444", "#450a0a"], pattern: "blaze"},
     "Elder Dragon Blade": {weapon: "blade",  finish: "Elder Dragon",  rarity: "unique",    colors: ["#fef3c7", "#f59e0b", "#991b1b"], pattern: "elderdragon"},
-    "Celestial Dragon AWP": {weapon: "sniper", finish: "Celestial Dragon", rarity: "secret", colors: ["#fff7ed", "#f43f5e", "#7c2d12"], pattern: "celestial"}
+    "Celestial Dragon AWP": {weapon: "sniper", finish: "Celestial Dragon", rarity: "secret", colors: ["#fff7ed", "#f43f5e", "#7c2d12"], pattern: "celestial"},
+    "Neon Fang": {weapon: "karambit", finish: "Volt Edge", rarity: "secret", colors: ["#d9f99d", "#84cc16", "#1a2e05"], pattern: "stripes"},
+    "Crimson Ronin": {weapon: "blade", finish: "Blood Oath", rarity: "secret", colors: ["#fecaca", "#dc2626", "#450a0a"], pattern: "shine"},
+    "Frostbite Deagle": {weapon: "deagle", finish: "Glacier Bite", rarity: "secret", colors: ["#e0f2fe", "#38bdf8", "#0c4a6e"], pattern: "prism"},
+    "Thunderstrike AWP": {weapon: "sniper", finish: "Volt Storm", rarity: "secret", colors: ["#fef9c3", "#eab308", "#1e1b4b"], pattern: "waves"},
+    "Phantom M4A4": {weapon: "rifle", finish: "Spectral Shroud", rarity: "secret", colors: ["#e9d5ff", "#7c3aed", "#1e1b4b"], pattern: "ember"},
+    "Venom Coil AK": {weapon: "rifle", finish: "Toxic Coil", rarity: "secret", colors: ["#d9f99d", "#65a30d", "#14532d"], pattern: "scalefire"},
+    "Magma Monarch": {weapon: "butterfly", finish: "Molten Crown", rarity: "secret", colors: ["#fde68a", "#f97316", "#7f1d1d"], pattern: "flames"},
+    "Tempest Blade": {weapon: "blade", finish: "Stormcaller", rarity: "secret", colors: ["#cffafe", "#22d3ee", "#312e81"], pattern: "comet"},
+    "Sovereign AWP": {weapon: "sniper", finish: "Regal Gold", rarity: "secret", colors: ["#fff7c2", "#f59e0b", "#78350f"], pattern: "orbit"},
+    "Eternal Dragon Karambit": {weapon: "karambit", finish: "Eternal Flame", rarity: "secret", colors: ["#fef3c7", "#f43f5e", "#4c0519"], pattern: "elderdragon"},
+    "ToporikSkin": {weapon: "axe", finish: "Warrior's Edge", rarity: "unique", colors: ["#fde68a", "#b45309", "#450a0a"], pattern: "blaze"}
 };
 
 const SKIN_PATTERNS = {
@@ -4572,6 +4745,9 @@ const GOMUNKUL_SKIN = "GomunkulSkin";
 const GOMUNKUL_TOTAL = 10;
 const GOMUNKUL_BASE_VALUE = 10000000;
 const GOMUNKUL_STEP = 500000;
+const TOPORIK_SKIN = "ToporikSkin";
+const TOPORIK_TOTAL = 1;
+const TOPORIK_VALUE = 250000;
 
 function isPatternSkin(name) {
     return name === PATTERN_SKIN;
@@ -4581,8 +4757,26 @@ function isGomunkulSkin(name) {
     return name === GOMUNKUL_SKIN;
 }
 
+function isToporikSkin(name) {
+    return name === TOPORIK_SKIN;
+}
+
+function isLimitedSkin(name) {
+    return isGomunkulSkin(name) || isToporikSkin(name);
+}
+
+function limitedSkinTotal(name) {
+    return isGomunkulSkin(name) ? GOMUNKUL_TOTAL : isToporikSkin(name) ? TOPORIK_TOTAL : 0;
+}
+
+function limitedSkinValue(name, serial) {
+    if (isGomunkulSkin(name)) return gomunkulValue(serial);
+    if (isToporikSkin(name)) return TOPORIK_VALUE;
+    return 0;
+}
+
 function isKnownSkin(name) {
-    return isGomunkulSkin(name) || shop.some(s => s.name === name);
+    return isLimitedSkin(name) || shop.some(s => s.name === name);
 }
 
 function gomunkulValue(serial) {
@@ -4590,14 +4784,14 @@ function gomunkulValue(serial) {
 }
 
 function formatSkinPattern(name, pattern) {
-    return isGomunkulSkin(name) ? `${pattern}/${GOMUNKUL_TOTAL}` : formatPattern(pattern);
+    return isLimitedSkin(name) ? `${pattern}/${limitedSkinTotal(name)}` : formatPattern(pattern);
 }
 
 function normalizeSkinEntry(name, pattern) {
     if (!isKnownSkin(name)) return null;
-    if (isGomunkulSkin(name)) {
+    if (isLimitedSkin(name)) {
         const p = Math.round(Number(pattern));
-        return Number.isInteger(p) && p >= 1 && p <= GOMUNKUL_TOTAL ? {name, pattern: p} : null;
+        return Number.isInteger(p) && p >= 1 && p <= limitedSkinTotal(name) ? {name, pattern: p} : null;
     }
     if (isPatternSkin(name)) {
         const p = Math.round(Number(pattern));
@@ -4657,13 +4851,13 @@ function baseSkinPrice(name) {
 }
 
 function patternValue(name, pattern) {
-    if (isGomunkulSkin(name)) return pattern == null ? 0 : gomunkulValue(pattern);
+    if (isLimitedSkin(name)) return pattern == null ? 0 : limitedSkinValue(name, pattern);
     if (pattern == null) return baseSkinPrice(name);
     return Math.round(baseSkinPrice(name) * patternMultiplier(pattern));
 }
 
 function makeSkinItem(name, pattern) {
-    if (isGomunkulSkin(name)) {
+    if (isLimitedSkin(name)) {
         const entry = normalizeSkinEntry(name, pattern);
         return entry || {name, pattern: null};
     }
@@ -4760,8 +4954,9 @@ function parseBestSkin(raw) {
 
 function patternBadgeHtml(pattern, name) {
     if (pattern == null) return "";
-    if (isGomunkulSkin(name)) {
-        return `<span class="pattern-badge is-rare" title="Limited serial #${pattern} of ${GOMUNKUL_TOTAL} · worth ${formatMoney(gomunkulValue(pattern))}">#${pattern}/${GOMUNKUL_TOTAL}</span>`;
+    if (isLimitedSkin(name)) {
+        const total = limitedSkinTotal(name);
+        return `<span class="pattern-badge is-rare" title="Limited serial #${pattern} of ${total} · worth ${formatMoney(limitedSkinValue(name, pattern))}">#${pattern}/${total}</span>`;
     }
     const variant = RARE_PATTERN_VARIANTS[pattern];
     if (variant) {
@@ -4820,8 +5015,9 @@ function shiftHexHue(hex, deg, satMul = 1) {
 function patternColors(name, pattern) {
     const art = getSkinArt(name);
     if (pattern == null) return {colors: art.colors, rare: null};
-    if (isGomunkulSkin(name)) {
-        return {colors: art.colors, rare: {name: `Limited #${pattern}/${GOMUNKUL_TOTAL}`, colors: art.colors}};
+    if (isLimitedSkin(name)) {
+        const total = limitedSkinTotal(name);
+        return {colors: art.colors, rare: {name: `Limited #${pattern}/${total}`, colors: art.colors}};
     }
     const variant = RARE_PATTERN_VARIANTS[pattern];
     if (variant) return {colors: variant.colors, rare: variant};
@@ -4925,6 +5121,36 @@ const CASE_ART = {
         bodyA: "#ef4444", bodyMid: "#f97316", bodyB: "#450a0a",
         trim: "#1c0703", band: "#1c0703",
         emblemBg: "#1a0505", emblemFg: "#fde68a", emblem: "flame"
+    },
+    eternal: {
+        lidA: "#fecaca", lidB: "#b91c1c",
+        bodyA: "#f43f5e", bodyMid: "#f97316", bodyB: "#4c0519",
+        trim: "#1c0703", band: "#1c0703",
+        emblemBg: "#1a0505", emblemFg: "#fef3c7", emblem: "flame"
+    },
+    toporik: {
+        lidA: "#fde68a", lidB: "#b45309",
+        bodyA: "#d97706", bodyMid: "#7f1d1d", bodyB: "#1c0a0a",
+        trim: "#1c0703", band: "#1c0703",
+        emblemBg: "#140404", emblemFg: "#fde68a", emblem: "axe"
+    },
+    rookie: {
+        lidA: "#bbf7d0", lidB: "#16a34a",
+        bodyA: "#22c55e", bodyMid: "#0d9488", bodyB: "#064e3b",
+        trim: "#052e16", band: "#052e16",
+        emblemBg: "#06281c", emblemFg: "#dcfce7", emblem: "star"
+    },
+    lucky: {
+        lidA: "#fef08a", lidB: "#ca8a04",
+        bodyA: "#facc15", bodyMid: "#eab308", bodyB: "#713f12",
+        trim: "#422006", band: "#422006",
+        emblemBg: "#2a1a05", emblemFg: "#fef9c3", emblem: "diamond"
+    },
+    prime: {
+        lidA: "#bfdbfe", lidB: "#1d4ed8",
+        bodyA: "#3b82f6", bodyMid: "#6366f1", bodyB: "#1e1b4b",
+        trim: "#0b1020", band: "#0b1020",
+        emblemBg: "#0f172a", emblemFg: "#dbeafe", emblem: "crown"
     }
 };
 
@@ -4969,6 +5195,13 @@ function caseArtSvg(kind) {
         : art.emblem === "flame"
         ? `<circle cx="60" cy="63" r="16" fill="${art.emblemBg}" stroke="#1c0703" stroke-width="3"/>
             <path d="M60 51 Q70 60 66 68 Q64 73 60 74 Q56 73 54 68 Q51 62 56 57 Q57 62 60 63 Q62 58 60 51 Z" fill="${art.emblemFg}" stroke="#1c0703" stroke-width="1.6" stroke-linejoin="round"/>`
+        : art.emblem === "axe"
+        ? `<g transform="translate(15 45) scale(0.75)">
+                <path d="${WEAPON_SHAPES.axe.body}" fill="${art.emblemFg}" stroke="#0b1020" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="${WEAPON_SHAPES.axe.detail}" fill="none" stroke="#0b1020" stroke-width="1.4" stroke-linecap="round"/>
+            </g>
+            <path d="M24 34 l1.5 3.5 3.5 1.5 -3.5 1.5 -1.5 3.5 -1.5 -3.5 -3.5 -1.5 3.5 -1.5 z" fill="#fff"/>
+            <path d="M97 78 l1.2 2.8 2.8 1.2 -2.8 1.2 -1.2 2.8 -1.2 -2.8 -2.8 -1.2 2.8 -1.2 z" fill="#fff"/>`
         : `<circle cx="60" cy="63" r="15" fill="${art.emblemBg}" stroke="#231207" stroke-width="3"/>
             <path d="M60 52 l3.3 6.8 7.5 1.1 -5.4 5.3 1.3 7.4 -6.7 -3.5 -6.7 3.5 1.3 -7.4 -5.4 -5.3 7.5 -1.1 z" fill="${art.emblemFg}"/>`;
     const bodyStops = art.bodyMid
@@ -5530,7 +5763,7 @@ const upgradeFilter = {...INV_FILTER_DEFAULTS};
 const INV_RARE_RARITIES = new Set(["epic", "legendary", "covert", "mythic", "unique", "secret"]);
 
 function isRareInventoryItem(item) {
-    if (isGomunkulSkin(item.name)) return true;
+    if (isLimitedSkin(item.name)) return true;
     if (isPatternSkin(item.name) && isRarePattern(item.pattern)) return true;
     return INV_RARE_RARITIES.has(getSkinArt(item.name).rarity);
 }
@@ -5682,12 +5915,13 @@ function sellSkin(index) {
 
     const value = skinItemValue(item);
     const gomun = isGomunkulSkin(item.name);
+    const toporik = isToporikSkin(item.name);
     inventory.splice(index, 1);
     balance += value;
     updateBalance(value);
     updateInventory();
     updateUpgradeSelect();
-    toast(`Sold ${skinItemLabel(item)} for ${formatMoney(value)}!${gomun ? ` Serial ${item.pattern}/${GOMUNKUL_TOTAL} is retired forever.` : ""}`, "gold");
+    toast(`Sold ${skinItemLabel(item)} for ${formatMoney(value)}!${gomun ? ` Serial ${item.pattern}/${GOMUNKUL_TOTAL} is retired forever.` : toporik ? " ToporikSkin is retired forever — it can never be obtained again." : ""}`, "gold");
     addQuestProgress("sells");
 }
 
@@ -5725,19 +5959,20 @@ function sellAllSkins(btn) {
         if (!items.length) return;
         const total = items.reduce((sum, item) => sum + skinItemValue(item), 0);
         const gomun = items.some(item => isGomunkulSkin(item.name));
+        const toporik = items.some(item => isToporikSkin(item.name));
         inventory = inventory.filter(item => isItemPinned(item));
         balance += total;
         updateBalance(total);
         updateInventory();
         updateUpgradeSelect();
-        toast(`Sold ${items.length} skin${items.length === 1 ? "" : "s"} for ${formatMoney(total)}!${gomun ? " GomunkulSkin serials are retired forever." : ""}`, "gold");
+        toast(`Sold ${items.length} skin${items.length === 1 ? "" : "s"} for ${formatMoney(total)}!${gomun ? " GomunkulSkin serials are retired forever." : ""}${toporik ? " ToporikSkin is retired forever." : ""}`, "gold");
         addQuestProgress("sells", items.length);
     });
 }
 
 function isBulkSellProtected(item) {
     if (isItemPinned(item)) return true;
-    if (isGomunkulSkin(item.name)) return true;
+    if (isLimitedSkin(item.name)) return true;
     if (isPatternSkin(item.name) && isRarePattern(item.pattern)) return true;
     return false;
 }
@@ -6183,7 +6418,7 @@ function randomSkinDrop() {
 }
 
 function skinReelItem(drop) {
-    const rare = isGomunkulSkin(drop.skin) || (drop.pattern != null && isRarePattern(drop.pattern));
+    const rare = isLimitedSkin(drop.skin) || (drop.pattern != null && isRarePattern(drop.pattern));
     const tag = drop.pattern == null ? "" : `<span class="reel-pattern${rare ? " is-rare" : ""}">#${formatSkinPattern(drop.skin, drop.pattern)}</span>`;
     return `<div class="reel-item ${drop.tier.cls}">${skinSvg(drop.skin, drop.pattern)}<span class="reel-name">${drop.skin}</span>${tag}</div>`;
 }
@@ -6241,13 +6476,28 @@ const CASE_EXCLUSIVE_SKINS = new Set([
     "Dragonclaw Karambit", "Blaze AWP", "Elder Dragon Blade", "Celestial Dragon AWP"
 ]);
 
+// Shop-only skins: sold in the Skin Shop only, never from the All-Skins Case,
+// the Hourly Case or Trade-Up Contracts.
+const SHOP_ONLY_SKINS = new Set([
+    "Neon Fang",
+    "Crimson Ronin",
+    "Frostbite Deagle",
+    "Thunderstrike AWP",
+    "Phantom M4A4",
+    "Venom Coil AK",
+    "Magma Monarch",
+    "Tempest Blade",
+    "Sovereign AWP",
+    "Eternal Dragon Karambit"
+]);
+
 function makeCaseTiers(weights) {
     return Object.keys(weights).filter(rarity => weights[rarity] > 0).map(rarity => ({
         name: SKIN_RARITIES[rarity].label,
         cls: "tier-" + rarity,
         weight: weights[rarity],
         confetti: !!CASE_CONFETTI_RARITIES[rarity],
-        skins: shop.filter(({name}) => getSkinArt(name).rarity === rarity && !CASE_EXCLUSIVE_SKINS.has(name))
+        skins: shop.filter(({name}) => getSkinArt(name).rarity === rarity && !CASE_EXCLUSIVE_SKINS.has(name) && !SHOP_ONLY_SKINS.has(name))
     })).filter(tier => tier.skins.length > 0);
 }
 
@@ -6433,7 +6683,7 @@ function skipDropCelebration(item) {
 function autoSellEligible(item) {
     if (!gameSettings.autoSell || gameSettings.autoSellThreshold <= 0) return false;
     if (!item) return false;
-    if (isGomunkulSkin(item.name)) return false;
+    if (isLimitedSkin(item.name)) return false;
     if (isPatternSkin(item.name) && isRarePattern(item.pattern)) return false;
     if (isSecretSkinName(item.name)) return false;
     return skinItemValue(item) < gameSettings.autoSellThreshold;
@@ -6622,77 +6872,82 @@ function openDimaCase() {
 // so the first skin claimed in the whole game is 1/10, the next one 2/10, and so on.
 
 const GOMUNKUL_TABLE = "gomunkul";
+const TOPORIK_TABLE = "toporik";
 
-async function claimGomunkulSerial() {
+// Generic limited-serial helpers: every limited skin has its own table with rows
+// {serial, owner}. Rows are never deleted, so a claimed serial stays claimed forever.
+
+async function claimLimitedSerial(table, total) {
     if (!db || !lb.playerId) return null;
     for (let attempt = 0; attempt < 6; attempt++) {
-        const {data, error} = await db.from(GOMUNKUL_TABLE).select("serial");
+        const {data, error} = await db.from(table).select("serial");
         if (error) throw error;
         const used = new Set((data || []).map(row => Number(row.serial)));
         let free = 0;
-        for (let n = 1; n <= GOMUNKUL_TOTAL; n++) {
+        for (let n = 1; n <= total; n++) {
             if (!used.has(n)) {
                 free = n;
                 break;
             }
         }
         if (!free) return null;
-        const {error: insertError} = await db.from(GOMUNKUL_TABLE).insert({serial: free, owner: lb.playerId});
+        const {error: insertError} = await db.from(table).insert({serial: free, owner: lb.playerId});
         if (!insertError) return free;
         if (insertError.code !== "23505") throw insertError;
     }
-    throw new Error("Couldn't reserve a GomunkulSkin serial.");
+    throw new Error(`Couldn't reserve a ${table} serial.`);
 }
 
-// Serials are permanent: rows in the gomunkul table are never deleted, so a number
-// that was owned (or sold, upgraded away or removed) can never be obtained again.
-
-// Reserves a serial for a GomunkulSkin drop in a battle. All clients of the same battle
+// Reserves a serial for a limited drop in a battle. All clients of the same battle
 // use the same marker, so they agree on the same serial even when they race.
-async function reserveBattleSerial(marker) {
+async function reserveBattleSerial(marker, table = GOMUNKUL_TABLE, total = GOMUNKUL_TOTAL) {
     if (!db) return null;
     for (let attempt = 0; attempt < 10; attempt++) {
-        const {data, error} = await db.from(GOMUNKUL_TABLE).select("serial, owner");
+        const {data, error} = await db.from(table).select("serial, owner");
         if (error) throw error;
         const rows = data || [];
         const mine = rows.find(row => row.owner === marker);
         if (mine) return Number(mine.serial);
         const used = new Set(rows.map(row => Number(row.serial)));
         let free = 0;
-        for (let n = 1; n <= GOMUNKUL_TOTAL; n++) {
+        for (let n = 1; n <= total; n++) {
             if (!used.has(n)) {
                 free = n;
                 break;
             }
         }
         if (!free) return null;
-        const {error: insertError} = await db.from(GOMUNKUL_TABLE).insert({serial: free, owner: marker});
+        const {error: insertError} = await db.from(table).insert({serial: free, owner: marker});
         if (!insertError) return free;
         if (insertError.code !== "23505") throw insertError;
     }
-    throw new Error("Couldn't reserve a GomunkulSkin serial for the battle.");
+    throw new Error(`Couldn't reserve a ${table} serial for the battle.`);
+}
+
+async function claimGomunkulSerial() {
+    return claimLimitedSerial(GOMUNKUL_TABLE, GOMUNKUL_TOTAL);
 }
 
 // Dev tool: assign an explicit serial number that does not exist yet.
-async function reserveGomunkulSerialFor(serial, owner) {
+async function reserveLimitedSerialFor(table, total, label, serial, owner) {
     const n = Math.round(Number(serial));
-    if (!Number.isInteger(n) || n < 1 || n > GOMUNKUL_TOTAL) {
-        return {ok: false, message: `Serial must be between 1 and ${GOMUNKUL_TOTAL}.`};
+    if (!Number.isInteger(n) || n < 1 || n > total) {
+        return {ok: false, message: `Serial must be between 1 and ${total}.`};
     }
     if (!db) return {ok: false, message: "Offline — no database connection."};
     const existsMessage = (taken) => {
         const free = [];
-        for (let i = 1; i <= GOMUNKUL_TOTAL; i++) if (!taken.has(i)) free.push(i);
+        for (let i = 1; i <= total; i++) if (!taken.has(i)) free.push(i);
         return free.length
-            ? `Serial #${n}/${GOMUNKUL_TOTAL} already exists — pick a free number: ${free.join(", ")}.`
-            : `Serial #${n}/${GOMUNKUL_TOTAL} already exists — all ${GOMUNKUL_TOTAL} serials exist.`;
+            ? `Serial #${n}/${total} already exists — pick a free number: ${free.join(", ")}.`
+            : `Serial #${n}/${total} already exists — all ${total} ${label} serials exist.`;
     };
     try {
-        const {data, error} = await db.from(GOMUNKUL_TABLE).select("serial");
+        const {data, error} = await db.from(table).select("serial");
         if (error) throw error;
         const taken = new Set((data || []).map(row => Number(row.serial)));
         if (taken.has(n)) return {ok: false, message: existsMessage(taken)};
-        const {error: insertError} = await db.from(GOMUNKUL_TABLE).insert({serial: n, owner});
+        const {error: insertError} = await db.from(table).insert({serial: n, owner});
         if (insertError) {
             if (insertError.code === "23505") {
                 taken.add(n);
@@ -6702,30 +6957,59 @@ async function reserveGomunkulSerialFor(serial, owner) {
         }
         return {ok: true, message: ""};
     } catch (err) {
-        console.error("Couldn't reserve GomunkulSkin serial:", err);
+        console.error(`Couldn't reserve ${label} serial:`, err);
         return {ok: false, message: `Couldn't save the serial: ${err.message || "database error"}`};
     }
 }
 
-async function rollbackGomunkulSerial(serial) {
+async function reserveGomunkulSerialFor(serial, owner) {
+    return reserveLimitedSerialFor(GOMUNKUL_TABLE, GOMUNKUL_TOTAL, "GomunkulSkin", serial, owner);
+}
+
+async function reserveToporikSerialFor(serial, owner) {
+    return reserveLimitedSerialFor(TOPORIK_TABLE, TOPORIK_TOTAL, "ToporikSkin", serial, owner);
+}
+
+async function rollbackLimitedSerial(table, total, serial) {
     const n = Math.round(Number(serial));
-    if (!db || !Number.isInteger(n) || n < 1 || n > GOMUNKUL_TOTAL) return;
+    if (!db || !Number.isInteger(n) || n < 1 || n > total) return;
     try {
-        await db.from(GOMUNKUL_TABLE).delete().eq("serial", n);
+        await db.from(table).delete().eq("serial", n);
     } catch (err) {
-        console.warn("Couldn't roll back GomunkulSkin serial:", err);
+        console.warn(`Couldn't roll back ${table} serial:`, err);
+    }
+}
+
+async function rollbackGomunkulSerial(serial) {
+    return rollbackLimitedSerial(GOMUNKUL_TABLE, GOMUNKUL_TOTAL, serial);
+}
+
+async function rollbackToporikSerial(serial) {
+    return rollbackLimitedSerial(TOPORIK_TABLE, TOPORIK_TOTAL, serial);
+}
+
+async function updateLimitedOwner(table, total, serial, owner) {
+    const n = Math.round(Number(serial));
+    if (!db || !Number.isInteger(n) || n < 1 || n > total || !owner) return;
+    try {
+        const {error} = await db.from(table).update({owner}).eq("serial", n);
+        if (error) throw error;
+    } catch (err) {
+        console.warn(`Couldn't update ${table} owner:`, err);
     }
 }
 
 async function updateGomunkulOwner(serial, owner) {
-    const n = Math.round(Number(serial));
-    if (!db || !Number.isInteger(n) || n < 1 || n > GOMUNKUL_TOTAL || !owner) return;
-    try {
-        const {error} = await db.from(GOMUNKUL_TABLE).update({owner}).eq("serial", n);
-        if (error) throw error;
-    } catch (err) {
-        console.warn("Couldn't update GomunkulSkin owner:", err);
-    }
+    return updateLimitedOwner(GOMUNKUL_TABLE, GOMUNKUL_TOTAL, serial, owner);
+}
+
+async function updateToporikOwner(serial, owner) {
+    return updateLimitedOwner(TOPORIK_TABLE, TOPORIK_TOTAL, serial, owner);
+}
+
+function updateLimitedSkinOwner(name, serial, owner) {
+    if (isGomunkulSkin(name)) updateGomunkulOwner(serial, owner);
+    else if (isToporikSkin(name)) updateToporikOwner(serial, owner);
 }
 
 // Gomunkul Case
@@ -7303,6 +7587,308 @@ function openDragonCase() {
     });
 }
 
+function dropCaseReelDrop(drops) {
+    const entry = rollDropCaseEntry(drops);
+    const pattern = isPatternSkin(entry.skin) ? rollPattern() : isToporikSkin(entry.skin) ? 1 : null;
+    return {tier: entry.tier, skin: entry.skin, pattern, value: patternValue(entry.skin, pattern)};
+}
+
+// Eternal Dragon Karambit Case: 93% DimaSkin, 7% Eternal Dragon Karambit
+
+const ETERNAL_CASE_PRICE = 10000;
+
+const ETERNAL_TIERS = {
+    unique: {name: "Unique", cls: "tier-unique"},
+    secret: {name: "Secret", cls: "tier-secret"}
+};
+
+const ETERNAL_CASE_DROPS = [
+    {skin: "DimaSkin", chance: 93, tier: ETERNAL_TIERS.unique},
+    {skin: "Eternal Dragon Karambit", chance: 7, tier: ETERNAL_TIERS.secret}
+];
+
+function eternalReelDrop() {
+    return dropCaseReelDrop(ETERNAL_CASE_DROPS);
+}
+
+function setupEternalCase() {
+    const price = `${formatMoney(ETERNAL_CASE_PRICE)}`;
+    document.getElementById("eternalCasePrice").textContent = price;
+    document.getElementById("openEternalCaseBtn").textContent = `Open Eternal Dragon Karambit Case (${price})`;
+}
+
+function openEternalCase() {
+    openDropCase({
+        kind: "Eternal",
+        price: ETERNAL_CASE_PRICE,
+        drops: ETERNAL_CASE_DROPS,
+        rollEntry: () => rollDropCaseEntry(ETERNAL_CASE_DROPS),
+        rollReel: eternalReelDrop
+    });
+}
+
+// ToporikCase: 10 skins plus a 1% chance at the one-of-one limited ToporikSkin
+
+const TOPORIK_CASE_PRICE = 10000;
+
+const TOPORIK_TIERS = {
+    unique: {name: "Unique", cls: "tier-unique"},
+    secret: {name: "Secret", cls: "tier-secret"},
+    limited: {name: "Limited", cls: "tier-gomun"}
+};
+
+const TOPORIK_CASE_DROPS = [
+    {skin: "DimaSkin", chance: 16.66, tier: TOPORIK_TIERS.unique},
+    {skin: "Galaxy Butterfly", chance: 16.66, tier: TOPORIK_TIERS.unique},
+    {skin: "Blaze AWP", chance: 16.66, tier: TOPORIK_TIERS.unique},
+    {skin: "Royal Butterfly", chance: 10, tier: TOPORIK_TIERS.secret},
+    {skin: "Neon Fang", chance: 10, tier: TOPORIK_TIERS.secret},
+    {skin: "Crimson Ronin", chance: 10, tier: TOPORIK_TIERS.secret},
+    {skin: "Cosmic Ascendant", chance: 5, tier: TOPORIK_TIERS.secret},
+    {skin: "Phantom M4A4", chance: 5, tier: TOPORIK_TIERS.secret},
+    {skin: "Venom Coil AK", chance: 5, tier: TOPORIK_TIERS.secret},
+    {skin: "Ascendant Blade", chance: 4, tier: TOPORIK_TIERS.secret},
+    {skin: TOPORIK_SKIN, chance: 1, tier: TOPORIK_TIERS.limited}
+];
+
+function rollToporikCaseDrop(rng = Math.random, allowToporik = true) {
+    const drops = allowToporik ? TOPORIK_CASE_DROPS : TOPORIK_CASE_DROPS.filter(drop => !isToporikSkin(drop.skin));
+    return rollDropCaseEntry(drops, rng);
+}
+
+function toporikReelDrop() {
+    return dropCaseReelDrop(TOPORIK_CASE_DROPS);
+}
+
+function setupToporikCase() {
+    const price = `${formatMoney(TOPORIK_CASE_PRICE)}`;
+    document.getElementById("toporikCasePrice").textContent = price;
+    document.getElementById("openToporikCaseBtn").textContent = `Open ToporikCase (${price})`;
+}
+
+let toporikOpening = false;
+
+async function openToporikCase() {
+    const button = document.getElementById("openToporikCaseBtn");
+    if (button.disabled || toporikOpening) return;
+
+    const result = document.getElementById("toporikCaseResult");
+    const box = document.getElementById("toporikCaseBox");
+    const value = document.getElementById("toporikCaseValue");
+    const label = document.getElementById("toporikCaseLabel");
+
+    if (balance < TOPORIK_CASE_PRICE) {
+        result.className = "result red";
+        result.textContent = `Not enough cash! You need ${formatMoney(TOPORIK_CASE_PRICE)}.`;
+        return;
+    }
+
+    toporikOpening = true;
+    button.disabled = true;
+    balance -= TOPORIK_CASE_PRICE;
+    updateBalance();
+
+    let entry = rollToporikCaseDrop();
+    let fallback = false;
+    let item = null;
+
+    if (isToporikSkin(entry.skin)) {
+        let serial = null;
+        try {
+            serial = await claimLimitedSerial(TOPORIK_TABLE, TOPORIK_TOTAL);
+        } catch (err) {
+            console.warn("ToporikSkin claim failed:", err);
+        }
+        if (serial == null) {
+            // The one ToporikSkin already exists: roll a regular drop instead.
+            fallback = true;
+            entry = rollToporikCaseDrop(Math.random, false);
+        } else {
+            item = makeSkinItem(entry.skin, serial);
+        }
+    }
+    if (!item) item = makeSkinItem(entry.skin);
+
+    const drop = {tier: entry.tier, skin: item.name, pattern: item.pattern, value: skinItemValue(item)};
+    const toporik = isToporikSkin(item.name);
+
+    const finish = () => {
+        value.innerHTML = `${skinArtHtml(item.name, "is-case", item.pattern)}<span>${skinItemLabel(item)}</span>`;
+        label.textContent = toporik
+            ? `Limited ${item.pattern}/${TOPORIK_TOTAL} · ToporikSkin`
+            : `${entry.tier.name} · ${getSkinArt(item.name).finish}`;
+        setCaseTier(box, entry.tier);
+        box.classList.remove("is-opening");
+        restartAnimation(box, "is-done");
+
+        const autoSold = addDroppedSkin(item);
+        updateInventory();
+        updateUpgradeSelect();
+        announceRareSkin(item);
+        addQuestProgress("cases");
+
+        result.className = "result green";
+        const fallbackNote = fallback ? " The one ToporikSkin already exists, so the case rolled a regular drop." : "";
+        result.innerHTML = autoSold
+            ? `Auto-sold <span class="gold">${skinItemLabel(item)}</span> for <span class="gold">${formatMoney(autoSold)}</span>!`
+            : toporik
+                ? `<strong class="tier-gomun">TOPORIKSKIN 1/1!</strong> You got the one-of-one limited <span class="gold">${skinItemLabel(item)}</span> — worth <span class="gold">${formatMoney(drop.value)}</span>!`
+                : `You got <span class="gold">${skinItemLabel(item)}</span> — worth <span class="gold">${formatMoney(drop.value)}</span>!${fallbackNote}`;
+        if (!skipDropCelebration(item)) {
+            if (toporik) confettiBurst(box, 140, ["#fde68a", "#f59e0b", "#dc2626", "#ffffff", "#facc15"]);
+            else if (entry.tier.cls === "tier-secret" || entry.chance <= 4) confettiBurst(box, 120);
+        }
+        toporikOpening = false;
+        button.disabled = false;
+    };
+
+    if (skipDropReel(item)) {
+        finish();
+        return;
+    }
+
+    box.classList.remove("is-done");
+    box.classList.add("is-opening");
+    label.textContent = "Opening…";
+    result.className = "result gold";
+    result.textContent = "Opening ToporikCase…";
+
+    spinCaseReel({
+        box,
+        roll: toporikReelDrop,
+        renderItem: skinReelItem,
+        winner: drop,
+        finish
+    });
+}
+
+// Rookie Case: a cheap $5 starter case
+
+const ROOKIE_CASE_PRICE = 500;
+
+const ROOKIE_TIERS = {
+    common: {name: "Common", cls: "tier-common"},
+    uncommon: {name: "Uncommon", cls: "tier-uncommon"},
+    rare: {name: "Rare", cls: "tier-rare"},
+    epic: {name: "Epic", cls: "tier-epic"},
+    legendary: {name: "Legendary", cls: "tier-legendary"}
+};
+
+const ROOKIE_CASE_DROPS = [
+    {skin: "Glock", chance: 30, tier: ROOKIE_TIERS.common},
+    {skin: "P250", chance: 25, tier: ROOKIE_TIERS.common},
+    {skin: "M4a1-s", chance: 25, tier: ROOKIE_TIERS.uncommon},
+    {skin: "AK-47", chance: 12, tier: ROOKIE_TIERS.rare},
+    {skin: "USP-S", chance: 5, tier: ROOKIE_TIERS.rare},
+    {skin: "AWP", chance: 2.5, tier: ROOKIE_TIERS.epic},
+    {skin: "Desert Eagle", chance: 0.5, tier: ROOKIE_TIERS.legendary}
+];
+
+function rookieReelDrop() {
+    return dropCaseReelDrop(ROOKIE_CASE_DROPS);
+}
+
+function setupRookieCase() {
+    const price = `${formatMoney(ROOKIE_CASE_PRICE)}`;
+    document.getElementById("rookieCasePrice").textContent = price;
+    document.getElementById("openRookieCaseBtn").textContent = `Open Rookie Case (${price})`;
+}
+
+function openRookieCase() {
+    openDropCase({
+        kind: "Rookie",
+        price: ROOKIE_CASE_PRICE,
+        drops: ROOKIE_CASE_DROPS,
+        rollEntry: () => rollDropCaseEntry(ROOKIE_CASE_DROPS),
+        rollReel: rookieReelDrop
+    });
+}
+
+// Lucky Case: a $25 mid-stakes case
+
+const LUCKY_CASE_PRICE = 2500;
+
+const LUCKY_TIERS = {
+    rare: {name: "Rare", cls: "tier-rare"},
+    epic: {name: "Epic", cls: "tier-epic"},
+    legendary: {name: "Legendary", cls: "tier-legendary"},
+    covert: {name: "Covert", cls: "tier-covert"}
+};
+
+const LUCKY_CASE_DROPS = [
+    {skin: "AK-47", chance: 27, tier: LUCKY_TIERS.rare},
+    {skin: "USP-S", chance: 20, tier: LUCKY_TIERS.rare},
+    {skin: "AWP", chance: 26, tier: LUCKY_TIERS.epic},
+    {skin: "Desert Eagle", chance: 17, tier: LUCKY_TIERS.legendary},
+    {skin: "Stiletto Knife", chance: 7, tier: LUCKY_TIERS.legendary},
+    {skin: "Karambit", chance: 2.5, tier: LUCKY_TIERS.covert},
+    {skin: "M4A4", chance: 0.5, tier: LUCKY_TIERS.covert}
+];
+
+function luckyReelDrop() {
+    return dropCaseReelDrop(LUCKY_CASE_DROPS);
+}
+
+function setupLuckyCase() {
+    const price = `${formatMoney(LUCKY_CASE_PRICE)}`;
+    document.getElementById("luckyCasePrice").textContent = price;
+    document.getElementById("openLuckyCaseBtn").textContent = `Open Lucky Case (${price})`;
+}
+
+function openLuckyCase() {
+    openDropCase({
+        kind: "Lucky",
+        price: LUCKY_CASE_PRICE,
+        drops: LUCKY_CASE_DROPS,
+        rollEntry: () => rollDropCaseEntry(LUCKY_CASE_DROPS),
+        rollReel: luckyReelDrop
+    });
+}
+
+// Prime Case: a $50 high-stakes case
+
+const PRIME_CASE_PRICE = 5000;
+
+const PRIME_TIERS = {
+    rare: {name: "Rare", cls: "tier-rare"},
+    epic: {name: "Epic", cls: "tier-epic"},
+    legendary: {name: "Legendary", cls: "tier-legendary"},
+    covert: {name: "Covert", cls: "tier-covert"},
+    mythic: {name: "Mythic", cls: "tier-mythic"}
+};
+
+const PRIME_CASE_DROPS = [
+    {skin: "AK-47", chance: 10, tier: PRIME_TIERS.rare},
+    {skin: "AWP", chance: 19, tier: PRIME_TIERS.epic},
+    {skin: "FAMAS", chance: 22, tier: PRIME_TIERS.epic},
+    {skin: "Desert Eagle", chance: 24, tier: PRIME_TIERS.legendary},
+    {skin: "Stiletto Knife", chance: 17, tier: PRIME_TIERS.legendary},
+    {skin: "Karambit", chance: 6, tier: PRIME_TIERS.covert},
+    {skin: "M4A4", chance: 1.7, tier: PRIME_TIERS.covert},
+    {skin: "Butterfly Knife", chance: 0.25, tier: PRIME_TIERS.covert},
+    {skin: "Golden AWP", chance: 0.05, tier: PRIME_TIERS.mythic}
+];
+
+function primeReelDrop() {
+    return dropCaseReelDrop(PRIME_CASE_DROPS);
+}
+
+function setupPrimeCase() {
+    const price = `${formatMoney(PRIME_CASE_PRICE)}`;
+    document.getElementById("primeCasePrice").textContent = price;
+    document.getElementById("openPrimeCaseBtn").textContent = `Open Prime Case (${price})`;
+}
+
+function openPrimeCase() {
+    openDropCase({
+        kind: "Prime",
+        price: PRIME_CASE_PRICE,
+        drops: PRIME_CASE_DROPS,
+        rollEntry: () => rollDropCaseEntry(PRIME_CASE_DROPS),
+        rollReel: primeReelDrop
+    });
+}
+
 // Hourly Case: free once every hour; fixed rarity chances, one random skin per open
 
 const HOURLY_CASE_COOLDOWN = 60 * 60 * 1000;
@@ -7516,6 +8102,36 @@ const CASE_MENU_META = {
         sub: "8 exclusive dragon skins — with a 1% chance at the Secret Celestial Dragon AWP.",
         price: () => DRAGON_CASE_PRICE,
         art: "dragon"
+    },
+    eternal: {
+        title: "Eternal Dragon Karambit Case",
+        sub: "93% DimaSkin, 7% Eternal Dragon Karambit — one of the two, every open.",
+        price: () => ETERNAL_CASE_PRICE,
+        art: "eternal"
+    },
+    toporik: {
+        title: "ToporikCase",
+        sub: "10 skins plus a 1% chance at the one-of-one limited ToporikSkin.",
+        price: () => TOPORIK_CASE_PRICE,
+        art: "toporik"
+    },
+    rookie: {
+        title: "Rookie Case",
+        sub: "A cheap $5 starter case — with a 0.5% shot at the Desert Eagle.",
+        price: () => ROOKIE_CASE_PRICE,
+        art: "rookie"
+    },
+    lucky: {
+        title: "Lucky Case",
+        sub: "A $25 mid-stakes case — chase the Karambit and M4A4.",
+        price: () => LUCKY_CASE_PRICE,
+        art: "lucky"
+    },
+    prime: {
+        title: "Prime Case",
+        sub: "A $50 high-stakes case — rare Butterfly Knife and Golden AWP inside.",
+        price: () => PRIME_CASE_PRICE,
+        art: "prime"
     }
 };
 
@@ -7605,6 +8221,18 @@ function caseMenuEntries(kind) {
             cls: drop.tier.cls,
             chance: drop.chance,
             note: getSkinArt(drop.skin).finish
+        }));
+    }
+    const namedDrops = {eternal: ETERNAL_CASE_DROPS, toporik: TOPORIK_CASE_DROPS, rookie: ROOKIE_CASE_DROPS, lucky: LUCKY_CASE_DROPS, prime: PRIME_CASE_DROPS};
+    if (namedDrops[kind]) {
+        return namedDrops[kind].map(drop => ({
+            skin: drop.skin,
+            tier: drop.tier.name,
+            cls: drop.tier.cls,
+            chance: drop.chance,
+            note: isLimitedSkin(drop.skin)
+                ? (isToporikSkin(drop.skin) ? `Only ${TOPORIK_TOTAL} exists in the whole game` : `Only ${GOMUNKUL_TOTAL} exist in the whole game`)
+                : isPatternSkin(drop.skin) ? "Rolls a pattern #001–#1000" : getSkinArt(drop.skin).finish
         }));
     }
     return GOMUN_CASE_DROPS.map(drop => ({
@@ -7753,6 +8381,63 @@ const battleCases = {
             const pattern = isPatternSkin(entry.skin) ? rollPattern(rng) : null;
             return {tier: entry.tier, skin: entry.skin, pattern, value: patternValue(entry.skin, pattern), label: skinItemLabel({name: entry.skin, pattern})};
         }
+    },
+    eternal: {
+        price: ETERNAL_CASE_PRICE,
+        art: "eternal",
+        reelRoll: eternalReelDrop,
+        renderItem: skinReelItem,
+        roll(rng = Math.random) {
+            const entry = rollDropCaseEntry(ETERNAL_CASE_DROPS, rng);
+            return {tier: entry.tier, skin: entry.skin, pattern: null, value: patternValue(entry.skin, null), label: entry.skin};
+        }
+    },
+    toporik: {
+        price: TOPORIK_CASE_PRICE,
+        art: "toporik",
+        reelRoll: toporikReelDrop,
+        renderItem: skinReelItem,
+        roll(rng = Math.random) {
+            const entry = rollToporikCaseDrop(rng);
+            const toporik = isToporikSkin(entry.skin);
+            return {
+                tier: entry.tier,
+                skin: entry.skin,
+                pattern: null,
+                value: toporik ? 0 : patternValue(entry.skin, null),
+                label: entry.skin
+            };
+        }
+    },
+    rookie: {
+        price: ROOKIE_CASE_PRICE,
+        art: "rookie",
+        reelRoll: rookieReelDrop,
+        renderItem: skinReelItem,
+        roll(rng = Math.random) {
+            const entry = rollDropCaseEntry(ROOKIE_CASE_DROPS, rng);
+            return {tier: entry.tier, skin: entry.skin, pattern: null, value: patternValue(entry.skin, null), label: entry.skin};
+        }
+    },
+    lucky: {
+        price: LUCKY_CASE_PRICE,
+        art: "lucky",
+        reelRoll: luckyReelDrop,
+        renderItem: skinReelItem,
+        roll(rng = Math.random) {
+            const entry = rollDropCaseEntry(LUCKY_CASE_DROPS, rng);
+            return {tier: entry.tier, skin: entry.skin, pattern: null, value: patternValue(entry.skin, null), label: entry.skin};
+        }
+    },
+    prime: {
+        price: PRIME_CASE_PRICE,
+        art: "prime",
+        reelRoll: primeReelDrop,
+        renderItem: skinReelItem,
+        roll(rng = Math.random) {
+            const entry = rollDropCaseEntry(PRIME_CASE_DROPS, rng);
+            return {tier: entry.tier, skin: entry.skin, pattern: null, value: patternValue(entry.skin, null), label: entry.skin};
+        }
     }
 };
 
@@ -7853,19 +8538,29 @@ async function resolveGomunBattleSerials(roundDrops, rng, marker, caseType) {
     for (const drops of roundDrops) {
         for (const drop of drops) {
             const dropIndex = index++;
-            if (!isGomunkulSkin(drop.skin)) continue;
+            if (!isLimitedSkin(drop.skin)) continue;
+            const toporik = isToporikSkin(drop.skin);
+            const table = toporik ? TOPORIK_TABLE : GOMUNKUL_TABLE;
+            const total = toporik ? TOPORIK_TOTAL : GOMUNKUL_TOTAL;
             const dropMarker = `battle:${marker}:${dropIndex}`;
             let serial = null;
             if (db) {
                 try {
-                    serial = await reserveBattleSerial(dropMarker);
+                    serial = await reserveBattleSerial(dropMarker, table, total);
                 } catch (err) {
-                    console.warn("GomunkulSkin serial reservation failed:", err);
+                    console.warn(`${drop.skin} serial reservation failed:`, err);
                 }
             }
             if (serial == null) {
                 // Every serial already exists: re-roll as a regular drop from the same case.
-                if (caseType === "secret") {
+                if (toporik) {
+                    const entry = rollToporikCaseDrop(rng, false);
+                    drop.tier = entry.tier;
+                    drop.skin = entry.skin;
+                    drop.pattern = null;
+                    drop.value = patternValue(entry.skin, null);
+                    drop.label = entry.skin;
+                } else if (caseType === "secret") {
                     let entry = rollSecretCaseDrop(rng);
                     for (let guard = 0; guard < 20 && isGomunkulSkin(entry.skin); guard++) entry = rollSecretCaseDrop(rng);
                     if (isGomunkulSkin(entry.skin)) entry = SECRET_CASE_DROPS.find(d => !isGomunkulSkin(d.skin)) || SECRET_CASE_DROPS[0];
@@ -7886,8 +8581,8 @@ async function resolveGomunBattleSerials(roundDrops, rng, marker, caseType) {
                 drop.reservedMarker = null;
             } else {
                 drop.pattern = serial;
-                drop.value = gomunkulValue(serial);
-                drop.label = `${GOMUNKUL_SKIN} #${serial}/${GOMUNKUL_TOTAL}`;
+                drop.value = limitedSkinValue(drop.skin, serial);
+                drop.label = `${drop.skin} #${serial}/${total}`;
                 drop.reservedMarker = dropMarker;
             }
         }
@@ -7936,7 +8631,7 @@ async function runBattle({type, rounds, cost, players: roster, rng, onFinish, ba
     for (let r = 0; r < rounds; r++) {
         planned.push(players.map(() => battleCase.roll(rng)));
     }
-    if (type === "gomun" || type === "secret" || planned.some(drops => drops.some(drop => isGomunkulSkin(drop.skin)))) {
+    if (type === "gomun" || type === "secret" || type === "toporik" || planned.some(drops => drops.some(drop => isLimitedSkin(drop.skin)))) {
         const marker = String(battleId || `local-${Math.floor(Math.random() * 1e9)}`);
         try {
             await resolveGomunBattleSerials(planned, rng, marker, type);
@@ -8043,7 +8738,7 @@ function finishBattle(players, type, cost, rng = Math.random, onFinish) {
             updateUpgradeSelect();
             for (const drop of allDrops) {
                 if (drop.reservedMarker && drop.pattern != null) {
-                    updateGomunkulOwner(drop.pattern, lb.playerId || online.clientId || "player");
+                    updateLimitedSkinOwner(drop.skin, drop.pattern, lb.playerId || online.clientId || "player");
                 }
             }
             for (const skin of kept) announceRareSkin(skin);
@@ -8080,7 +8775,7 @@ function finishBattle(players, type, cost, rng = Math.random, onFinish) {
 
 const BATTLE_TABLE = "battle";
 const BATTLE_ROOM_MAX_AGE = 30 * 60 * 1000;
-const BATTLE_CASE_NAMES = {skin: "All-Skins Case", dima: "DimaCase", gomun: "Gomunkul Case", secret: "Secret Case", qoder: "Qoder Case", nebula: "Nebula Case", dragon: "Dragon Case"};
+const BATTLE_CASE_NAMES = {skin: "All-Skins Case", dima: "DimaCase", gomun: "Gomunkul Case", secret: "Secret Case", qoder: "Qoder Case", nebula: "Nebula Case", dragon: "Dragon Case", eternal: "Eternal Dragon Karambit Case", toporik: "ToporikCase", rookie: "Rookie Case", lucky: "Lucky Case", prime: "Prime Case"};
 
 const online = {
     db: null,
@@ -8298,7 +8993,7 @@ function notifyBattleRooms(id) {
 
 // Global rare-drop announcements (Supabase Realtime broadcast)
 
-const RARE_ANNOUNCE_TIERS = {GomunkulSkin: "tier-gomun", "Royal Butterfly": "tier-secret", "Supernova Deagle": "tier-secret", "Eclipse AWP": "tier-secret", "Ascendant Blade": "tier-secret", "Cosmic Ascendant": "tier-secret", "Celestial Dragon AWP": "tier-secret"};
+const RARE_ANNOUNCE_TIERS = {GomunkulSkin: "tier-gomun", ToporikSkin: "tier-gomun", "Royal Butterfly": "tier-secret", "Supernova Deagle": "tier-secret", "Eclipse AWP": "tier-secret", "Ascendant Blade": "tier-secret", "Cosmic Ascendant": "tier-secret", "Celestial Dragon AWP": "tier-secret", "Neon Fang": "tier-secret", "Crimson Ronin": "tier-secret", "Phantom M4A4": "tier-secret", "Venom Coil AK": "tier-secret", "Eternal Dragon Karambit": "tier-secret"};
 const seenRareAnnouncements = new Set();
 let rareBannerEl = null;
 let rareBannerQueue = [];
@@ -8326,7 +9021,7 @@ function playSecretDrop(skin, pattern) {
         <div class="secret-ring r2"></div>
         <div class="secret-ring r3"></div>
         <div class="secret-core">
-            <div class="secret-kicker">${tier === "tier-gomun" ? "👑 GomunkulSkin drop!" : "🔥 Secret drop!"}</div>
+            <div class="secret-kicker">${skin === TOPORIK_SKIN ? "🪓 ToporikSkin drop!" : tier === "tier-gomun" ? "👑 GomunkulSkin drop!" : "🔥 Secret drop!"}</div>
             <div class="secret-art-wrap">${skinArtHtml(skin, "is-secret", pattern)}</div>
             <div class="secret-name">${escapeHtml(label)}</div>
             <div class="secret-sub">CONGRATULATIONS — YOU GOT A SECRET SKIN!</div>
@@ -8373,9 +9068,9 @@ function showRareAnnouncement(payload) {
         if (seenRareAnnouncements.size > 300) seenRareAnnouncements.delete(seenRareAnnouncements.values().next().value);
     }
     let pattern = null;
-    if (payload.pattern != null && (isPatternSkin(skin) || isGomunkulSkin(skin))) {
+    if (payload.pattern != null && (isPatternSkin(skin) || isLimitedSkin(skin))) {
         const p = Math.round(Number(payload.pattern));
-        if (isGomunkulSkin(skin) ? (p >= 1 && p <= GOMUNKUL_TOTAL) : (p >= 1 && p <= PATTERN_COUNT)) pattern = p;
+        if (isLimitedSkin(skin) ? (p >= 1 && p <= limitedSkinTotal(skin)) : (p >= 1 && p <= PATTERN_COUNT)) pattern = p;
     }
     const name = String(payload.name || "").trim().slice(0, 24) || "Someone";
     rareBannerQueue.push({skin, pattern, name});
@@ -8394,7 +9089,7 @@ function pumpRareBanner() {
     }
     const a = rareBannerQueue.shift();
     const tier = RARE_ANNOUNCE_TIERS[a.skin];
-    const kicker = tier === "tier-secret" ? "🔥 Secret drop!" : tier === "tier-gomun" ? "👑 GomunkulSkin drop!" : "🎉 Rare drop!";
+    const kicker = a.skin === TOPORIK_SKIN ? "🪓 ToporikSkin drop!" : tier === "tier-secret" ? "🔥 Secret drop!" : tier === "tier-gomun" ? "👑 GomunkulSkin drop!" : "🎉 Rare drop!";
     const label = skinItemLabel({name: a.skin, pattern: a.pattern});
     rareBannerEl.innerHTML = `<div class="ra-banner ${tier}">
         ${skinArtHtml(a.skin, "is-ra", a.pattern)}
@@ -10954,7 +11649,9 @@ function updateDevAccess() {
 
 function devRefresh() {
     const skinOptions = shop.map(skin => `<option value="${skin.name}">${skin.name} · ${formatMoney(skin.price)}</option>`).join("");
-    const giveOptions = skinOptions + `<option value="${GOMUNKUL_SKIN}">${GOMUNKUL_SKIN} · limited (serial 1–${GOMUNKUL_TOTAL} required)</option>`;
+    const giveOptions = skinOptions
+        + `<option value="${GOMUNKUL_SKIN}">${GOMUNKUL_SKIN} · limited (serial 1–${GOMUNKUL_TOTAL} required)</option>`
+        + `<option value="${TOPORIK_SKIN}">${TOPORIK_SKIN} · limited (serial 1–${TOPORIK_TOTAL} required)</option>`;
     const selfSelect = document.getElementById("devSkinSelect");
     const giftSelect = document.getElementById("devGiftSkinSelect");
     const bestSelect = document.getElementById("devBestDropSelect");
@@ -10974,29 +11671,29 @@ async function devLoadGomunSerials() {
     const selfHint = document.getElementById("devSkinSerialHint");
     const giftHint = document.getElementById("devGiftSerialHint");
     if (!selfSelect || !giftSelect || !selfHint || !giftHint) return;
-    const wantSelf = selfSelect.value === GOMUNKUL_SKIN;
-    const wantGift = giftSelect.value === GOMUNKUL_SKIN;
-    if (!wantSelf) selfHint.textContent = "";
-    if (!wantGift) giftHint.textContent = "";
-    if (!wantSelf && !wantGift) return;
-    let text;
-    if (!db) {
-        text = "Offline — no database connection.";
-    } else {
+    const selfLimited = isLimitedSkin(selfSelect.value);
+    const giftLimited = isLimitedSkin(giftSelect.value);
+    if (!selfLimited) selfHint.textContent = "";
+    if (!giftLimited) giftHint.textContent = "";
+    if (!selfLimited && !giftLimited) return;
+    const hintFor = async name => {
+        if (!db) return "Offline — no database connection.";
         try {
-            const {data, error} = await db.from(GOMUNKUL_TABLE).select("serial");
+            const table = isToporikSkin(name) ? TOPORIK_TABLE : GOMUNKUL_TABLE;
+            const total = limitedSkinTotal(name);
+            const {data, error} = await db.from(table).select("serial");
             if (error) throw error;
             const taken = new Set((data || []).map(row => Number(row.serial)));
             const free = [];
-            for (let n = 1; n <= GOMUNKUL_TOTAL; n++) if (!taken.has(n)) free.push(n);
-            text = free.length ? `Available serials that don't exist yet: ${free.join(", ")}` : "All serials already exist.";
+            for (let n = 1; n <= total; n++) if (!taken.has(n)) free.push(n);
+            return free.length ? `Available serials that don't exist yet: ${free.join(", ")}` : "All serials already exist.";
         } catch (err) {
-            console.warn("Couldn't load GomunkulSkin serials:", err);
-            text = "Couldn't load serials.";
+            console.warn(`Couldn't load ${name} serials:`, err);
+            return "Couldn't load serials.";
         }
-    }
-    if (selfSelect.value === GOMUNKUL_SKIN) selfHint.textContent = text;
-    if (giftSelect.value === GOMUNKUL_SKIN) giftHint.textContent = text;
+    };
+    if (isLimitedSkin(selfSelect.value)) selfHint.textContent = await hintFor(selfSelect.value);
+    if (isLimitedSkin(giftSelect.value)) giftHint.textContent = await hintFor(giftSelect.value);
 }
 
 async function devLoadPlayers() {
@@ -11104,10 +11801,10 @@ async function devRemoveSkin() {
     const item = select.value === "" ? null : devRemoveTargetInv[Number(select.value)];
     if (!item) return toast("Pick a skin from their profile first.", "red");
     if (!(await devSendRemoval({to_player: target.id, type: "skin", amount: 0, skin: item.name, pattern: item.pattern ?? null}))) return;
-    const gomun = isGomunkulSkin(item.name);
+    const limitedTotal = isLimitedSkin(item.name) ? limitedSkinTotal(item.name) : 0;
     const status = document.getElementById("devRemoveStatus");
     status.className = "result green";
-    status.textContent = `Will remove ${skinItemLabel(item)} from ${target.name} when their game checks.${gomun ? ` Serial ${item.pattern}/${GOMUNKUL_TOTAL} is retired forever — it can never be obtained again.` : ""}`;
+    status.textContent = `Will remove ${skinItemLabel(item)} from ${target.name} when their game checks.${limitedTotal ? ` Serial ${item.pattern}/${limitedTotal} is retired forever — it can never be obtained again.` : ""}`;
     toast(`Removal sent for ${target.name}.`, "green");
     devLoadRemoveSkins();
 }
@@ -11167,11 +11864,12 @@ function devParsePattern(input) {
     return {ok: true, value: p};
 }
 
-function devParseGomunSerial(input) {
+function devParseGomunSerial(input, name = GOMUNKUL_SKIN) {
+    const total = limitedSkinTotal(name);
     const raw = input.value.trim();
     const n = Math.round(Number(raw));
-    if (!raw || !Number.isInteger(n) || n < 1 || n > GOMUNKUL_TOTAL) {
-        toast(`Enter a serial number 1–${GOMUNKUL_TOTAL} for GomunkulSkin.`, "red");
+    if (!raw || !Number.isInteger(n) || n < 1 || n > total) {
+        toast(`Enter a serial number 1–${total} for ${name}.`, "red");
         return null;
     }
     return n;
@@ -11188,13 +11886,16 @@ async function devGiveSelfSkin() {
         status.className = ok ? "result green" : "result red";
         status.textContent = text;
     };
-    if (isGomunkulSkin(name)) {
-        const serial = devParseGomunSerial(patternInput);
+    if (isLimitedSkin(name)) {
+        const serial = devParseGomunSerial(patternInput, name);
         if (serial == null) {
-            setStatus(false, `Enter a serial number 1–${GOMUNKUL_TOTAL} for GomunkulSkin.`);
+            setStatus(false, `Enter a serial number 1–${limitedSkinTotal(name)} for ${name}.`);
             return;
         }
-        const reserved = await reserveGomunkulSerialFor(serial, lb.playerId || "dev");
+        const owner = lb.playerId || "dev";
+        const reserved = isToporikSkin(name)
+            ? await reserveToporikSerialFor(serial, owner)
+            : await reserveGomunkulSerialFor(serial, owner);
         if (!reserved.ok) {
             setStatus(false, reserved.message);
             devLoadGomunSerials();
@@ -11276,14 +11977,17 @@ async function devGiftSkin() {
     const status = document.getElementById("devGiftStatus");
     if (!target.id) return toast("Pick a player first.", "red");
     if (!isKnownSkin(skinName)) return toast("Pick a skin first.", "red");
-    if (isGomunkulSkin(skinName)) {
-        const serial = devParseGomunSerial(patternInput);
+    if (isLimitedSkin(skinName)) {
+        const serial = devParseGomunSerial(patternInput, skinName);
         if (serial == null) {
             status.className = "result red";
-            status.textContent = `Enter a serial number 1–${GOMUNKUL_TOTAL} for GomunkulSkin.`;
+            status.textContent = `Enter a serial number 1–${limitedSkinTotal(skinName)} for ${skinName}.`;
             return;
         }
-        const reserved = await reserveGomunkulSerialFor(serial, target.id);
+        const toporik = isToporikSkin(skinName);
+        const reserved = toporik
+            ? await reserveToporikSerialFor(serial, target.id)
+            : await reserveGomunkulSerialFor(serial, target.id);
         if (!reserved.ok) {
             status.className = "result red";
             status.textContent = reserved.message;
@@ -11293,9 +11997,11 @@ async function devGiftSkin() {
         if (await devSendGift({to_player: target.id, type: "skin", skin: skinName, pattern: serial})) {
             patternInput.value = "";
             status.className = "result green";
-            status.textContent = `Sent ${GOMUNKUL_SKIN} #${serial}/${GOMUNKUL_TOTAL} to ${target.name}.`;
+            status.textContent = `Sent ${skinName} #${serial}/${limitedSkinTotal(skinName)} to ${target.name}.`;
             devLoadGomunSerials();
             toast(`Gift sent to ${target.name}!`, "green");
+        } else if (toporik) {
+            await rollbackToporikSerial(serial);
         } else {
             await rollbackGomunkulSerial(serial);
         }
@@ -11406,13 +12112,19 @@ async function devResetEveryone(btn) {
             ignore(db.from(REMOVALS_TABLE).update({claimed: true}).eq("claimed", false))
         ]);
 
-        // Free every GomunkulSkin serial so the 1–10 serials can be obtained again after the wipe.
+        // Free every limited serial so GomunkulSkin 1–10 and ToporikSkin 1/1 can be obtained again after the wipe.
         let gomunError = null;
         {
             const {error} = await db.from(GOMUNKUL_TABLE).delete().neq("serial", 0);
             if (error) gomunError = error;
         }
         if (gomunError) errors.push(`gomunkul (${gomunError.message || "error"})`);
+        let toporikError = null;
+        {
+            const {error} = await db.from(TOPORIK_TABLE).delete().neq("serial", 0);
+            if (error) toporikError = error;
+        }
+        if (toporikError) errors.push(`toporik (${toporikError.message || "error"})`);
 
         const others = players.filter(row => row.player_id !== lb.playerId);
         let resetQueued = 0;
@@ -11989,7 +12701,7 @@ async function acceptTrade(id) {
     if (reqSkin) {
         const idx = inventory.findIndex(it => it.name === reqSkin.name && (it.pattern ?? null) === reqSkin.pattern);
         if (idx !== -1) inventory.splice(idx, 1);
-        if (isGomunkulSkin(reqSkin.name) && reqSkin.pattern != null) updateGomunkulOwner(reqSkin.pattern, t.from_player);
+        if (isLimitedSkin(reqSkin.name) && reqSkin.pattern != null) updateLimitedSkinOwner(reqSkin.name, reqSkin.pattern, t.from_player);
     }
     balance -= reqCoins;
     const parts = [];
@@ -12001,7 +12713,7 @@ async function acceptTrade(id) {
         if (entry) {
             inventory.push(entry);
             parts.push(skinItemLabel(entry));
-            if (isGomunkulSkin(entry.name)) updateGomunkulOwner(entry.pattern, lb.playerId);
+            if (isLimitedSkin(entry.name)) updateLimitedSkinOwner(entry.name, entry.pattern, lb.playerId);
         }
     }
     const offerCoins = Math.round(Number(t.offer_coins) || 0);
@@ -12141,11 +12853,11 @@ async function processTrades() {
                     if (entry) {
                         inventory.push(entry);
                         got.push(skinItemLabel(entry));
-                        if (isGomunkulSkin(entry.name)) updateGomunkulOwner(entry.pattern, lb.playerId);
+                        if (isLimitedSkin(entry.name)) updateLimitedSkinOwner(entry.name, entry.pattern, lb.playerId);
                     }
                 }
-                if (t.offer_skin && isGomunkulSkin(t.offer_skin) && t.offer_pattern != null) {
-                    updateGomunkulOwner(t.offer_pattern, t.to_player);
+                if (t.offer_skin && isLimitedSkin(t.offer_skin) && t.offer_pattern != null) {
+                    updateLimitedSkinOwner(t.offer_skin, t.offer_pattern, t.to_player);
                 }
                 const rc = Math.round(Number(t.request_coins) || 0);
                 if (rc > 0) {
@@ -12226,7 +12938,7 @@ const CONTRACT_TIERS = [
 const CONTRACT_REVEAL_MS = 1900;
 const CONTRACT_REVEAL_TICK_MS = 85;
 const CONTRACT_IDLE_TEXT = "Select 3–10 skins from your inventory to sign a contract.";
-const contractShopNames = shop.map(entry => entry.name).filter(name => !CASE_EXCLUSIVE_SKINS.has(name));
+const contractShopNames = shop.map(entry => entry.name).filter(name => !CASE_EXCLUSIVE_SKINS.has(name) && !SHOP_ONLY_SKINS.has(name));
 
 let contractSelection = [];
 let contractRolling = false;
@@ -12237,6 +12949,7 @@ let contractRevealToken = 0;
 function contractLockReason(item) {
     if (isItemPinned(item)) return "Pinned — unpin it in your inventory to use it";
     if (isGomunkulSkin(item.name)) return "GomunkulSkin is a limited serial (1/10–10/10) — protected";
+    if (isToporikSkin(item.name)) return "ToporikSkin is a one-of-one limited skin (1/1) — protected";
     if (isPatternSkin(item.name) && isRarePattern(item.pattern)) return `Rare pattern #${formatPattern(item.pattern)} — protected`;
     return "";
 }
@@ -12733,11 +13446,11 @@ function loadProgress() {
         const known = new Set(shop.map(skin => skin.name));
         inventory = data.inventory.map(entry => {
             if (typeof entry === "string") {
-                if (isGomunkulSkin(entry)) return null;
+                if (isLimitedSkin(entry)) return null;
                 return known.has(entry) ? makeSkinItem(entry) : null;
             }
             if (!entry || typeof entry !== "object") return null;
-            if (isGomunkulSkin(entry.name)) return withItemPinned(withItemContractTag(withItemValue(normalizeSkinEntry(entry.name, entry.pattern), entry.value), entry.contract === true), entry.pinned === true);
+            if (isLimitedSkin(entry.name)) return withItemPinned(withItemContractTag(withItemValue(normalizeSkinEntry(entry.name, entry.pattern), entry.value), entry.contract === true), entry.pinned === true);
             if (!known.has(entry.name)) return null;
             return withItemPinned(withItemContractTag(withItemValue(makeSkinItem(entry.name, entry.pattern ?? undefined), entry.value), entry.contract === true), entry.pinned === true);
         }).filter(Boolean);
@@ -12880,6 +13593,11 @@ setupSecretCase();
 setupQoderCase();
 setupNebulaCase();
 setupDragonCase();
+setupEternalCase();
+setupToporikCase();
+setupRookieCase();
+setupLuckyCase();
+setupPrimeCase();
 setupHourlyCase();
 renderSettingsUI();
 setupMines();
