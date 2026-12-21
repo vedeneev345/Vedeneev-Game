@@ -2328,7 +2328,7 @@ button.tr-secondary { background: linear-gradient(to bottom, #ff8f8f, #e5484d); 
 
 .skin-svg { transition: transform 0.2s ease; }
 
-.skin-svg.is-prism { animation: prismHue 4s linear infinite; }
+.skin-svg.is-prism { animation: prismHue 4s linear infinite; will-change: filter; }
 
 @keyframes prismHue {
     to { filter: hue-rotate(360deg) drop-shadow(0 0 6px var(--rarity)); }
@@ -2556,9 +2556,7 @@ body.case-menu-open { overflow: hidden; }
     justify-content: center;
     padding: 24px 14px 40px;
     overflow-y: auto;
-    background: rgba(8, 10, 18, 0.82);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    background: rgba(8, 10, 18, 0.92);
 }
 .case-menu-overlay.hidden { display: none; }
 
@@ -2653,9 +2651,7 @@ body.settings-open { overflow: hidden; }
     justify-content: center;
     padding: 24px 14px 40px;
     overflow-y: auto;
-    background: rgba(8, 10, 18, 0.82);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    background: rgba(8, 10, 18, 0.92);
 }
 .settings-overlay.hidden { display: none; }
 .settings-modal {
@@ -3806,7 +3802,6 @@ footer { color: #b9cbe4; }
     border-radius: 50%;
     background: #ffffff;
     opacity: var(--o, 0.8);
-    box-shadow: 0 0 6px rgba(191, 228, 255, 0.9);
     animation: snowfall-fall var(--dur, 12s) linear var(--delay, 0s) infinite;
     will-change: transform;
 }
@@ -3956,26 +3951,26 @@ footer { color: #b9cbe4; }
 }
 .live-feed-card.is-glow {
     border-color: color-mix(in srgb, var(--feed-color, #facc15) 65%, transparent);
-    animation: feedGlowPulse 1.8s ease-in-out infinite;
+    box-shadow: 0 0 9px color-mix(in srgb, var(--feed-color, #facc15) 60%, transparent), inset 0 0 6px color-mix(in srgb, var(--feed-color, #facc15) 20%, transparent);
 }
 .live-feed-card.is-glow::after {
     box-shadow: 0 0 8px var(--feed-color, #facc15), 0 0 14px color-mix(in srgb, var(--feed-color, #facc15) 70%, transparent);
 }
 .live-feed-card.is-new { animation: feedSlideIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-.live-feed-card.is-new.is-glow {
-    animation: feedSlideIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both, feedGlowPulse 1.8s ease-in-out 0.4s infinite;
-}
 @keyframes feedSlideIn {
     from { opacity: 0; transform: translateX(-24px) scale(0.94); }
     to { opacity: 1; transform: translateX(0) scale(1); }
 }
-@keyframes feedGlowPulse {
-    0%, 100% { box-shadow: 0 0 5px color-mix(in srgb, var(--feed-color, #facc15) 40%, transparent), inset 0 0 4px color-mix(in srgb, var(--feed-color, #facc15) 14%, transparent); }
-    50% { box-shadow: 0 0 12px color-mix(in srgb, var(--feed-color, #facc15) 80%, transparent), inset 0 0 8px color-mix(in srgb, var(--feed-color, #facc15) 28%, transparent); }
-}
 @media (prefers-reduced-motion: reduce) {
-    .live-feed-card.is-new, .live-feed-card.is-glow, .live-feed-card.is-new.is-glow { animation: none; }
+    .live-feed-card.is-new { animation: none; }
 }
+
+/* Performance mode: stops the always-running decorative animations */
+body.perf-lite .snowfall { display: none; }
+body.perf-lite .bg-map .clouds-layer,
+body.perf-lite .case-art,
+body.perf-lite .skin-svg.is-prism,
+body.perf-lite .live-feed-card.is-new { animation: none; }
 </style>
 </head>
 
@@ -5185,6 +5180,13 @@ footer { color: #b9cbe4; }
                 </div>
                 <button type="button" class="settings-toggle" id="setLiveFeed" onclick="toggleSetting('liveFeed')" aria-pressed="true">ON</button>
             </div>
+            <div class="settings-row" id="settingsLiteRow">
+                <div class="settings-info">
+                    <strong>⚡ Performance Mode</strong>
+                    <span>Turns off the falling snow, background, glow and prism animations, and most effects (instant case results, no confetti). Use this if the game feels laggy.</span>
+                </div>
+                <button type="button" class="settings-toggle" id="setLite" onclick="toggleSetting('liteMode')" aria-pressed="false">OFF</button>
+            </div>
         </div>
         <p class="settings-foot">Saved automatically in this browser.</p>
     </div>
@@ -5896,7 +5898,8 @@ let maxReward = 0;
 
 // Animations
 
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const osReduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let reduceMotion = osReduceMotion;
 
 function restartAnimation(el, className) {
     el.classList.remove(className);
@@ -6110,6 +6113,7 @@ function showPage(page) {
     updateInventory();
     updateUpgradeSelect();
     if (page === "contracts") renderContracts();
+    if (page === "battle") refreshBattleRooms();
     if (page === "pass") updateBattlePass();
     if (page === "leaderboard") refreshLeaderboard();
     if (page === "profile") updateProfilePage();
@@ -7236,7 +7240,12 @@ function autoOpenAction() {
 // Settings (saved separately from game progress in localStorage)
 
 const SETTINGS_KEY = "skinUpgradeSettings";
-const gameSettings = {skipSecret: false, skipGomun: false, autoSell: false, autoSellThreshold: 500, liveFeed: true};
+const gameSettings = {skipSecret: false, skipGomun: false, autoSell: false, autoSellThreshold: 500, liveFeed: true, liteMode: false};
+
+function applyLiteMode() {
+    reduceMotion = osReduceMotion || gameSettings.liteMode === true;
+    document.body.classList.toggle("perf-lite", gameSettings.liteMode === true);
+}
 
 function loadSettings() {
     try {
@@ -7246,6 +7255,7 @@ function loadSettings() {
         gameSettings.skipGomun = data.skipGomun === true;
         gameSettings.autoSell = data.autoSell === true;
         gameSettings.liveFeed = data.liveFeed !== false;
+        gameSettings.liteMode = data.liteMode === true;
         if (typeof data.autoSellThreshold === "number" && Number.isFinite(data.autoSellThreshold) && data.autoSellThreshold >= 0) {
             gameSettings.autoSellThreshold = Math.round(data.autoSellThreshold);
         }
@@ -7259,7 +7269,7 @@ function saveSettings() {
 }
 
 function renderSettingsUI() {
-    const map = {skipSecret: "setSkipSecret", skipGomun: "setSkipGomun", autoSell: "setAutoSell", liveFeed: "setLiveFeed"};
+    const map = {skipSecret: "setSkipSecret", skipGomun: "setSkipGomun", autoSell: "setAutoSell", liveFeed: "setLiveFeed", liteMode: "setLite"};
     Object.keys(map).forEach(key => {
         const btn = document.getElementById(map[key]);
         if (!btn) return;
@@ -7267,13 +7277,14 @@ function renderSettingsUI() {
         btn.setAttribute("aria-pressed", String(gameSettings[key]));
         btn.textContent = gameSettings[key] ? "ON" : "OFF";
     });
-    const rows = {settingsSkipSecretRow: gameSettings.skipSecret, settingsSkipGomunRow: gameSettings.skipGomun, settingsAutoSellRow: gameSettings.autoSell, settingsLiveFeedRow: gameSettings.liveFeed};
+    const rows = {settingsSkipSecretRow: gameSettings.skipSecret, settingsSkipGomunRow: gameSettings.skipGomun, settingsAutoSellRow: gameSettings.autoSell, settingsLiveFeedRow: gameSettings.liveFeed, settingsLiteRow: gameSettings.liteMode};
     Object.keys(rows).forEach(id => {
         const row = document.getElementById(id);
         if (row) row.classList.toggle("is-on", rows[id]);
     });
     renderAutoOpenUI();
     applyLiveFeedVisibility();
+    applyLiteMode();
 }
 
 function openSettings() {
@@ -7310,6 +7321,8 @@ function toggleSetting(key) {
         toast(gameSettings.skipGomun ? "👑 Skip GomunkulSkin Animation ON." : "Skip GomunkulSkin Animation OFF.");
     } else if (key === "liveFeed") {
         toast(gameSettings.liveFeed ? "📡 Live Drop Feed ON." : "📡 Live Drop Feed hidden.");
+    } else if (key === "liteMode") {
+        toast(gameSettings.liteMode ? "⚡ Performance Mode ON — decorative animations turned off." : "⚡ Performance Mode OFF — animations back on.");
     }
 }
 
@@ -8813,6 +8826,8 @@ function hourlyReelDrop() {
 function renderHourlyCase() {
     const btn = document.getElementById("openHourlyCaseBtn");
     if (!btn) return;
+    const page = document.getElementById("case");
+    if (page && page.classList.contains("hidden")) return;
     if (hourlyOpening) {
         btn.disabled = true;
         btn.textContent = "Opening…";
@@ -9853,7 +9868,11 @@ function initOnlineBattle(client) {
 
     refreshBattleRooms();
     // Safety net in case a realtime event is missed
-    setInterval(refreshBattleRooms, 5000);
+    setInterval(() => {
+        const page = document.getElementById("battle");
+        if (!page || page.classList.contains("hidden")) return;
+        refreshBattleRooms();
+    }, 5000);
 
     window.addEventListener("pagehide", cancelRoomOnExit);
 }
@@ -10402,6 +10421,7 @@ const CASH_MINER_MAX_LEVEL = 200;
 let minerGpuLevel = 0;
 let minerAutoLevel = 0;
 let minerPassiveTimer = 0;
+let minerLastSaveAt = 0;
 
 function cashMinerClickValue() {
     return CASH_MINER_CLICK_BASE + CASH_MINER_CLICK_BASE * minerGpuLevel;
@@ -10481,7 +10501,14 @@ function minerPassiveTick() {
     if (minerAutoLevel <= 0) return;
     const gain = CASH_MINER_AUTO_RATE * minerAutoLevel;
     balance += gain;
-    updateBalance(gain);
+    const el = document.getElementById("balance");
+    if (el) el.textContent = formatMoney(balance);
+    updateMinerUI();
+    const now = Date.now();
+    if (now - minerLastSaveAt >= 5000) {
+        minerLastSaveAt = now;
+        saveProgress();
+    }
 }
 
 function setupCashMiner() {
@@ -11210,7 +11237,7 @@ function jackpotWinnerCenterAngle(shares, total, winnerName) {
 
 function renderJackpot() {
     const root = document.getElementById("jackpot");
-    if (!root) return;
+    if (!root || root.classList.contains("hidden")) return;
     const anim = jackpot.anim;
     const row = anim ? anim.row : jackpot.round;
     const entries = anim ? anim.entries : jackpotEntries(row);
@@ -11327,7 +11354,11 @@ function initJackpot(client) {
     clearInterval(jackpot.ticker);
     jackpot.ticker = setInterval(jackpotTick, 250);
     clearInterval(jackpot.poll);
-    jackpot.poll = setInterval(() => jackpotRefresh(), JACKPOT_POLL_MS);
+    jackpot.poll = setInterval(() => {
+        const page = document.getElementById("jackpot");
+        if (!page || page.classList.contains("hidden")) return;
+        jackpotRefresh();
+    }, JACKPOT_POLL_MS);
     renderJackpot();
 }
 
@@ -15104,7 +15135,7 @@ function buildSnowfall() {
     if (reduceMotion) return;
     const layer = document.getElementById("snowfall");
     if (!layer || layer.childElementCount) return;
-    const count = window.matchMedia("(max-width: 600px)").matches ? 28 : 55;
+    const count = window.matchMedia("(max-width: 600px)").matches ? 10 : 18;
     let html = "";
     for (let i = 0; i < count; i++) {
         const size = (2 + Math.random() * 5).toFixed(1);
